@@ -71,7 +71,7 @@ const path = require('node:path');
           await page.click('#share');
           assert.deepEqual(
             await page.evaluate(() => window.shared),
-            app === 'webex' ? [link, link, 'Echo 3'] : true
+            app === 'webex' ? [link, link, 'Echo 4'] : true
           );
         }
         await page.click('#enter');

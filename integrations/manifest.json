@@ -1,11 +1,11 @@
 {
  "$schema":"https://developer.microsoft.com/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
  "manifestVersion":"1.17",
- "version":"3.0.0",
+ "version":"4.0.0",
  "id":"968aa0be-b329-46fa-a680-bb997a2ba1ac",
  "developer":{"name":"Echo","websiteUrl":"https://godmodeai2025.github.io/Echo/","privacyUrl":"https://github.com/GodModeAI2025/Echo/blob/main/ARCHITEKTUR.md","termsOfUseUrl":"https://github.com/GodModeAI2025/Echo/blob/main/LICENSE"},
  "icons":{"outline":"outline.png","color":"logo.png"},
- "name":{"short":"Echo 3","full":"Echo 3 Live-Teilnahme"},
+ "name":{"short":"Echo 4","full":"Echo 4 Live-Teilnahme"},
  "description":{"short":"Mit Echo abstimmen und Fragen einreichen.","full":"Öffne eine öffentliche Echo-Einladung in Teams. Beteilige dich an Fragen, Abstimmungen, Umfragen und Quiz."},
  "accentColor":"#613BD6",
  "staticTabs":[{"entityId":"echo","name":"Teilnehmen","contentUrl":"https://godmodeai2025.github.io/Echo/integrations/bridge.html?app=teams","websiteUrl":"https://godmodeai2025.github.io/Echo/","scopes":["personal"]}],

@@ -1,29 +1,29 @@
-# Echo 3 – Prüfprotokoll
+# Echo 4 – Prüfprotokoll
 
-Stand 17. Dezember 2026 · SHA-256 der geprüften `index.html` ist `79be2af9cfd41610af82c36d2e3662096be8d12cf767c7532791cd074f126c1d`.
+Stand 17. Dezember 2026 · SHA-256 der geprüften `index.html` ist `5f886066eedbdd1c578dc948e6161fca7ba862b6edf33122eebb1cecba786645`.
 
 ## Ergebnisse
 
 | Prüflauf | Ergebnis |
 | --- | --- |
-| [Fragetypen](tests/echo.test.cjs) | 9 von 9 bestanden. Grenzwerte, Bewertung, Sonderformate, verschachtelte Felder, entfernte Lösungen und Medienvalidierung. |
-| [Fragerunde](tests/qa.test.cjs) | 4 von 4 bestanden. Wiederholte Zusammenführung, überlappende Unterstützungen, Antworten, Kommentarstatus, private Hauptfrage, ausgeschlossene gelöschte Fragen, Sortierung und lokale Vorschläge. |
-| [Server](tests/server.test.mjs) | 2 von 2 bestanden. Mitgliederrechte, Entzug, isolierte Plan- und Umfragedaten, unzulässige Antworten, Korrektur, Schließen, Löschen und Zugang mit simulierten Proxy-Headern. |
-| [Echo 3 in Chromium](tests/echo3.cjs) | Vier Gäste, Host, gesonderte Bühne und Mitmoderation. Falscher Code und falscher Moderationslink, direkter und geprüfter Eingang, Wortfilter, Name, Kommentar, Gemeinsamkeiten, Wiederbeitritt, Widerruf, Top 5/10, Rollen, Raumliste und Exportauswahl bestanden. |
-| [Dauerhafte Umfrage](tests/hosted.cjs) | Lokaler Node-Server mit SQLite im Arbeitsspeicher. Plan speichern, veröffentlichen, Arbeitstab schließen, von einer weiteren Seite aus antworten, Antworten ansehen, Vorabfragen übernehmen, Erhebung schließen und erneuten Abruf ablehnen. |
-| [Formatprüfung](tests/browser.cjs) | Alle 23 Formate und 65 Kombinationen aus Format und Darstellung in Chromium durchlaufen. Testet auch Vorlagenwechsel, Änderungen, Bühne, Quiz, Wiederverbindung, ältere Entwürfe und Export ohne Text- bzw. Formularübernahme. |
-| [Vier Szenarien aus Echo 2](tests/echo_e2e.py) | In Chromium bestanden. Verschiedene Fragearten, reine Fragerunde, eigenes Tempo und Quiz-Timer. QR-Codes maschinell dekodiert. |
-| [Integrationsoberflächen](tests/bridges.cjs) | In Chromium mit lokalen Testantworten für Teams, PowerPoint, Webex, Zoom und Sheets bestanden. Keine echte Anmeldung oder Übermittlung. Die fünf externen Skriptadressen antworteten beim separaten Headerabruf mit HTTP 200. |
-| Zusätzliche Kontrollen | Eine erzeugte XLSX-Datei mit openpyxl gelesen und kontrolliert. 22 Spalten, ein Stimmenwert nach Rücknahme, zurückgehaltener Text nicht enthalten. QR-PNG mit zxing-cpp dekodiert. Teams-ZIP und PowerPoint-XML strukturell geprüft. Offline-Anleitung bei 320, 375, 768 und 1.280 Pixeln mit vier SVG-Diagrammen und acht Navigationszielen geprüft. |
+| [Fragetypen](tests/echo.test.cjs) und [Q&A](tests/qa.test.cjs) | 9 und 4 Tests bestanden. Eingabegrenzen, Ergebnisbildung, Schutz der Lösungen, bestehende Formate, Kommentare und Abstimmung. |
+| [Neue Funktionen](tests/echo4.test.cjs) | 6 Tests bestanden. Verschachtelte Zusammenführungen und Rücknahmen, private Fragen, 31 Formate, 74 Kombinationen, Teilpunkte, Pfadwechsel, Auslassungen, Turnierbaum und Zeichengrenzen. |
+| [Server](tests/server.test.mjs) | 4 Tests bestanden. Arbeitsbereiche, Rechte, simulierte SSO-Header, Pfadprüfung, Navigationsdaten, Webhook-Signatur, Empfängerfreigabe, Duplikate, Fehler und Wiederholung. |
+| [Formate im Browser](tests/browser.cjs) | 31 Formate und 74 Kombinationen aus Format und Darstellung. Editor, Vorschau, Handyansicht, Bühne, Radar, Freigabe von Skizzen, Quizlösungen, Gruppierung auf der Q&A-Folie, Glücksrad, Turnier, Altentwürfe und Berichte. |
+| [Live-Sitzung](tests/echo3.cjs) | Vier Gäste, Mitmoderation und Bühne. Zugangscode, Kommentare, Wortfilter, doppelte Stimmen, Trennen durch Mitmoderation, erneutes Bündeln, Rücknahme, Top 5/10, Rollenentzug und Excel. Direkt aus der Q&A-Runde drei Feedbackpfade durchlaufen. Offene Eingaben bleiben bis zur Freigabe privat. Maßnahmen bearbeiten und herunterladen. Bericht ohne Q&A prüfen. |
+| [Dokumente und Teamserver](tests/hosted.cjs) | Lokaler Node-Server mit SQLite im Arbeitsspeicher. Zehn mit Chromium erzeugte PDF-Seiten und ein kleines synthetisches PPTX-Archiv mit abweichender Reihenfolge, Text und Lösung importiert. Dauerhafte Umfrage nach Schließen des Planungstabs. Bei einer Pfadkorrektur den alten Text verworfen, Abschlussseite bei 320 Pixeln, Verlauf und Übergabe an einen simulierten Empfänger geprüft. |
+| [Bestehende Szenarien](tests/echo_e2e.py) | Vier Läufe in Chromium bestanden. Verschiedene Fragearten, reine Fragerunde, eigenes Tempo und Quiz-Timer. |
+| [Integrationsoberflächen](tests/bridges.cjs) | Teams, PowerPoint, Webex, Zoom und Sheets in Chromium mit simulierten Anbieterschnittstellen. Kein Versand an echte Konten. |
+| Weitere Prüfungen | Breiten von 320, 375, 768 und 1.280 Pixeln für den Zuordnungs- und Pfadeditor sowie die Offline-Anleitung. Vier SVG-Diagramme und acht Navigationsziele. HTML-IDs, Links, JavaScript-Syntax und Inhalt des Teams-Pakets geprüft. |
 
-**Beispiel aus dem Browsertest**. Ein Gast unterstützte zwei ähnliche Fragen, ein weiterer die zweite. Vor dem Bündeln waren es drei Unterstützungen. Vorschau und Bühne zeigten nach dem Zusammenführen zwei eindeutige Stimmen. Nach der Rücknahme durch den ersten Gast blieb eine Stimme übrig. Ein freigegebener Kommentar blieb sichtbar. Die ursprüngliche zweite Formulierung, die nicht freigegebene Frage und private Kennungen blieben von der Bühne fern.
+**Beispiel für das Trennen.** Zwölf Tabs haben A unterstützt, neun B, davon fünf beide. Der Modelltest prüft 16 gemeinsame Stimmen und anschließend wieder 12 und 9. Danach prüft er neue Gruppenstimmen, eine Rücknahme mit mehreren Ebenen und einen zurückgehaltenen Kommentar. Der Browsertest verwendet drei Unterstützungen von zwei Tabs. Nach dem Bündeln sind zwei Stimmen sichtbar, beim Trennen wieder eine und zwei. Nach erneutem Zusammenführen und Zurückziehen einer Stimme bleibt eine übrig.
 
 ## Wiederholen
 
-Im Repository-Stamm mit Node.js 24 und Python 3 ausführen. Die lokalen Servertests benötigen freie Loopback-Ports. Die Browserläufe verwenden eigene Profile. Für die App im Live-Betrieb sind diese Entwicklungsabhängigkeiten entbehrlich.
+Im Repository-Stamm mit Node.js 24 und Python 3 ausführen. Die lokalen Servertests benötigen freie Loopback-Ports. Chromium nutzt eigene Testprofile. Die Entwicklungsabhängigkeiten sind für den Live-Betrieb entbehrlich.
 
 ```sh
-node --test tests/echo.test.cjs tests/qa.test.cjs tests/server.test.mjs
+node --test tests/echo.test.cjs tests/qa.test.cjs tests/echo4.test.cjs tests/server.test.mjs
 npm install --no-save --package-lock=false playwright
 npx playwright install chromium
 node tests/browser.cjs
@@ -36,12 +36,10 @@ python3 -m venv .venv
 ECHO_BROWSER=chromium .venv/bin/python tests/echo_e2e.py
 ```
 
-Die Chromium-Skripte berücksichtigen optional `CHROMIUM_PATH`. Das Python-Skript verwendet ohne `ECHO_BROWSER` Firefox. Ein früherer lokaler Firefox-Durchlauf mit Echo 2 scheiterte beim ICE-Verbindungsaufbau. Der [historische Bericht](https://github.com/GodModeAI2025/Echo/blob/32fe152/TESTS.md) trennt diese Beobachtung von den Tests aus dem ursprünglichen ZIP.
+Die Chromium-Skripte berücksichtigen optional `CHROMIUM_PATH`. Das Python-Skript verwendet ohne `ECHO_BROWSER` Firefox. Den [Stand der Prüfungen für Echo 3](https://github.com/GodModeAI2025/Echo/blob/b6216e4/TESTS.md) findest du im früheren Commit.
 
-## Grenzen und Praxistest
+## Grenzen
 
-Die WebRTC-Tests vermitteln echte Datenkanäle lokal zwischen Browserseiten. Sie ersetzen PeerJS-Signalisierung und externe STUN-Abfragen. Firefox und Safari wurden für Echo 3 nicht abgenommen. Physische Handys, Raumakustik, Internetverbindungen, Wechsel des Netzwerks, reale Videoanbieter, Lastspitzen, Screenreader und Ausfälle der öffentlichen Vermittlung benötigen einen eigenen Test.
+Die WebRTC-Tests verbinden lokale Browserseiten mit echten Datenkanälen bei simuliertem Signalisierungsdienst und abgeschalteten externen STUN-Abfragen. Weder die öffentlichen Vermittlungsdienste noch physische Handys, Safari, Firefox, Lastspitzen, Screenreader oder reale Netzwerkwechsel wurden in diesem Durchlauf abgenommen. Einfache Importbeispiele belegen keine vollständige Unterstützung aller Office- oder PDF-Varianten.
 
-Der Proxy-Test verwendet simulierte Header. Ein echter Identitätsanbieter, ein Modellserver, eine dauerhafte Serverinstallation, Store-Zulassungen und die Anbieteranmeldungen waren nicht Teil der Prüfung. Die Skripte ersetzen weder einen Sicherheitsreview noch eine Freigabe für vertrauliche Daten.
-
-Für einen Termin mit eigener Technik empfehlen sich zwei Handys im Veranstaltungsnetz, eine testweise Mitmoderation, ein zurückgehaltener Kommentar, zwei überlappende Fragen, ein Quiz mit Countdown und ein abschließender Export. Teile dabei ausschließlich die Bühne.
+Die Serverprüfungen decken lokale Abläufe ab. Kein realer Webhook-Empfänger, Modellserver, Identitätsanbieter oder App-Store wurde angebunden. Ein Sicherheitsreview und eine betriebliche Freigabe für vertrauliche Daten stehen aus. Vor einem Termin empfehlen sich zwei Handys im Veranstaltungsnetz, eine Mitmoderation und eine Proberunde mit anschließendem Export.

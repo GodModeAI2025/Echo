@@ -1,9 +1,9 @@
 /** @OnlyCurrentDoc */
 function onOpen(){
- SlidesApp.getUi().createMenu('Echo 3').addItem('Echo einfügen','echoPanel').addToUi();
+ SlidesApp.getUi().createMenu('Echo 4').addItem('Echo einfügen','echoPanel').addToUi();
 }
 function echoPanel(){
- SlidesApp.getUi().showSidebar(HtmlService.createHtmlOutputFromFile('Echo').setTitle('Echo 3'));
+ SlidesApp.getUi().showSidebar(HtmlService.createHtmlOutputFromFile('Echo').setTitle('Echo 4'));
 }
 function insertEcho(data,url){
  if(!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(data)||data.length>11000000)throw Error('PNG bis 8 MB wählen.');

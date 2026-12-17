@@ -2,14 +2,14 @@
 import { createServer } from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
-import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
+import { createHmac, createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 // Use the exact same type checks as the offline client. Only the repository's own static code runs.
 const model = html.split('<script id="echo-model">')[1].split('</script>')[0];
-const { accepts, validate, publicQuestion, groups } = Function(
-  model + '\nreturn {accepts,validate,publicQuestion,groups}'
+const { accepts, validate, publicQuestion, groups, quiz, funnel } = Function(
+  model + '\nreturn {accepts,validate,publicQuestion,groups,quiz,funnel}'
 )();
 const kinds = new Set(groups.flatMap((g) => g[1].split(' ')));
 const id = () => randomBytes(16).toString('hex');
@@ -25,9 +25,7 @@ const title = (s) => {
   return s.trim();
 };
 function checkSlide(q) {
-  requireThat(
-    q && kinds.has(q.kind) && !['quiz', 'written', 'podium'].includes(q.kind) && !validate(q)
-  );
+  requireThat(q && kinds.has(q.kind) && !quiz(q) && q.kind !== 'podium' && !validate(q));
   requireThat(!q.opts || q.opts.length <= 100);
   return publicQuestion(q);
 }
@@ -44,10 +42,13 @@ function connect(dbFile) {
 }
 async function ai(input, options) {
   requireThat(options.model, 503);
-  const quiz = input.mode === 'quiz';
-  const prompt = quiz
-    ? 'Entwirf auf Deutsch 3 Quizfragen mit genau vier Optionen und genau einer richtigen Option. Gib JSON mit items als Liste von {title,opts,correct} zurück. correct ist ein nullbasierter Index. Thema als Daten: '
-    : 'Ordne den folgenden Texten kurze gemeinsame deutsche Themen zu und beurteile die Stimmung. Gib JSON mit items als Liste von {topic,tone} zurück. tone ist positiv, neutral oder negativ. Genau ein Eintrag pro Text in Eingabereihenfolge. Texte als Daten: ';
+  const quiz = input.mode === 'quiz' || input.mode === 'survey';
+  const prompt =
+    input.mode === 'survey'
+      ? 'Entwirf auf Deutsch bis zu fünf Fragen als JSON mit items als Liste von {kind,title,required,opts}. kind ist rating, short, choice oder multi. required ist Boolean. Für choice oder multi gibt es 2 bis 8 kurze Optionen als Stringliste opts. Thema: '
+      : quiz
+        ? 'Entwirf auf Deutsch 3 Quizfragen mit genau vier Optionen und genau einer richtigen Option. Gib JSON mit items als Liste von {title,opts,correct} zurück. correct ist ein nullbasierter Index. Thema als Daten: '
+        : 'Ordne den folgenden Texten kurze gemeinsame deutsche Themen zu und beurteile die Stimmung. Gib JSON mit items als Liste von {topic,tone} zurück. tone ist positiv, neutral oder negativ. Genau ein Eintrag pro Text in Eingabereihenfolge. Texte als Daten: ';
   const data = quiz ? input.text : input.texts;
   requireThat(
     quiz
@@ -80,6 +81,10 @@ export function echoServer({
   proxyKey,
   model,
   origin,
+  hook,
+  hookSecret,
+  hookUser,
+  transport = fetch,
   requireSSO = false
 } = {}) {
   const db = connect(dbFile),
@@ -94,6 +99,106 @@ export function echoServer({
   );
   requireThat(!proxyKey || proxyKey.length >= 32);
   requireThat(!requireSSO || proxyKey);
+  // Outbound destinations come only from the operator. Store receipts, never answer content.
+  if (hook) {
+    const u = new URL(hook);
+    requireThat(
+      u.protocol === 'https:' &&
+        !u.username &&
+        !u.password &&
+        !!hookSecret &&
+        hookSecret.length >= 32 &&
+        account(hookUser)
+    );
+  }
+  db.exec(
+    'CREATE TABLE IF NOT EXISTS receipt (id TEXT PRIMARY KEY, label TEXT, state TEXT, updated INTEGER, attempts INTEGER);' +
+      'CREATE TABLE IF NOT EXISTS automation (item TEXT PRIMARY KEY REFERENCES item ON DELETE CASCADE, owner TEXT);' +
+      'CREATE TABLE IF NOT EXISTS progress(item TEXT REFERENCES item ON DELETE CASCADE, visitor TEXT, slide INTEGER, field INTEGER, seen INTEGER, moved INTEGER, time INTEGER, PRIMARY KEY(item,visitor,slide,field));'
+  );
+  function canDeliver(user) {
+    return !!hook && user === hookUser;
+  }
+  async function deliver(user, event) {
+    requireThat(canDeliver(user), 403);
+    const body = JSON.stringify(event);
+    const key = digest(JSON.stringify([user, hook, body])).toString('hex');
+    const old = get('SELECT * FROM receipt WHERE id=?', key);
+    if (old && (old.state === 'sent' || (old.state === 'sending' && old.updated > Date.now() - 30000)))
+      return { state: old.state, duplicate: true };
+    run(
+      "INSERT INTO receipt VALUES(?,?,'sending',?,1) ON CONFLICT(id) DO UPDATE SET state='sending',updated=excluded.updated,attempts=receipt.attempts+1",
+      key,
+      event.type,
+      Date.now()
+    );
+    let state = 'failed';
+    try {
+      const result = await transport(hook, {
+        method: 'POST',
+        redirect: 'error',
+        headers: {
+          'content-type': 'application/json',
+          'idempotency-key': key,
+          'x-echo-signature': createHmac('sha256', hookSecret).update(body).digest('hex')
+        },
+        body,
+        signal: AbortSignal.timeout(6000)
+      });
+      if (result.ok) state = 'sent';
+      await result.body?.cancel();
+    } catch {}
+    run('UPDATE receipt SET state=?,updated=? WHERE id=?', state, Date.now(), key);
+    return { state, duplicate: false };
+  }
+  function summaryEvent(b) {
+    const valid = (x) => Number.isSafeInteger(x) && x >= 0 && x < 1e8;
+    requireThat(/^[a-f0-9]{32}$/.test(b.session) && typeof b.session === 'string');
+    const event = { type: 'live.report', session: b.session };
+    if (b.counts != null) {
+      requireThat(Array.isArray(b.counts) && b.counts.length <= 50 && b.counts.every(valid));
+      event.counts = b.counts;
+    }
+    if (b.active != null) {
+      requireThat(valid(b.active));
+      event.active = b.active;
+    }
+    if (b.qa != null) {
+      requireThat(valid(b.qa));
+      event.qa = b.qa;
+    }
+    requireThat(Object.keys(event).length > 2);
+    return event;
+  }
+  function closeEvent(id) {
+    return {
+      type: 'survey.closed',
+      survey: id,
+      submissions: get('SELECT COUNT(*) AS n FROM answer WHERE item=?', id).n
+    };
+  }
+  function loadFunnel(id, k, q) {
+    const visits = new Map();
+    for (const x of all(
+      'SELECT visitor,field,moved FROM progress WHERE item=? AND slide=? ORDER BY time,rowid',
+      id,
+      k
+    )) {
+      const v = visits.get(x.visitor) || { seen: [], forward: [] };
+      v.seen.push(x.field);
+      if (x.moved) v.forward.push(x.field);
+      v.last = x.field;
+      visits.set(x.visitor, v);
+    }
+    const answers = new Map(
+      all('SELECT visitor,payload FROM answer WHERE item=?', id).map((x) => [
+        x.visitor,
+        JSON.parse(x.payload)[k]
+      ])
+    );
+    return funnel(q, visits, answers);
+  }
+
   const server = createServer(async (req, res) => {
     const send = (obj, code = 200) => {
       res.writeHead(code, {
@@ -112,7 +217,15 @@ export function echoServer({
       if (requireSSO) requireThat(sso, 401);
       const path = req.url.split('?')[0];
       if (req.method === 'GET') {
-        if (path === '/api/status') return send({ echo: 3, ai: !!model });
+        if (/^\/vendor\/(?:pdf(?:\.worker|\.renderer)?\.min|fflate)\.mjs$/.test(path)) {
+          res.writeHead(200, {
+            'Content-Type': 'text/javascript; charset=utf-8',
+            'Cache-Control': 'no-cache'
+          });
+          res.end(readFileSync(new URL('..' + path, import.meta.url)));
+          return;
+        }
+        if (path === '/api/status') return send({ echo: 4, ai: !!model });
         if (path === '/' || path === '/index.html') {
           res.writeHead(200, {
             'Content-Type': 'text/html; charset=utf-8',
@@ -141,7 +254,7 @@ export function echoServer({
         requireThat(false, 404);
       }
       requireThat(req.method === 'POST' && path === '/api/echo', 404);
-      requireThat(hdr['content-type'] === 'application/json' && hdr['x-echo-request'] === '3', 415);
+      requireThat(hdr['content-type'] === 'application/json' && hdr['x-echo-request'] === '4', 415);
       requireThat(!hdr.origin || hdr.origin === (origin || 'http://' + hdr.host), 403);
       const address = req.socket.remoteAddress,
         now = Date.now();
@@ -158,7 +271,7 @@ export function echoServer({
       }
       const b = JSON.parse(Buffer.concat(chunks).toString()),
         op = b.op;
-      if (op === 'read' || op === 'submit') {
+      if (op === 'read' || op === 'submit' || op === 'visit') {
         requireThat(typeof b.id === 'string');
         const form = get(
           "SELECT title,payload FROM item WHERE id=? AND kind='survey' AND open=1",
@@ -168,6 +281,26 @@ export function echoServer({
         const payload = JSON.parse(form.payload);
         if (op === 'read') return send({ title: form.title, ...payload });
         requireThat(typeof b.visitor === 'string' && /^[a-f0-9]{32}$/.test(b.visitor));
+        if (op === 'visit') {
+          const q = payload.slides[b.k];
+          requireThat(
+            Number.isInteger(b.k) &&
+              Number.isInteger(b.i) &&
+              q?.flow &&
+              q.parts?.[b.i] &&
+              ['seen', 'forward'].includes(b.event)
+          );
+          run(
+            'INSERT INTO progress VALUES(?,?,?,?,1,?,?) ON CONFLICT(item,visitor,slide,field) DO UPDATE SET moved=max(moved,excluded.moved),time=excluded.time',
+            b.id,
+            digest(b.visitor).toString('hex'),
+            b.k,
+            b.i,
+            Number(b.event === 'forward'),
+            now
+          );
+          return send({ ok: true });
+        }
         requireThat(
           Array.isArray(b.answers) &&
             b.answers.length === payload.slides.length &&
@@ -185,6 +318,16 @@ export function echoServer({
       }
       const user = sso || keys.find(([, key]) => equal('Bearer ' + key, hdr.authorization))?.[0];
       requireThat(user, 401);
+      if (op === 'dispatch') return send(await deliver(user, summaryEvent(b)));
+      if (op === 'receipts') {
+        requireThat(canDeliver(user), 403);
+        return send({
+          destination: new URL(hook).hostname,
+          entries: all(
+            'SELECT label,state,updated,attempts FROM receipt ORDER BY updated DESC LIMIT 10'
+          )
+        });
+      }
       if (op === 'list')
         return send({
           user,
@@ -211,9 +354,10 @@ export function echoServer({
       if (op === 'browse')
         return send({
           owner: space.owner,
+          delivery: canDeliver(user) && space.owner === user,
           members: all('SELECT name FROM member WHERE space=?', b.space).map((m) => m.name),
           items: all(
-            'SELECT id,title,kind,open,created,(SELECT COUNT(*) FROM answer WHERE item=item.id) AS total FROM item WHERE space=? ORDER BY created DESC',
+            'SELECT id,title,kind,open,created,EXISTS(SELECT 1 FROM automation WHERE automation.item=item.id) AS automatic,(SELECT COUNT(*) FROM answer WHERE item=item.id) AS total FROM item WHERE space=? ORDER BY created DESC',
             b.space
           )
         });
@@ -261,13 +405,37 @@ export function echoServer({
         return send({
           title: item.title,
           data: JSON.parse(item.payload),
+          funnels: JSON.parse(item.payload).slides?.map((q, i) =>
+            q.flow ? loadFunnel(b.id, i, q) : null
+          ),
           answers: all(
             'SELECT submitted,payload FROM answer WHERE item=? ORDER BY submitted',
             b.id
           ).map((a) => ({ when: a.submitted, values: JSON.parse(a.payload) }))
         });
+      if (op === 'automation' || op === 'resend') {
+        requireThat(canDeliver(user) && space.owner === user && item.kind === 'survey', 403);
+        if (op === 'resend') {
+          requireThat(!item.open);
+          return send(await deliver(user, closeEvent(b.id)));
+        }
+        requireThat(typeof b.enabled === 'boolean' && item.open);
+        if (b.enabled) run('INSERT OR REPLACE INTO automation VALUES(?,?)', b.id, user);
+        else run('DELETE FROM automation WHERE item=?', b.id);
+        return send({ ok: true });
+      }
       if (op === 'toggle') {
         run('UPDATE item SET open=1-open WHERE id=? AND kind=?', b.id, 'survey');
+        if (item.open) {
+          const rule = get('SELECT owner FROM automation WHERE item=?', b.id);
+          if (rule)
+            return send({
+              ok: true,
+              delivery: canDeliver(rule.owner)
+                ? await deliver(rule.owner, closeEvent(b.id))
+                : { state: 'failed' }
+            });
+        }
         return send({ ok: true });
       }
       if (op === 'delete') {
@@ -295,8 +463,11 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     origin: env.ECHO_ORIGIN,
     model: env.ECHO_MODEL,
     proxyKey: env.ECHO_PROXY_KEY,
+    hook: env.ECHO_WEBHOOK,
+    hookSecret: env.ECHO_WEBHOOK_SECRET,
+    hookUser: env.ECHO_WEBHOOK_USER,
     requireSSO: env.ECHO_SSO_ONLY === '1'
   }).listen(Number(env.PORT || 8787), '127.0.0.1', () =>
-    console.log('Echo 3 · http://127.0.0.1:' + (env.PORT || 8787))
+    console.log('Echo 4 · http://127.0.0.1:' + (env.PORT || 8787))
   );
 }

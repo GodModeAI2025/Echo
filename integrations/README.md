@@ -8,11 +8,11 @@ Die folgenden Bausteine sind Quellcode und Installationspakete. Für eine Instal
 
 ## PowerPoint
 
-Lade [powerpoint.xml](powerpoint.xml) für einen [Office-Aufgabenbereich](https://learn.microsoft.com/en-us/office/dev/add-ins/quickstarts/powerpoint-quickstart-vs) und stelle ihn über den für deine Installation vorgesehenen Add-in-Katalog bereit. Das Manifest verweist auf die veröffentlichte Pages-App. Wähle eine Folie und dort über **Echo 3** die QR- oder Ergebnis-PNG aus. **In Folie einfügen** ruft die Bildfunktion von Office.js auf. Das Add-in braucht Schreibzugriff auf die Präsentation. Es synchronisiert keine Folienwechsel.
+Lade [powerpoint.xml](powerpoint.xml) für einen [Office-Aufgabenbereich](https://learn.microsoft.com/en-us/office/dev/add-ins/quickstarts/powerpoint-quickstart-vs) und stelle ihn über den für deine Installation vorgesehenen Add-in-Katalog bereit. Das Manifest verweist auf die veröffentlichte Pages-App. Wähle eine Folie und dort über **Echo 4** die QR- oder Ergebnis-PNG aus. **In Folie einfügen** ruft die Bildfunktion von Office.js auf. Das Add-in braucht Schreibzugriff auf die Präsentation. Es synchronisiert keine Folienwechsel.
 
 ## Google Slides
 
-Erstelle in der Zielpräsentation ein [gebundenes Apps-Script-Projekt](https://developers.google.com/apps-script/guides/slides/) mit [Code.gs](Code.gs) und einer HTML-Datei namens [Echo](Echo.html). Lade die Präsentation neu und autorisiere die Aktion für dieses Dokument. **Echo 3 → Echo einfügen** fügt das gewählte PNG auf der aktiven Folie ein. Optional öffnet ein Klick darauf den angegebenen Teilnahme- oder Umfragelink. Für einen anderen Host passe die Linkprüfung im Skript an.
+Erstelle in der Zielpräsentation ein [gebundenes Apps-Script-Projekt](https://developers.google.com/apps-script/guides/slides/) mit [Code.gs](Code.gs) und einer HTML-Datei namens [Echo](Echo.html). Lade die Präsentation neu und autorisiere die Aktion für dieses Dokument. **Echo 4 → Echo einfügen** fügt das gewählte PNG auf der aktiven Folie ein. Optional öffnet ein Klick darauf den angegebenen Teilnahme- oder Umfragelink. Für einen anderen Host passe die Linkprüfung im Skript an.
 
 ## Microsoft Teams
 

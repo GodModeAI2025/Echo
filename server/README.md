@@ -35,3 +35,26 @@ Ein lokaler [Ollama-Dienst](https://docs.ollama.com/api/generate) mit installier
 ## Grenzen
 
 Der Server ist eine einzelne Instanz mit SQLite und getrennten Planfassungen. Er übernimmt keine laufende WebRTC-Sitzung und stellt keine beendete Live-Runde wieder her. Gleichzeitiges Bearbeiten derselben Planfassung, automatische Verzeichnissynchronisierung, Hochverfügbarkeit und ein TURN-Dienst sind nicht enthalten. Die [Tests](../TESTS.md) prüfen den Dienst lokal inklusive Rollen und simulierten Proxy-Headern.
+
+## Echo 4 und Antwortpfade
+
+Verwende Client und Server gemeinsam in Version 4. Der HTTP-Header `X-Echo-Request` hat den Wert `4`. Der Server ergänzt die Tabellen beim Start. Sichere eine vorhandene Datenbank vor dem Versionswechsel und teste den Betrieb zuerst mit einer Kopie. Bestehende aktive Sitzungen vor dem Wechsel abschließen.
+
+Die Seitenstatistik für schrittweise Formulare und Umfragen speichert die gehashte zufällige Tab-Kennung, Umfrage, Folie und Feld, Zeitpunkt sowie Aufruf und Weiterklick. Das gilt auch bei Abbruch. Eingabewerte werden erst bei einer Abgabe gesendet. Die Navigationsdaten verfallen beim Löschen der zugehörigen Umfrage. Das Schließen beendet die weitere Erfassung. Unter **Ergebnisse** zeigt der Server aggregierte Werte. Einzelantworten sind im Arbeitsbereich weiterhin für berechtigte Mitglieder abrufbar.
+
+## Freiwillige Webhooks
+
+Die Funktion ist standardmäßig aus. Richte die drei Umgebungsvariablen nur bei Bedarf direkt beim Serverbetreiber ein.
+
+| Variable | Verwendung |
+| --- | --- |
+| `ECHO_WEBHOOK` | Feste HTTPS-Zieladresse. Keine Zugangsdaten im Benutzernamen oder Passwort der URL. Weiterleitungen sind gesperrt. |
+| `ECHO_WEBHOOK_USER` | Genau ein für die Übergabe freigeschaltetes Konto. Für eine automatische Übergabe muss dieses Konto den Arbeitsbereich besitzen. |
+| `ECHO_WEBHOOK_SECRET` | Eigener zufälliger Schlüssel mit mindestens 32 Zeichen, der nur dem Betreiber und der empfangenden Anwendung bekannt ist. |
+
+- **Live-Bericht**. Melde dich vor Sitzungsbeginn an. Gehe zu **Auswertung → Bericht & Export → Webhook und Zustellprotokoll**. Die Auswahl der Berichtsteile steuert, welche Anzahlen nach einer Bestätigung versendet werden. Das Ereignis `live.report` enthält eine zufällige Sitzungskennung und die gewählten Kennzahlen `active`, `qa` und `counts`. Letztere sind die Anzahlen der Abgaben in Reihenfolge der geöffneten Fragen.
+- **Dauerhafte Umfrage**. Aktiviere beim entsprechenden Eintrag **Webhook beim Schließen**. Dann löst auch das Schließen durch ein Mitglied die Übergabe aus. `survey.closed` enthält die Umfragenummer und die Zahl der abgegebenen Fragebögen. Der Schalter bleibt bei Wiederöffnung erhalten. Über **Abschluss übermitteln** kannst du eine fehlgeschlagene Übergabe erneut anstoßen. Es gibt keinen Hintergrunddienst für automatische Wiederholungen.
+- **Prüfung beim Empfänger**. Das Ziel erhält einen JSON-POST. Prüfe `X-Echo-Signature` als hexadezimale HMAC-SHA-256 über die unveränderten Body-Bytes. Verarbeite jeden `Idempotency-Key` höchstens einmal. Bestätige erst nach erfolgreicher Verarbeitung mit HTTP 2xx. Nach sechs Sekunden bricht Echo den Zustellversuch ab. Eine Zustellung trotz Zeitüberschreitung ist möglich.
+- **Protokoll**. Echo speichert für identische Angaben an dasselbe Ziel einen Schlüssel, Ereignistyp, Zeitpunkt, Status und Zahl der Versuche. Eine erfolgreiche Sendung wird für denselben Inhalt unterdrückt. Eine Wiederöffnung mit identischer Abgabezahl erzeugt daher keine zweite Meldung. Die letzten zehn Einträge sind für das freigeschaltete Konto sichtbar. Das separate Zustellprotokoll bleibt beim Löschen einer Umfrage erhalten. Plane seine Aufbewahrung im eigenen Betrieb ein.
+
+Die Tests verwenden einen simulierten Empfänger. Die Live-App auf GitHub Pages sendet ohne die separate Einrichtung keine Webhooks.

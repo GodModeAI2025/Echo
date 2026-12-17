@@ -1,4 +1,4 @@
-ECHO 3
+ECHO 4
 Live-Abstimmung, Quiz und Fragen aus dem Publikum
 
 Für den Live-Betrieb brauchst du nur die Datei index.html.
@@ -12,10 +12,22 @@ Fragen bündeln
 4. Bestätige die Vorschau. Doppelte Unterstützungen zählen einmal je Tab.
 5. Wähle Alle Fragen, Top 5 oder Top 10. Teile nur die Bühne.
 6. Gib den geheimen Link zur Mitmoderation nur an dein Team weiter.
+7. Mit Fragen trennen löst du die letzte Zusammenführung wieder auf.
+   Neue Gruppenstimmen und Kommentare bleiben bei der Hauptfrage.
+8. Wähle Nachfrage starten, prüfe die Folgefragen und übernimm sie.
+   Freigegebene Rückmeldungen stehen unter Auswertung als Maßnahmenliste.
+
+Neu in Echo 4
+- Unter Werkzeuge findest du Feedback mit Verzweigungen und den Import
+  von PDF und PPTX. Der Import lädt den Ordner vendor/ vom gleichen Server.
+- Öffne Alle 31 Formate für Paare, Kategorien, die richtige Reihenfolge,
+  Lückentext, Zuordnungsumfrage, Zeichnungen, Glücksrad und Turnier.
+- In der Skalenmatrix findest du Radar & Tabelle.
+- Für dauerhafte Umfragen und Webhooks siehe server/README.md.
 
 Schnell ausprobieren
 1. Öffne https://godmodeai2025.github.io/Echo/ oder die lokale index.html.
-   Wähle Alle 23 Formate für eigene Fragen, Quiz und Inhaltsfolien.
+   Wähle Alle 31 Formate für eigene Fragen, Quiz und Inhaltsfolien.
    Unter Vorlagen → 7 Basisformate findest du eine fertige Beispielsitzung.
 2. Öffne Live → Beispieldaten ansehen. Mit Weiter wechselst du die Vorschau.
 3. Probiere auch Eigenes Tempo mit der Vorlage Feedback oder Nur Q&A aus.
@@ -39,7 +51,7 @@ direkt zwischen den Browsern. Hörbare Töne sind ein optionaler Zusatzweg
 für moderierte 5er-Skalen oder Einfachauswahl mit bis zu fünf Optionen.
 
 Im Paket
-  VERGLEICH.md          AhaSlides, Typeform und nächste Schritte
+  VERGLEICH.md          AhaSlides, Typeform und Umsetzung in Echo 4
   server/               Optionaler Teamserver, SSO und Dauerumfragen
   integrations/         Einbindung in Meeting- und Präsentationssoftware
   README.md             Bedienung und Bereitstellung
@@ -49,7 +61,7 @@ Im Paket
   Diagramme/            Vier Grafiken in PNG, SVG und Mermaid
   Echo-Vorschau.png     Ansicht der Vorbereitung
   TESTS.md              Testbericht und Anleitung zum Nachprüfen
-  Echo-Formate.png      Alle 23 Frage- und Folienformate
+  Echo-Formate.png      Alle 31 Frage- und Folienformate
   tests/                Modelltests und Browsertests
   LICENSE               MIT-Lizenz
   Vorversionen/         Ältere Einzelvarianten für Audio oder WebRTC

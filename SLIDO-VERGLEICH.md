@@ -1,6 +1,6 @@
 # Echo und Slido im Vergleich
 
-**Stand 17. Dezember 2026 · Echo 3**
+**Stand 17. Dezember 2026 · Echo 4**
 
 Grundlage sind die [deutsche Slido-Produktseite](https://www.slido.com/de/produkt) und die verlinkten Detailseiten. Die Spalte zu Echo beschreibt den Stand im Repository. Bei den externen Integrationen sind Installation und Freigabe noch erforderlich. Der [Vergleich mit AhaSlides und Typeform](VERGLEICH.md) behandelt zusätzliche Anwendungsfälle.
 
@@ -8,11 +8,11 @@ Grundlage sind die [deutsche Slido-Produktseite](https://www.slido.com/de/produk
 
 Teilnehmende können mit **einem QR-Code** zwischen Umfrage und moderierten Publikumsfragen wechseln. Die Moderation kann Beiträge prüfen und veröffentlichen, während ein zweites Fenster auf dem Beamer nur die öffentliche Ansicht zeigt.
 
-Wer die Erweiterungen schnell ausprobieren möchte, öffnet **Alle 23 Formate** und wählt eine Folie aus. **Vorlagen → 7 Basisformate** lädt eine fertige Beispielrunde. Für eine Gesprächsrunde genügt **Nur Q&A**. Die Vorlage **Feedback** zeigt den Fragebogen im eigenen Tempo. **Wissensquiz** enthält drei Quizfragen.
+Wer die Erweiterungen schnell ausprobieren möchte, öffnet **Alle 31 Formate** und wählt eine Folie aus. **Vorlagen → 7 Basisformate** lädt eine fertige Beispielrunde. Für eine Gesprächsrunde genügt **Nur Q&A**. Die Vorlage **Feedback** zeigt den Fragebogen im eigenen Tempo. **Wissensquiz** enthält drei Quizfragen.
 
 ## Welche Funktionen bietet Echo?
 
-| Funktion bei Slido | Umsetzung in Echo 3 | Wichtiger Unterschied oder Grenze |
+| Funktion bei Slido | Umsetzung in Echo 4 | Wichtiger Unterschied oder Grenze |
 | --- | --- | --- |
 | [Bewertungen](https://community.slido.com/interactive-poll-types-210/create-and-run-a-rating-poll-855) | 1–5 und 1–10 mit zwei frei beschriftbaren Endpunkten, Durchschnitt und Verteilung. 1–5 mit Three.js. | Weitere Bereiche, Sterne, Emojis und Skalenmatrix im erweiterten Editor. Audio ist für 1–5 verfügbar. |
 | [Einfach- und Mehrfachauswahl](https://community.slido.com/interactive-poll-types-210/create-and-run-a-multiple-choice-poll-854) | Im Schnelleditor zwei bis acht Optionen. Die Galerie bietet auch Bildoptionen, Auswahlgrenzen und fünf Diagrammtypen. | Bei Mehrfachauswahl kann die Summe über 100 % liegen. Audio unterstützt eine einzelne Option von höchstens fünf. |
@@ -36,16 +36,16 @@ Wer die Erweiterungen schnell ausprobieren möchte, öffnet **Alle 23 Formate** 
 
 ## Erweiterte Darstellungen
 
-Echo bietet auch 100-Punkte-Verteilung, zweidimensionale Matrizen, Schätzfragen, Bildmarkierungen mit Dichtekarte, Formulare und Inhaltsfolien. Bilder werden lokal verkleinert und pro Gast direkt übertragen. Die [Formatübersicht](README.md#die-23-formate) führt die Eingaben und Ergebnisansichten einzeln auf und verlinkt weitere Orientierungshilfen zu Mentimeter.
+Echo bietet auch 100-Punkte-Verteilung, zweidimensionale Matrizen, Schätzfragen, Bildmarkierungen mit Dichtekarte, Formulare und Inhaltsfolien. Bilder werden lokal verkleinert und pro Gast direkt übertragen. Die [Formatübersicht](README.md#die-31-formate) führt die Eingaben und Ergebnisansichten einzeln auf und verlinkt weitere Orientierungshilfen zu Mentimeter.
 
 ## Wo die Umsetzung abweicht
 
-| Bereich | Echo 3 | Verbleibende Grenze |
+| Bereich | Echo 4 | Verbleibende Grenze |
 | --- | --- | --- |
-| [Q&A](https://www.slido.com/features-live-qa) | Ähnliche Beiträge beim Tippen vorschlagen, Fragen mit eindeutigen Unterstützungen bündeln, Kommentare moderieren, Top 5/10, Wortfilter, geheime Einladung zur Mitmoderation. | Texte werden anhand ihrer Wörter verglichen. Menschliche Prüfung und Bestätigung sind erforderlich. Die Zusammenführung kann nicht rückgängig gemacht werden. |
+| [Q&A](https://www.slido.com/features-live-qa) | Ähnliche Beiträge beim Tippen vorschlagen, Fragen mit eindeutigen Unterstützungen bündeln, Kommentare moderieren, Top 5/10, Wortfilter, geheime Einladung zur Mitmoderation. | Texte werden anhand ihrer Wörter verglichen. Menschliche Prüfung und Bestätigung sind erforderlich. Das Trennen ist in der laufenden Sitzung schrittweise möglich. Später eingegangene Stimmen verbleiben bei der Hauptfrage. |
 | [Analytik](https://www.slido.com/features-analytics) | Beteiligung je Sitzung, lokale Verlaufsübersicht, Rücklauf, schwierigste Quizfrage, geschätzte Stimmung, wählbare Berichte, Diagrammbilder. | Basis sind Tabs und Sitzungen. Kein organisationsweites Dashboard mit verifizierten Personen. |
 | [Spezielle Exporte](https://community.slido.com/analytics-and-exports-44/export-your-questions-poll-results-quiz-leaderboard-and-ideas-532) | Excel-Datei, optional geschlossene Antworten je Tab. Google Sheets über eigene Client-ID. | Keine namentliche Zuordnung von Abstimmungen. Die Teamumfrage hat einen gesonderten Einzelantwort-Export. |
-| [Ideen und KI](https://www.slido.com/ai) | Themen und Stimmungen lokal regelbasiert oder per Modell auf dem eigenen Teamserver. Quiz aus Text. | Lokales Modell und Server erforderlich für generative KI. Modellvorschläge brauchen Prüfung. |
+| [Ideen und KI](https://www.slido.com/ai) | Themen und Stimmungen lokal regelbasiert oder per Modell auf dem eigenen Teamserver. Quiz und Fragebogenentwürfe aus Text. | Lokales Modell und Server erforderlich für generative KI. Modellvorschläge brauchen Prüfung. |
 | Zugang, Branding und Räume | Zugangscode, Schrift, Akzent, Logo, getrennte Räume mit gemeinsamer Raumauswahl. Teammitglieder und SSO-Proxy für das optionale Backend. | Das WebRTC-Voting kennt keine verifizierte Identität. Keine automatische Provisionierung von Benutzerkonten. |
 | Langfristige Umfragen | Separat betriebener Server mit SQLite, teilbaren Plänen, öffentlichem Fragebogen und Import von Vorabfragen. | GitHub Pages allein hostet den Live-Client. Eine geschlossene WebRTC-Sitzung wird nicht automatisch fortgesetzt. |
 | [Einbindungen](https://www.slido.com/features-integrations) | PowerPoint und Slides fügen Ergebnis- oder QR-Bilder ein. Teams-Tab, Zoom- und Webex-Einstieg, Teilnahme neben einem [Video](https://www.slido.com/features-live-video-integration). | Integrationsquellen und Testpakete im Repository. Keine Store-Veröffentlichung, keine automatische Steuerung der Folienfolge. |

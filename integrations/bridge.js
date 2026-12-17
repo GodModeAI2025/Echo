@@ -72,7 +72,7 @@ async function start() {
     $('share').hidden = false;
     handle('share', async () => {
       const link = getLink();
-      await app.setShareUrl(link, link, 'Echo 3');
+      await app.setShareUrl(link, link, 'Echo 4');
       note('Teilnahme für die Freigabe vorbereitet.');
     });
   }

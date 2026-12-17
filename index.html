@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f8f8fb">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Echo für Live-Abstimmungen. Fragen vorbereiten, per QR-Code einladen und die Verteilung der Stimmen direkt sehen.">
-<title>Echo 3 · Live-Abstimmung</title>
+<title>Echo 4 · Live-Abstimmung</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%236044dc'/%3E%3Cpath d='M8 18v6m6-11v15m6-21v24m6-20v15m6-10v5' stroke='white' stroke-width='3.7' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 @font-face {
@@ -3505,13 +3505,170 @@ input[type='color'] {
     flex-wrap: wrap;
   }
 }
+.assign4,
+.item4,
+.path4,
+.flow4,
+.flow4 > div:first-child,
+.import4,
+.end4 {
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+  margin: 0.65rem 0;
+  overflow-wrap: anywhere;
+}
+.assign4 select,
+.path4 select,
+.item4 select,
+.import4 select,
+.flow4 input {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.path4,
+.end4 {
+  border-radius: 16px;
+  background: var(--pale);
+  padding: 16px;
+}
+.assign4 {
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 12px;
+}
+.assign4 img,
+.item4 img {
+  max-height: 120px;
+  object-fit: contain;
+}
+.duel4 {
+  width: 100%;
+  min-height: 64px;
+  color: var(--purple);
+  background: var(--pale);
+  margin: 0.4rem 0;
+  overflow-wrap: anywhere;
+}
+.scroll4 {
+  overflow: auto;
+  max-width: 100%;
+  margin: 12px 0;
+}
+.table4 {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+.table4 :is(th, td) {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--edge);
+  text-align: left;
+  overflow-wrap: anywhere;
+  min-width: 70px;
+}
+.table4 th {
+  font-weight: 750;
+}
+.radar4,
+.ink4 {
+  display: block;
+  width: 100%;
+  max-width: 410px;
+  margin: 12px auto;
+}
+.ink4 {
+  border-radius: 16px;
+  border: 1px solid var(--edge);
+  background: #fff;
+  cursor: crosshair;
+}
+.sketches4 {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+}
+.pen4 {
+  min-width: 38px;
+  min-height: 38px;
+  font-size: 1.3rem;
+  padding: 5px;
+}
+.pen4[aria-pressed="true"] {
+  outline: 2px solid currentColor;
+}
+.wheel4 {
+  position: relative;
+  padding: 16px 0;
+  text-align: center;
+}
+.wheel4:before {
+  content: "▼";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  font-size: 1.6rem;
+}
+.disc4 {
+  border: 6px solid white;
+  box-shadow:
+    0 0 0 1px var(--edge),
+    0 8px 26px #25185020;
+  border-radius: 50%;
+  width: min(235px, 75%);
+  aspect-ratio: 1;
+  margin: auto;
+  display: grid;
+  place-items: center;
+}
+.disc4:after {
+  content: "";
+  background: white;
+  width: 16%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.win4 {
+  display: block;
+  font-size: 1.35em;
+  margin-top: 12px;
+}
+.import4 img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+}
+.questionRow[draggable="true"] {
+  cursor: grab;
+}
+.questionRow.drop4 {
+  box-shadow: inset 0 3px var(--purple);
+}
+@media (min-width: 660px) {
+  .assign4 {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .assign4 img {
+    grid-column: 1/-1;
+  }
+  .item4 {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+  .item4 .actions {
+    grid-column: 1/-1;
+  }
+}
 </style>
 </head>
 <body>
 <header><div class="wrap top">
 <div class="brand"><svg class="logo" viewBox="0 0 44 44" aria-hidden="true">
 <defs><linearGradient id="l" x1="0" x2="1" y1="0.5" y2="0.5"><stop stop-color="#5636dc"/><stop offset=".54" stop-color="#8f43ec"/><stop offset="1" stop-color="#f25b76"/></linearGradient></defs>
-<path d="M4 20v7m9-14v19m9-26v31m9-27v19m9-12v7" stroke="url(#l)" stroke-width="5.6" fill="none" stroke-linecap="round"/></svg><img id="badgeImage" alt="" hidden>Echo <small style="font-size:13px;color:var(--purple)">3</small></div>
+<path d="M4 20v7m9-14v19m9-26v31m9-27v19m9-12v7" stroke="url(#l)" stroke-width="5.6" fill="none" stroke-linecap="round"/></svg><img id="badgeImage" alt="" hidden>Echo <small style="font-size:13px;color:var(--purple)">4</small></div>
 <nav id="tabs" aria-label="Ansicht">
 <button id="prepare"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20l5-1L21 7l-4-4L5 15z M14.5 5.5l4 4 M13 20h8"/></svg>Vorbereitung</button>
 <button id="present"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 8a5.66 5.66 0 0 0 0 8m8-8a5.66 5.66 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14 M13.5 12a1.5 1.5 0 1 1-3 0a1.5 1.5 0 1 1 3 0"/></svg>Live</button>
@@ -3535,7 +3692,7 @@ input[type='color'] {
 <div class="row"><h2>Fragen <span id="howmany" class="badge">1</span></h2>
 <button class="subtle" id="templates"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18V6q0-2 2-2h5l2 3h7q2 0 2 2v2 M3 19l3-8h16l-3 9H4z"/></svg> Vorlagen</button></div>
 <div id="queue"></div>
-<div class="addLine"><button id="add"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Frage hinzufügen</button><button id="allFormats" class="primary">Alle 23 Formate</button></div>
+<div class="addLine"><button id="add"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Frage hinzufügen</button><button id="allFormats" class="primary">Alle 31 Formate</button></div>
 <div id="previewStrip" class="scale" hidden>
  <div class="row"><b>Vorschau der Skala</b><button id="samplePlan" class="link"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12 M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0"/></svg> Mit Beispieldaten</button></div>
  <div class="examples" id="previewNumbers"></div>
@@ -3584,6 +3741,7 @@ input[type='color'] {
 <div class="row liveHeader"><div><h2 id="heading">Live-Ergebnisse</h2><p id="phase" role="status"></p></div>
 <div class="stats" role="status"><div><b id="total">0</b><small id="voteUnit">Stimmen</small></div><div id="average"><b id="avg">–</b><small id="avgUnit">Ø von 5</small></div><b class="tick" id="timer" hidden></b></div></div>
 <div class="actions" id="slideTools" hidden>
+<button id="spin4" class="primary" hidden>Glücksrad drehen</button>
 <select id="layout" aria-label="Ansicht"></select><select id="subQuestion" aria-label="Teilfrage"></select>
 <select id="sorting" aria-label="Sortieren"><option value="popular">Beliebt</option><option value="recent">Neueste</option><option value="first">Älteste</option><option value="label">Thema</option></select>
 <button id="percent"></button><button id="rateText"></button><button id="answerKey"></button>
@@ -3629,7 +3787,8 @@ input[type='color'] {
 <section class="card">
 <div class="row"><h2>Ergebnisse</h2><div class="actions"><button id="csv" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> CSV</button><button id="print" disabled>PDF / Druck</button><button id="json" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> JSON</button></div></div>
 <p id="scope">Nach dem Start erscheinen hier alle Fragen mit den Ergebnissen.</p>
-<div id="metrics"></div><div id="extraMetrics"></div><div id="tables"></div>
+<div id="metrics"></div><div id="extraMetrics"></div><div id="tasks4"></div>
+<div id="tables"></div>
 </section>
 <aside class="card"><label class="save"><input type="checkbox" autocomplete="off" id="persist" role="switch">Diese Sitzung lokal speichern</label>
 <p id="dataRule">Echo speichert die Fragen und zusammengefassten Ergebnisse im Browser. Keine Teilnehmerkennungen.</p>
@@ -3777,8 +3936,7 @@ input[type='color'] {
   </div>
   <p>
     Gleiche Tab-Kennungen zählen einmal. Freigegebene Kommentare und Antworten bleiben erhalten. Die
-    ursprüngliche zweite Frage ist nur für die Moderation einsehbar. Das Bündeln lässt sich nicht
-    rückgängig machen.
+    ursprüngliche zweite Frage ist nur für die Moderation einsehbar. Die letzte Zusammenführung kann während der Sitzung wieder getrennt werden.
   </p>
   <button id="mergeConfirm" class="primary">Fragen zusammenführen</button>
 </dialog>
@@ -3857,6 +4015,9 @@ input[type='color'] {
     <button id="pngFile">PNG speichern</button>
     <button id="pngClipboard">Bild kopieren</button>
   </div>
+<details class="sub"><summary>Webhook und Zustellprotokoll</summary>
+<p>Benötigt den eingerichteten Teamserver. Deine Auswahl oben legt die Kennzahlen fest. Es werden nur die Sitzungsnummer und Anzahlen übertragen.</p>
+<div class="actions"><button id="dispatch">Übermittlung prüfen</button><button id="getLog">Protokoll</button></div><div id="dispatchLog"></div></details>
   <p id="exportNote" role="status"></p>
 </dialog>
 <dialog id="analysis3" class="window3">
@@ -3878,6 +4039,14 @@ input[type='color'] {
     <h2>Werkzeuge</h2>
     <button class="dismiss" aria-label="Schließen">×</button>
   </div>
+<h3>Fragebogen mit Antwortpfaden</h3>
+<p>Eine Bewertung führt zu drei unterschiedlichen Nachfragen. Alle Felder und Abschlussseiten lassen sich anpassen.</p>
+<button id="newPath" class="subtle">Feedback mit Verzweigungen</button>
+<h3>PDF oder PowerPoint importieren</h3>
+<p>Bis zu 50 Seiten, 24 MB. PDF als Bild oder Text. PPTX als Text oder erstes Bild je Folie. Prüfe jede Auswahl vor der Übernahme.</p>
+<label class="field">Dokument auf diesem Gerät<input type="file" id="docFile" accept=".pdf,.pptx" /></label>
+<p id="fileStatus" role="status"></p><div id="docList"></div>
+<button id="takePages" class="primary" hidden>Auswahl ans Ende anfügen</button>
   <h3>Quiz aus einem Thema</h3>
   <p>
     Die optionale Team-KI erstellt bis zu fünf Vorschläge. Prüfe die richtigen Antworten vor der
@@ -3887,7 +4056,7 @@ input[type='color'] {
     Thema oder Ausgangstext
     <textarea id="quizTopic" maxlength="4000" rows="3"></textarea>
   </label>
-  <button id="makeQuiz">Quiz vorschlagen</button>
+  <button id="makeQuiz">Quiz vorschlagen</button><button id="suggestSurvey">Fragebogen vorschlagen</button>
   <div id="quizOptions"></div>
   <p id="toolsNote" role="status"></p>
   <h3>Plan austauschen</h3>
@@ -3995,7 +4164,7 @@ input[type='color'] {
 <dialog id="builder" aria-labelledby="buildTitle">
 <div class="row"><h2 id="buildTitle">Frage hinzufügen</h2><button class="plain" id="closeBuild" aria-label="Abbrechen"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
 <form id="editForm">
-<button id="extendedEdit" type="button" class="link">Im erweiterten Editor öffnen · 23 Formate</button><div class="formatGrid" id="formats" role="group" aria-label="Fragetyp"></div>
+<button id="extendedEdit" type="button" class="link">Im erweiterten Editor öffnen · 31 Formate</button><div class="formatGrid" id="formats" role="group" aria-label="Fragetyp"></div>
 <label>Frage<textarea rows="2" id="entry" required maxlength="120" placeholder="Was möchtest du fragen?"></textarea></label>
 <div id="scaleConfig"><label>Skala<select id="range"><option value="5">1 bis 5</option><option value="10">1 bis 10</option></select></label>
 <div class="twoCols"><label>Linker Pol<input id="left" maxlength="32"></label><label>Rechter Pol<input id="right" maxlength="32"></label></div></div>
@@ -4015,7 +4184,7 @@ input[type='color'] {
 <dialog id="info" aria-labelledby="infoTitle"><div class="row"><h2 id="infoTitle">Echo · Hilfe und Datenschutz</h2><button class="plain" aria-label="Hilfe schließen" id="closeHelp"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
 <h3>Eine Sitzung starten</h3>
 <p>Öffne Echo über eine für alle erreichbare HTTPS-Adresse. Bereite die Fragen vor und starte die Sitzung. Die Teilnehmenden scannen den gemeinsamen QR-Code einmal. Klicke den Code an, um ihn zu vergrößern. Lass den Präsentationstab geöffnet. Neuladen beendet die Sitzung.</p>
-<h3>Echo 3 · Fragen bündeln</h3><p>Unter „Q&amp;A“ bei der Hauptfrage „Zusammenführen“ wählen. Prüfe die zweite Frage und die Zahl der gemeinsamen Stimmen. Jede Tab-Kennung zählt einmal. Kommentare und Antworten bleiben erhalten. Nur die Moderation sieht die ursprünglichen Formulierungen. Die Bühne zeigt wahlweise alle Fragen, Top 5 oder Top 10. Der geheime Link „Mitmoderation“ gibt Zugriff auf den Posteingang.</p><h3>Teamserver</h3><p>Team-Umfragen speichern alle Antwortdaten bis zur Löschung. Die Live-Sitzung läuft unabhängig davon. Die optionale KI benötigt einen eingerichteten Teamserver. Google Sheets empfängt Daten erst nach Freigabe beim Export. Unter „Anzeige und Datenschutz“ ist ein gesonderter Export geschlossener Antworten je Tab möglich.</p><h3>Weitere Formate</h3><p>Unter „Alle 23 Formate“ findest du unter anderem Bilder, Quiz mit Texteingabe, Ideenboard und Kurzformulare. Die Übernahme einzelner Kurzformularangaben muss die Moderation vor dem Start einschalten. Ein externer Videoanbieter erhält erst beim Laden Verbindungsdaten.</p><h3>Abstimmen</h3>
+<h3>Echo 4 · Fragen bündeln</h3><p>Unter „Q&amp;A“ bei der Hauptfrage „Zusammenführen“ wählen. Prüfe die zweite Frage und die Zahl der gemeinsamen Stimmen. Jede Tab-Kennung zählt einmal. Kommentare und Antworten bleiben erhalten. Nur die Moderation sieht die ursprünglichen Formulierungen. Die Bühne zeigt wahlweise alle Fragen, Top 5 oder Top 10. Der geheime Link „Mitmoderation“ gibt Zugriff auf den Posteingang.</p><h3>Teamserver</h3><p>Team-Umfragen speichern alle Antwortdaten bis zur Löschung. Die Live-Sitzung läuft unabhängig davon. Die optionale KI benötigt einen eingerichteten Teamserver. Google Sheets empfängt Daten erst nach Freigabe beim Export. Unter „Anzeige und Datenschutz“ ist ein gesonderter Export geschlossener Antworten je Tab möglich.</p><h3>Weitere Formate</h3><p>Unter „Alle 31 Formate“ findest du unter anderem Bilder, Quiz mit Texteingabe, Ideenboard und Kurzformulare. Die Übernahme einzelner Kurzformularangaben muss die Moderation vor dem Start einschalten. Ein externer Videoanbieter erhält erst beim Laden Verbindungsdaten.</p><h3>Abstimmen</h3>
 <p>Pro Tab zählt die letzte Antwort pro Frage. Im Quiz gilt die erste Antwort. Der Timer startet auf das Signal der Moderation. Bei WebRTC bestätigt die Präsentation den Empfang direkt. Für Audio bei Skalen 1 bis 5 und Einfachauswahl mit bis zu fünf Optionen aktiviere das Mikrofon am Präsentationsgerät. Sende die hörbaren Töne einzeln und prüfe die Bestätigung auf der Präsentation. Ohne WebRTC lies die Frage dort ab und gib die Fragenummer am Handy ein.</p>
 <h3>Präsentation und Moderation</h3><p>Mit „Bühne öffnen“ zeigst du die öffentliche Ansicht in einem eigenen Fenster. Teile nur dieses Fenster. Publikumsfragen und Kommentare können mit direkter Freigabe sofort erscheinen. Auffällige Wörter hält der aktivierte Wortfilter zurück. Bei der Option „Eigenes Tempo“ beantwortet jede Person die Fragen unabhängig, solange diese Sitzung läuft.</p><h3>Fragen &amp; Ideen</h3><p>Mit „Nur Q&amp;A“ sammelst du Beiträge ohne vorgegebene Fragen. Im Q&amp;A-Bereich gibst du Fragen frei, ordnest ihnen über „Antworten“ ein Thema zu und kannst den Eingang pausieren. Die Filter gelten für das jeweilige Gerät. Die Bühne zeigt alle freigegebenen Beiträge.</p>
 <h3>Ergebnisse</h3><p>„Anzeige und Datenschutz“ erlaubt optional die Anzeige auf dem Handy nach der eigenen Abgabe. Verdecken blendet die Verteilung aus. Über „Auswertung“ kannst du einzelne Textbeiträge bis zum Sitzungsende prüfen, auch aus früheren Runden. Im Quiz zählt standardmäßig ein Punkt je richtiger Antwort. Mit Zeitbonus und Countdown gibt es 500 bis 1.000 Punkte. Gleichstände teilen sich den Rang.</p>
@@ -6539,6 +6708,26 @@ var qrcode = function() {
 <script id="echo-model">
 // The same schema drives the editor, guest, validation and report.
 const formats = {
+  pairs: ['Paare zuordnen', '↔', 'Welche Stadt gehört zu welchem Land?', 'matrix'],
+  sequence: ['Richtige Reihenfolge', '123', 'Ordne die Schritte des Projekts.', 'matrix'],
+  categories: ['Kategorien', '⊟', 'Was ist Obst, was ist Gemüse?', 'matrix'],
+  matching: ['Zuordnung als Umfrage', '⇄', 'Welches Team übernimmt welche Aufgabe?', 'matrix'],
+  gaps: ['Lückentext', '…', 'Ergänze die beiden Hauptstädte.', 'bars'],
+  sketch: ['Freihandzeichnung', '✎', 'Skizziere deine Idee.', 'gallery'],
+  wheel: [
+    'Glücksrad',
+    '◔',
+    'Was probieren wir gemeinsam aus?',
+    'wheel',
+    ['Spaziergang', 'Skizzenrunde', 'Blitzlicht', 'Quiz']
+  ],
+  tournament: [
+    'Turnier',
+    '⚑',
+    'Welches Format gewinnt dein Turnier?',
+    'bars',
+    ['Vortrag', 'Workshop', 'Diskussion', 'Coaching']
+  ],
   classic: ['Skala 1–5', '1–5', 'Wie hoch ist deine Motivation heute?', 'three bars dots'],
   rating: [
     'Bewertung',
@@ -6564,7 +6753,7 @@ const formats = {
     'Skalenmatrix',
     '≋',
     'Wie beurteilst du die folgenden Aspekte?',
-    'means spread',
+    'means spread radar',
     ['Inhalt', 'Tempo', 'Praxisbezug']
   ],
   rank: [
@@ -6639,6 +6828,10 @@ const layouts = {
   list: 'Liste',
   bubbles: 'Sprechblasen',
   flow: 'Fließendes Raster',
+  matrix: 'Zuordnungsmatrix',
+  radar: 'Radar & Tabelle',
+  gallery: 'Galerie',
+  wheel: 'Glücksrad',
   spotlight: 'Im Fokus',
   board: 'Pinnwand',
   private: 'Rücklauf',
@@ -6655,14 +6848,15 @@ const layouts = {
 };
 const groups = [
   ['Auswahl & Bewertung', 'classic rating choice multi scales'],
-  ['Meinungen & Austausch', 'cloud open ideas qa'],
+  ['Meinungen & Austausch', 'cloud open ideas qa matching sketch'],
   ['Priorisieren & Schätzen', 'rank points grid guess pin'],
   ['Fragebögen', 'form survey'],
-  ['Quiz', 'quiz written podium'],
-  ['Inhalte', 'intro text image video']
+  ['Quiz', 'quiz written pairs sequence categories gaps podium'],
+  ['Inhalte', 'intro text image video'],
+  ['Spiele', 'wheel tournament']
 ];
 const is = (q, s) => s.split(' ').includes(q.kind);
-const quiz = (q) => is(q, 'quiz written'),
+const quiz = (q) => is(q, 'quiz written') || keyed(q),
   content = (q) => is(q, 'text image video intro'),
   board = (q) => is(q, 'ideas qa open'),
   compound = (q) => is(q, 'form survey');
@@ -6694,6 +6888,255 @@ const nestedKinds = [
   'text',
   'image'
 ];
+// Echo 4. Keep solutions and progress data separate from public templates.
+const assignment = (q) => is(q, 'pairs sequence categories matching gaps');
+const keyed = (q) => assignment(q) && q.kind !== 'matching';
+
+function defaults4(q) {
+  switch (q.kind) {
+    case 'pairs':
+      Object.assign(q, {
+        opts: ['Frankreich', 'Italien', 'Spanien'],
+        labels: ['Madrid', 'Paris', 'Rom'],
+        solution: [1, 2, 0]
+      });
+      break;
+    case 'matching':
+      Object.assign(q, {
+        opts: ['Konzept', 'Prototyp', 'Einführung'],
+        labels: ['Produkt', 'Technik', 'Vertrieb']
+      });
+      break;
+    case 'sequence':
+      Object.assign(q, { opts: ['Test', 'Start', 'Entwurf', 'Planung'], solution: [3, 2, 0, 1] });
+      break;
+    case 'categories':
+      Object.assign(q, {
+        opts: ['Apfel', 'Karotte', 'Birne', 'Brokkoli'],
+        labels: ['Obst', 'Gemüse'],
+        solution: [0, 1, 0, 1]
+      });
+      break;
+    case 'gaps':
+      Object.assign(q, {
+        phrase: 'Die Hauptstadt von Italien ist ___ und die von Frankreich ist ___.',
+        solutions: ['Rom|Roma', 'Paris']
+      });
+      break;
+    case 'wheel':
+      q.weighted = false;
+      break;
+    case 'sketch':
+      q.moderate = true;
+      break;
+  }
+  if (assignment(q) && q.opts) q.pics = q.opts.map(() => '');
+  if (keyed(q)) q.partial = true;
+}
+function validate4(q) {
+  if (keyed(q) || q.kind === 'matching') {
+    if (q.kind === 'gaps') {
+      if (
+        !Array.isArray(q.solutions) ||
+        !q.solutions.length ||
+        q.solutions.length > 12 ||
+        q.solutions.some((s) => !s.trim()) ||
+        q.phrase.split('___').length !== q.solutions.length + 1
+      )
+        return 'Je Lücke (___) eine Lösungszeile eintragen, maximal zwölf.';
+    } else {
+      if (!q.opts || q.opts.length > 16) return 'Bitte zwei bis 16 Begriffe verwenden.';
+      if (
+        q.kind !== 'sequence' &&
+        (!q.labels ||
+          q.labels.length < 2 ||
+          q.labels.length > 16 ||
+          q.labels.some((s) => !s.trim()) ||
+          !unique(q.labels.map(folded)) ||
+          (q.kind === 'pairs' && q.opts.length !== q.labels.length))
+      )
+        return 'Bitte eindeutige Ziele wählen. Bei Paaren müssen beide Listen gleich lang sein.';
+      if (keyed(q) && !accepts(q, q.solution))
+        return 'Bitte jedem Eintrag eine gültige Lösung zuweisen. Paare und Positionen müssen eindeutig sein.';
+    }
+  }
+  if (q.kind === 'tournament' && ![2, 4, 8, 16].includes(q.opts?.length))
+    return 'Ein Turnier braucht 2, 4, 8 oder 16 Einträge.';
+  if (compound(q)) {
+    if (!Array.isArray(q.parts) || !q.parts.length || q.parts.length > 50)
+      return 'Bitte 1 bis 50 Felder anlegen.';
+    for (const [i, p] of q.parts.entries()) {
+      if (!(q.kind === 'survey' ? nestedKinds : fieldKinds).includes(p.kind))
+        return 'Dieser Feldtyp ist hier nicht zulässig.';
+      if (
+        p.when &&
+        (!q.flow ||
+          !Number.isInteger(p.when.from) ||
+          p.when.from < 0 ||
+          p.when.from >= i ||
+          !branchSource(q.parts[p.when.from]) ||
+          !['eq', 'lt', 'gt', 'has', 'ne'].includes(p.when.op) ||
+          !String(p.when.value).trim())
+      )
+        return 'Bitte die Bedingung für Feld ' + (i + 1) + ' prüfen.';
+      if (p.endLink && !safeVideo(p.endLink))
+        return 'Für den Abschluss ist eine HTTPS-Adresse erforderlich.';
+      if (
+        q.flow &&
+        [...[p.title, p.end].join(' ').matchAll(/\{\{(\d+)\}\}/g)].some((m) => +m[1] > i || +m[1] < 1)
+      )
+        return 'Bitte im Titel nur auf frühere Felder verweisen.';
+    }
+  }
+  return '';
+}
+function legalBracket(q, path, complete = true) {
+  if (
+    !Array.isArray(path) ||
+    path.length > q.opts.length - 1 ||
+    (complete && path.length !== q.opts.length - 1)
+  )
+    return false;
+  const matches = range(q.opts.length);
+  for (const winner of path) {
+    if (!matches.splice(0, 2).includes(winner)) return false;
+    matches.push(winner);
+  }
+  return true;
+}
+function targets4(q) {
+  return q.kind === 'sequence' ? q.opts.map((_, i) => 'Platz ' + (i + 1)) : q.labels;
+}
+function correctParts(q, v) {
+  return v.map((x, i) =>
+    q.kind === 'gaps' ? q.solutions[i].split('|').map(folded).includes(folded(x)) : x === q.solution[i]
+  );
+}
+function solution4(q) {
+  if (q.kind === 'gaps') return q.solutions.map((x) => x.split('|')[0]).join(' · ');
+  if (q.kind === 'sequence') return q.solution.map((_, i) => q.opts[q.solution.indexOf(i)]).join(' → ');
+  return q.opts.map((s, i) => s + ' → ' + q.labels[q.solution[i]]).join(' · ');
+}
+function assignmentResult(q, all) {
+  if (q.kind === 'gaps')
+    return {
+      rows: (q.solutions || range(q.phrase.split('___').length - 1)).map((_, i) => ({
+        label: 'Lücke ' + (i + 1),
+        value: q.solutions ? all.filter((v) => correctParts(q, v)[i]).length : 0
+      }))
+    };
+  return {
+    matrix: q.opts.map((label, i) => ({
+      label,
+      counts: targets4(q).map((_, j) => all.filter((v) => v[i] === j).length)
+    }))
+  };
+}
+function validTrace(v) {
+  return (
+    Array.isArray(v) &&
+    v.length > 0 &&
+    v.length <= 60 &&
+    v.every(
+      (s) =>
+        Array.isArray(s) &&
+        s.length >= 3 &&
+        s.length % 2 === 1 &&
+        s.length <= 401 &&
+        Number.isInteger(s[0]) &&
+        inside(s[0], 0, 4) &&
+        s.slice(1).every((x) => Number.isInteger(x) && inside(x, 0, 1000))
+    ) &&
+    sum(v.map((s) => s.length)) <= 6000
+  );
+}
+const branchSource = (p) => p && is(p, 'rating classic short numeric guess choice multi date');
+function valueText(p, v) {
+  if (v == null) return '';
+  if (is(p, 'choice multi'))
+    return [v]
+      .flat()
+      .map((i) => p.opts[i])
+      .join(', ');
+  if (Array.isArray(v)) return v.join(', ').slice(0, 300);
+  return String(v);
+}
+function follows(q, p, values) {
+  if (!q.flow || !p.when) return true;
+  const { from, op, value } = p.when,
+    ref = q.parts[from],
+    v = values[from];
+  if (v == null) return false;
+  const s = folded(valueText(ref, v)),
+    expected = folded(String(value));
+  if (op === 'lt' || op === 'gt')
+    return typeof v === 'number' && Number.isFinite(+value) && (op === 'lt' ? v < +value : v > +value);
+  if (op === 'has')
+    return ref.kind === 'multi'
+      ? v.some((i) => folded(ref.opts[i]) === expected)
+      : s.includes(expected);
+  return op === 'eq' ? s === expected : op === 'ne' && s !== expected;
+}
+function recall(q, text, values) {
+  return (text || '').replace(/\{\{(\d+)\}\}/g, (_, n) =>
+    q.parts[n - 1] ? valueText(q.parts[n - 1], values[n - 1]) || '–' : '–'
+  );
+}
+function outcome(q, values) {
+  const p = q.parts.findLast(
+    (p, i) => p.end && follows(q, p, values) && (!p.required || values[i] != null || content(p))
+  );
+  return {
+    text: recall(q, p?.end || q.end || 'Danke für deine Rückmeldung!', values),
+    url: safeVideo(p?.endLink)?.href
+  };
+}
+function feedbackPlan(title = 'Wie zufrieden bist du mit der aktuellen Strategie?') {
+  const q = make('survey', title);
+  const follow = (op, value, text, end) => ({
+    ...make('short', text),
+    when: { from: 0, op, value },
+    end
+  });
+  Object.assign(q, {
+    flow: true,
+    parts: [
+      make('rating', 'Wie zufrieden bist du?'),
+      follow(
+        'lt',
+        '3',
+        'Du gibst {{1}} von 5 Punkten. Was müsste sich dringend ändern?',
+        'Danke für den Hinweis. Wir prüfen die Hindernisse.'
+      ),
+      follow('eq', '3', 'Wo siehst du Verbesserungspotenzial?', 'Danke für deine Anregung.'),
+      follow(
+        'gt',
+        '3',
+        'Du gibst {{1}} von 5 Punkten. Was sollten wir beibehalten?',
+        'Danke für das gute Beispiel!'
+      )
+    ]
+  });
+  return q;
+}
+// Each visitor counts once per step. Only navigation and submission flags are recorded.
+function funnel(q, visits, answers) {
+  return q.parts.map((p, i) => {
+    const opened = [...visits].filter(([, v]) => v.seen.includes(i)),
+      sent = [...answers].filter(([, a]) => follows(q, p, a));
+    return {
+      feld: i + 1,
+      titel: p.title,
+      gesehen: opened.length,
+      weiter: opened.filter(([, v]) => v.forward.includes(i)).length,
+      gesendet: sent.length,
+      optionalLeer: sent.filter(([, a]) => !content(p) && a[i] == null).length,
+      bedingtAusgelassen: answers.size - sent.length,
+      ohneAbschluss: opened.filter(([id, v]) => v.last === i && !answers.has(id)).length
+    };
+  });
+}
+
 function make(kind, title) {
   const [name, , example, layout, opts] = formats[kind];
   const q = {
@@ -6708,6 +7151,7 @@ function make(kind, title) {
     q.opts = [...opts];
     q.pics = opts.map(() => '');
   }
+  defaults4(q);
   if (is(q, 'classic rating scales'))
     Object.assign(q, {
       min: 1,
@@ -6738,6 +7182,8 @@ function make(kind, title) {
   return q;
 }
 function validate(q) {
+  const v4 = validate4(q);
+  if (v4) return v4;
   if (!q.title.trim()) return 'Bitte eine Überschrift eingeben.';
   if (q.opts) {
     if (
@@ -6804,6 +7250,23 @@ function accepts(q, v) {
   const str = (s, max) => typeof s === 'string' && s.trim().length > 0 && s.length <= max;
   if (content(q)) return ['👍', '👏', '❤️', '💡', '❓', '👎'].includes(v);
   switch (q.kind) {
+    case 'pairs':
+    case 'sequence':
+    case 'matching':
+    case 'categories':
+      return (
+        count === n &&
+        v.every((x) => Number.isInteger(x) && inside(x, 0, targets4(q).length - 1)) &&
+        (!is(q, 'pairs sequence') || unique(v))
+      );
+    case 'sketch':
+      return validTrace(v);
+    case 'gaps':
+      return count === q.phrase.split('___').length - 1 && v.every((s) => str(s, 100));
+    case 'wheel':
+      return indexOfOption(q, v);
+    case 'tournament':
+      return legalBracket(q, v);
     case 'classic':
     case 'rating':
       return Number.isInteger(v) && inside(v, q.min, q.max);
@@ -6848,7 +7311,9 @@ function accepts(q, v) {
       return (
         count === q.parts.length &&
         q.parts.every((p, i) =>
-          content(p) ? v[i] === null : (!p.required && v[i] === null) || accepts(p, v[i])
+          !follows(q, p, v) || content(p)
+            ? v[i] === null
+            : (!p.required && v[i] === null) || accepts(p, v[i])
         )
       );
     case 'written':
@@ -6872,6 +7337,7 @@ function accepts(q, v) {
   }
 }
 function correctAnswer(q, v) {
+  if (keyed(q)) return correctParts(q, v).every(Boolean);
   if (q.kind === 'written') return q.solutions.split('\n').map(folded).includes(folded(v));
   if (q.kind === 'multi' || (q.kind === 'quiz' && q.exact))
     return v.length === q.correct.length && v.every((i) => q.correct.includes(i));
@@ -6892,6 +7358,12 @@ function tally(values) {
 function results(q, all) {
   const n = all.length,
     rows = (labels, fn) => labels.map((label, i) => ({ label: String(label), value: fn(i) }));
+  if (assignment(q)) return assignmentResult(q, all);
+  if (q.kind === 'sketch') return { drawings: all };
+  if (is(q, 'wheel tournament'))
+    return {
+      rows: rows(q.opts, (i) => all.filter((x) => (q.kind === 'wheel' ? x : x.at(-1)) === i).length)
+    };
   if (content(q) || q.kind === 'written') return { rows: tally(all) };
   switch (q.kind) {
     case 'rating':
@@ -7023,9 +7495,55 @@ function mergePreview(a, b) {
   const voters = new Set([...a.liked, ...b.liked]);
   return { voters, count: voters.size, overlap: a.liked.size + b.liked.size - voters.size };
 }
+// Undo the last merge in a group. Keep references to moderated comments so that rejections persist.
+function beforeMerge(p) {
+  return {
+    ...p,
+    authors: new Set(p.authors),
+    liked: new Set(p.liked),
+    sources: [...p.sources],
+    comments: [...p.comments]
+  };
+}
+function removeSupport(p, id) {
+  p.liked.delete(id);
+  if (p.history) {
+    removeSupport(p.history.left, id);
+    removeSupport(p.history.right, id);
+  }
+}
+function laterLikes(p) {
+  const h = p.history;
+  if (!h) return [];
+  return [...p.liked].filter((id) => !h.left.liked.has(id) && !h.right.liked.has(id));
+}
+function splitGroup(p, b) {
+  const h = p.history;
+  if (!h || !b || b.id !== h.right.id || b.status !== 'merged' || b.into !== p.id) return false;
+  const added = laterLikes(p);
+  const comments = p.comments.filter(
+    (x) => !h.left.comments.includes(x) && !h.right.comments.includes(x) && !x.official
+  );
+  const { status, reply, topic, pinned, answered } = p;
+  delete p.history;
+  delete b.into;
+  delete b.history;
+  Object.assign(p, h.left, { status });
+  Object.assign(b, h.right);
+  if (reply !== h.reply) p.reply = reply;
+  if (topic !== h.topic) p.topic = topic;
+  if (pinned !== h.pinned) p.pinned = pinned;
+  if (answered !== h.answered) p.answered = answered;
+  p.comments.push(...comments);
+  for (const id of added) p.liked.add(id);
+  p.reassigned = (p.reassigned || 0) + added.length;
+  return true;
+}
+
 function joinThreads(a, b) {
   const combined = mergePreview(a, b);
   if (!combined) return false;
+  const history = { left: beforeMerge(a), right: beforeMerge(b) };
   a.liked = combined.voters;
   for (const id of b.authors) a.authors.add(id);
   a.sources.push({ text: b.text, name: b.name, topic: b.topic }, ...b.sources);
@@ -7038,6 +7556,8 @@ function joinThreads(a, b) {
   a.pinned ||= b.pinned;
   a.answered = a.answered && b.answered;
   // A pending target stays private until explicit approval.
+  a.history = { ...history, topic: a.topic, pinned: a.pinned, answered: a.answered, reply: a.reply };
+  delete b.history;
   b.status = 'merged';
   b.into = a.id;
   b.liked.clear();
@@ -7676,6 +8196,7 @@ function makeCard(q, n) {
     n,
     votes: new Map(),
     scores: new Map(),
+    visits: new Map(),
     entries: [],
     sort: 'popular',
     part: 0,
@@ -7959,6 +8480,27 @@ function showPlan(target, dir) {
   $('howmany').textContent = plan.length;
   plan.forEach((q, i) => {
     const row = section($('queue'), 'questionRow');
+    row.draggable = true;
+    row.ondragstart = (e) => {
+      e.dataTransfer.setData('application/x-echo', String(i));
+      e.dataTransfer.effectAllowed = 'move';
+    };
+    row.ondragover = (e) => {
+      if (e.dataTransfer.types.includes('application/x-echo')) {
+        e.preventDefault();
+        row.classList.add('drop4');
+      }
+    };
+    row.ondragleave = () => row.classList.remove('drop4');
+    row.ondrop = (e) => {
+      e.preventDefault();
+      row.classList.remove('drop4');
+      const v = e.dataTransfer.getData('application/x-echo');
+      if (!started && v !== '' && plan[+v] && +v !== i) {
+        plan.splice(i, 0, ...plan.splice(+v, 1));
+        showPlan();
+      }
+    };
     node(row, 'b', String(i + 1).padStart(2, '0'));
     const edit = button(row, '', () => editQuestion(i), 'editQ');
     const label = section(edit, 'qLabel', 'span');
@@ -8206,7 +8748,7 @@ function setupPlan() {
     try {
       await query('put', {
         id: 'draft',
-        version: 3,
+        version: 4,
         brand,
         questions: plan,
         items: plan.map((q) => q.question),
@@ -8351,7 +8893,7 @@ function incomingQA(id, c, m) {
     )
       return;
     if (m.value) p.liked.add(id);
-    else p.liked.delete(id);
+    else removeSupport(p, id);
     engaged.add(id);
     qaRefresh(p);
     return;
@@ -8416,6 +8958,7 @@ function changePost(p, status) {
     p.comments = [];
     p.sources = [];
     p.liked.clear();
+    delete p.history;
   }
   qaRefresh(p);
 }
@@ -8475,6 +9018,13 @@ function commandQA(cmd, from) {
     return;
   }
   if (!isThread(p)) return respond('Dieser Beitrag ist inzwischen nicht mehr verfügbar.');
+  if (op === 'split') {
+    const b = thread(cmd.other);
+    if (!p.history || p.sources.length !== cmd.n1 || !splitGroup(p, b))
+      return respond('Diese Gruppe hat sich geändert. Bitte nochmals prüfen.');
+    qaRefresh(p, b);
+    return respond('Fragen getrennt. Neue Gruppenstimmen bleiben bei der Hauptfrage.');
+  }
   if (op === 'merge') {
     const b = thread(cmd.other),
       preview = mergePreview(p, b);
@@ -8491,9 +9041,9 @@ function commandQA(cmd, from) {
     respond(
       'Zusammengeführt · ' +
         preview.count +
-        ' Stimmen, ' +
-        preview.overlap +
-        ' doppelte Stimmen nur einmal gezählt.'
+        (preview.count === 1 ? ' Stimme' : ' Stimmen') +
+        ' · Überschneidungen ' +
+        preview.overlap
     );
     return;
   }
@@ -8587,14 +9137,38 @@ function suggestionScore(a, b) {
   return scoresByPair.get(key);
 }
 function mergeAction(actions, p, items) {
-  if (items.length < 2) return;
+  const second = helper ? p.undoId : p.history?.right.id;
+  if (second) {
+    const later = helper ? p.later : laterLikes(p).length;
+    button(
+      actions,
+      'Fragen trennen',
+      () => {
+        if (
+          confirm(
+            'Letzte Zusammenführung lösen? Frühere Stimmen und Kommentare gehen zurück. Neue Kommentare und ' +
+              later +
+              ' neue Gruppenstimmen bleiben bei der Hauptfrage.'
+          )
+        )
+          moderateQA('split', p, { other: second, n1: p.sources.length });
+      },
+      'subtle'
+    );
+  }
+  if (p.reassigned)
+    node(actions.parentNode, 'small', 'Beim Trennen übernommene Gruppenstimmen · ' + p.reassigned);
+  if (!helper && p.status === 'approved' && !survey && !sessionEnded)
+    button(actions, 'Nachfrage starten', () => askFurther(p), 'subtle');
+  if (items.length < 2 && !p.sources.length) return;
   const similar = items.find((x) => x.id !== p.id && suggestionScore(p, x) >= 0.43);
-  button(
-    actions,
-    similar ? 'Ähnliche Frage bündeln' : 'Zusammenführen',
-    () => mergeDialog(p, similar?.id),
-    similar ? 'subtle' : 'link'
-  );
+  if (items.length > 1)
+    button(
+      actions,
+      similar ? 'Ähnliche Frage bündeln' : 'Zusammenführen',
+      () => mergeDialog(p, similar?.id),
+      similar ? 'subtle' : 'link'
+    );
   if (p.sources.length) {
     const d = section(actions.parentNode, 'sources', 'details');
     node(d, 'summary', 'Originale ansehen · nur Moderation');
@@ -8839,6 +9413,7 @@ function openReview(card) {
     if (!approved) pendingCount++;
     const line = section(root, 'reviewLine', 'article');
     const text = reviewText(c.q.slide, value);
+    if (c.q.slide?.kind === 'sketch') drawSketch(line, value);
     if (badText(text)) tag(line, 'Wortfilter · bitte prüfen');
     node(line, 'h3', text);
     if (approved && c.q.slide && board(c.q.slide)) editEntries(line, c, id);
@@ -8853,7 +9428,7 @@ function openReview(card) {
             return;
           }
           c.approved.add(id);
-          if (c.q.slide) syncBoard(c);
+          if (c.q.slide && board(c.q.slide)) syncBoard(c);
           changed();
           syncOne(id);
           openReview();
@@ -8959,7 +9534,7 @@ function report() {
       return r;
     });
   const data = {
-    version: 3,
+    version: 4,
     start: sessionStart,
     ende: sessionEnd || null,
     modus: qaOnly ? 'Nur Q&A' : survey ? 'Eigenes Tempo' : 'Moderiert',
@@ -9327,6 +9902,7 @@ function summaryView() {
     : 'Ohne Teilnehmerkennungen und freigegebene Publikumsbeiträge im Wortlaut.';
   if (saveForms) $('dataRule').textContent += ' Einzelangaben aus Kurzformularen werden übernommen.';
   reportBody($('tables'), data, !sessionEnded);
+  renderTasks();
 }
 let revision = 0;
 function save() {
@@ -10010,12 +10586,16 @@ function storeVote(c, id, value, name) {
       if (!cards.some((x) => x.q.type === 'quiz' && x.votes.has(id)) && clean(name, 28))
         aliases.set(id, clean(name, 28));
       const points =
-        pointValue(c.q) === 1
-          ? 1
+        !s.bonus || !s.seconds
+          ? pointValue(c.q)
           : Math.round(
               500 + 500 * Math.min(1, Math.max(0, (c.until - Date.now()) / (s.seconds * 1000)))
             );
-      c.scores.set(id, correctAnswer(s, v) ? points : 0);
+      const fraction =
+        keyed(s) && s.partial
+          ? correctParts(s, v).filter(Boolean).length / v.length
+          : Number(!!correctAnswer(s, v));
+      c.scores.set(id, Math.round(points * fraction));
     }
     trackEntries(c, id, v);
   }
@@ -10137,6 +10717,11 @@ function accept(c) {
       syncOne(id);
       return;
     }
+    if (m.type === 'visit' && !qaOnly && m.round === inboundRound(c)) {
+      const card = cards[m.round - 1];
+      if (!card.locked) visit4(card.visits, id, card.q.slide, m.i, m.event);
+      return;
+    }
     if (m.type === 'react' && !qaOnly && m.round === inboundRound(c)) {
       reactTo(cards[m.round - 1], id, m);
       return;
@@ -10209,6 +10794,7 @@ function toggleLock() {
   } else if (!c.locked) lockCard(c);
   else if (c.q.type !== 'quiz') {
     openCard(c);
+    delete c.draw;
     c.resolved = false;
   }
   syncAll();
@@ -10554,7 +11140,12 @@ function configure(root, q, nested = false) {
   title.classList.add('titleInput');
   if (!nested || q.opts || content(q)) bind(root, 'desc', 'Hinweis (optional)', 'text', 400);
   if (nested && !content(q)) toggle('required', 'Pflichtfeld');
-  if (q.opts) editOptions(root, q, refresh);
+  if (assignment(q)) editAssignment(root, q, refresh);
+  else if (q.opts) editOptions(root, q, refresh);
+  if (q.kind === 'wheel')
+    toggle('weighted', 'Jede Stimme ist ein Los (sonst gleiche Chance für alle Optionen)');
+  if (q.kind === 'sketch')
+    el(root, 'p', '', 'Die Moderation prüft jede Zeichnung vor der Veröffentlichung.');
   if (is(q, 'multi rank')) bind(root, 'limit', 'Maximale Auswahl · 0 für alle', 'number');
   if (is(q, 'rating scales grid guess')) {
     const pair = group();
@@ -10601,7 +11192,7 @@ function configure(root, q, nested = false) {
     if (q.kind === 'written')
       bind(root, 'solutions', 'Richtige Antworten · eine je Zeile', 'area', 1500);
     bind(root, 'seconds', 'Zeit in Sekunden · 0 ohne Zeitlimit', 'number');
-    toggle('bonus', 'Zeitbonus aktivieren · 500–1.000 statt 1 Punkt je Treffer');
+    toggle('bonus', 'Zeitbonus aktivieren · bis zu 1.000 Punkte je Aufgabe');
   }
   if (is(q, 'text intro')) bind(root, 'body', 'Inhalt · ein Punkt je Zeile', 'area', 3000);
   if (q.kind === 'video')
@@ -10657,6 +11248,19 @@ function configure(root, q, nested = false) {
     }
   }
   if (compound(q)) {
+    check(root, 'Schrittweise mit Bedingungen und Abschluss', q.flow, (v) => {
+      q.flow = v;
+      if (!v) q.parts.forEach((p) => delete p.when);
+      refresh();
+    });
+    if (q.flow) bind(root, 'end', 'Standardabschluss', 'area', 500);
+    if (q.kind === 'survey')
+      btn(root, 'Vorlage für drei Feedbackpfade', () => {
+        if (confirm('Vorhandene Felder durch die drei Bewertungspfade ersetzen?')) {
+          Object.assign(q, feedbackPlan(q.title));
+          refresh();
+        }
+      });
     const form = q.kind === 'form',
       kinds = form ? fieldKinds : nestedKinds;
     el(
@@ -10689,18 +11293,19 @@ function configure(root, q, nested = false) {
           line,
           '↑',
           () => {
-            move(q.parts, i, -1);
+            if (!reorderParts(q, i, false)) return;
             rebuild(i - 1);
           },
           '',
           'Nach oben'
         ).disabled = !i;
         btn(line, 'Entfernen', () => {
-          q.parts.splice(i, 1);
+          if (!reorderParts(q, i, true)) return;
           rebuild();
         }).disabled = q.parts.length === 1;
         const sub = el(d, 'div');
         configure(sub, p, true);
+        if (q.flow) editPath(sub, q, p, i);
         sub.addEventListener(
           'input',
           () => (s.textContent = i + 1 + ' · ' + formats[p.kind][0] + ' · ' + p.title)
@@ -10916,6 +11521,8 @@ function showContent(root, q) {
 // Return a reader, so editing remains independent of incoming audience updates.
 function ballot(root, q, initial, onChange = () => {}) {
   if (q.desc) el(root, 'p', '', q.desc);
+  if (compound(q) && q.flow) return flowReader(root, q, initial, onChange);
+  if (assignment(q) || is(q, 'wheel tournament sketch')) return ballot4(root, q, initial, onChange);
   if (content(q)) {
     showContent(root, q);
     el(root, 'p', '', 'Deine Reaktion');
@@ -11222,9 +11829,25 @@ function ballot(root, q, initial, onChange = () => {}) {
 }
 
 function examples(q) {
+  if (assignment(q))
+    return [
+      q.kind === 'gaps'
+        ? q.solutions.map((x) => x.split('|')[0])
+        : q.solution || q.opts.map((_, i) => i % q.labels.length)
+    ];
+  if (q.kind === 'sketch')
+    return [
+      [
+        [0, 100, 650, 400, 300, 800, 600],
+        [1, 300, 700, 600, 700]
+      ]
+    ];
+  if (q.kind === 'wheel') return [0, 1, 1];
+  if (q.kind === 'tournament') return [];
   if (content(q)) return ['👏', '💡', '👍', '👍'];
   if (q.kind === 'podium') return [];
   if (q.kind === 'form') return [];
+  if (compound(q) && q.flow) return [];
   if (q.kind === 'survey') return [];
   return range(12)
     .map((i) => {
@@ -11408,6 +12031,7 @@ function paint(root, q, r, n, { reveal = false, percent = false, mode = '', part
     return;
   }
   if (q.image && !is(q, 'pin grid')) photo(root, q.image, q.alt);
+  if (paint4(root, q, r, n, reveal)) return;
   if (q.kind === 'form') {
     el(root, 'p', '', 'Hier ist nur die Zahl der abgegebenen Formulare sichtbar.');
     el(root, 'strong', 'bigValue', n + (n === 1 ? ' Formular' : ' Formulare'));
@@ -11588,9 +12212,16 @@ const quizMode = (q) => q.type === 'quiz' || q.slide?.kind === 'podium';
 const reviewable = (q) =>
   textual(q.type) ||
   (!!q.slide &&
-    (is(q.slide, 'open cloud qa ideas written') ||
+    (is(q.slide, 'open cloud qa ideas written sketch') ||
       (q.slide.kind === 'survey' && q.slide.parts.some((p) => is(p, 'short open cloud')))));
-const pointValue = (q) => (q.slide?.bonus && q.seconds ? 1000 : 1);
+const pointValue = (q) =>
+  q.slide?.bonus && q.seconds
+    ? 1000
+    : q.slide && keyed(q.slide) && q.slide.partial
+      ? q.slide.kind === 'gaps'
+        ? q.slide.solutions.length
+        : q.slide.opts.length
+      : 1;
 function wrapSlide(s) {
   return makeQuestion(quiz(s) ? 'quiz' : 'detail', s.title, [], {
     slide: s,
@@ -11653,6 +12284,7 @@ function editFormat(i = null, s = null) {
 }
 function setupFormats() {
   document.querySelectorAll('.dismiss').forEach((b) => (b.onclick = () => b.closest('dialog').close()));
+  $('spin4').onclick = spin4;
   $('allFormats').onclick = () => editFormat();
   $('extendedEdit').onclick = () => {
     const s = fromQuick(readQuickQuestion());
@@ -11731,6 +12363,8 @@ function slideControls(c) {
     quiz(s) || !(s.correct?.length || s.target || (s.kind === 'guess' && s.solution !== ''));
   $('answerKey').textContent = c.resolved ? 'Lösung verbergen' : 'Auflösen';
   $('rateText').hidden = s.kind !== 'open' || c.locked;
+  $('spin4').hidden = s.kind !== 'wheel';
+  $('spin4').textContent = c.draw ? 'Erneut drehen' : 'Glücksrad drehen';
   $('rateText').textContent = c.voting ? 'Weiter sammeln' : 'Beiträge bewerten';
   $('sorting').hidden = !board(s);
   $('sorting').value = c.sort;
@@ -11740,6 +12374,15 @@ function slideControls(c) {
 // Records for reactions are kept private. The public view contains no owner keys.
 function trackEntries(c, id, value) {
   if (!board(c.q.slide)) return;
+  // Unwind affected merges before removing an edited entry.
+  for (const a of c.entries) {
+    const affected = (x) => x.owner === id && !value.includes(x.text);
+    while (a.group && (affected(a) || c.entries.some((x) => x.into === a.key && affected(x)))) {
+      const prior = a.group;
+      undoBoard(a, c);
+      if (prior === a.group) break;
+    }
+  }
   c.entries = c.entries.filter((a) => a.owner !== id || value.includes(a.text));
   for (const item of c.entries)
     if (item.into && !c.entries.some((e) => e.key === item.into)) delete item.into;
@@ -11801,6 +12444,7 @@ function reactTo(c, id, m) {
   const allowed = c.q.slide.kind === 'ideas' ? ['👍', '👏', '💡', '💚', '🔥'] : ['▲'];
   if (!a || !allowed.includes(m.emoji)) return;
   engaged.add(id);
+  forgetReaction(c, a, id);
   if (a.react.get(id) === m.emoji) a.react.delete(id);
   else a.react.set(id, m.emoji);
   syncBoard(c);
@@ -11834,6 +12478,11 @@ function editEntries(line, c, id) {
         'link'
       );
     }
+    if (a.group)
+      act('Gruppe trennen', () => {
+        if (confirm('Letzte Zusammenführung lösen? Zusätzliche Reaktionen bleiben beim Hauptbeitrag.'))
+          undoBoard(a, c);
+      });
     const candidates = c.entries
       .filter((b) => b !== a && !b.into && c.approved.has(b.owner))
       .sort((b, d) => similarity(a.text, d.text) - similarity(a.text, b.text));
@@ -11861,12 +12510,23 @@ function editEntries(line, c, id) {
           )
         )
           return;
+        const group = {
+          key: b.key,
+          children: c.entries.filter((x) => x.into === b.key).map((x) => x.key),
+          left: new Map(a.react),
+          right: new Map(b.react),
+          reply: a.reply,
+          label: a.label,
+          done: a.done,
+          previous: a.group
+        };
         a.react = reactions;
         a.reply = [...new Set([a.reply, b.reply].filter(Boolean))].join(' · ');
         a.label ||= b.label;
         a.done &&= b.done;
         a.focus ||= b.focus;
         for (const x of c.entries) if (x.into === b.key) x.into = a.key;
+        a.group = { ...group, joint: a.reply, labelAfter: a.label, doneAfter: a.done };
         b.into = a.key;
         b.react.clear();
       });
@@ -11889,6 +12549,7 @@ function editEntries(line, c, id) {
   }
 }
 function reviewText(s, v) {
+  if (s?.kind === 'sketch') return 'Zeichnung';
   if (s?.kind === 'survey')
     return (
       s.parts
@@ -11931,6 +12592,8 @@ function richResult(c, includeText = true, archive = false) {
     return { entries };
   }
   const r = results(s, acceptedValues(c, includeText));
+  if (s.kind === 'wheel') r.draw = c.draw;
+  if (s.kind === 'gaps' && !c.visible) r.rows = [];
   if (archive && s.kind === 'written' && !includeText) r.rows = [];
   return r;
 }
@@ -11946,6 +12609,15 @@ function slideInfo(c) {
 function drawSlide(root, v) {
   const s = v.slide;
   if (!v.visible) {
+    if (keyed(s))
+      el(
+        root,
+        'p',
+        'step',
+        s.partial ? 'Teilpunkte je richtigem Eintrag' : 'Alle Einträge müssen stimmen'
+      );
+    if (s.kind === 'gaps') el(root, 'p', '', s.phrase);
+    if (s.labels) el(root, 'p', '', 'Ziele · ' + s.labels.join(' · '));
     if (s.desc) el(root, 'p', '', s.desc);
     if (s.image) photo(root, s.image, s.alt);
     s.opts?.forEach((label, i) => {
@@ -11961,7 +12633,11 @@ function drawSlide(root, v) {
 function detailReport(c, r) {
   const s = c.q.slide;
   r.typ = s.kind;
+  if (compound(s) && s.flow) r.verlauf = funnel(s, c.visits, c.votes);
   r.folie = publicQuestion(s);
+  if (s.followup && !keepText) {
+    r.frage = r.folie.title = 'Nachfrage aus dem Publikum';
+  }
   r.ergebnis = richResult(c, keepText, true);
   if (reviewable(c.q)) r.freigegeben = c.approved.size;
   if (quiz(s)) {
@@ -11979,6 +12655,7 @@ function detailReport(c, r) {
   return r;
 }
 function showDetailReport(item, r) {
+  if (r.verlauf) displayFunnel(item, r.verlauf);
   if (r.typ === 'podium') {
     el(item, 'p', '', 'Die personenbezogene Rangliste bleibt in der Sitzung.');
     return;
@@ -12030,6 +12707,11 @@ function detailCsv(r, line) {
     else line('', path + ' · ' + String(x ?? ''));
     count++;
   }
+  if (r.verlauf) visit(r.verlauf, 'Verlauf');
+  if (r.typ === 'sketch') {
+    line('', 'Freigegebene Skizzen', r.freigegeben || 0);
+    return;
+  }
   visit(r.ergebnis, '');
   if (!count) line();
 }
@@ -12043,9 +12725,12 @@ function guestInput(s) {
   root.replaceChildren();
   $('chooseLabel').textContent = formats[s.kind][0];
   $('guestEnds').hidden = true;
-  $('guestTip').textContent = reviewable(guestQ)
-    ? 'Die Moderation prüft Textbeiträge vor der Veröffentlichung.'
-    : '';
+  $('guestTip').textContent =
+    s.kind === 'sketch'
+      ? 'Skizzen sind nach Freigabe auf der Bühne sichtbar. Für ihre Speicherung gilt die Einstellung für Textbeiträge.'
+      : reviewable(guestQ)
+        ? 'Die Moderation prüft Textbeiträge vor der Veröffentlichung.'
+        : '';
   if (s.kind === 'podium') {
     paint(root, s, { rows: guestInfo.ranking || [] }, 0);
     return;
@@ -12056,6 +12741,7 @@ function guestInput(s) {
     choice = read();
     updateButtons();
   });
+  if (s.kind === 'pin' && guestInfo.qa) pinFollow(s, root);
 }
 function slideQuestion(info, c, id) {
   const s = c.q.slide;
@@ -12072,8 +12758,9 @@ function slideQuestion(info, c, id) {
     info.played = cards.some((x) => x.q.type === 'quiz' && x.votes.has(id));
   }
   if (c.visible && (quiz(s) || c.resolved)) {
-    const sol =
-      s.kind === 'written'
+    const sol = keyed(s)
+      ? solution4(s)
+      : s.kind === 'written'
         ? s.solutions.split('\n').join(' / ')
         : s.kind === 'guess'
           ? String(s.solution)
@@ -12083,7 +12770,12 @@ function slideQuestion(info, c, id) {
         ? 'Keine Antwort. '
         : correctAnswer(s, info.value)
           ? '✓ Richtig! '
-          : 'Leider falsch. ') + (sol || '');
+          : keyed(s)
+            ? correctParts(s, info.value).filter(Boolean).length +
+              ' von ' +
+              info.value.length +
+              ' richtig. '
+            : 'Leider falsch. ') + (sol || '');
   }
 }
 
@@ -12145,7 +12837,10 @@ function updateButtons() {
   for (const b of $('choices').querySelectorAll('.rankLine button'))
     b.disabled = !!locked || pending !== null || b.dataset.blocked === 'true';
   $('voting').inert = !!locked || pending !== null || !!guestInfo?.voting;
-  $('send').hidden = guestQ?.slide?.kind === 'podium' || !!guestInfo?.voting;
+  $('send').hidden =
+    guestQ?.slide?.kind === 'podium' ||
+    !!guestInfo?.voting ||
+    !!(guestQ?.slide?.flow && choice === null);
   $('send').disabled = !online || !!locked || pending !== null || !ok || same(choice, confirmed);
   $('send').textContent =
     pending !== null
@@ -12165,6 +12860,8 @@ function updateButtons() {
                 : textual(type)
                   ? 'Einreichen'
                   : 'Abstimmen';
+  if (guestQ?.slide?.flow && !locked && confirmed === null && pending === null)
+    $('send').textContent = 'Antworten absenden';
   $('tone').disabled =
     playing || !!locked || !ok || (online && !guestInfo?.audio) || !Number.isInteger(choice);
   $('manual').hidden = online;
@@ -12312,7 +13009,7 @@ function policyText(m) {
   $('policy').textContent =
     (m.persist ? 'Lokales Archiv aktiv. ' : 'Lokales Archiv aus. ') +
     (m.keepText
-      ? 'Freigegebene Texte und Beiträge können im Archiv und in Exporten erscheinen.'
+      ? 'Freigegebene Texte, Skizzen und Beiträge können im Archiv und in Exporten erscheinen.'
       : 'Archiv und Export enthalten nur Anzahlen deiner Textbeiträge.') +
     (m.perTab ? ' Tabweiser Excel-Export für geschlossene Fragen aktiv.' : '') +
     ' Bitte keine personenbezogenen Daten eingeben.';
@@ -12417,7 +13114,11 @@ function message(m) {
     (m.value !== null && valueOfVote(q, m.value) === null)
   )
     return;
-  const changedQuestion = m.round !== round || !guestInfo || offlineShown;
+  if (qaOnly || (m.slide?.flow && guestInfo?.round !== m.round)) {
+    qaOnly = false;
+    guestTab(false);
+  }
+  const changedQuestion = m.round !== round || !guestInfo || guestInfo.type === 'board' || offlineShown;
   const reset =
     changedQuestion ||
     m.waiting !== guestInfo?.waiting ||
@@ -12640,7 +13341,7 @@ function setBrand(value) {
     pic.src = image;
     pic.alt = 'Logo';
   }
-  node($('themePreview'), 'b', brand.title || 'Echo 3').style.color = tone;
+  node($('themePreview'), 'b', brand.title || 'Echo 4').style.color = tone;
   for (const b of $('swatches').children)
     b.setAttribute('aria-pressed', String(b.dataset.color === accent));
 }
@@ -12659,7 +13360,7 @@ function setupBrand() {
   }
   $('venue').oninput = () => {
     brand.title = $('venue').value;
-    $('themePreview').querySelector('b').textContent = brand.title || 'Echo 3';
+    $('themePreview').querySelector('b').textContent = brand.title || 'Echo 4';
     $('sessionLabel').textContent = brand.title;
   };
   $('accent').oninput = () => setBrand({ ...brand, accent: $('accent').value });
@@ -12724,24 +13425,25 @@ function teamSnapshot() {
     paused,
     top: settings.top,
     automatic: settings.automatic,
-    posts: [...posts.values()]
-      .filter(isThread)
-      .map((p) => ({
-        ...publicPost(p),
-        status: p.status,
-        filtered: p.filtered,
-        sources: p.sources,
-        comments: p.comments
-          .filter((x) => x.status !== 'hidden')
-          .map(({ id, status, text, name, official, filtered }) => ({
-            id,
-            status,
-            text,
-            name,
-            official,
-            filtered
-          }))
-      }))
+    posts: [...posts.values()].filter(isThread).map((p) => ({
+      ...publicPost(p),
+      status: p.status,
+      filtered: p.filtered,
+      sources: p.sources,
+      undoId: p.history?.right.id,
+      later: laterLikes(p).length,
+      reassigned: p.reassigned,
+      comments: p.comments
+        .filter((x) => x.status !== 'hidden')
+        .map(({ id, status, text, name, official, filtered }) => ({
+          id,
+          status,
+          text,
+          name,
+          official,
+          filtered
+        }))
+    }))
   };
 }
 function teamSync() {
@@ -12962,6 +13664,8 @@ function reportSelection() {
   const d = report();
   if (!$('includeQA').checked) {
     delete d.qa;
+    for (const r of d.runden)
+      if (r.folie?.followup) r.frage = r.folie.title = 'Nachfrage aus dem Publikum';
     delete d.beteiligung.stimmung;
   }
   if (!$('includePoll').checked) {
@@ -13162,7 +13866,7 @@ function paintReport(refresh = false) {
     g.fillText(str + (str === String(text) ? '' : '…'), x, y);
   }
   const accent = getComputedStyle(document.documentElement).getPropertyValue('--purple');
-  label(brand.title || 'Echo 3', 55, 64, 1000, 25, accent);
+  label(brand.title || 'Echo 4', 55, 64, 1000, 25, accent);
   label(name, 55, 120, 1050, 36, '#221e32');
   labels.forEach(([text, n], i) => {
     const y = 178 + i * 46;
@@ -13175,7 +13879,7 @@ function paintReport(refresh = false) {
     rows.length > 12
       ? 'Erste 12 von ' + rows.length + ' Einträgen'
       : rows.length
-        ? 'Echo 3 · ' + new Date(sessionStart).toLocaleDateString('de-DE')
+        ? 'Echo 4 · ' + new Date(sessionStart).toLocaleDateString('de-DE')
         : 'Keine freigegebenen Daten',
     55,
     728,
@@ -13252,7 +13956,7 @@ function setupShare() {
   $('qrExport').onclick = () =>
     exportQR().catch(() => ($('streamNote').textContent = 'QR-Code konnte nicht erstellt werden.'));
   $('systemShare').onclick = () =>
-    navigator.share({ title: brand.title || 'Echo 3', url: $('link3').value }).catch(() => {});
+    navigator.share({ title: brand.title || 'Echo 4', url: $('link3').value }).catch(() => {});
   $('shareCopy').onclick = () => clip($('link3').value, $('shareCopy'));
   $('copyStream').onclick = () => {
     const u = safeVideo($('streamUrl').value);
@@ -13285,6 +13989,12 @@ function restorePlan(data) {
   showPlan();
 }
 function setupExtras() {
+  setupImport4();
+  setupDelivery();
+  $('newPath').onclick = () => {
+    $('tools3').close();
+    editFormat(null, feedbackPlan());
+  };
   setupExport();
   setupShare();
   setupWorkspace();
@@ -13312,7 +14022,7 @@ async function api3(op, fields = {}) {
     redirect: 'error',
     headers: {
       'Content-Type': 'application/json',
-      'X-Echo-Request': '3',
+      'X-Echo-Request': '4',
       ...(bearer ? { Authorization: 'Bearer ' + bearer } : {})
     },
     body: JSON.stringify({ op, ...fields })
@@ -13321,7 +14031,7 @@ async function api3(op, fields = {}) {
     throw Error(
       {
         401: 'Bitte zuerst unter „Räume & Team“ am Echo-Server anmelden.',
-        403: 'Keine Berechtigung.',
+        403: 'Keine Berechtigung oder Webhook nicht eingerichtet.',
         404: 'Echo-Server oder Umfrage nicht verfügbar.',
         405: 'Diese Funktion benötigt den optionalen Echo-Server.',
         503: 'Auf diesem Server ist kein lokales KI-Modell eingerichtet.'
@@ -13341,6 +14051,16 @@ function guard3(id, fn) {
   };
 }
 function setupAnalysis() {
+  $('suggestSurvey').onclick = guard3('toolsNote', async () => {
+    const text = $('quizTopic').value.trim();
+    if (!text) throw Error('Bitte gib einen Auftrag für den Fragebogen ein.');
+    if (plan.length >= 50) throw Error('Der Plan ist voll.');
+    $('toolsNote').textContent = 'Erstelle Fragebogen …';
+    const { items } = await api3('ai', { mode: 'survey', text });
+    const q = draftSurvey(items, text);
+    $('toolsNote').textContent = 'Bitte Felder und Pflichtangaben prüfen.';
+    editFormat(null, q);
+  });
   $('assistQA').onclick = () => reviewIdeas();
   $('makeQuiz').onclick = guard3('toolsNote', async () => {
     const text = $('quizTopic').value.trim();
@@ -13542,7 +14262,7 @@ function setupWorkspace() {
     if (
       !resp.ok ||
       !(resp.headers.get('content-type') || '').includes('json') ||
-      (await resp.json()).echo !== 3
+      (await resp.json()).echo !== 4
     )
       throw Error('Kein Teamserver unter dieser Adresse. Siehe die Anleitung im Repository.');
     $('server3').hidden = false;
@@ -13607,7 +14327,7 @@ async function loadSpace() {
     $('spaceStatus').textContent = 'Lege deinen ersten Arbeitsbereich an.';
     return;
   }
-  const { owner, items, members: names } = await api3('browse', { space });
+  const { owner, items, members: names, delivery } = await api3('browse', { space });
   if (space !== $('teamSpace').value) return;
   $('spaceStatus').textContent = 'Angemeldet als ' + user3;
   $('members3').disabled = owner !== user3;
@@ -13660,10 +14380,40 @@ async function loadSpace() {
         await loadSpace();
       });
     } else {
+      if (delivery && item.open)
+        action(tools, item.automatic ? 'Webhook deaktivieren' : 'Webhook beim Schließen', async () => {
+          if (!item.automatic) {
+            const { destination } = await api3('receipts');
+            if (
+              !confirm(
+                'Beim Schließen wird die Umfragenummer mit der Zahl der Abgaben an ' +
+                  destination +
+                  ' gesendet. Auch beim Schließen durch ein Mitglied. Aktivieren?'
+              )
+            )
+              return;
+          }
+          await api3('automation', { space, id, enabled: !item.automatic });
+          await loadSpace();
+        });
+      if (delivery && !item.open)
+        action(tools, 'Abschluss übermitteln', async () => {
+          const { destination } = await api3('receipts');
+          if (!confirm('Umfragenummer mit der Zahl der Abgaben an ' + destination + ' senden?')) return;
+          const result = await api3('resend', { space, id });
+          $('spaceStatus').textContent = hookState(result);
+        });
+      if (item.automatic)
+        node(
+          article,
+          'small',
+          'Webhook beim Schließen aktiv · übermittelt Umfragenummer und Anzahl der Abgaben.'
+        );
       if (item.open) action(tools, 'Link kopieren', (e) => clip(urlWith('survey=' + id), e.target));
       action(tools, item.open ? 'Schließen' : 'Wieder öffnen', async () => {
-        await api3('toggle', { space, id });
+        const status = await api3('toggle', { space, id });
         await loadSpace();
+        if (status.delivery) $('spaceStatus').textContent = hookState(status.delivery);
       });
       action(tools, 'Ergebnisse', async () => {
         const r = await read(),
@@ -13674,6 +14424,7 @@ async function loadSpace() {
           node(panel, 'h3', s.title);
           const values = r.answers.map((a) => a.values[i]);
           const summary = results(s, values);
+          if (r.funnels?.[i]) displayFunnel(panel, r.funnels[i]);
           if (s.kind === 'form')
             node(panel, 'p', values.length + ' Formulare · Einzelheiten nur im Download');
           else if (s.kind === 'survey')
@@ -13743,17 +14494,22 @@ async function surveyPortal(id) {
   $('portalHeading').textContent = form.title;
   $('portalNote').textContent =
     'Dauerhafte Umfrage · Deine Eingaben werden nach dem Absenden auf dem Teamserver gespeichert und sind für die Mitglieder des Arbeitsbereichs einsehbar. Bitte keine sensiblen Daten eingeben.';
-  const readers = form.slides.map((s) => {
-    const panel = section(box, 'answer');
-    node(panel, 'h2', s.title);
-    return ballot(panel, { ...s, moderate: false }, null);
-  });
   let visitor = token();
   try {
     const key = 'echo-form-' + id;
     visitor = sessionStorage.getItem(key) || visitor;
     sessionStorage.setItem(key, visitor);
   } catch {}
+
+  const readers = form.slides.map((s, k) => {
+    const panel = section(box, 'answer');
+    node(panel, 'h2', s.title);
+    if (s.flow) {
+      $('portalNote').textContent += ' Seitenaufrufe und Fortschritt werden ohne Eingabetext gezählt.';
+      panel.echoVisit = (i, event) => api3('visit', { id, visitor, k, i, event }).catch(() => {});
+    }
+    return ballot(panel, { ...s, moderate: false }, null);
+  });
   const msg = node(box, 'p', '');
   const submit = button(
     box,
@@ -13770,6 +14526,9 @@ async function surveyPortal(id) {
         await api3('submit', { id, visitor, answers });
         box.replaceChildren();
         $('portalNote').textContent = 'Vielen Dank! Deine Antworten sind eingegangen.';
+        form.slides.forEach((s, i) => {
+          if (s.flow) endPage(box, s, answers[i]);
+        });
       } catch (e) {
         msg.textContent = e.message;
         submit.disabled = false;
@@ -13819,7 +14578,7 @@ function privateBreakdown() {
         !c.opened ||
         !c.votes.has(key) ||
         reviewable(q) ||
-        (s && is(s, 'form survey podium')) ||
+        (s && is(s, 'form survey podium gaps')) ||
         (q.type === 'quiz' && !c.visible)
       )
         continue;
@@ -13850,6 +14609,7 @@ function compareArchive(root, list) {
   if (rows.length < 2) return;
   const box = section(root, 'preview3', 'details');
   node(box, 'summary', 'Beteiligung vergleichen · ' + rows.length + ' Sitzungen');
+  compareMatrices(box, rows);
   for (const item of rows) {
     const b = item.beteiligung;
     node(
@@ -13869,6 +14629,1201 @@ function compareArchive(root, list) {
     bar.setAttribute('aria-label', b.quote + ' Prozent');
     node(box, 'span', ' ' + b.quote + ' %');
   }
+}
+
+// Editors and accessible phone inputs for the new formats.
+function editAssignment(root, q, refresh) {
+  if (keyed(q))
+    check(root, 'Teilpunkte für richtige Einzelschritte', q.partial, (v) => (q.partial = v));
+  if (q.kind === 'gaps') {
+    input(root, 'Satz · drei Unterstriche je Lücke', q.phrase, (v) => (q.phrase = v), 'area', 900);
+    input(
+      root,
+      'Lösungen · je Lücke eine Zeile, Alternativen mit | trennen',
+      q.solutions.join('\n'),
+      (v) =>
+        (q.solutions = v
+          .split('\n')
+          .map((s) => s.trim())
+          .filter(Boolean)),
+      'area',
+      1500
+    );
+    return;
+  }
+  if (q.labels) {
+    const f = input(
+      root,
+      'Ziele · ein Eintrag pro Zeile',
+      q.labels.join('\n'),
+      (v) =>
+        (q.labels = v
+          .split('\n')
+          .map((s) => s.trim())
+          .filter(Boolean)),
+      'area',
+      1500
+    );
+    f.onchange = () => {
+      choices.forEach((s, i) => {
+        s.replaceChildren(new Option('Auswählen', ''));
+        q.labels.forEach((x, j) => s.add(new Option(x, j)));
+        s.value = q.solution[i] ?? '';
+      });
+    };
+  }
+  const choices = [];
+  el(
+    root,
+    'h3',
+    '',
+    q.kind === 'sequence' ? 'Schritte in gemischter Reihenfolge' : 'Begriffe und Bilder'
+  );
+  q.opts.forEach((label, i) => {
+    const box = el(root, 'div', 'sub item4');
+    input(box, 'Begriff ' + (i + 1), label, (v) => (q.opts[i] = v), 'text', 100);
+    if (q.solution)
+      choices.push(
+        selectBox(
+          box,
+          [['', 'Auswählen'], ...targets4(q).map((s, i) => [i, s])],
+          q.solution[i] ?? '',
+          (v) => (q.solution[i] = v === '' ? null : +v),
+          'Lösung ' + (i + 1)
+        )
+      );
+    const actions = section(box, 'actions');
+    picker(
+      actions,
+      q.pics[i],
+      (v) => {
+        q.pics[i] = v;
+        refresh();
+      },
+      true
+    );
+    btn(
+      actions,
+      'Entfernen',
+      () => {
+        q.opts.splice(i, 1);
+        q.pics.splice(i, 1);
+        q.solution?.splice(i, 1);
+        refresh();
+      },
+      'link'
+    ).disabled = q.opts.length <= 2;
+  });
+  btn(root, '+ Begriff', () => {
+    q.opts.push('');
+    q.pics.push('');
+    q.solution?.push(null);
+    refresh();
+  }).disabled = q.opts.length >= 16;
+}
+const inks = ['#272043', '#6244de', '#008772', '#cf3859', '#ce7211'];
+function drawSketch(root, lines, editable = false) {
+  const canvas = el(root, 'canvas', 'ink4');
+  canvas.width = 800;
+  canvas.height = 500;
+  canvas.setAttribute(
+    'aria-label',
+    editable ? 'Zeichenfläche · mit Finger oder Stift zeichnen' : 'Freigegebene Skizze'
+  );
+  const ctx = canvas.getContext('2d');
+  function redraw() {
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, 800, 500);
+    ctx.lineCap = ctx.lineJoin = 'round';
+    ctx.lineWidth = 7;
+    for (const [color, ...xy] of lines) {
+      ctx.strokeStyle = inks[color];
+      ctx.beginPath();
+      ctx.moveTo(xy[0] * 0.8, xy[1] * 0.5);
+      ctx.lineTo(xy[0] * 0.8 + 0.1, xy[1] * 0.5);
+      for (let i = 2; i < xy.length; i += 2) ctx.lineTo(xy[i] * 0.8, xy[i + 1] * 0.5);
+      ctx.stroke();
+    }
+  }
+  redraw();
+  return { canvas, redraw };
+}
+function ballot4(root, q, initial, onChange) {
+  if (q.image) photo(root, q.image, q.alt);
+  if (keyed(q))
+    el(
+      root,
+      'p',
+      'step',
+      q.partial ? 'Teilpunkte je richtigem Eintrag' : 'Alle Einträge müssen stimmen'
+    );
+  if (q.kind === 'gaps') {
+    const xs = q.phrase.split('___'),
+      readers = [];
+    xs.forEach((x, i) => {
+      el(root, 'span', '', x);
+      if (i < xs.length - 1)
+        readers.push(input(root, 'Lücke ' + (i + 1), initial?.[i], onChange, 'text', 100));
+    });
+    return () => readers.map((f) => f.value.trim());
+  }
+  if (assignment(q)) {
+    const fields = [],
+      note = el(root, 'small', '');
+    const update = () => {
+      const a = fields.map((f) => f.value).filter(Boolean);
+      note.textContent =
+        is(q, 'pairs sequence') && !unique(a)
+          ? 'Bitte jedes Ziel nur einmal verwenden.'
+          : a.length + ' von ' + fields.length + ' zugeordnet';
+      onChange();
+    };
+    q.opts.forEach((name, i) => {
+      const row = el(root, 'label', 'assign4');
+      if (q.pics?.[i]) photo(row, q.pics[i], name);
+      el(row, 'strong', '', name);
+      fields.push(
+        selectBox(
+          row,
+          [['', 'Auswählen …'], ...targets4(q).map((s, j) => [j, s])],
+          initial?.[i] ?? '',
+          update,
+          name
+        )
+      );
+    });
+    return () => fields.map((f) => (f.value === '' ? null : +f.value));
+  }
+  if (q.kind === 'sketch') {
+    const value = structuredClone(initial || []),
+      tools = section(root, 'actions'),
+      { canvas, redraw } = drawSketch(root, value, true);
+    const note = el(root, 'small', '', 'Deine Skizze wird vor der Anzeige geprüft.');
+    let pen = 0,
+      line,
+      activePen;
+    const colors = ['Tinte', 'Violett', 'Grün', 'Rot', 'Orange'];
+    for (const [i, c] of inks.entries()) {
+      const b = btn(
+        tools,
+        '●',
+        () => {
+          pen = i;
+          [...tools.children].forEach((el, j) => el.setAttribute('aria-pressed', j === i));
+        },
+        'pen4',
+        colors[i]
+      );
+      b.style.color = c;
+      b.setAttribute('aria-pressed', !i);
+    }
+    const add = (e) => {
+      const box = canvas.getBoundingClientRect(),
+        at = (v, d) => Math.round(Math.max(0, Math.min(1, v / d)) * 1000);
+      if (line.length >= 401 || sum(value.map((a) => a.length)) + 2 > 6000) {
+        note.textContent = 'Linienlimit erreicht. Einen Strich zurücknehmen oder neu ansetzen.';
+        return;
+      }
+      line.push(at(e.clientX - box.left, box.width), at(e.clientY - box.top, box.height));
+      redraw();
+    };
+    canvas.style.touchAction = 'none';
+    canvas.onpointerdown = (e) => {
+      if (activePen !== undefined || value.length >= 60 || sum(value.map((a) => a.length)) > 5997)
+        return;
+      activePen = e.pointerId;
+      canvas.setPointerCapture(activePen);
+      value.push((line = [pen]));
+      add(e);
+    };
+    canvas.onpointermove = (e) => {
+      if (activePen === e.pointerId) add(e);
+    };
+    canvas.onlostpointercapture = () => {
+      activePen = undefined;
+      onChange();
+    };
+    btn(
+      root,
+      'Letzter Strich zurück',
+      () => {
+        value.pop();
+        redraw();
+        onChange();
+      },
+      'link'
+    );
+    btn(
+      root,
+      'Leeren',
+      () => {
+        value.length = 0;
+        redraw();
+        onChange();
+      },
+      'link'
+    );
+    return () => structuredClone(value);
+  }
+  if (q.kind === 'wheel') {
+    el(
+      root,
+      'p',
+      '',
+      q.weighted
+        ? 'Jede Stimme ist ein Los.'
+        : 'Wähle deinen Tipp. Alle Optionen haben dieselbe Chance.'
+    );
+    return ballot(root, { ...q, kind: 'choice', image: null, desc: '' }, initial, onChange);
+  }
+  let path = initial?.slice() || [];
+  const box = section(root, 'sub');
+  function show() {
+    const a = range(q.opts.length);
+    for (const w of path) {
+      a.splice(0, 2);
+      a.push(w);
+    }
+    box.replaceChildren();
+    el(
+      box,
+      'small',
+      '',
+      a.length === 1
+        ? 'Dein Sieger'
+        : a.length === 2
+          ? 'Finale'
+          : 'Duell ' + (path.length + 1) + ' von ' + (q.opts.length - 1)
+    );
+    if (a.length === 1) el(box, 'h2', '', q.opts[a[0]]);
+    else
+      for (const i of a.slice(0, 2))
+        btn(
+          box,
+          q.opts[i],
+          () => {
+            path.push(i);
+            show();
+            onChange();
+          },
+          'duel4'
+        );
+    if (path.length)
+      btn(
+        box,
+        'Zurück',
+        () => {
+          path.pop();
+          show();
+          onChange();
+        },
+        'link'
+      );
+  }
+  show();
+  return () => path.slice();
+}
+function table4(root, columns, rows) {
+  const scroller = section(root, 'scroll4');
+  const t = el(scroller, 'table', 'table4');
+  for (const [i, entries] of [columns, ...rows].entries()) {
+    const tr = el(t, 'tr');
+    entries.forEach((value, j) => {
+      const cell = el(tr, i && j ? 'td' : 'th', '', value);
+      if (!i || !j) cell.scope = i ? 'row' : 'col';
+    });
+  }
+  return t;
+}
+function radar(root, q, lines) {
+  if (lines.length < 3 || lines.length > 16)
+    el(root, 'p', '', 'Die Radaransicht benötigt 3 bis 16 Achsen.');
+  else {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 360 360');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.classList.add('radar4');
+    root.append(svg);
+    const shape = (tag, attrs) => {
+      const e = document.createElementNS(svg.namespaceURI, tag);
+      for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+      svg.append(e);
+      return e;
+    };
+    const pt = (i, r) => {
+      const a = (i * 2 * Math.PI) / lines.length;
+      return [180 + r * Math.sin(a), 180 - r * Math.cos(a)];
+    };
+    const ring = (r) => lines.map((_, i) => pt(i, r)).join(' ');
+    for (const r of [140, 105, 70, 35])
+      shape('polygon', { points: ring(r), fill: 'var(--pale)', stroke: '#cfc8e8' });
+    const points = lines.map((l, i) =>
+      l.mean == null ? null : pt(i, (140 * (l.mean - q.min)) / (q.max - q.min))
+    );
+    if (points.every(Boolean))
+      shape('polygon', {
+        points: points.join(' '),
+        fill: 'var(--purple)',
+        'fill-opacity': 0.2,
+        stroke: 'var(--purple)',
+        'stroke-width': 3
+      });
+    points.forEach((p, i) => {
+      const [x, y] = pt(i, 162),
+        [x2, y2] = pt(i, 140);
+      shape('line', { x1: 180, y1: 180, x2, y2, stroke: '#bcb4d2' });
+      shape('text', {
+        x,
+        y: y + 5,
+        'text-anchor': 'middle',
+        fill: 'currentColor',
+        'font-size': 15,
+        'font-weight': 800
+      }).textContent = i + 1;
+      if (p) shape('circle', { cx: p[0], cy: p[1], r: 5, fill: 'var(--purple)' });
+    });
+  }
+  table4(
+    root,
+    ['Aussage', 'Ø · ' + q.min + '–' + q.max, 'Antworten'],
+    lines.map((l, i) => [i + 1 + ' · ' + l.label, pretty(l.mean), sum(l.rows.map((r) => r.value))])
+  );
+}
+function paint4(root, q, r, n, reveal) {
+  if (q.kind === 'scales' && q.view === 'radar') {
+    radar(root, q, r.lines);
+    return true;
+  }
+  if (q.kind === 'sketch') {
+    const gallery = section(root, 'sketches4');
+    r.drawings.forEach((v) => drawSketch(gallery, v));
+    if (!r.drawings.length) el(root, 'p', '', 'Noch keine freigegebenen Skizzen.');
+    return true;
+  }
+  if (assignment(q)) {
+    if (q.kind === 'gaps') {
+      el(root, 'p', '', q.phrase);
+      el(root, 'small', '', 'Richtige Antworten je Lücke');
+      graph(root, r.rows, 'bars');
+    } else {
+      const t = table4(
+        root,
+        ['Eintrag', ...targets4(q)],
+        r.matrix.map((x) => [x.label, ...x.counts])
+      );
+      let wrong;
+      r.matrix.forEach(({ label, counts }, i) =>
+        counts.forEach((v, j) => {
+          const c = t.rows[i + 1].cells[j + 1];
+          if (v) c.style.background = 'rgba(100,75,220,' + (0.06 + (0.26 * v) / Math.max(1, n)) + ')';
+          if (reveal && q.solution) {
+            if (q.solution[i] === j) {
+              c.textContent += ' ✓';
+              c.style.color = '#006c56';
+              c.style.background = '#d7f6e8';
+            } else if (v > (wrong?.v || 0)) wrong = { v, label, target: targets4(q)[j] };
+          }
+        })
+      );
+      if (wrong)
+        el(
+          root,
+          'small',
+          '',
+          'Häufigste Verwechslung · ' + wrong.label + ' → ' + wrong.target + ' (' + wrong.v + '×)'
+        );
+    }
+    if (reveal && (q.solution || q.solutions)) el(root, 'p', 'solution', 'Lösung · ' + solution4(q));
+    return true;
+  }
+  if (q.kind === 'wheel') {
+    const wheel = section(root, 'wheel4');
+    const weights = r.rows.map((x) => (q.weighted && n ? x.value : 1));
+    let start = 0,
+      angle = 0;
+    const segments = weights.map((w, i) => {
+      const end = start + (w / sum(weights)) * 360,
+        part = palette(i) + ' ' + start + 'deg ' + end + 'deg';
+      if (r.draw?.index === i) angle = -(end + start) / 2;
+      start = end;
+      return part;
+    });
+    const disc = section(wheel, 'disc4');
+    disc.style.background = 'conic-gradient(' + segments.join(',') + ')';
+    disc.style.transform = 'rotate(' + angle + 'deg)';
+    if (r.draw) {
+      if (root.dataset.spin !== r.draw.key && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+        disc.animate(
+          [
+            { transform: 'rotate(' + (angle - 1080) + 'deg)' },
+            { transform: 'rotate(' + angle + 'deg)' }
+          ],
+          { duration: 1100, easing: 'ease-out' }
+        );
+      root.dataset.spin = r.draw.key;
+      el(root, 'strong', 'win4', 'Gezogen · ' + q.opts[r.draw.index]);
+    }
+    graph(root, r.rows, 'bars');
+    return true;
+  }
+  if (q.kind === 'tournament') {
+    el(root, 'p', '', 'Finalsiege aus den persönlichen Turnieren');
+    graph(
+      root,
+      [...r.rows].sort((a, b) => b.value - a.value),
+      'bars'
+    );
+    return true;
+  }
+  return false;
+}
+function spin4() {
+  const c = active(),
+    q = c?.q.slide;
+  if (q?.kind !== 'wheel' || sessionEnded) return;
+  const tickets = q.weighted ? [...c.votes.values()] : range(q.opts.length);
+  if (!tickets.length) return alert('Für die gewichtete Ziehung wird mindestens eine Stimme benötigt.');
+  const i = Math.floor((crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296) * tickets.length);
+  c.draw = { index: tickets[i], key: token() };
+  c.visible = true;
+  lockCard(c);
+  syncAll();
+  render();
+  changed();
+}
+
+function reorderParts(q, index, remove) {
+  const prev = q.parts,
+    parts = prev.slice();
+  if (remove) parts.splice(index, 1);
+  else move(parts, index, -1);
+  const remap = (old) => parts.indexOf(prev[old]);
+  for (const [j, p] of parts.entries()) {
+    const refs = [p.title, p.end].flatMap((x) =>
+      [...(x || '').matchAll(/\{\{(\d+)\}\}/g)].map((m) => +m[1] - 1)
+    );
+    if (p.when) refs.push(p.when.from);
+    if (q.flow && refs.some((i) => remap(i) < 0 || remap(i) >= j)) {
+      alert(
+        'Ein anderes Feld verweist auf diesen Schritt. Bitte zuerst die Bedingung oder den Platzhalter ändern.'
+      );
+      return false;
+    }
+  }
+  if (q.flow)
+    for (const p of parts) {
+      if (p.when) p.when.from = remap(p.when.from);
+      for (const key of ['title', 'end'])
+        if (p[key])
+          p[key] = p[key].replace(/\{\{(\d+)\}\}/g, (_, n) => '{{' + (remap(+n - 1) + 1) + '}}');
+    }
+  q.parts = parts;
+  return true;
+}
+function editPath(root, q, p, i) {
+  const box = section(root, 'sub path4');
+  el(box, 'b', '', 'Antwortpfad');
+  if (i) {
+    const candidates = q.parts
+      .slice(0, i)
+      .map((a, j) => [j, j + 1 + ' · ' + a.title])
+      .filter(([j]) => branchSource(q.parts[j]));
+    selectBox(
+      box,
+      [['', 'Immer anzeigen'], ...candidates],
+      p.when?.from ?? '',
+      (v) => {
+        if (v === '') delete p.when;
+        else p.when = { from: +v, op: 'eq', value: '' };
+        rules();
+      },
+      'Abhängig von'
+    );
+    const body = section(box, '');
+    function rules() {
+      body.replaceChildren();
+      if (!p.when) return;
+      const ref = q.parts[p.when.from];
+      const ops = [
+        ['eq', 'ist gleich'],
+        ['ne', 'ist ungleich'],
+        ['has', 'enthält']
+      ];
+      if (ref && is(ref, 'classic rating guess numeric'))
+        ops.push(['lt', 'kleiner als'], ['gt', 'größer als']);
+      selectBox(body, ops, p.when.op, (v) => (p.when.op = v), 'Vergleich');
+      if (ref && is(ref, 'choice multi'))
+        selectBox(
+          body,
+          [['', 'Wert wählen'], ...ref.opts.map((x) => [x, x])],
+          p.when.value,
+          (v) => (p.when.value = v),
+          'Wert'
+        );
+      else input(body, 'Vergleichswert', p.when.value, (v) => (p.when.value = v));
+    }
+    rules();
+    el(
+      box,
+      'small',
+      '',
+      'Im Titel und im Abschluss setzt {{1}} die erste Antwort ein. Nur auf dem eigenen Gerät sichtbar.'
+    );
+  }
+  input(box, 'Abschlusstext für diesen Pfad (optional)', p.end, (v) => (p.end = v), 'area', 500);
+  input(box, 'Weiterführender HTTPS-Link (optional)', p.endLink, (v) => (p.endLink = v), 'url', 500);
+  el(box, 'small', '', 'Der letzte passende Abschlusstext hat Vorrang.');
+}
+function endPage(root, q, values) {
+  const out = outcome(q, values),
+    panel = section(root, 'end4');
+  el(panel, 'strong', '', '✓ Gesendet');
+  el(panel, 'p', '', out.text);
+  if (out.url) {
+    const a = el(panel, 'a', '', 'Extern öffnen · ' + new URL(out.url).hostname + ' ↗');
+    a.href = out.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+  }
+}
+function flowReader(root, q, initial, onChange) {
+  const values = initial ? structuredClone(initial) : q.parts.map(() => null);
+  const box = section(root, 'flow4');
+  const page = section(box, '');
+  const steps = section(box, 'actions');
+  let index = initial ? q.parts.length : 0,
+    back = [],
+    field;
+  const notify = (i, event) => {
+    if (root.closest('#voting')) send(channel, { type: 'visit', round, i, event });
+    else root.echoVisit?.(i, event);
+  };
+  const sanitize = () =>
+    q.parts.forEach((p, i) => {
+      if (!follows(q, p, values)) values[i] = null;
+    });
+  const next = (i) => q.parts.findIndex((p, j) => j > i && follows(q, p, values));
+  function display() {
+    page.replaceChildren();
+    steps.replaceChildren();
+    if (index === q.parts.length) {
+      if (initial) endPage(page, q, initial);
+      else el(page, 'p', '', 'Alle passenden Fragen beantwortet. Bitte unten absenden.');
+      btn(steps, initial ? 'Antworten ändern' : 'Überprüfen', () => {
+        initial = null;
+        index = 0;
+        back = [];
+        display();
+        onChange();
+      });
+      return;
+    }
+    const p = q.parts[index];
+    notify(index, 'seen');
+    el(
+      page,
+      'small',
+      '',
+      q.kind === 'form'
+        ? 'Privates Formular · Eingaben nur für die Leitung'
+        : 'Freitext kann nach Freigabe öffentlich erscheinen.'
+    );
+    el(page, 'small', '', 'Schritt ' + (back.length + 1) + ' · Seitenaufrufe werden gezählt.');
+    const title = el(
+      page,
+      'h3',
+      '',
+      recall(q, p.title, values) + (p.required && !content(p) ? ' *' : '')
+    );
+    title.tabIndex = -1;
+
+    const change = () => {
+      const x = field();
+      values[index] =
+        x == null || x === '' || (Array.isArray(x) && (!x.length || x.every((y) => y == null)))
+          ? null
+          : x;
+      sanitize();
+      update();
+      onChange();
+    };
+    if (content(p)) {
+      showContent(page, p);
+      field = () => null;
+    } else field = ballot(page, p, values[index], change);
+    if (back.length)
+      btn(steps, 'Zurück', () => {
+        index = back.pop();
+        display();
+        onChange();
+      });
+    const forward = btn(
+      steps,
+      'Weiter',
+      () => {
+        if (!ok()) return;
+        notify(index, 'forward');
+        back.push(index);
+        index = next(index);
+        if (index < 0) index = q.parts.length;
+        display();
+        onChange();
+      },
+      'primary next4'
+    );
+    const ok = () => content(p) || (!p.required && values[index] == null) || accepts(p, values[index]);
+    function update() {
+      forward.disabled = !ok();
+      forward.textContent =
+        next(index) === -1
+          ? 'Weiter zum Absenden'
+          : !p.required && values[index] == null
+            ? 'Überspringen'
+            : 'Weiter';
+    }
+    update();
+    if (back.length) title.focus();
+  }
+  display();
+  return () => (index === q.parts.length ? structuredClone(values) : null);
+}
+function askFurther(p) {
+  if (cards.length >= 50) return qaNotice('Der Plan enthält bereits 50 Fragen.');
+  if (active()?.q.type === 'quiz' && !active().visible) return qaNotice('Zuerst das Quiz auflösen.');
+  const q = feedbackPlan('Nachfrage · ' + p.text.slice(0, 218));
+  q.followup = true;
+  q.parts[0].title = 'Wie zufrieden bist du mit der aktuellen Situation?';
+  editSlide(q, (s) => {
+    if (!started || sessionEnded || p.status !== 'approved' || cards.length >= 50) return;
+    if (qaOnly) {
+      qaOnly = false;
+      plan = [];
+      $('toggleWall').hidden = false;
+    } else lockCard(active());
+    const idx = cards.length ? round : 0,
+      wrapped = wrapSlide(s);
+    plan.splice(idx, 0, wrapped);
+    cards.splice(idx, 0, makeCard(wrapped, idx + 1));
+    cards.forEach((c, i) => (c.n = i + 1));
+    setRound(idx + 1);
+    tab('present');
+  });
+  $('changeFormat').onclick = () => {
+    $('editor').close();
+    askFurther(p);
+  };
+  $('changeFormat').textContent = 'Vorlage zurücksetzen';
+  $('editor').addEventListener(
+    'close',
+    () => {
+      $('changeFormat').textContent = 'Format wechseln';
+    },
+    { once: true }
+  );
+}
+function visit4(map, id, q, i, event) {
+  if (
+    !q?.flow ||
+    !Number.isInteger(i) ||
+    i < 0 ||
+    i >= q.parts.length ||
+    !['seen', 'forward'].includes(event)
+  )
+    return;
+  const rec = map.get(id) || { seen: [], forward: [], last: i };
+  if (!rec.seen.includes(i)) rec.seen.push(i);
+  if (event === 'forward' && !rec.forward.includes(i)) rec.forward.push(i);
+  rec.last = i;
+  map.set(id, rec);
+}
+function displayFunnel(root, stats) {
+  const d = el(root, 'details', 'sub');
+  el(d, 'summary', '', 'Verlauf und mögliche Abbrüche');
+  el(
+    d,
+    'p',
+    '',
+    'Offen zählt die letzte besuchte Seite ohne Abgabe. Laufende Eingaben können enthalten sein. Es werden keine Entwürfe übertragen.'
+  );
+  table4(
+    d,
+    ['Feld', 'Gesehen', 'Weiter', 'Abgegeben', 'Optional leer', 'Bedingt ausgelassen', 'Offen'],
+    stats.map((r) => Object.values(r).slice(1))
+  );
+}
+function actions4(c) {
+  const q = c.q.slide;
+  const groups = [];
+  const seen = new Set();
+  for (const [id, value] of c.votes) {
+    if (!c.approved.has(id)) continue;
+    seen.clear();
+    q.parts.forEach((p, i) => {
+      if (!is(p, 'short open') || !value[i]) return;
+      for (const text of [value[i]].flat()) {
+        let g = groups.find(
+          (g) => g.i === i && (folded(text) === folded(g.text) || similarity(text, g.text) >= 0.43)
+        );
+        if (!g)
+          groups.push(
+            (g = {
+              i,
+              text,
+              count: 0,
+              examples: [],
+              label: p.when?.op === 'lt' ? 'Ändern' : p.when?.op === 'gt' ? 'Beibehalten' : 'Prüfen'
+            })
+          );
+        if (!seen.has(g)) {
+          g.count++;
+          seen.add(g);
+        }
+        if (!g.examples.includes(text)) g.examples.push(text);
+      }
+    });
+  }
+  return groups.sort((a, b) => b.count - a.count);
+}
+function renderTasks() {
+  const root = $('tasks4');
+  const plans = cards
+    .filter((c) => c.q.slide?.flow && c.q.slide.kind === 'survey')
+    .map((c) => [c, actions4(c)]);
+  const revision = JSON.stringify(plans.map(([c, a]) => [c.n, a]));
+  if (root.taskRevision === revision) return;
+  // A live vote must not replace a field while the moderator is typing.
+  if (root.contains(document.activeElement)) {
+    if (!root.onfocusout)
+      root.onfocusout = () =>
+        setTimeout(() => {
+          if (!root.contains(document.activeElement)) {
+            root.onfocusout = null;
+            renderTasks();
+          }
+        }, 0);
+    return;
+  }
+  root.taskRevision = revision;
+  root.replaceChildren();
+  for (const [card, list] of plans) nextSteps(root, card, list);
+}
+function nextSteps(root, c, list) {
+  if (!list.length) return;
+  const panel = section(root, 'sub');
+  el(panel, 'h3', '', 'Maßnahmen · ' + c.q.slide.title);
+  el(
+    panel,
+    'p',
+    '',
+    'Ähnliche freigegebene Antworten werden pro Feld gruppiert. Bitte die Zuordnung vor der Übernahme prüfen.'
+  );
+  const picks = [];
+  for (const a of list) {
+    const row = section(panel, 'sub');
+    const d = el(row, 'details');
+    el(d, 'summary', '', a.count + ' × · ' + a.text);
+    a.examples.forEach((s) => el(d, 'p', '', s));
+    c.taskChanges ??= new Map();
+    const key = JSON.stringify([a.i, a.text]),
+      saved = c.taskChanges.get(key) || { label: a.label + ' · ' + a.text, use: true };
+    const field = input(
+      row,
+      'Maßnahme',
+      saved.label,
+      (v) => {
+        saved.label = v;
+        c.taskChanges.set(key, saved);
+      },
+      'text',
+      550
+    );
+    const use = check(row, 'In die Liste aufnehmen', saved.use, (v) => {
+      saved.use = v;
+      c.taskChanges.set(key, saved);
+    });
+    picks.push({ field, use, n: a.count });
+  }
+  if (!keepText) {
+    el(panel, 'small', '', 'Für den Download vor der Sitzung die Textübernahme aktivieren.');
+    return;
+  }
+  btn(panel, 'Maßnahmenliste herunterladen', () => {
+    const rows = picks.filter((x) => x.use.checked).map((x) => x.n + ' × ' + x.field.value);
+    if (rows.length)
+      download3(
+        'Echo-Massnahmen.txt',
+        new Blob([rows.join('\n')], { type: 'text/plain;charset=utf-8' })
+      );
+  });
+}
+
+// Read only the selected local file. No remote links, macros or embedded document scripts.
+async function pdfPages(bytes) {
+  const pdf = await import('./vendor/pdf.min.mjs');
+  pdf.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdf.worker.min.mjs', location.href).href;
+  const task = pdf.getDocument({
+    data: bytes,
+    stopAtErrors: false,
+    isEvalSupported: false,
+    useWasm: false,
+    useSystemFonts: true,
+    enableXfa: false,
+    maxImageSize: 16000000
+  });
+  try {
+    const doc = await task.promise,
+      out = [];
+    for (let i = 1; i <= Math.min(50, doc.numPages); i++) {
+      $('fileStatus').textContent = 'Seite ' + i + ' von ' + Math.min(50, doc.numPages);
+      const page = await doc.getPage(i),
+        dim = page.getViewport({ scale: 1 }),
+        viewport = page.getViewport({ scale: 1250 / Math.max(dim.width, dim.height) });
+      const canvas = document.createElement('canvas');
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      await page.render({ canvas, viewport, background: 'white' }).promise;
+      const text = await page.getTextContent();
+      const rows = [];
+      let lastY = null;
+      for (const t of text.items)
+        if (t.str) {
+          const y = Math.round(t.transform[5]);
+          if (y !== lastY) rows.push(t.str);
+          else rows[rows.length - 1] += ' ' + t.str;
+          lastY = y;
+        }
+      out.push({ rows, image: canvas.toDataURL('image/jpeg', 0.84) });
+      page.cleanup();
+    }
+    return out;
+  } finally {
+    await task.destroy();
+  }
+}
+async function pptPages(bytes) {
+  const { unzipSync, strFromU8 } = await import('./vendor/fflate.mjs');
+  let total = 0;
+  const files = unzipSync(bytes, {
+    filter: (entry) => {
+      if (
+        !/^ppt\/(?:presentation\.xml|_rels\/presentation\.xml\.rels|slides\/(?:_rels\/)?slide\d+\.xml(?:\.rels)?|media\/[\w.-]+\.(?:png|jpe?g|webp))$/i.test(
+          entry.name
+        )
+      )
+        return false;
+      total += entry.originalSize;
+      if (total > 48000000 || entry.originalSize > 9000000) throw Error('Präsentation zu groß.');
+      return true;
+    }
+  });
+  function xml(k) {
+    if (!Object.hasOwn(files, k)) return null;
+    const s = strFromU8(files[k]);
+    if (/<!DOCTYPE|<!ENTITY/i.test(s)) throw Error('Ungültiges XML.');
+    const doc = new DOMParser().parseFromString(s, 'application/xml');
+    if (doc.querySelector('parsererror')) throw Error('Beschädigte Präsentation.');
+    return doc;
+  }
+  const list = (d, tag) => [...(d?.getElementsByTagNameNS('*', tag) || [])];
+  const rels = (k) =>
+    new Map(
+      list(xml(k), 'Relationship')
+        .filter((r) => r.getAttribute('TargetMode') !== 'External')
+        .map((r) => [r.getAttribute('Id'), r.getAttribute('Target')])
+    );
+  const index = rels('ppt/_rels/presentation.xml.rels');
+  const order = list(xml('ppt/presentation.xml'), 'sldId')
+    .map((x) => index.get(x.getAttribute('r:id')))
+    .filter(Boolean)
+    .map((x) => x.split('/').pop())
+    .filter((x) => /^slide\d+\.xml$/.test(x));
+  if (!order.length) throw Error('Keine Folien gefunden.');
+  const out = [];
+  for (const file of order.slice(0, 50)) {
+    const slide = xml('ppt/slides/' + file),
+      rows = list(slide, 'p')
+        .map((p) =>
+          list(p, 't')
+            .map((t) => t.textContent)
+            .join('')
+            .trim()
+        )
+        .filter(Boolean);
+    const media = rels('ppt/slides/_rels/' + file + '.rels');
+    const ref = media.get(list(slide, 'blip')[0]?.getAttribute('r:embed'));
+    let image;
+    if (ref) {
+      const name = ref.split('/').pop(),
+        type = name.split('.').pop().toLowerCase();
+      const data = files['ppt/media/' + name];
+      if (data)
+        try {
+          image = await picture(
+            new Blob([data], { type: 'image/' + (type === 'jpg' ? 'jpeg' : type) })
+          );
+        } catch {}
+    }
+    out.push({ rows, image });
+  }
+  return out;
+}
+function choosePage(root, page, i) {
+  const lines = page.rows.map((t) => t.trim()).filter(Boolean);
+  const title = (lines[0] || 'Seite ' + (i + 1)).slice(0, 230);
+  const detected = lines.slice(1).filter((t) => /^(?:\*|✓|[-•]|[A-H1-8][.)])\s*/.test(t));
+  const options = detected.map((t) =>
+    t.replace(/^(?:(?:\*|✓|[-•]|[A-H1-8][.)])\s*)+/, '').slice(0, 140)
+  );
+  const correct = detected.flatMap((t, i) => (/^(\*|✓)/.test(t) ? [i] : []));
+  const box = el(root, 'article', 'import4 sub');
+  const accept = check(box, i + 1 + ' · ' + title, !!(lines.length || page.image), () => {});
+  if (page.image) photo(box, page.image, title);
+  const select = selectBox(
+    box,
+    [
+      ...(page.image ? [['image', 'Bildfolie']] : []),
+      ['text', 'Textfolie'],
+      ['choice', 'Auswahlfrage'],
+      ['quiz', 'Quiz mit Lösung']
+    ],
+    page.image ? 'image' : 'text',
+    (v) => redraw(v),
+    'Als Format übernehmen'
+  );
+  if (options.length >= 2)
+    el(
+      box,
+      'small',
+      '',
+      options.length + ' mögliche Antwortoptionen erkannt. Vor der Übernahme bitte prüfen.'
+    );
+  const panel = section(box, '');
+  let q;
+  function redraw(kind) {
+    panel.replaceChildren();
+    q = make(kind, title);
+    if (kind === 'image') {
+      q.image = page.image;
+      q.alt = title;
+    }
+    if (kind === 'text') {
+      q.body = lines.slice(1).join('\n').slice(0, 3000);
+    }
+    if (is(q, 'choice quiz')) {
+      q.opts = options.length >= 2 ? options : lines.slice(1, 9);
+      while (q.opts.length < 2) q.opts.push('');
+      q.pics = q.opts.map(() => '');
+      q.correct = [...correct];
+      q.exact = true;
+    }
+    input(panel, 'Titel', q.title, (v) => (q.title = v), 'text', 230);
+    if (kind === 'text') input(panel, 'Inhalt', q.body, (v) => (q.body = v), 'area', 3000);
+    if (q.opts) {
+      const editor = section(panel, '');
+      const render = () => {
+        editor.replaceChildren();
+        editOptions(editor, q, render);
+      };
+      render();
+    }
+  }
+  redraw(select.value);
+  return () => (accept.checked ? q : null);
+}
+function setupImport4() {
+  const file = $('docFile'),
+    note = $('fileStatus'),
+    target = $('docList'),
+    apply = $('takePages');
+  file.onchange = async () => {
+    if (!file.files[0]) return;
+    file.disabled = true;
+    target.replaceChildren();
+    apply.hidden = true;
+    try {
+      const f = file.files[0];
+      if (f.size > 24 * 1024 * 1024 || !/\.(pdf|pptx)$/i.test(f.name))
+        throw Error('Bitte PDF oder PPTX bis 24 MB wählen.');
+      const bytes = new Uint8Array(await f.arrayBuffer());
+      const pages = await (/\.pdf$/i.test(f.name) ? pdfPages(bytes) : pptPages(bytes));
+      const readers = pages.map((p, i) => choosePage(target, p, i));
+      note.textContent = pages.length + ' Entwürfe. Wähle die Seiten aus und prüfe die Inhalte.';
+      apply.hidden = false;
+      apply.onclick = () => {
+        const items = readers.map((get) => get()).filter(Boolean);
+        if (!items.length || items.length + plan.length > 50)
+          return (note.textContent =
+            'Wähle mindestens eine Seite. Im Plan sind noch ' + (50 - plan.length) + ' Plätze frei.');
+        const bad = items.find((q) => validate(q));
+        if (bad) return (note.textContent = bad.title + ' · ' + validate(bad));
+        if (started) return;
+        plan.push(...items.map(wrapSlide));
+        showPlan();
+        target.replaceChildren();
+        apply.hidden = true;
+        apply.onclick = null;
+        note.textContent = items.length + ' Folien übernommen.';
+        $('tools3').close();
+      };
+    } catch (e) {
+      note.textContent =
+        location.protocol === 'file:'
+          ? 'Für den Import Echo per HTTPS oder lokalem Webserver öffnen.'
+          : 'Import fehlgeschlagen. ' + e.message;
+    } finally {
+      file.disabled = false;
+      file.value = '';
+    }
+  };
+}
+
+function hookState(result) {
+  return {
+    sent: result.duplicate ? 'Bereits zugestellt' : 'Zugestellt',
+    sending: 'Zustellung läuft',
+    failed: 'Zustellung fehlgeschlagen'
+  }[result.state];
+}
+function setupDelivery() {
+  const log = $('dispatchLog');
+  async function receipts() {
+    const r = await api3('receipts');
+    log.replaceChildren();
+    el(log, 'p', '', 'Ziel · ' + r.destination);
+    table4(
+      log,
+      ['Ereignis', 'Status', 'Versuche', 'Zeit'],
+      r.entries.map((x) => [
+        x.label,
+        hookState(x),
+        x.attempts,
+        new Date(x.updated).toLocaleString('de-DE')
+      ])
+    );
+    return r.destination;
+  }
+  $('getLog').onclick = guard3('exportNote', receipts);
+  $('dispatch').onclick = guard3('exportNote', async () => {
+    const event = { session: sessionId },
+      lines = [];
+    if ($('includePoll').checked) {
+      event.counts = cards.filter((c) => c.opened).map((c) => c.votes.size);
+      lines.push('Anzahl der Antworten je Frage · ' + event.counts.join(', '));
+    }
+    if ($('includeQA').checked) {
+      event.qa = released().length;
+      lines.push('Freigegebene Fragen · ' + event.qa);
+    }
+    if ($('includeStats').checked) {
+      event.active = engaged.size;
+      lines.push('Aktive Tabs · ' + event.active);
+    }
+    if (!lines.length) throw Error('Bitte oben Berichtsteile wählen.');
+    const host = await receipts();
+    if (
+      !confirm('Diese Kennzahlen samt Sitzungsnummer an ' + host + ' übergeben?\n' + lines.join('\n'))
+    )
+      return;
+    const result = await api3('dispatch', event);
+    $('exportNote').textContent = hookState(result);
+    await receipts();
+  });
+}
+
+// Track reactions on both sides so a grouped idea or question can be separated again.
+function undoBoard(a, c) {
+  const last = a.group;
+  if (!last) return;
+  const b = c.entries.find((x) => x.key === last.key && x.into === a.key);
+  if (!b) return;
+  for (const x of c.entries) if (last.children.includes(x.key) && x.into === a.key) x.into = b.key;
+  delete b.into;
+  b.react = last.right;
+  for (const [id, value] of a.react)
+    if (!last.right.has(id) && !last.left.has(id)) last.left.set(id, value);
+  a.react = last.left;
+  if (a.reply === last.joint) a.reply = last.reply;
+  if (a.label === last.labelAfter) a.label = last.label;
+  if (a.done === last.doneAfter) a.done = last.done;
+  a.group = last.previous;
+}
+function forgetReaction(c, a, id) {
+  let step = a.group;
+  while (step) {
+    step.left.delete(id);
+    step.right.delete(id);
+    const b = c.entries.find((x) => x.key === step.key);
+    if (b) forgetReaction(c, b, id);
+    step = step.previous;
+  }
+}
+function compareMatrices(box, rows) {
+  const series = new Map();
+  for (const r of rows) {
+    const seen = new Set();
+    for (const q of r.runden || []) {
+      if (q.typ !== 'scales' || !q.ergebnis?.lines || !q.folie) continue;
+      const key = JSON.stringify([q.frage, q.folie.opts, q.folie.min, q.folie.max]);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      if (!series.has(key)) series.set(key, []);
+      series
+        .get(key)
+        .push([
+          new Date(r.start).toLocaleString('de-DE') + ' · ' + (r.raum || r.modus),
+          ...q.ergebnis.lines.map((l) => pretty(l.mean))
+        ]);
+    }
+  }
+  for (const [key, items] of series)
+    if (items.length > 1) {
+      const [title, labels, min, max] = JSON.parse(key);
+      el(box, 'h3', '', title + ' · Ø ' + min + '–' + max);
+      table4(box, ['Sitzung', ...labels], items);
+    }
+}
+function pinFollow(s, root) {
+  btn(
+    root,
+    'Frage zur Markierung stellen',
+    () => {
+      if (!guestInfo?.qa || !accepts(s, choice))
+        return alert('Bitte erst einen Punkt im Bild markieren.');
+      const xy = choice.map((p) => Math.round(p));
+      $('postText').value =
+        'Bild ' +
+        round +
+        ' · ' +
+        xy[0] +
+        ' % von links, ' +
+        xy[1] +
+        ' % von oben · ' +
+        $('postText').value.slice(0, 200);
+      guestTab(true);
+      $('postText').focus();
+    },
+    'link'
+  );
+}
+function draftSurvey(items, title) {
+  const q = make('survey', title.slice(0, 210));
+  q.flow = true;
+  q.parts = [];
+  for (const a of items) {
+    if (!a || !['rating', 'short', 'choice', 'multi'].includes(a.kind) || typeof a.title !== 'string')
+      continue;
+    const p = make(a.kind, clean(a.title, 180));
+    p.required = a.required === true;
+    if (p.opts) {
+      if (!Array.isArray(a.opts) || !a.opts.every((x) => typeof x === 'string')) continue;
+      p.opts = a.opts.slice(0, 8).map((x) => clean(x, 115));
+      p.pics = p.opts.map(() => '');
+    }
+    if (!validate(p)) q.parts.push(p);
+  }
+  if (!q.parts.length || validate(q))
+    throw Error('Kein gültiger Entwurf. Bitte den Auftrag präzisieren.');
+  return q;
 }
 
 setupQA();

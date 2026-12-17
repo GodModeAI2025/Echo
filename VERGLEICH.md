@@ -1,54 +1,42 @@
-# Was Echo von AhaSlides und Typeform übernehmen könnte
+# Echo 4 im Vergleich mit AhaSlides und Typeform
 
-Stand 17. Dezember 2026 · [Echo 3 ausprobieren](https://godmodeai2025.github.io/Echo/) · [Slido-Vergleich](SLIDO-VERGLEICH.md) · [Prüfprotokoll](TESTS.md)
+Stand 17. Dezember 2026 · [Echo öffnen](https://godmodeai2025.github.io/Echo/) · [Bedienung](README.md) · [Prüfprotokoll](TESTS.md) · [Slido](SLIDO-VERGLEICH.md)
 
-**Empfehlung für eine große Fragerunde**. Ich würde zuerst dafür sorgen, dass zusammengeführte Fragen korrigierbar bleiben. Danach würde ich die nächste Frage abhängig von der vorigen Antwort wählen lassen. Für Schulungen lohnen sich anschließend drei zusätzliche Quizmechaniken. Die folgenden Vorschläge sind von bereits verfügbaren Funktionen getrennt.
+Die [ausführliche Untersuchung für Echo 3](https://github.com/GodModeAI2025/Echo/blob/b6216e4/VERGLEICH.md) beschreibt die Ausgangslage, verlinkt die Quellen und enthält die ursprünglichen Vorschläge. Hier ist für die priorisierten Erweiterungen dokumentiert, was du in Echo 4 ausprobieren kannst. Das Ergebnis sind **31 Formate mit 74 Kombinationen aus Format und Darstellung**. Anbieter zählen Formate, Ansichten und Spiele unterschiedlich.
 
-Die Grundlage sind die verlinkte [deutsche AhaSlides-Kampagnenseite](https://ahaslides.com/de/mentimeter-alternative-v5/), die [Typeform-Seite für Umfragen](https://www.typeform.com/try/poll-builder) und die jeweils verlinkten Produkt- und Hilfeseiten. Die Anbieter beschreiben dort ihre eigenen Produkte. Die Gegenprüfung für Echo beruht auf dem Code und den angegebenen Tests. Ein Tarif-, Last- oder Wirksamkeitsvergleich würde zusätzliche Messungen erfordern.
+## Von der Frage zur Entscheidung
 
-## 1. AhaSlides und Echo im Veranstaltungsbetrieb
-
-Die Kampagnenseite spricht von mehr als 40 interaktiven Fragetypen. Der [ausführliche Folienkatalog](https://ahaslides.com/features/new-slide-types/) zählt 73 interaktive Folientypen einschließlich Spielen. Echo zählt 23 Formate mit 65 Kombinationen aus Format und Darstellung. Die Zahlen verwenden unterschiedliche Einheiten. Ein Wechsel vom Balken zum Kreis verändert die Darstellung einer Antwort, die Zuordnung zweier Begriffe dagegen die Aufgabe selbst.
-
-| Aufgabe | Was heute in Echo 3 möglich ist | Lücke und sinnvoller Ausbau |
+| Erweiterung | Wo du sie findest | So prüfst du sie |
 | --- | --- | --- |
-| [Fragen vor und während der Veranstaltung](https://ahaslides.com/features/) | Öffentliche Namen nach Wahl, Moderation, Wortfilter, Kommentare, Vorschläge ähnlicher Fragen, gemeinsame Stimmen, Themen, Top 5/10. Vorabfragen über separate Serverumfrage importierbar. | Ein durchgehender Posteingang vor, während und nach dem Termin. Beim Import sollen Antworten und Moderationsstatus synchron bleiben. |
-| [Zuordnung mit richtiger Lösung](https://docs.ahaslides.com/using-slide-types/using-the-match-pairs-slide) | Auswahlquiz mit einer oder mehreren korrekten Optionen. | Linke Begriffe jeweils genau einem rechten Begriff zuordnen. Optional Teilpunkte. Auf der Bühne häufig verwechselte Paare hervorheben. |
-| [Zuordnung als Meinungsbild](https://ahaslides.com/features/matching-poll/) | Rangfolge, Prioritäten und 2 × 2-Matrix. | Zwei Listen verbinden, etwa Maßnahmen und verantwortliche Teams. Eine Matrix zeigt die Zustimmung pro Paar ohne Bewertung als richtig oder falsch. |
-| [Richtige Reihenfolge](https://docs.ahaslides.com/using-slide-types/using-the-correct-order-slide) | Die Rangfolge misst Prioritäten. Das Quiz kann korrekte Antwortmengen prüfen. | Eine vorgegebene Folge prüfen, z. B. die Schritte einer Übergabe. Nach der Auflösung die häufigsten Vertauschungen zeigen. |
-| [Kategorisieren und Lückentext](https://ahaslides.com/de/mentimeter-alternative-v5/) | Texteingabe mit mehreren zulässigen Lösungen und manuelle Themenvergabe. | Begriffe in Gruppen einordnen oder mehrere Lücken in einem Satz ausfüllen. Je Element eine Fehlerrückmeldung vorsehen. |
-| [Radar, Budget und Positionen](https://ahaslides.com/de/mentimeter-alternative-v5/) | Skalenmatrix mit Mittelwert und Verteilung, 100 Punkte, zweidimensionale Matrix, Bildmarkierungen mit Dichtekarte. | Ein Radar als weitere Anzeige der Skalenmatrix. Gleich skalierte Achsen und eine tabellarische Alternative verhindern Fehlinterpretationen. |
-| [Zeichnen, Turnier, Spiele](https://ahaslides.com/features/new-slide-types/) | Reaktionen, Bilder, Einzelmarkierungen, Zeitbonus und Podest. | Eine freie Skizze braucht eine eigene Eingabe, ein Turnier eine Ausscheidungslogik. Ein Glücksrad könnte Beiträge aus einer freigegebenen Liste auswählen. Für die Fragerunde nachrangig. |
-| [Fragen direkt am Inhalt](https://community.ahaslides.com/t/ask-on-page-tap-the-exact-spot-you-have-a-question-about/527) | Ein Bild lässt sich markieren. Eine Frage kann separat gestellt werden. | Punkt und Frage verknüpfen, z. B. auf einer Prozessgrafik. Beim Bündeln die betroffene Stelle sichtbar lassen. |
-| [Erstellung und Import](https://ahaslides.com/de/mentimeter-alternative-v5/) | Vier Vorlagen, Planimport und -export als JSON, Quizvorschläge aus Text mit konfiguriertem Modell. | PDF- und PowerPoint-Import mit Seitenvorschau. Erkennung von Frage, Antwortoptionen und Lösungen vor dem Speichern bestätigen lassen. |
-| [Berichte und Zusammenarbeit](https://ahaslides.com/features/) | Beteiligung je Sitzung, Rücklauf, PNG, Excel, lokale Vergleiche, optional pseudonyme Auswahlantworten. Teamserver mit Freigabe und SSO-Proxy. | Ein veranstaltungsweiter Raumvergleich und gemeinsame Bearbeitung derselben Planversion würden Doppelarbeit reduzieren. |
-| [Design und Einbindungen](https://ahaslides.com/de/mentimeter-alternative-v5/) | Akzentfarbe, Logo, Schrift, Titel, Präsentationsfenster und installierbare [Integrationsbausteine](integrations/README.md). | Synchroner Folienwechsel innerhalb der Präsentationssoftware und verwaltete Vorlagen fehlen. Die Komponenten sind keine gelisteten Store-Apps. |
+| 1 · Fragen trennen | **Q&A → Fragen trennen** | Bündele zwei Fragen mit zum Teil denselben Stimmen. Trenne sie wieder. Bei 12 und 9 Stimmen und fünf Überschneidungen stehen erst 16, danach wieder 12 und 9 Stimmen da. Spätere Rücknahmen gelten für beide Ursprünge. Neue Gruppenstimmen bleiben bei der Hauptfrage. |
+| 2 · Dynamische Folgefragen | **Q&A → Nachfrage starten** oder **Werkzeuge → Feedback mit Verzweigungen** | Wähle 1, 3 und 5 Sterne. Die drei Pfade fragen nach Hindernissen, Verbesserungen oder guten Beispielen. Prüfe mit **Zurück**, dass eine Antwort aus einem verworfenen Pfad entfällt. |
 
-Die Vergleichsseite enthält auch Aussagen zu Preisen, Nutzungsgrenzen, Abonnements und Service. Diese Angaben ändern sich und beschreiben ein anderes Betriebsmodell. Für Echo entstehen gegebenenfalls Hosting-, Administrations- und Modellkosten. Der lokale Test mit vier Gästen belegt keine Kapazität für ein Großereignis.
+Die Moderation kann nach der Freigabe der Texte unter **Auswertung** ähnliche Antworten als sortierte Vorschläge prüfen, umformulieren und auswählen. Ein Download der Maßnahmenliste ist bei aktivierter Textübernahme möglich. Grundlage ist die Zahl beteiligter Tabs je Thema und Feld. Die Gruppierung ist eine Heuristik.
 
-## 2. Typeform und Echo im Fragebogenbetrieb
+## Interaktionen und Darstellungen
 
-Der [Poll Builder](https://www.typeform.com/try/poll-builder) stellt Gestaltung, Folgeaktionen und Auswertung in den Vordergrund. Für eine Townhall ist daran vor allem interessant, wie aus einer häufig unterstützten Frage eine gezielte Nachfrage und ein nachvollziehbarer nächster Schritt werden.
+Orientierung gaben die [deutsche AhaSlides-Produktseite](https://ahaslides.com/de/mentimeter-alternative-v5/) und der [Folienkatalog](https://ahaslides.com/features/new-slide-types/).
 
-| Bereich | Echo 3 heute | Vorschlag |
+| Erweiterung | Umsetzung in Echo 4 | Beispiel |
 | --- | --- | --- |
-| Erstellung | Schnelleditor, umfangreiche Galerie, Vorschau und Pfeile zum Verschieben. KI-Quizvorschläge im Teamserver. | Optionales Ziehen mit der Maus, Tastatursteuerung beibehalten. Aus einem Auftrag einen vollständigen Fragebogen mit überprüfbaren Pflichtfeldern vorschlagen. |
-| [Verzweigungen](https://help.typeform.com/hc/en-us/articles/360029116392-What-is-branching-logic) | Eigene Geschwindigkeit in der Live-Sitzung, Pflicht- und Wahlfelder in der Umfrage. Alle durchlaufen denselben Plan. | „Wenn Bewertung 1–2, nach dem Hindernis fragen. Bei 4–5 nach einem konkreten Erfolgsbeispiel fragen.“ Übersprungene Fragen dürfen den Abschluss nicht verhindern. |
-| [Frühere Antworten im Text](https://help.typeform.com/hc/en-us/articles/360052320011-Use-Recall-information-to-reference-form-answers-variables-and-more) | Ein Gerät kann die eigene Antwort in der laufenden Sitzung wiedersehen. | Einen ausgewählten Begriff in die nächste Frage einsetzen. Nur für den aktuellen Tab, keine persönliche Angabe auf der Bühne. |
-| [Abschlussseiten](https://help.typeform.com/hc/en-us/articles/360051791392-End-Screens-and-redirects) | Eingangsbestätigung, Quizstand, Druckbericht. | Pro Antwortpfad einen passenden nächsten Schritt, z. B. Unterlagen oder Sprechstunde. Externe Links vor dem Öffnen kenntlich machen. |
-| [Einbettung und Verteilung](https://help.typeform.com/hc/en-us/articles/360029252892-Share-your-form) | Teilnahme per URL, QR-Code, Einbettung, gemeinsamer Videoansicht und Raumliste. Dauerhafte Links mit Server. | Für Intranet und Newsletter eine Vorschau der ersten Frage. Kampagnenkennung nur zweckgebunden und ohne personenbezogene URL-Daten. |
-| [Fragebezogene Abbrüche](https://help.typeform.com/hc/en-us/articles/360050449632-Understand-your-question-by-question-insights) | Rücklauf je Frage und aktive Tabs. Echo erfasst in der Serverumfrage nur abgeschickte Antworten. | Pro erreichter Seite Aufrufe, Weiterklicks und Abschlüsse aggregieren. Keine laufenden Texteingaben speichern. Schließen, Überspringen und bedingtes Auslassen getrennt behandeln. |
-| [Automatisierung und CRM](https://www.typeform.com/try/poll-builder) | Manuelle Berichte und Google-Sheets-Anbindung nach Freigabe. | Optionaler ausgehender Webhook mit freigegebenen Feldern, Zustellprotokoll und Schutz vor doppelter Zustellung. Kontaktwunsch getrennt von anonymer Publikumsfrage abfragen. |
-| [KI und Auswertung](https://www.typeform.com/try/poll-builder) | Regelbasierte Einordnung und optionales Modell für Themen und Tonalität. | Wiederkehrende Anliegen mit verlinkten Belegstellen für die Moderation zusammenfassen. Kein automatischer Versand an Kontakte. Rekrutierung und KI-Interviews haben für Live-Q&A wenig Nutzen. |
+| 3 · [Paare](https://docs.ahaslides.com/using-slide-types/using-the-match-pairs-slide) | Begriffe mit optionalem Bild und je einem eigenen Ziel. Die Matrix zeigt Verwechslungen. | Länder und Hauptstädte verbinden. Für [Zuordnungen ohne Lösung](https://ahaslides.com/features/matching-poll/) gibt es ein separates Meinungsbild. |
+| 4 · [Richtige Reihenfolge](https://docs.ahaslides.com/using-slide-types/using-the-correct-order-slide) | Jedem Schritt wird ein Platz zugewiesen. Echo vergleicht mit einer festgelegten Reihenfolge. | Projektphasen fachlich sortieren. Das Format **Rangfolge** bleibt für persönliche Prioritäten verfügbar. |
+| 5 · Kategorien | Jedes Element hat ein Ziel. Mehrere Elemente dürfen dasselbe Ziel haben. | Obst und Gemüse einordnen. Optional mit Teilpunkten. |
+| 6 · Frühere Antworten | Platzhalter wie `{{1}}` im Folgetitel und im Abschluss. | Das Gerät setzt die eigene Bewertung in die nächste Frage ein. |
+| 7 · Individuelle Abschlussseiten | Abschlusstext je Pfad, Standardtext und freiwilliger Aufruf eines HTTPS-Links. | Bei kritischer Rückmeldung auf eine Sprechstunde verweisen. |
+| 8 · Radar | **Skalenmatrix → Radar & Tabelle** für drei bis 16 gleich skalierte Achsen. Gleiche Matrizen lassen sich im lokalen Archiv vergleichen. | Inhalt, Tempo und Praxisbezug vergleichen. Fehlende Werte bleiben offen. |
+| 9 · Abbruchanalyse | **Verlauf und mögliche Abbrüche** bei schrittweisen Formularen und Umfragen. | Aufrufe, Weiterklicks, Abschlüsse, leere Wahlfelder, ausgelassene Pfade und offene Schritte vergleichen. Ein offener Tab kann noch antworten. |
+| 10 · PDF und PowerPoint | **Werkzeuge → PDF oder PowerPoint importieren**. Auswahl je Seite, Titel und mögliche Lösungen vor Übernahme bearbeiten. | PDF als Bild oder Text. Aus PPTX Text oder erstes Bild übernehmen. Die ersten 50 Seiten werden gelesen, bei großen Plänen gilt die verbleibende Anzahl freier Plätze. |
+| 11 · Freihand | Fünf Farben, einzelne Striche zurücknehmen, Moderation und Galerie. | Ideen skizzieren und erst nach Sichtung zeigen. |
+| 12 · Glücksrad und Turnier | Zufällige Ziehung mit gleicher Chance oder je Stimme ein Los. Persönliche Turniere mit 2, 4, 8 oder 16 Alternativen. | Option ziehen oder Finalsieger aller Geräte als Balkendiagramm sehen. |
+| 13 · Automatische Folgeaktion | Freigabe durch den berechtigten Eigentümer auf dem Teamserver. Auslöser ist das Schließen einer dauerhaften Umfrage. | Ein eingerichteter Empfänger erhält Umfragenummer und Abgabezahl. |
+| 14 · Webhook | **Bericht & Export → Webhook und Zustellprotokoll** mit Bestätigung und konfiguriertem HTTPS-Ziel. | Nur gewünschte Kennzahlen auswählen. Zustellstatus einsehen. Die erneute Übergabe identischer, bereits bestätigter Inhalte wird unterdrückt. |
 
-## 3. Reihenfolge der nächsten Schritte
+Für die Pfade und Auswertung waren der [Typeform Poll Builder](https://www.typeform.com/try/poll-builder) und die Hilfeseiten zu [Bedingungen](https://help.typeform.com/hc/en-us/articles/360029116392-What-is-branching-logic), [früheren Antworten](https://help.typeform.com/hc/en-us/articles/360052320011-Use-Recall-information-to-reference-form-answers-variables-and-more), [Abschlussseiten](https://help.typeform.com/hc/en-us/articles/360051791392-End-Screens-and-redirects) und [Abbrüchen](https://help.typeform.com/hc/en-us/articles/360050449632-Understand-your-question-by-question-insights) relevant.
 
-| Priorität | Lieferbarer Schritt | Abnahmebeispiel |
-| --- | --- | --- |
-| 1 | Zusammenführung rückgängig machen | Frage A hat 12 Stimmen, B hat 9. Fünf Tabs haben beide unterstützt. Nach dem Bündeln stehen 16 Stimmen da. Beim Trennen erhalten beide ihre ursprünglichen Stimmen zurück. Spätere Stimmen auf die Gruppe bleiben separat nachvollziehbar. |
-| 2 | Mehrstufiges Feedback zu den Top-Fragen | Die Moderation öffnet aus der Top-Frage eine Nachfrage. Ein negativer und ein positiver Testfall gehen zu unterschiedlichen Fragen. Beide können vollständig abschließen. |
-| 3 | Paare, korrekte Reihenfolge, Kategorien | Jede Aufgabe funktioniert auf dem Handy ohne Ziehen und mit Tastatur. Musterlösungen bleiben bis zur Auflösung verborgen. Teilpunkte sind vor Beginn sichtbar. |
-| 4 | Radar und Verlauf | Fünf gleich skalierte Aussagen lassen sich als Radar und Tabelle vergleichen. Auslassungen werden als fehlend behandelt. |
-| 5 | Importe und prozessbezogene Übergabe | Zehn PDF-Seiten ergeben zehn prüfbare Entwürfe. Der ausdrücklich freigegebene Ergebnisbericht wird einmal an ein Testziel übergeben. |
+## Weitere Änderungen und Grenzen
 
-**Entscheidung für den nächsten Ausbau**. Für ein Publikum, das Themen mehrfach formuliert, hat die Korrekturmöglichkeit beim Zusammenführen den größten Nutzen. Für Trainings würde ich danach die Zuordnungs- und Reihenfolgeaufgaben vorziehen. Für regelmäßige Mitarbeiterbefragungen stehen Verzweigungen und ein klarer Abschluss weiter oben.
+- Der **Lückentext** erlaubt mehrere Lücken und alternative Schreibweisen. Bei der **Bildmarkierung** kannst du eine Frage mit den Koordinaten der gewählten Stelle vorbereiten. Der Beitrag enthält diese Position als Text.
+- Fragen lassen sich im Plan mit der Maus oder über die Tastatur mit den vorhandenen Pfeilen verschieben. Ein eingerichtetes Modell kann zusätzlich einen Fragebogenentwurf zur Prüfung vorschlagen.
+- Auf GitHub Pages funktionieren die browserbasierten Funktionen einschließlich Dokumentimport. Für dauerhafte Umfragen, Team-KI und Webhooks ist ein [eigener Server](server/README.md) erforderlich. Der Testempfänger war simuliert.
+- Die PPTX-Übernahme unterstützt keine Folienanimationen oder exakte Layoutrekonstruktion. Die Integrationen haben weiterhin die [dokumentierten Voraussetzungen](integrations/README.md). Eine dauerhafte gemeinsame Live-Bearbeitung, automatische CRM-Pflege und geräteübergreifend verifizierte Identitäten gehören nicht zu dieser Version.

@@ -1,6 +1,19 @@
-# Echo 3 – Architektur und Datenflüsse
+# Echo 4 – Architektur und Datenflüsse
 
 **Technische Dokumentation zur [Anwendung](index.html) · 17. Dezember 2026**
+
+### Ergänzungen für Echo 4
+
+Die Live-App bleibt eine einzelne HTML-Datei. Der optionale Import lädt PDF.js oder fflate vom selben Webserver. Dokumente werden lokal zerlegt. Nur übernommene Folien werden Teil des Plans. Als Umfrage oder Teamplan veröffentlichte Inhalte liegen zusätzlich auf dem selbst betriebenen Server.
+
+Beim Bündeln bleibt der Verlauf in der laufenden Moderation. Originale, Unterstützungen und Status werden dort für jede Zusammenführung getrennt gehalten. Die Bühne und die Teilnehmenden erhalten keine Wählerlisten. Beim Trennen verteilt Echo die früheren Stimmen zurück. Zwischenzeitliche Rücknahmen gelten auch für die ursprünglichen Beiträge. Neue Gruppenstimmen bleiben beim Hauptbeitrag. Das Archiv enthält keine Wiederherstellungsdaten.
+
+Schrittweise Fragebögen übermitteln pro erreichtem Feld den Index und den Fortschritt. Der Host prüft die endgültigen Antworten anhand der Bedingungen. Der Teamserver speichert die Navigation nach Umfrage, gehashter Tab-Kennung, Folie und Feld. Die Auswertung zählt jeden Tab einmal je Schritt. Ein offener Schritt kann eine noch laufende Teilnahme sein. Skizzen bestehen aus begrenzten Strichlisten und erscheinen nach Freigabe. Die Übernahme freigegebener Zeichnungen ins Archiv folgt der Einstellung für Texte.
+
+Der optionale Server kann ausgewählte Anzahlen mit einer Ereigniskennung an einen vorgegebenen HTTPS-Empfänger liefern. Das erfordert eine Betreiberkonfiguration und eine bewusste Freigabe. Die Datenbank speichert Zustellstatus und Versuche. Weitere Hinweise zu Einrichtung und Wiederholungen stehen in der Serveranleitung.
+
+[Serveranleitung](server/README.md)
+
 
 Echo ist eine browserbasierte Umfrage mit einem gemeinsamen QR-Code, moderiertem Q&A und Quiz. **Die Moderation führt die Sitzung in einem Browser-Tab.** Dieser Tab verwaltet Fragen und Stimmen, prüft Eingaben, berechnet Ergebnisse und entscheidet, welche Inhalte öffentlich werden. Ein separates Fenster dient als Bühne.
 
@@ -17,7 +30,7 @@ Echo ist eine browserbasierte Umfrage mit einem gemeinsamen QR-Code, moderiertem
 
 ## 1. Systemaufbau
 
-Das Diagramm beschreibt den Betrieb einer **Live-Sitzung**. In Echo 3 können weitere Browser über einen rollenbeschränkten Datenkanal bei der Q&A-Moderation helfen. Ein optionaler eigener [Teamserver](server/README.md) stellt unabhängig vom Live-Raum Umfragen und Pläne über HTTP bereit. Die GitHub-Pages-Fassung benötigt diesen Dienst nur für die dort beschriebenen Zusatzfunktionen. Die anderen drei Diagramme zeigen jeweils den grundlegenden Ablauf einer Live-Sitzung.
+Das Diagramm beschreibt den Betrieb einer **Live-Sitzung**. In Echo 4 können weitere Browser über einen rollenbeschränkten Datenkanal bei der Q&A-Moderation helfen. Ein optionaler eigener [Teamserver](server/README.md) stellt unabhängig vom Live-Raum Umfragen und Pläne über HTTP bereit. Die GitHub-Pages-Fassung benötigt diesen Dienst nur für die dort beschriebenen Zusatzfunktionen. Die anderen drei Diagramme zeigen jeweils den grundlegenden Ablauf einer Live-Sitzung.
 
 ```mermaid
 flowchart TB
@@ -60,7 +73,7 @@ Die Anwendung ist in die Skriptblöcke `echo-model`, `echo-qa` und `echo-app` de
 | Bereich | Bausteine im Quelltext | Aufgabe |
 | --- | --- | --- |
 | Planung | `makeQuestion()`, `validQuestion()`, `setupPlan()` | Fragen erstellen, Optionen und Quizlösung prüfen, sortieren, Vorlagen und lokalen Entwurf laden |
-| Erweiterter Editor | `formats`, `groups`, `editSlide()`, `validate()`, `wrapSlide()` | 23 Frage- und Folienformate konfigurieren, im gleichen Plan wie die sieben Basisformate speichern |
+| Erweiterter Editor | `formats`, `groups`, `editSlide()`, `validate()`, `wrapSlide()` | 31 Frage- und Folienformate konfigurieren, im gleichen Plan wie die sieben Basisformate speichern |
 | Teilnahme | `ballot()`, `accepts()`, `publicQuestion()` | Eingabe passend zur Folie aufbauen, am Host validieren und Lösungen vor der Freigabe zurückhalten |
 | Erweiterte Ergebnisse | `richResult()`, `boardRows()`, `paint()`, `detailReport()` | Formatabhängig aggregieren und für Bühne, Handy und Bericht aufbereiten |
 | Sitzungssteuerung | `begin()`, `makeCard()`, `setRound()`, `finish()` | Zustand der Runden, Sichtbarkeit, Antwortzeit und Ende der Sitzung verwalten |

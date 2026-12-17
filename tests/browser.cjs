@@ -66,7 +66,7 @@ const assert = require('node:assert/strict'),
     await extra.goto(base);
     await extra.setViewportSize({ width: 360, height: 800 });
     await extra.click('#allFormats');
-    assert.equal(await extra.locator('.tileBtn').count(), 23);
+    assert.equal(await extra.locator('.tileBtn').count(), 31);
     assert(await extra.evaluate(() => $('library').scrollWidth <= $('library').clientWidth));
     await extra.click('.tileBtn[data-kind=choice]');
     for (const width of [320, 360, 375, 500, 768, 1024, 1440]) {
@@ -91,7 +91,7 @@ const assert = require('node:assert/strict'),
     assert.deepEqual(await extra.evaluate(() => plan.at(-1).slide.opts), ['Rot', 'Blau']);
     await extra.close();
     const kinds = await h.evaluate(() => groups.flatMap((g) => g[1].split(' ')));
-    assert.equal(kinds.length, 23);
+    assert.equal(kinds.length, 31);
     for (const k of kinds) {
       if (k === 'classic') {
         await h.click('.editQ');
@@ -146,7 +146,7 @@ const assert = require('node:assert/strict'),
       if (i) await h.click('#start');
       await g.waitForFunction((i) => online && round === i + 1, i);
       await stage.waitForFunction((i) => lastScreen.round === i + 1, i);
-      if (['quiz', 'written'].includes(k)) {
+      if (['quiz', 'written', 'sequence', 'categories', 'pairs', 'gaps'].includes(k)) {
         assert(await g.evaluate(() => guestInfo.waiting && !guestInfo.slide));
         assert(await stage.evaluate(() => !lastScreen.slide));
         await h.click('#lock');
@@ -211,6 +211,33 @@ const assert = require('node:assert/strict'),
           break;
         case 'pin':
           await v.locator('.pinBox').click();
+          break;
+        case 'matching':
+        case 'pairs':
+        case 'sequence':
+        case 'categories': {
+          const values = {
+            matching: [2, 0, 1],
+            pairs: [1, 2, 0],
+            sequence: [3, 2, 0, 1],
+            categories: [0, 1, 0, 1]
+          }[k];
+          for (const [j, x] of values.entries())
+            await v.locator('.assign4 select').nth(j).selectOption(String(x));
+          break;
+        }
+        case 'gaps':
+          await v.locator('input').nth(-2).fill('Roma');
+          await v.locator('input').last().fill('Paris');
+          break;
+        case 'sketch':
+          await v.locator('canvas').click();
+          break;
+        case 'wheel':
+          await op(1);
+          break;
+        case 'tournament':
+          for (let j = 0; j < 3; j++) await v.locator('.duel4').first().click();
           break;
         case 'form':
           await v.locator('input[type=text]').fill('FORM_PRIVATE');
@@ -283,13 +310,40 @@ const assert = require('node:assert/strict'),
         await h.waitForFunction(() => $('total').textContent === '2');
         assert.equal(await h.textContent('#avg'), '3,0');
       }
-      if (['cloud', 'open', 'qa', 'ideas', 'survey', 'written'].includes(k)) {
+      if (['cloud', 'open', 'qa', 'ideas', 'survey', 'written', 'sketch'].includes(k)) {
         assert(await stage.evaluate(() => !JSON.stringify(lastScreen).includes('Vorschlag')));
         await h.click('#review');
         await h.locator('#toReview .primary').first().click();
         await h.click('#modClose');
       }
       if (k === 'open') await h.click('#rateText');
+      if (k === 'qa') {
+        await h.evaluate(() => {
+          const c = active();
+          trackEntries(c, 'extra', ['Zweite Testfrage']);
+          c.votes.set('extra', ['Zweite Testfrage']);
+          c.approved.add('extra');
+          c.entries[1].react.set('test', '▲');
+          openReview(c);
+        });
+        await h.locator('#toReview').getByText('Zusammenführen', { exact: true }).first().click();
+        assert.equal(await h.evaluate(() => boardRows(active()).length), 1);
+        await h.locator('#toReview').getByText('Gruppe trennen', { exact: true }).first().click();
+        assert.equal(await h.evaluate(() => boardRows(active()).length), 2);
+        await h.evaluate(() => {
+          const c = active();
+          trackEntries(c, 'extra', []);
+          c.votes.delete('extra');
+          c.approved.delete('extra');
+          syncBoard(c);
+        });
+        await h.click('#modClose');
+      }
+      if (k === 'wheel') {
+        await h.click('#spin4');
+        await stage.waitForSelector('.win4');
+      }
+      if (k === 'sketch') await stage.waitForSelector('.sketches4 canvas');
       if (['open', 'ideas', 'qa'].includes(k)) {
         await g.locator('#voteWall .reactions button').first().click();
         await h.waitForFunction(() => boardRows(active())[0].likes === 1);
@@ -308,15 +362,27 @@ const assert = require('node:assert/strict'),
         assert(await stage.evaluate(() => !JSON.stringify(lastScreen).includes('FORM_PRIVATE')));
         assert(await g.isHidden('#phoneSummary'));
       }
-      if (['choice', 'quiz', 'written', 'pin', 'guess'].includes(k)) {
-        if (['quiz', 'written'].includes(k)) {
+      if (
+        [
+          'choice',
+          'quiz',
+          'written',
+          'sequence',
+          'categories',
+          'pairs',
+          'gaps',
+          'pin',
+          'guess'
+        ].includes(k)
+      ) {
+        if (['quiz', 'written', 'sequence', 'categories', 'pairs', 'gaps'].includes(k)) {
           await h.click('#lock');
           await h.click('#show');
         } else await h.click('#answerKey');
         await g.waitForFunction(() => guestInfo.locked && guestInfo.feedback);
         assert.match(await g.textContent('#result'), /Richtig!/);
       }
-      if (['quiz', 'written'].includes(k)) {
+      if (['quiz', 'written', 'sequence', 'categories', 'pairs', 'gaps'].includes(k)) {
         await h.click('#leaders');
         assert.match(await h.textContent('#resultArea'), /Gast A/);
         await h.click('#leaders');
@@ -324,6 +390,10 @@ const assert = require('node:assert/strict'),
       const opts = await h.locator('#layout option').evaluateAll((a) => a.map((e) => e.value));
       for (const key of opts) {
         if (opts.length > 1) await h.selectOption('#layout', key);
+        if (key === 'radar') {
+          await h.waitForSelector('#resultArea .radar4');
+          assert.equal(await h.locator('#resultArea .table4 tr').count(), 4);
+        }
         seen++;
         assert.deepEqual(errors, []);
       }

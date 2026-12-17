@@ -158,6 +158,17 @@ const assert = require('node:assert/strict'),
           !JSON.stringify(lastScreen).includes('das Pilotprojekt')
       )
     );
+    await mod.getByRole('button', { name: 'Fragen trennen' }).click();
+    await h.waitForFunction(() => released().length === 2);
+    await stage.waitForFunction(() => lastScreen.wall.length === 2);
+    assert.deepEqual(await stage.evaluate(() => lastScreen.wall.map((p) => p.likes).sort()), [1, 2]);
+    await h
+      .locator('#published article')
+      .filter({ hasText: 'unser' })
+      .getByText('Ähnliche Frage bündeln')
+      .click();
+    await h.click('#mergeConfirm');
+    await h.waitForFunction(() => released().length === 1);
     await d.waitForFunction(() => guestFeed.size === 1);
     await d.click('#questionsFeed button[aria-pressed=true]');
     await h.waitForFunction(() => released()[0].likes === 1);
@@ -245,6 +256,67 @@ const assert = require('node:assert/strict'),
     assert.deepEqual(errors, []);
     console.log('PASS lobby, moderation topics, QR, XLSX, PNG and privacy choices');
     await h.click('#exportDialog .dismiss');
+    await h.click('#qaTab');
+    await h
+      .locator('#published article')
+      .filter({ hasText: 'unser' })
+      .getByText('Nachfrage starten')
+      .click();
+    await h.waitForSelector('#editor[open]');
+    await h.click('#apply');
+    await a.waitForSelector('.flow4 .rates button');
+    assert(await a.isVisible('#guestPoll'));
+    for (const [g, index, match, answer, ending] of [
+      [a, 0, /1 von 5 Punkten/, 'Mehr Zeit', 'Hinweis'],
+      [b, 4, /5 von 5 Punkten/, 'Freie Zeiteinteilung', 'Beispiel'],
+      [f, 2, /Verbesserungspotenzial/, 'Genauer planen', 'Anregung']
+    ]) {
+      await g.locator('.flow4 .rates button').nth(index).click();
+      await g.click('.next4');
+      assert.match(await g.textContent('.flow4 h3'), match);
+      await g.locator('.flow4 input').fill(answer);
+      await g.click('.next4');
+      await g.click('#send');
+      await g.locator('.end4').filter({ hasText: ending }).waitFor();
+    }
+    await h.waitForFunction(() => active().votes.size === 3);
+    assert.deepEqual(
+      await h.evaluate(() => report().runden[0].verlauf.map((x) => x.gesendet)),
+      [3, 1, 1, 1]
+    );
+    assert(!JSON.stringify(await h.evaluate(() => report())).includes('Mehr Zeit'));
+    await h.click('#review');
+    for (let j = 0; j < 3; j++) await h.locator('#toReview .primary').first().click();
+    await h.click('#modClose');
+    await h.click('#reports');
+    await h.waitForSelector('#tasks4 .field');
+    assert.equal(await h.locator('#tasks4 .field').count(), 3);
+    await h.locator('#tasks4 .field input').first().fill('Zeitfenster anpassen');
+    await h.evaluate(() => {
+      const field = document.activeElement,
+        c = active();
+      c.votes.set('test', [2, 'Mehr Zeit', null, null]);
+      c.approved.add('test');
+      summaryView();
+      if (document.activeElement !== field) throw Error('Live update stole focus');
+      c.approved.delete('test');
+      c.votes.delete('test');
+      field.blur();
+      summaryView();
+    });
+    const [download] = await Promise.all([
+      h.waitForEvent('download'),
+      h.getByText('Maßnahmenliste herunterladen').click()
+    ]);
+    assert(fs.readFileSync(await download.path(), 'utf8').includes('Zeitfenster anpassen'));
+    await h.click('#exportMore');
+    await h.uncheck('#includeQA');
+    assert(!(await h.evaluate(() => JSON.stringify(reportSelection()))).includes('Pilotprojekt'));
+    await h.click('#exportDialog .dismiss');
+    console.log(
+      'PASS split from helper, Q&A follow-up, all three paths, step counts, approved actions'
+    );
+
     await h.click('#present');
     await h.click('#finish');
     const h2 = await c.newPage();

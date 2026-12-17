@@ -13,7 +13,7 @@ async function serverFixture(t, opts = {}) {
       method: 'POST',
       headers: {
         'content-type': 'application/json',
-        'x-echo-request': '3',
+        'x-echo-request': '4',
         ...(who ? { authorization: 'Bearer ' + users[who] } : {}),
         ...headers
       },
@@ -69,4 +69,82 @@ test('SSO identity only through an authenticated reverse proxy', async (t) => {
   await call('owner', 'list', {}, 401);
   const data = await call(null, 'list', {}, 200, { 'x-echo-user': 'alice', 'x-echo-proxy': key });
   assert.equal(data.user, 'alice');
+});
+test('Webhook opt-in, signature, duplicate blocking, failure retry and automatic closure', async (t) => {
+  const secret = token(),
+    sent = [];
+  let fail = false;
+  const call = await serverFixture(t, {
+    hook: 'https://example.test/receiver',
+    hookUser: 'owner',
+    hookSecret: secret,
+    transport: async (url, request) => {
+      assert.equal(url, 'https://example.test/receiver');
+      sent.push(request);
+      return { ok: !fail };
+    }
+  });
+  const data = {
+    session: 'f'.repeat(32),
+    active: 4,
+    qa: 2,
+    counts: [1, 3],
+    text: 'ignored',
+    destination: 'ignored'
+  };
+  await call('guest', 'dispatch', data, 403);
+  await call('owner', 'dispatch', { ...data, counts: ['No'] }, 400);
+  await call('owner', 'dispatch', data);
+  assert.equal((await call('owner', 'dispatch', data)).duplicate, true);
+  assert.equal(sent.length, 1);
+  assert(!sent[0].body.includes('ignored'));
+  const { createHmac } = await import('node:crypto');
+  assert.equal(
+    sent[0].headers['x-echo-signature'],
+    createHmac('sha256', secret).update(sent[0].body).digest('hex')
+  );
+  const { id: space } = await call('owner', 'create', { title: 'Test' });
+  const { id } = await call('owner', 'publish', {
+    space,
+    title: 'Test',
+    slides: [{ kind: 'classic', title: 'V', min: 1, max: 5 }]
+  });
+  await call('owner', 'automation', { space, id, enabled: true });
+  await call(null, 'submit', { id, visitor: 'a'.repeat(32), answers: [5] });
+  assert.equal(sent.length, 1);
+  fail = true;
+  assert.equal((await call('owner', 'toggle', { space, id })).delivery.state, 'failed');
+  fail = false;
+  assert.equal((await call('owner', 'resend', { space, id })).state, 'sent');
+  assert.equal((await call('owner', 'resend', { space, id })).duplicate, true);
+  assert.equal(sent.length, 3);
+  assert.equal(sent[1].headers['idempotency-key'], sent[2].headers['idempotency-key']);
+  assert.deepEqual(JSON.parse(sent[1].body), { type: 'survey.closed', survey: id, submissions: 1 });
+  assert((await call('owner', 'receipts')).entries.some((e) => e.attempts === 2));
+});
+test('Hosted branch validation and progress only for the workspace', async (t) => {
+  const call = await serverFixture(t);
+  const { id: space } = await call('owner', 'create', { title: 'Team' });
+  const s = {
+    kind: 'survey',
+    title: 'Rückmeldung',
+    flow: true,
+    parts: [
+      { kind: 'classic', min: 1, max: 5, title: 'Einschätzung', required: true },
+      { kind: 'short', title: 'Warum?', required: true, when: { from: 0, op: 'lt', value: '3' } }
+    ]
+  };
+  const { id } = await call('owner', 'publish', { space, title: 'Plan', slides: [s] });
+  const v = { id, visitor: 'a'.repeat(32) };
+  await call(null, 'visit', { ...v, k: 0, i: 2, event: 'seen' }, 400);
+  await call(null, 'visit', { ...v, k: 0, i: 0, event: 'seen' });
+  await call(null, 'visit', { ...v, k: 0, i: 0, event: 'forward' });
+  await call(null, 'submit', { ...v, answers: [[5, 'stale']] }, 400);
+  await call(null, 'submit', { ...v, answers: [[5, null]] });
+  let r = await call('owner', 'load', { id, space });
+  assert.equal(r.funnels[0][0].weiter, 1);
+  assert.equal(r.funnels[0][1].bedingtAusgelassen, 1);
+  assert(!('funnels' in (await call(null, 'read', { id }))));
+  await call('guest', 'load', { id, space }, 403);
+  await call('owner', 'dispatch', { session: 'f'.repeat(32), qa: 1 }, 403);
 });
