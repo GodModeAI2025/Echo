@@ -1,15 +1,15 @@
 # Echo – Architektur und Datenflüsse
 
-**Technische Dokumentation zur [index.html](index.html) · Stand der Anwendung `3c7ac3d`**
+**[Echo öffnen](https://godmodeai2025.github.io/Echo/) · [Bedienung und Formatübersicht](README.md) · [Quelltext](index.html)**
 
-Echo ist eine Live-Umfrage für Werte von 1 bis 5. **Der Browser der moderierenden Person führt die Sitzung und zählt die Stimmen.** Die Handys öffnen dieselbe HTML-Datei in der Teilnehmeransicht. Ein QR-Code gilt für alle Fragen einer Sitzung.
+Echo verbindet die Präsentation direkt mit den Teilnehmenden. Die Sitzungsleitung wählt aus 23 Frage- und Folienformaten. Der Browser der moderierenden Person prüft die Eingaben, berechnet Ergebnisse und verwaltet die Sitzung. Der QR-Code gilt für alle Folien.
 
 Für den Betrieb braucht Echo eine gemeinsam erreichbare HTTPS-Adresse. Ein statischer Webhost wie GitHub Pages genügt. Die öffentliche PeerJS Cloud und ein STUN-Dienst helfen beim Aufbau der Direktverbindungen. Für die Auswertung braucht Echo weder einen eigenen Anwendungsserver noch eine zentrale Datenbank.
 
 | Frage | Kurzantwort |
 | --- | --- |
-| Wer sieht die Ergebnisse? | Die Präsentation zeigt das Gesamtergebnis. Jedes verbundene Handy erhält die aktuelle Frage und den eigenen Wert. |
-| Wie kommt eine Stimme an? | Über einen verschlüsselten WebRTC-Datenkanal oder als hörbare Tonfolge vom Handy zum Präsentationsmikrofon. |
+| Wer sieht die Ergebnisse? | Die Präsentation zeigt das Gesamtergebnis. Jedes verbundene Handy erhält die aktuelle Folie und die eigene Antwort. Freigegebene Beiträge, Quizstände und optional geteilte Ergebnisse können hinzukommen. |
+| Wie kommt eine Stimme an? | Über einen verschlüsselten WebRTC-Datenkanal. Bei der klassischen Skala 1–5 auch als hörbare Tonfolge vom Handy zum Präsentationsmikrofon. |
 | Was bleibt nach dem Neuladen? | Im Präsentationsbrowser bleiben ausdrücklich gespeicherte Entwürfe und Berichte erhalten. Die Live-Sitzung endet. |
 | Was bedeutet „gezählt“? | Der Präsentationstab hat die Antwort für die aktuelle Runde übernommen. Eine dauerhafte Speicherung ist ein eigener Vorgang. |
 
@@ -47,14 +47,28 @@ HTML, CSS, JavaScript, die Schrift Manrope und die Bibliotheken sind in einer Da
 
 | Baustein | Technologie und Einstieg im Code | Aufgabe |
 | --- | --- | --- |
-| Vorbereitung und Sitzungssteuerung | JavaScript, DOM, `setupPlan()`, `showQuestion()` | Fragen sortieren, Entwurf verwalten, Runde wechseln und Sitzung beenden |
+| Vorbereitung und Sitzungssteuerung | JavaScript, DOM, `setupPlan()`, `showSlide()` | Folien konfigurieren, Entwurf verwalten, Runde wechseln und Sitzung beenden |
 | Einladung | Web Crypto, QR Code Generator 1.4.4, `token()`, `invite()` | Zufällige Raumkennung erzeugen und den Teilnahmelink als SVG-QR-Code anzeigen |
 | Verbindungsaufbau | PeerJS 1.5.5, `launch()`, `connect()`, `recover()` | Browser beim Vermittlungsdienst anmelden, Datenkanal öffnen und nach Abbrüchen erneut verbinden |
 | Nachrichten | WebRTC DataChannel, `accept()`, `message()` | Kennung zuordnen, Frage mitteilen, Antwort prüfen und Empfang bestätigen |
 | Audio | Web Audio API, `transmit()`, `Decoder`, `receive()` | Werte in Töne umwandeln, Mikrofon lokal auswerten und gültige Pakete übernehmen |
-| Ergebnisberechnung | JavaScript-`Map`, `render()`, `snapshot()` | Je Kennung einen Wert führen, Häufigkeiten zählen und den Rundenbericht aktualisieren |
-| Visualisierung | Three.js r160, WebGL, `chart()`, `summaryView()` | Animierte Säulen und eine Übersicht der bisherigen Runden zeichnen |
+| Ergebnisberechnung | JavaScript-`Map`, `render()`, `snapshot()` | Gültige Antworten je Kennung erfassen und den Bericht aktualisieren |
+| Visualisierung | DOM, CSS, Three.js r160, `chart()`, `paint()`, `summaryView()` | Eingaben formatspezifisch darstellen, Diagramme und Berichte erzeugen |
 | Persistierung und Export | IndexedDB, `save()`, `showArchive()`, `downloadReport()` | Lokale Berichte verwalten und CSV- oder JSON-Dateien erzeugen |
+
+### Folienmodell
+
+Die Skripte `echo-model` und `echo-app` in der HTML-Datei teilen sich ein Datenmodell. `formats` ordnet jedem Typ eine Bezeichnung, eine Beispielfrage und die verfügbaren Ansichten zu. `make()` erzeugt Standardwerte. `validate()` prüft die Konfiguration. Die Vorschau und die Teilnehmeransicht verwenden dieselbe Eingabefunktion `ballot()`. `accepts()` kontrolliert Antworten sowohl auf dem Handy als auch vor der Übernahme in die Präsentation. `results()` berechnet die typabhängige Auswertung.
+
+| Beispiel | Wert im Datenkanal | Prüfung am Präsentationsgerät |
+| --- | --- | --- |
+| Einzelwahl | `1` | Index der zweiten Option, beginnend bei 0 |
+| Mehrfachwahl oder Rangfolge | `[2,0]` | Erlaubte Indizes, keine Wiederholung, Auswahlgrenze |
+| Punkte | `[25,60,15]` | Eine ganze Zahl je Option, Summe 100 |
+| Skalenmatrix | `[3,null,5]` | Wert im Bereich, ausgelassene Aussage nur bei aktivierter Option |
+| Koordinaten | `[[2,7],[9,4]]` | Ein Paar innerhalb der Achsen je Option |
+| Bildmarkierung | `[42.5,31]` | Prozentwerte im Bild, Ursprung oben links |
+| Kurzformular oder Umfrage | `["Beispiel","a@example.org"]` | Je Feld eigener Typ und Pflichtstatus |
 
 ### Vier Kennungen mit unterschiedlichen Aufgaben
 
@@ -67,7 +81,7 @@ HTML, CSS, JavaScript, die Schrift Manrope und die Bibliotheken sind in einer Da
 
 ## 3. WebRTC
 
-WebRTC (Web Real-Time Communication) stellt im Browser die Verbindung für den direkten Austausch von Daten bereit. PeerJS vereinfacht die Einrichtung dieser Verbindung. Echo verwendet den Datenkanal für kleine Textnachrichten. Das optionale Mikrofon gehört ausschließlich zum separaten Tonverfahren.
+WebRTC (Web Real-Time Communication) stellt im Browser die Verbindung für den direkten Austausch von Daten bereit. PeerJS vereinfacht die Einrichtung dieser Verbindung. Echo überträgt strukturierte Nachrichten einschließlich der vom Präsentationsgerät lokal verkleinerten Bilder. Das optionale Mikrofon gehört ausschließlich zum separaten Tonverfahren.
 
 ### Warum ein einziger Scan genügt
 
@@ -109,21 +123,24 @@ sequenceDiagram
 
 ### Nachrichten im direkten Datenkanal
 
-Echo verwendet einen zuverlässigen WebRTC-Datenkanal mit JSON-Serialisierung. Die Browser verschlüsseln den Kanal über DTLS (Datagram Transport Layer Security). Die folgende Tabelle zeigt die Nachrichten für einen einzelnen Tab.
+Echo verwendet einen zuverlässigen WebRTC-Datenkanal mit der binären Serialisierung von PeerJS. Diese unterstützt die Aufteilung großer Nachrichten. Die Browser verschlüsseln den Kanal über DTLS. Die alte Einzelversion und die neue Mehrformatversion verwenden unterschiedliche Nachrichtenstrukturen. Alle Geräte sollten vor der Sitzung dieselbe Fassung laden.
 
-| Richtung | Beispiel einer Nachricht | Bedeutung |
+| Richtung | Nachricht | Inhalt |
 | --- | --- | --- |
-| Handy → Präsentation | `{"type":"hello","id":"d4c3b2a1a7ef4bd98d48d6821c4287b6"}` | Die Präsentation ordnet der Verbindung den Schlüssel `d4c3b2a1` zu. |
-| Präsentation → Handy | `{"type":"question","round":1,"question":"Wie hoch ist deine Motivation heute?","value":0}` | Der Wert `0` bedeutet, dass für diesen Schlüssel noch keine Stimme vorliegt. |
-| Handy → Präsentation | `{"type":"vote","round":1,"value":4}` | Die Präsentation ermittelt den Schlüssel aus der Verbindung. |
-| Präsentation → Handy | `{"type":"ack","round":1,"value":4}` | Der Wert wurde in die aktuelle Zählung übernommen. |
-| Präsentation → Handy | `{"type":"finished"}` | Der verbundene Tab beendet den Abstimmungsmodus. |
+| Handy → Präsentation | `hello` | Tab-Kennung. Eine ältere Verbindung desselben Schlüssels wird ersetzt. |
+| Präsentation → Handy | `question` | Foliennummer, öffentliche Konfiguration, eigener Wert oder `null`, aktueller Zustand |
+| Handy → Präsentation | `vote` | Foliennummer und typabhängiger Wert, beim Quiz zusätzlich ein optionaler Anzeigename |
+| Präsentation → Handy | `ack` | Bestätigung der Übernahme in die aktuelle Runde |
+| Präsentation → Handy | `state` | Eingabesperre, Restzeit, Freigaben, ggf. Auflösung, ausgewählte Ergebnisse und Bestenliste |
+| Handy → Präsentation | `react` | Bewertung eines veröffentlichten Beitrags auf der aktiven Folie |
+| Beide Richtungen | `audience`, `audienceAck`, `feed` | Sitzungsweite Publikumsfragen, Empfangsbestätigung und freigegebene Liste |
+| Präsentation → Handy | `finished` | Ende der Sitzung |
 
-Die Präsentation akzeptiert nur ganze Werte von 1 bis 5 für die aktuelle Runde. Trifft eine Antwort aus einer früheren Runde ein, sendet sie den aktuellen Fragenstand zurück. Beim Wiederverbinden erhält das Handy ebenfalls die aktuelle Frage und gegebenenfalls seinen bereits gezählten Wert. Eine ältere Verbindung mit derselben Kennung wird ersetzt.
+`publicQuestion()` entfernt Lösungsschlüssel und Zielbereiche vor dem Versand auch aus Unterfragen. Die Präsentation prüft Foliennummer, Verbindungszuordnung und Freigabe. Bei veralteten Eingaben sendet sie den aktuellen Stand. `record()` prüft außerdem Frist und Antwortformat. Das Ergebnis des Kurzformulars lässt sich nicht an die Gruppe übertragen.
 
 ## 4. Audio
 
-Audio ist ein zweiter, parallel nutzbarer Eingang. Das Handy spielt die Tonfolge erst nach einem Tipp auf **Ton senden** ab. Auf dem Präsentationsgerät aktiviert die Moderation das Mikrofon und erteilt dem Browser die Berechtigung. Ohne WebRTC lesen die Teilnehmenden die Frage auf der Präsentation und geben die Fragenummer am Handy ein.
+Für die klassische Skala 1–5 ist Audio ein zweiter, parallel nutzbarer Eingang. Beim Wechsel zu anderen Formaten wird das Mikrofon gestoppt. Das Handy spielt die Tonfolge erst nach einem Tipp auf **Ton senden** ab. Auf dem Präsentationsgerät aktiviert die Moderation das Mikrofon und erteilt dem Browser die Berechtigung. Ohne WebRTC lesen die Teilnehmenden die Frage auf der Präsentation und geben die Foliennummer am Handy ein.
 
 ```mermaid
 flowchart TD
@@ -170,7 +187,16 @@ flowchart TD
     D -->|Export aus dem Archiv| X
 ```
 
-### Beispiel mit drei Teilnehmenden
+### Regeln für die Formate
+
+- Antworten lassen sich bis zur Sperre ändern. Bei einer Quizfrage gilt der erste akzeptierte Versuch. Die Uhr der Präsentation entscheidet über das Zeitlimit. Richtige Antworten zählen 1.000 Punkte, mit Zeitbonus und Zeitlimit zwischen 500 und 1.000. Die Rangliste bleibt beim Folienwechsel erhalten.
+- Bei einer Rangfolge zählt die erste Wahl so viele Punkte, wie Optionen vorhanden sind. Mit jedem weiteren Platz sinkt der Wert um eins. Bei der Punkteverteilung zählt der Mittelwert pro Option.
+- Die Matrix mittelt die beiden Koordinaten getrennt. Die Punktansicht gibt alle Positionen wieder. Der Zielbereich im Bild ist ein Rechteck. Die Zahlenschätzung liefert Median, Mittelwert und sechs Klassen für das Histogramm.
+- Die Wortwolke führt gleich geschriebene Begriffe unabhängig von der Großschreibung zusammen. Sie zeigt maximal 150 Begriffe an. Die Liste und der Export enthalten auch die übrigen.
+- Für Textbeiträge verwaltet die Präsentation Freigabe, Thema, Reaktionen und Antworten. Zurückgehaltene und entfernte Beiträge fehlen in veröffentlichten Listen und im Bericht. Eine separate Liste für durchgehende Publikumsfragen bleibt über Folienwechsel erhalten.
+- Beim Kurzformular enthält die Auswertung die einzelnen Datensätze für den Export. Die Oberfläche zeigt die Anzahl. Bei einer Umfrage berechnet die Präsentation die Ergebnisse pro Unterfrage.
+
+### Beispiel mit drei Teilnehmenden auf der Skala 1–5
 
 | Ereignis | Aktuelle Werte | Stimmen | Durchschnitt |
 | --- | --- | ---: | ---: |
@@ -191,7 +217,7 @@ Three.js zeichnet fünf Zylinder mit orthografischer Kamera und Beleuchtung. Ein
 
 ### Rundenwechsel und Ende
 
-Bei **Nächste Frage** leert `showQuestion()` die aktuellen Einzelstimmen, legt den ersten Stand der neuen Runde an und sendet die Frage an die verbundenen Handys. Der bisherige Rundenbericht bleibt erhalten. Raum, QR-Code und bestehende Kanäle bleiben gleich.
+Bei **Nächste Folie** leert `showSlide()` die aktuellen Einzelstimmen, legt den ersten Stand der neuen Runde an und sendet die Frage an die verbundenen Handys. Der bisherige Rundenbericht bleibt erhalten. Raum, QR-Code und bestehende Kanäle bleiben gleich.
 
 **Beenden** sperrt weitere Eingaben, stoppt das Mikrofon und informiert verbundene Handys. Die Auswertung bleibt im Präsentationstab verfügbar. Ein Neuladen oder Schließen des Tabs beendet die laufende Sitzung. Aus dem Archiv kann man Berichte erneut öffnen und exportieren, jedoch keine Verbindung wiederherstellen.
 
@@ -206,19 +232,24 @@ Bei **Nächste Frage** leert `showQuestion()` die aktuellen Einzelstimmen, legt 
 | Optionales Archiv | IndexedDB, zufällige Bericht-ID | Bis zum Löschen des Berichts oder der Browserdaten bzw. bis der Browser Speicher freigibt |
 | Export | Lokale CSV- oder JSON-Datei | Unabhängig vom Browserarchiv, bis die Datei gelöscht wird |
 
-Die Datenbank heißt `EchoHybridReports` (Version 1). Der Objektspeicher `sessions` verwendet `id` als Schlüssel. Der Entwurf enthält `{id: "draft", items: [...]}`. Ein archivierter Bericht enthält `id`, `start` und `runden`. Die einzelnen Zuordnungen aus `votes` und `people` bleiben außerhalb des Berichts.
+Die Datenbank heißt `EchoHybridReports` (Version 1). Der Objektspeicher `sessions` verwendet `id` als Schlüssel. Der Entwurf enthält `{id: "draft", items: [...]}`. Ein archivierter Bericht enthält `id`, `start`, `runden` und ggf. `publikumsfragen`. Alte Entwürfe mit Textzeilen werden beim Laden in klassische Skalenfragen umgewandelt. Ältere Ergebnisberichte behalten ihre Fünferverteilung. Die einzelnen Zuordnungen aus `votes` und `people` bleiben außerhalb des Berichts.
 
 Die Speicherung der Ergebnisse ist **standardmäßig ausgeschaltet**. Ein gespeicherter Fragenentwurf schaltet sie nicht automatisch ein. Aktivierst du sie später, übernimmt Echo auch die bisherigen Runden der laufenden Sitzung. `save()` führt die Schreibvorgänge nacheinander aus und überspringt überholte, noch wartende Stände. Das Archiv enthält den zuletzt erfolgreich gespeicherten Stand einer Sitzung. Es führt kein Protokoll jeder Stimmenänderung.
 
 > **Warte vor dem Schließen auf „Lokal gespeichert“.** Eine Bestätigung auf dem Handy sagt nichts über den Abschluss der IndexedDB-Transaktion aus. Bei einem Speicherfehler schaltet Echo die Speicherung aus und zeigt einen Hinweis. Exportiere dann vor dem Neuladen.
 
-### Beispiel eines JSON-Exports
+### JSON und CSV
+
+JSON enthält in Version 2 je Runde die Felder `typ`, `folie` und `ergebnis`. Die Konfiguration in `folie` beinhaltet auch hinterlegte Lösungen und Bilder. Je nach Format enthält `ergebnis` Häufigkeiten, Punkte, Positionen, Quizstände, veröffentlichte Beiträge, Unterfragen oder Formulardatensätze. Bei der klassischen Skala bleiben `durchschnitt` und `verteilung` erhalten. Das folgende Beispiel zeigt die gemeinsamen und klassischen Felder als Auszug.
+
+### Auszug aus dem JSON-Export
 
 Die Zahlen entsprechen dem Beispiel aus Abschnitt 5. Die Zeitpunkte sind fiktiv und in UTC angegeben. `stand` bezeichnet den Zeitpunkt der letzten Aktualisierung der Runde.
 
 ```json
 {
   "start": "2026-12-17T09:00:00.000Z",
+  "version": 2,
   "skala": [1, 2, 3, 4, 5],
   "runden": [
     {
@@ -233,14 +264,14 @@ Die Zahlen entsprechen dem Beispiel aus Abschnitt 5. Die Zeitpunkte sind fiktiv 
 }
 ```
 
-### Dieselbe Runde als CSV
+### Erste elf Spalten der klassischen Skala in der CSV-Datei
 
 ```csv
 "Sitzungsbeginn (UTC)";"Runde";"Frage";"Stand (UTC)";"Stimmen";"Durchschnitt";"Wert 1";"Wert 2";"Wert 3";"Wert 4";"Wert 5"
 "2026-12-17T09:00:00.000Z";"1";"Wie hoch ist deine Motivation heute?";"2026-12-17T09:00:42.000Z";"3";"4,3333";"0";"0";"1";"0";"2"
 ```
 
-`downloadReport()` erstellt die Datei im Browser als `Blob`. CSV verwendet UTF-8 mit BOM, Semikolon und Dezimalkomma. Formelähnliche Felder erhalten zur Vorsicht ein Apostroph. Beide Exporte enthalten weder Raum- und Tab-Kennungen noch die lokale Bericht-ID. Der Export funktioniert auch bei deaktiviertem Archiv.
+`downloadReport()` erstellt die Datei im Browser als `Blob`. CSV verwendet UTF-8 mit BOM und Semikolon. Der Durchschnitt in der Basisspalte verwendet ein Dezimalkomma. Die zusätzlichen Spalten heißen Typ, Eintrag, Wert und Datensatz. Bei strukturierten Ergebnissen bezeichnet Eintrag den Feldpfad. Bei Kurzformularen verbindet die Datensatznummer die Eingaben einer Person innerhalb der Runde. Formelähnliche Felder erhalten zur Vorsicht ein Apostroph. Beide Exporte enthalten weder Raum- und Tab-Kennungen noch die lokale Bericht-ID. Der Export funktioniert auch bei deaktiviertem Archiv.
 
 ## 7. Datenschutz und Betrieb
 
@@ -251,21 +282,22 @@ Die Zahlen entsprechen dem Beispiel aus Abschnitt 5. Die Zeitpunkte sind fiktiv 
 | Statischer Webhost | Angeforderter Pfad und übliche HTTP-Verbindungsdaten wie IP-Adresse und Browserinformationen. Das URL-Fragment bleibt beim Seitenabruf im Browser. |
 | PeerJS Cloud | Peer-IDs einschließlich der Raumkennung, Signalisierungsnachrichten und Netzwerkdaten für den Verbindungsaufbau |
 | Google STUN | Netzwerkadresse, Port und STUN-Anfragen zur Adressbestimmung |
-| Präsentationsbrowser | Fragen, aktive Verbindungen, Kennungen und aktuelle Einzelwerte sowie zusammengefasste Ergebnisse |
-| Verbundenes Handy | Raumkennung, aktuelle Frage, eigene Antwort und Verbindungsdaten der Gegenstelle |
+| Präsentationsbrowser | Folien, aktive Verbindungen, Tab-Kennungen, Quiznamen, Textbeiträge, aktuelle Einzelwerte, Formularangaben und Auswertungen |
+| Verbundenes Handy | Raumkennung, aktuelle Folie, eigene Antwort, freigegebene Inhalte, ggf. Quiznamen und Verbindungsdaten der Gegenstelle |
+| Videoanbieter | Beim Laden eines Videos die üblichen Verbindungsdaten des abrufenden Geräts |
 | Personen im Raum | Sichtbarer Präsentationsinhalt, QR-Code und hörbare Tonfolgen. Die Töne können von Dritten aufgezeichnet und ausgewertet werden. |
 
 Echo sendet Fragetexte und Stimmen im WebRTC-Betrieb über die direkten Datenkanäle. Die beteiligten externen Dienste bestimmen selbst, wie lange sie Verbindungsdaten aufbewahren. Die App kann deren Protokollierung nicht steuern.
 
 **Zugriff und Aussagekraft.** Wer den Link hat, kann teilnehmen. Die Tab-Kennung dient der Wiedererkennung eines Browsers. Sie kann die Identität einer Person nicht bestätigen. Ein weiterer Tab kann eine neue Kennung erzeugen. Die Kürzung auf 32 Bit erlaubt außerdem seltene Kollisionen. Die Audio-Prüfsumme erkennt Übertragungsfehler, bietet aber keinen Schutz gegen absichtliche Manipulation. Echo eignet sich für informelle Stimmungsbilder. Für verbindliche oder geheime Wahlen fehlen Zugangskontrolle und ein verlässlicher Nachweis einer Stimme pro Person.
 
-**Lokale Vertraulichkeit.** IndexedDB ist an Browserprofil und Origin gebunden. Die Origin besteht aus Protokoll, Hostname und Port. Verschiedene Projektpfade auf derselben GitHub-Pages-Domain können daher denselben Speicher erreichen. Auch zusammengefasste Berichte können durch Fragetexte oder sehr kleine Gruppen sensible Informationen enthalten.
+**Lokale Vertraulichkeit.** IndexedDB ist an Browserprofil und Origin gebunden. Die Origin besteht aus Protokoll, Hostname und Port. Verschiedene Projektpfade auf derselben GitHub-Pages-Domain können daher denselben Speicher erreichen. Berichte können einzelne Formularfelder, Schätzwerte, Positionen, Freitexte, Bilder und Namen enthalten. Bei einer Bildschirmfreigabe kann auch das Öffnen des Moderationsdialogs ungeprüfte Inhalte sichtbar machen.
 
 ### Verhalten bei Störungen
 
 | Situation | Verhalten und sinnvolle Maßnahme |
 | --- | --- |
-| WebRTC baut keine Verbindung auf | Gast-WLAN, VPN oder Firewall können direkte Routen blockieren. Im selben Raum Mikrofon aktivieren und Töne einzeln senden. |
+| WebRTC baut keine Verbindung auf | Gast-WLAN, VPN oder Firewall können direkte Routen blockieren. Bei der Skala 1–5 im selben Raum das Mikrofon aktivieren und Töne einzeln senden. |
 | Bestätigung bleibt aus | Nach acht Sekunden ohne `ack` versucht das Handy einen Neuaufbau. Die Präsentation meldet dabei den bereits gezählten Wert zurück. Diesen prüfen und bei Bedarf erneut abstimmen. |
 | Vermittlungsdienst fällt aus | Bestehende direkte Kanäle können weiterlaufen. Neue Verbindungen und Wiederbeitritte benötigen die Vermittlung. |
 | Mehrere Töne überlagern sich | Empfangskennung auf der Präsentation prüfen und die Tonfolge einzeln wiederholen. |

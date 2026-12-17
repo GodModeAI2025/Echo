@@ -1,19 +1,22 @@
 Echo · Schnellstart
 
-Öffne nach dem Entpacken index.html für die aktuelle Hybridversion.
+Öffne https://godmodeai2025.github.io/Echo/ oder die lokale index.html.
 Sie enthält die gesamte Anwendung mit WebRTC, Audio, lokaler Speicherung
 und Export. Die Datei kann einzeln auf einer statischen Website liegen.
 
 Für eine Abstimmung mit mehreren Geräten
 1. Stelle index.html unter einer für alle erreichbaren HTTPS-Adresse bereit.
-2. Öffne diese Adresse am Präsentationsgerät und bereite deine Fragen vor.
-3. Aktiviere bei Bedarf „Ergebnisse lokal speichern“ und starte die Sitzung.
+2. Wähle am Präsentationsgerät unter „Alle Formate“ aus 23 Formaten.
+   Über „Skala 1–5“ kannst du die erste Folie ändern.
+3. Aktiviere bei Bedarf Publikumsfragen und lokale Speicherung.
+   Berichte können auch Formulardaten und Freitexte enthalten.
+   Wähle „Sitzung starten“.
 4. Alle scannen denselben QR-Code einmal. Lass den Präsentationstab geöffnet.
 5. Exportiere die Ergebnisse bei Bedarf vor dem Schließen als CSV oder JSON.
 
 Ein lokaler Dateipfad auf deinem Rechner ist für andere Geräte nicht erreichbar.
 Für den WebRTC-Verbindungsaufbau verwendet Echo öffentliche Dienste.
-Die hörbare Tonübertragung ist eine zusätzliche Option im selben Raum.
+Die hörbare Tonübertragung funktioniert für die klassische Skala 1–5.
 
 Im Paket
   README.md             Bedienung und Hinweise zur Bereitstellung
@@ -21,6 +24,8 @@ Im Paket
   ARCHITEKTUR.html      Offline lesbare Fassung mit eingebetteten Diagrammen
   Diagramme/            Vier Grafiken als PNG, SVG und Mermaid-Quelltext
   Echo-Vorschau.png     Ansicht der Vorbereitung
+  Echo-Formate.png      Alle 23 Frage- und Folienformate
+  tests/                Modell- und Browsertests
   LICENSE               MIT-Lizenz
   Vorversionen/         Ältere Einzelvarianten für Audio oder WebRTC
 
