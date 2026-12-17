@@ -1,10 +1,14 @@
-# Echo 4
+# Echo 5
 
-**[Echo öffnen](https://godmodeai2025.github.io/Echo/)** · [Alle 31 Formate](#die-31-formate) · [Schnellstart](START-HIER.txt)
+**[Echo öffnen](https://godmodeai2025.github.io/Echo/)** · [Alle 34 Formate](#die-34-formate) · [Schnellstart](START-HIER.txt)
 
-**Ein QR-Code für die ganze Veranstaltung.** Kombiniere 31 Frage- und Folienformate, sammle Ideen und moderiere ein Live-Quiz. Echo läuft als [einzelne HTML-Datei](index.html). Der Browser der Moderation zählt die Antworten. Alle anderen öffnen dieselbe Datei über einen gemeinsamen Link.
+**Ein QR-Code für die ganze Veranstaltung.** Kombiniere 34 Frage- und Folienformate, sammle Ideen und moderiere ein Live-Quiz. Echo läuft als [einzelne HTML-Datei](index.html). Der Browser der Moderation zählt die Antworten. Alle anderen öffnen dieselbe Datei über einen gemeinsamen Link.
 
-[AhaSlides & Typeform](VERGLEICH.md) · [Vergleich mit Slido](SLIDO-VERGLEICH.md) · [Architektur und Datenflüsse](ARCHITEKTUR.md) · [Offline-Dokumentation](ARCHITEKTUR.html) · [Testbericht](TESTS.md)
+**Wo gebe ich Textbeiträge frei?** Wähle im Leitungsfenster oben **Freigaben (Anzahl)**. Dort kannst du auch im Fokusmodus Fragen, Kommentare und Folienantworten freigeben oder ablehnen. Auf der öffentlichen Bühne bleiben ungeprüfte Inhalte verborgen. [Anleitung mit Bildschirmfoto](ECHO-5.md)
+
+[Neu in Echo 5](ECHO-5.md) · [Quiz und Zeichnen](PLAY.md) · [Befragungen](SURVEYS.md) · [Dauerhafte Veranstaltungen](server/EVENTS.md)
+
+Vergleiche aus früheren Versionen und technische Dokumentation · [AhaSlides & Typeform](VERGLEICH.md) · [Vergleich mit Slido](SLIDO-VERGLEICH.md) · [Architektur und Datenflüsse](ARCHITEKTUR.md) · [Offline-Dokumentation](ARCHITEKTUR.html) · [Testbericht](TESTS.md)
 
 ![Echo mit Fragenplan, Skala und drei Arten der Durchführung](Echo-Vorschau.png)
 
@@ -12,7 +16,7 @@
 
 1. Wähle **Nur Q&A** für eine Fragerunde oder lass **Fragen & Ideen** parallel zur Präsentation aktiv. Unter **Fragerunde** wählst du Freigabe, Wortfilter, freiwillige öffentliche Namen, Kommentare, Zugangscode und die Anzahl der Fragen auf der Bühne.
 2. Starte die Sitzung, öffne die Bühne und teile ausschließlich dieses Fenster. Über den QR-Code können Gäste Fragen stellen. Beim Schreiben schlägt Echo ähnliche öffentliche Fragen vor. Mit **Unterstützen** stimmt ein Gast für einen Beitrag. Er kann die Unterstützung zurücknehmen.
-3. Unter **Q&A** findest du den privaten Posteingang. Entscheide über **Freigeben** und **Ablehnen**. Bei direkter Freigabe hält der aktivierte Wortfilter auffällige Einsendungen zur Prüfung zurück. Wortfilter können Begriffe übersehen und unverdächtige Inhalte markieren.
+3. Öffne **Freigaben** oder unter **Q&A** den privaten Posteingang. Entscheide über **Freigeben** und **Ablehnen**. Bei direkter Freigabe hält der aktivierte Wortfilter auffällige Einsendungen zur Prüfung zurück. Wortfilter können Begriffe übersehen und unverdächtige Inhalte markieren.
 4. Wähle an der gewünschten Hauptfrage **Ähnliche Frage bündeln** oder **Zusammenführen**. Vergleiche beide Formulierungen und die Vorschau der gemeinsamen Stimmenzahl. Bestätige erst danach. Mit **Fragen trennen** kannst du das letzte Bündeln dieser Gruppe in der laufenden Sitzung zurücknehmen.
 5. Hebe bei Bedarf eine Frage hervor oder markiere sie als beantwortet. Die Bühne zeigt alle, die ersten fünf oder die ersten zehn Fragen. Die Gäste können weiterhin die vollständige öffentliche Liste durchsehen.
 
@@ -20,7 +24,7 @@
 
 Die Hauptfrage bestimmt den öffentlichen Wortlaut, Namen und Freigabestatus. Die zweite Formulierung bleibt nur für die Moderation sichtbar. Antworten und Kommentare bleiben erhalten. Ungeprüfte Kommentare bleiben zurückgehalten. Bei der Sortierung steht eine Hervorhebung an erster Stelle. Danach folgen offene vor beantworteten Fragen, anschließend mehr Stimmen und bei Gleichstand die neuere Hauptfrage.
 
-![Echo 4 mit privatem Posteingang, gebündelter Frage und Kommentar](Echo-Moderation.png)
+![Freigaben mit einem offenen Beitrag in der Leitung](Echo-Freigaben.png)
 
 ## Von der Publikumsfrage zur Maßnahme
 
@@ -55,7 +59,7 @@ PDF-Seiten werden als gerenderte Bilder oder extrahierter Text übernommen. Bei 
 ## In fünf Schritten zur ersten Sitzung
 
 1. **Bereitstellen** – Lege `index.html` unter einer gemeinsamen HTTPS-Adresse ab. Zum Ausprobieren am eigenen Rechner kannst du die Datei direkt öffnen. Ein QR-Code zu `file://` oder `localhost` führt auf anderen Geräten nicht zum Rechner der Moderation.
-2. **Vorbereiten** – Klicke auf eine Frage, um sie zu bearbeiten. Nutze **Frage hinzufügen** für die sieben Basisformate oder **Alle 31 Formate** für die vollständige Auswahl mit individuellen Ansichten und Vorschau. Über **Im erweiterten Editor öffnen** übernimmst du eine Basisfrage samt Eingaben. Über die Pfeile änderst du die Reihenfolge. **Live → Beispieldaten ansehen** erlaubt eine Vorschau. Die echte Sitzung beginnt bei Frage 1 mit leeren Ergebnissen.
+2. **Vorbereiten** – Klicke auf eine Frage, um sie zu bearbeiten. Nutze **Frage hinzufügen** für die sieben Basisformate oder **Alle 34 Formate** für die vollständige Auswahl mit individuellen Ansichten und Vorschau. Über **Im erweiterten Editor öffnen** übernimmst du eine Basisfrage samt Eingaben. Über die Pfeile änderst du die Reihenfolge. **Live → Beispieldaten ansehen** erlaubt eine Vorschau. Die echte Sitzung beginnt bei Frage 1 mit leeren Ergebnissen.
 3. **Durchführen** – Wähle den Ablauf und prüfe **Anzeige und Datenschutz**. Klicke auf **Sitzung starten**. Öffne mit **Bühne öffnen** das öffentliche Fenster. **Teile mit dem Publikum nur dieses Fenster.** Der Arbeitstab enthält auch den privaten Posteingang und die Auswertung.
 4. **Teilnehmen** – Alle scannen denselben QR-Code einmal oder öffnen den kopierten Link. Niemand muss einen Code zurückscannen. Lass den Arbeitstab während der gesamten Sitzung geöffnet. Wiederholtes Laden dieses Tabs beendet die laufende Erhebung.
 5. **Auswerten** – Prüfe die noch offenen Beiträge. Wähle **Beenden** und sichere die Ergebnisse als CSV, JSON oder über **PDF / Druck**. Export ist auch bei ausgeschaltetem Archiv möglich.
@@ -70,10 +74,13 @@ PDF-Seiten werden als gerenderte Bilder oder extrahierter Text übernommen. Bei 
 
 Mit **Fragen & Ideen** kannst du Q&A auch zusätzlich zu den ersten beiden Abläufen öffnen. Die vier Vorlagen **Workshop**, **Feedback**, **Wissensquiz** und **7 Basisformate** ersetzen nach Rückfrage den aktuellen Plan. **Entwurf speichern** legt einen bearbeitbaren Plan im aktuellen Browser ab. Ein neuer Entwurf ersetzt den bisherigen. Du kannst bis zu 50 Fragen oder Folien vorbereiten. Echo übernimmt auch ältere Entwürfe mit einer Liste von Fragen oder Folien.
 
-## Die 31 Formate
+## Die 34 Formate
 
 | Format | Eingabe oder Interaktion | Anzeige |
 | --- | --- | --- |
+| Weiterempfehlung (NPS) | 0 bis 10 | Anteil 9–10 abzüglich Anteil 0–6 in Prozentpunkten |
+| Mehrfachmatrix | Mehrere Häkchen je Zeile | Anzahlen und Anteile pro Zelle |
+| Suchauswahl | Bis zu 100 Einträge durchsuchen und einen auswählen | Häufigkeiten |
 | Skala 1–5 | Eine Zahl antippen, optional per Ton senden | 3D-Säulen, Balken oder Punkte und Mittelwert |
 | Bewertung | Sterne, Emojis oder Zahlen im gewählten Bereich | Balken, Säulen, Kreis, Ring oder Punkte |
 | Einfachauswahl | Eine Text- oder Bildoption, bei bis zu fünf Optionen auch per Ton | Fünf Diagrammtypen, Anzahl oder Prozent, optionale Lösung |
@@ -106,9 +113,9 @@ Mit **Fragen & Ideen** kannst du Q&A auch zusätzlich zu den ersten beiden Ablä
 | Bild | Mit einem Emoji reagieren | Bild und Reaktionen |
 | Video | Video selbst laden und reagieren | YouTube, Vimeo oder direkt abspielbare HTTPS-Videodatei |
 
-![Auswahl der 31 Formate](Echo-Formate.png)
+![Ausschnitt aus der Auswahl der 34 Formate](Echo-Formate.png)
 
-Die Galerie bietet je nach Format eine oder mehrere Ergebnisansichten. Insgesamt ergeben sich 74 Kombinationen aus Format und Ansicht. Wechsle im Live-Bereich beispielsweise von der Verteilung zum Mittelwert oder von einer Liste zur Wortwolke. Bei Mehrfachauswahl beziehen sich Balken und Säulen in Prozent auf die abgegebenen Stimmzettel. Kreis und Ring zeigen den Anteil an allen Nennungen.
+Die Galerie bietet je nach Format eine oder mehrere Ergebnisansichten. Insgesamt ergeben sich 77 Kombinationen aus Format und Ansicht. Wechsle im Live-Bereich beispielsweise von der Verteilung zum Mittelwert oder von einer Liste zur Wortwolke. Bei Mehrfachauswahl beziehen sich Balken und Säulen in Prozent auf die abgegebenen Stimmzettel. Kreis und Ring zeigen den Anteil an allen Nennungen.
 
 **Erweiterte Quizfragen** erlauben mehrere richtige Optionen oder alternative Schreibweisen einer Textlösung. Ohne Zeitbonus gibt es einen Punkt je Treffer. Mit Zeitbonus und aktivem Countdown gibt es je nach Eingangszeit 500 bis 1.000 Punkte. Das Zeitlimit 0 schaltet den Countdown aus. Die Bestenliste fasst die aufgelösten Runden zusammen. Verwende innerhalb eines Wettbewerbs dieselbe Wertung.
 
@@ -136,9 +143,11 @@ Pro Tab und Frage gilt die letzte gültige Antwort. **Beim Quiz gilt die erste.*
 
 ## Beiträge moderieren
 
+Öffne **Freigaben** oben im Leitungstab für sämtliche noch offenen Beiträge. Prüfe vor dem Beenden, ob der Zähler auf null steht. Bei Q&A sehen Gäste ihren Status unter **Meine Beiträge**. Bei einer offenen Folienantwort steht der Status an der Eingabe.
+
 - **Wortwolke und Freitext** – Wähle **Beiträge prüfen**. Erst nach Freigabe erscheint der Wortlaut. Wird ein freigegebener Beitrag geändert, muss die neue Fassung erneut geprüft werden. Über **Auswertung** kannst du während der Sitzung auch frühere Runden bearbeiten.
 - **Q&A** – Öffne den Posteingang und wähle **Freigeben** oder **Ablehnen**. Freigegebene Beiträge lassen sich hervorheben, beantworten, als beantwortet markieren oder entfernen. **Antworten** ermöglicht auch die Vergabe eines Themas. Die Themenfilter betreffen nur die eigene Ansicht. Auf der Bühne gilt die gewählte Begrenzung auf alle, fünf oder zehn Fragen.
-- **Unterstützung** – Andere Teilnehmende können einen Beitrag einmal unterstützen und die Unterstützung zurücknehmen. Hervorgehobene Beiträge stehen oben. Danach stehen offene Fragen vor beantworteten, innerhalb der Gruppen entscheidet die Unterstützung. **Eingang pausieren** stoppt neue Beiträge. Bis zu zehn Einreichungen pro Tab und 200 je Sitzung sind vorgesehen.
+- **Unterstützung** – Andere Teilnehmende können einen Beitrag einmal unterstützen und die Unterstützung zurücknehmen. Hervorgehobene Beiträge stehen oben. Danach stehen offene Fragen vor beantworteten, innerhalb der Gruppen entscheidet die Unterstützung. **Eingang pausieren** stoppt neue Beiträge. Bis zu zehn Einreichungen pro Tab und 500 je Sitzung sind vorgesehen.
 - **Bühne** – Mit **Auf Bühne zeigen** wechselst du von der Abstimmung zu Q&A. **Abstimmung zeigen** oder der Wechsel zu **Live** bringt die Frage zurück. Die Fokusansicht im Arbeitstab vergrößert die Darstellung. Für die öffentliche Präsentation ist das eigene Bühnenfenster vorgesehen.
 
 Auf den einzelnen Folien **Fragen & Antworten**, **Ideenboard** und **Offene Frage** kannst du freigegebene Beiträge über **Beiträge prüfen** zusammenführen. Wähle unter der Hauptfrage eine zweite aus. Bei unterschiedlichen Emoji-Reaktionen desselben Tabs hat die Reaktion an der Hauptfrage Vorrang. Kommentare, Mitmoderation und die Top-Ansicht gehören zur sitzungsweiten Fragerunde.

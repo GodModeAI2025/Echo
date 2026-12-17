@@ -1,9 +1,17 @@
-ECHO 4
+ECHO 5
 Live-Abstimmung, Quiz und Fragen aus dem Publikum
 
 Für den Live-Betrieb brauchst du nur die Datei index.html.
 Vor dem Start findest du unter Fragerunde den Zugangscode, die Moderation,
 Kommentare und den Wortfilter. Design passt Titel, Farbe, Logo und Schrift an.
+
+Einsendungen freigeben
+1. Lass den Leitungstab offen. Verwende nur die Bühne zum Teilen.
+2. Klicke oben auf Freigaben (Anzahl). Das geht auch im Fokusmodus.
+3. Entscheide je Beitrag mit Freigeben oder Ablehnen. Die Gäste sehen
+   bei Fragen und Kommentaren den Status unter Meine Beiträge.
+4. Bearbeite offene Eingänge vor dem Beenden. Ein Neuladen des
+   Leitungstabs beendet die Direktverbindung.
 
 Fragen bündeln
 1. Wähle Nur Q&A und starte die Sitzung.
@@ -17,17 +25,26 @@ Fragen bündeln
 8. Wähle Nachfrage starten, prüfe die Folgefragen und übernimm sie.
    Freigegebene Rückmeldungen stehen unter Auswertung als Maßnahmenliste.
 
-Neu in Echo 4
+Neu in Echo 5
+- Über Plan prüfen kannst du die Verbindung mit einem zweiten Gerät testen.
+- Live bietet eine Fernbedienung und Vergleiche zwischen Fragen.
+- Unter Q&A → Fragen steuern findest du den Fokus und die Priorisierung.
+- Spiele mit Teams, Bildzielen, Ton und Video. Siehe PLAY.md.
+- Nutze Suchauswahl, Mehrfachmatrix, NPS und Antwortpfade. Siehe SURVEYS.md.
+- Für dauerhafte Fragerunden mit Leitungswechsel siehe server/EVENTS.md.
+- Alle Einstiegspunkte und die Betriebsarten findest du in ECHO-5.md.
+
+Weitere Werkzeuge
 - Unter Werkzeuge findest du Feedback mit Verzweigungen und den Import
   von PDF und PPTX. Der Import lädt den Ordner vendor/ vom gleichen Server.
-- Öffne Alle 31 Formate für Paare, Kategorien, die richtige Reihenfolge,
+- Öffne Alle 34 Formate für Paare, Kategorien, die richtige Reihenfolge,
   Lückentext, Zuordnungsumfrage, Zeichnungen, Glücksrad und Turnier.
 - In der Skalenmatrix findest du Radar & Tabelle.
 - Für dauerhafte Umfragen und Webhooks siehe server/README.md.
 
 Schnell ausprobieren
 1. Öffne https://godmodeai2025.github.io/Echo/ oder die lokale index.html.
-   Wähle Alle 31 Formate für eigene Fragen, Quiz und Inhaltsfolien.
+   Wähle Alle 34 Formate für eigene Fragen, Quiz und Inhaltsfolien.
    Unter Vorlagen → 7 Basisformate findest du eine fertige Beispielsitzung.
 2. Öffne Live → Beispieldaten ansehen. Mit Weiter wechselst du die Vorschau.
 3. Probiere auch Eigenes Tempo mit der Vorlage Feedback oder Nur Q&A aus.
@@ -51,6 +68,7 @@ direkt zwischen den Browsern. Hörbare Töne sind ein optionaler Zusatzweg
 für moderierte 5er-Skalen oder Einfachauswahl mit bis zu fünf Optionen.
 
 Im Paket
+  ECHO-5.md            Anleitung und Freigabe mit Bildschirmfoto
   VERGLEICH.md          AhaSlides, Typeform und Umsetzung in Echo 4
   server/               Optionaler Teamserver, SSO und Dauerumfragen
   integrations/         Einbindung in Meeting- und Präsentationssoftware
@@ -61,7 +79,7 @@ Im Paket
   Diagramme/            Vier Grafiken in PNG, SVG und Mermaid
   Echo-Vorschau.png     Ansicht der Vorbereitung
   TESTS.md              Testbericht und Anleitung zum Nachprüfen
-  Echo-Formate.png      Alle 31 Frage- und Folienformate
+  Echo-Formate.png      Ausschnitt aus der Galerie mit 34 Formaten
   tests/                Modelltests und Browsertests
   LICENSE               MIT-Lizenz
   Vorversionen/         Ältere Einzelvarianten für Audio oder WebRTC

@@ -12,8 +12,8 @@ const { make, validate, accepts, results, publicQuestion, correctAnswer, groups,
       '\nreturn {make,validate,accepts,results,publicQuestion,correctAnswer,groups,views}})()'
   );
 const kinds = groups.flatMap(([, s]) => s.split(' '));
-test('gallery covers 31 formats and usable layout defaults', () => {
-  assert.equal(new Set(kinds).size, 31);
+test('gallery covers 34 formats and usable layout defaults', () => {
+  assert.equal(new Set(kinds).size, 34);
   for (const k of kinds) {
     const q = make(k);
     if (['pin', 'image'].includes(k)) q.image = 'fixture';

@@ -1,5 +1,7 @@
 # Echo 4 – Architektur und Datenflüsse
 
+> Diese Dokumentation beschreibt einen früheren Stand. [Echo 5 mit den aktuellen Abläufen, Betriebsarten und Grenzen](ECHO-5.md)
+
 **Technische Dokumentation zur [Anwendung](index.html) · 17. Dezember 2026**
 
 ### Ergänzungen für Echo 4

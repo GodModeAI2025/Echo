@@ -38,6 +38,7 @@ async function start() {
     await library('https://appsforoffice.microsoft.com/lib/1/hosted/office.js');
     await Office.onReady();
     $('office').hidden = false;
+    controlPowerPoint5();
     handle('insert', async () => {
       const file = $('image').files[0];
       if (!file || file.type !== 'image/png' || file.size > 8000000)
@@ -49,9 +50,7 @@ async function start() {
           { coercionType: Office.CoercionType.Image },
           (result) =>
             note(
-              result.status === Office.AsyncResultStatus.Succeeded
-                ? 'Bild eingefügt.'
-                : result.error.message
+              result.status === Office.AsyncResultStatus.Succeeded ? 'Bild eingefügt.' : result.error.message
             )
         );
       reader.readAsDataURL(file);
@@ -72,7 +71,7 @@ async function start() {
     $('share').hidden = false;
     handle('share', async () => {
       const link = getLink();
-      await app.setShareUrl(link, link, 'Echo 4');
+      await app.setShareUrl(link, link, 'Echo 5');
       note('Teilnahme für die Freigabe vorbereitet.');
     });
   }
@@ -97,3 +96,136 @@ async function start() {
   note('Kopiere den Teilnahmelink aus „Teilen“ in dieses Feld.');
 }
 start().catch((e) => note(e.message || 'Bitte in der registrierten Anwendung öffnen.'));
+
+function controlPowerPoint5() {
+  const frame = $('controller5'),
+    link = $('control5'),
+    status = $('slide5'),
+    mapped = new Map();
+  let active = null,
+    prior = '',
+    busy = false,
+    run = 0;
+  const capable = !!(Office.CoercionType.SlideRange && Office.context.document.getSelectedDataAsync);
+  function reset() {
+    run++;
+    active = null;
+    prior = '';
+    mapped.clear();
+    frame.removeAttribute('src');
+    frame.hidden = $('automation5').hidden = $('disconnect5').hidden = $('clear5').hidden = true;
+    $('watch5').checked = false;
+    status.textContent = '';
+  }
+  window.addEventListener('message', (e) => {
+    if (
+      e.source !== frame.contentWindow ||
+      e.origin !== location.origin ||
+      e.data?.type !== 'echo-ready5' ||
+      frame.hidden
+    )
+      return;
+    active = e.data;
+    $('automation5').hidden = !capable;
+    $('map5').disabled = !active.advance;
+    note('Fernbedienung verbunden · Runde ' + active.round);
+  });
+  handle('pair5', () => {
+    let u;
+    try {
+      u = new URL(link.value.trim());
+    } catch {}
+    const home = new URL('../', location.href);
+    if (
+      !u ||
+      u.origin !== home.origin ||
+      u.pathname !== home.pathname ||
+      u.username ||
+      u.password ||
+      u.search ||
+      !/^#remote=[a-f0-9]{32}\.[a-f0-9]{32}$/.test(u.hash)
+    )
+      throw Error('Steuerlink der zugehörigen Echo-Installation verwenden.');
+    reset();
+    frame.src = u.href;
+    frame.hidden = $('disconnect5').hidden = false;
+    link.value = '';
+    note('Verbindung wird hergestellt. Status im Steuerfenster.');
+  });
+  handle('disconnect5', () => {
+    reset();
+    note('Steuerfenster getrennt. Zum Widerrufen nutze die Leitung.');
+  });
+  if (!capable) return;
+  function selection() {
+    return new Promise((ok, fail) => {
+      const timer = setTimeout(
+        () => fail(Error('Keine Antwort von PowerPoint. Folie im Bearbeitungsmodus auswählen.')),
+        4500
+      );
+      Office.context.document.getSelectedDataAsync(Office.CoercionType.SlideRange, (result) => {
+        clearTimeout(timer);
+        const slides = result.value?.slides;
+        if (result.status !== Office.AsyncResultStatus.Succeeded || slides?.length !== 1 || !slides[0].id)
+          return fail(
+            Error('Genau eine Folie mit eindeutiger ID auswählen. Die manuelle Steuerung bleibt verfügbar.')
+          );
+        ok(slides[0]);
+      });
+    });
+  }
+  handle('map5', async () => {
+    const snapshot = active,
+      epoch = run,
+      slide = await selection();
+    if (epoch !== run || !snapshot?.advance || snapshot.round !== active?.round)
+      throw Error('Zuerst eine nächste Frage im Echo-Plan vorbereiten.');
+    prior = String(slide.id);
+    mapped.set(prior, snapshot.round + 1);
+    $('clear5').hidden = false;
+    status.textContent =
+      'Folie ' +
+      slide.index +
+      ' öffnet beim nächsten Wechsel Runde ' +
+      (snapshot.round + 1) +
+      '. Verknüpfungen gelten für diese Kopplung.';
+  });
+  handle('clear5', () => {
+    mapped.clear();
+    $('watch5').checked = false;
+    $('clear5').hidden = true;
+    status.textContent = 'Verknüpfungen entfernt.';
+  });
+  $('watch5').onchange = () => {
+    if ($('watch5').checked && !mapped.size) {
+      $('watch5').checked = false;
+      status.textContent = 'Zuerst eine Folie verknüpfen.';
+      return;
+    }
+    status.textContent = $('watch5').checked ? 'Die Auswahl wird beobachtet.' : 'Automatik pausiert.';
+  };
+  setInterval(async () => {
+    if (busy || !$('watch5').checked || !active || !mapped.size) return;
+    busy = true;
+    const epoch = run;
+    try {
+      const slide = await selection();
+      if (epoch !== run || !$('watch5').checked || String(slide.id) === prior) return;
+      prior = String(slide.id);
+      const target = mapped.get(prior);
+      if (!target) return;
+      if (active.advance && target === active.round + 1) {
+        frame.contentWindow.postMessage({ type: 'echo-next-slide5', round: active.round }, location.origin);
+        status.textContent = 'Wechsel zu Runde ' + target + ' angefordert.';
+      } else
+        status.textContent = 'Kein Wechsel. Echo überspringt keine Runde und setzt keine Stimmen zurück.';
+    } catch (e) {
+      if (epoch === run) {
+        $('watch5').checked = false;
+        status.textContent = e.message;
+      }
+    } finally {
+      busy = false;
+    }
+  }, 1050);
+}

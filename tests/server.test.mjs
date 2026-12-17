@@ -148,3 +148,32 @@ test('Hosted branch validation and progress only for the workspace', async (t) =
   await call('guest', 'load', { id, space }, 403);
   await call('owner', 'dispatch', { session: 'f'.repeat(32), qa: 1 }, 403);
 });
+test('Team authors change individual slides, keep internal comments, and reject a stale overwrite', async (t) => {
+  const call = await serverFixture(t);
+  const { id: space } = await call('owner', 'create', { title: 'Projektrunde' });
+  await call('owner', 'add', { space, name: 'guest' });
+  const { id } = await call('owner', 'save', {
+    space,
+    title: 'Plan',
+    plan: {
+      questions: [
+        { type: 'text', question: 'Einstieg' },
+        { type: 'text', question: 'Abschluss' }
+      ]
+    }
+  });
+  const data = await call('guest', 'collab5', { space, id });
+  const slide = { kind: 'text', title: 'Inhalt', view: 'text', desc: 'Beispiel' };
+  await call('other', 'collab5', { space, id }, 403);
+  await call('owner', 'editShared5', { space, id, index: 0, key: data.keys[0], slide });
+  await call('guest', 'editShared5', { space, id, index: 0, key: data.keys[0], slide }, 409);
+  await call('guest', 'editShared5', { space, id, index: 1, key: data.keys[1], slide });
+  await call('guest', 'commentShared5', { space, id, index: 0, text: 'Interner Kommentar' });
+  const updated = await call('owner', 'collab5', { space, id, stamp: data.stamp });
+  assert.equal(updated.questions[0].question, slide.title);
+  assert.equal(updated.comments[0].author, 'guest');
+  assert(!JSON.stringify(await call('owner', 'load', { space, id })).includes('Interner Kommentar'));
+  assert((await call('guest', 'collab5', { space, id, stamp: updated.stamp })).unchanged);
+  await call('owner', 'remove', { space, name: 'guest' });
+  await call('guest', 'collab5', { space, id }, 403);
+});

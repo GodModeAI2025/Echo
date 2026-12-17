@@ -1,20 +1,27 @@
-# Echo 4 – Prüfprotokoll
+# Echo 5 – Prüfprotokoll
 
-Stand 17. Dezember 2026 · SHA-256 der geprüften `index.html` ist `5f886066eedbdd1c578dc948e6161fca7ba862b6edf33122eebb1cecba786645`.
+Stand 17. Dezember 2026 · SHA-256 der geprüften `index.html` ist `e135aa4bb2d8afc89e74d7da8de47c4f79177eedb7cb13b5c9ece84a23885812`.
 
 ## Ergebnisse
+
+48 Node-Tests, zehn Chromium-Skripte und vier zusätzliche Chromium-Szenarien in Python bestanden. Die Prüfung umfasst die folgenden Abläufe. Der Menütest sucht sichtbare Schaltflächen ohne zugeordnete Aktion und öffnet die Hauptdialoge. Er kann die fachliche Wirkung jedes möglichen Klickpfads nicht belegen.
 
 | Prüflauf | Ergebnis |
 | --- | --- |
 | [Fragetypen](tests/echo.test.cjs) und [Q&A](tests/qa.test.cjs) | 9 und 4 Tests bestanden. Eingabegrenzen, Ergebnisbildung, Schutz der Lösungen, bestehende Formate, Kommentare und Abstimmung. |
-| [Neue Funktionen](tests/echo4.test.cjs) | 6 Tests bestanden. Verschachtelte Zusammenführungen und Rücknahmen, private Fragen, 31 Formate, 74 Kombinationen, Teilpunkte, Pfadwechsel, Auslassungen, Turnierbaum und Zeichengrenzen. |
-| [Server](tests/server.test.mjs) | 4 Tests bestanden. Arbeitsbereiche, Rechte, simulierte SSO-Header, Pfadprüfung, Navigationsdaten, Webhook-Signatur, Empfängerfreigabe, Duplikate, Fehler und Wiederholung. |
-| [Formate im Browser](tests/browser.cjs) | 31 Formate und 74 Kombinationen aus Format und Darstellung. Editor, Vorschau, Handyansicht, Bühne, Radar, Freigabe von Skizzen, Quizlösungen, Gruppierung auf der Q&A-Folie, Glücksrad, Turnier, Altentwürfe und Berichte. |
+| [Neue Funktionen](tests/echo4.test.cjs) | 6 Tests bestanden. Verschachtelte Zusammenführungen und Rücknahmen, private Fragen, 34 Formate, 77 Kombinationen, Teilpunkte, Pfadwechsel, Auslassungen, Turnierbaum und Zeichengrenzen. |
+| [Server](tests/server.test.mjs) | 5 Tests bestanden. Arbeitsbereiche, Rechte, simulierte SSO-Header, Pfadprüfung, Navigationsdaten, Webhook-Signatur, Empfängerfreigabe, Duplikate, Fehler und Wiederholung. |
+| [Formate im Browser](tests/browser.cjs) | 34 Formate und 77 Kombinationen aus Format und Darstellung. Editor, Vorschau, Handyansicht, Bühne, Radar, Freigabe von Skizzen, Quizlösungen, Gruppierung auf der Q&A-Folie, Glücksrad, Turnier, Altentwürfe und Berichte. |
 | [Live-Sitzung](tests/echo3.cjs) | Vier Gäste, Mitmoderation und Bühne. Zugangscode, Kommentare, Wortfilter, doppelte Stimmen, Trennen durch Mitmoderation, erneutes Bündeln, Rücknahme, Top 5/10, Rollenentzug und Excel. Direkt aus der Q&A-Runde drei Feedbackpfade durchlaufen. Offene Eingaben bleiben bis zur Freigabe privat. Maßnahmen bearbeiten und herunterladen. Bericht ohne Q&A prüfen. |
 | [Dokumente und Teamserver](tests/hosted.cjs) | Lokaler Node-Server mit SQLite im Arbeitsspeicher. Zehn mit Chromium erzeugte PDF-Seiten und ein kleines synthetisches PPTX-Archiv mit abweichender Reihenfolge, Text und Lösung importiert. Dauerhafte Umfrage nach Schließen des Planungstabs. Bei einer Pfadkorrektur den alten Text verworfen, Abschlussseite bei 320 Pixeln, Verlauf und Übergabe an einen simulierten Empfänger geprüft. |
 | [Bestehende Szenarien](tests/echo_e2e.py) | Vier Läufe in Chromium bestanden. Verschiedene Fragearten, reine Fragerunde, eigenes Tempo und Quiz-Timer. |
 | [Integrationsoberflächen](tests/bridges.cjs) | Teams, PowerPoint, Webex, Zoom und Sheets in Chromium mit simulierten Anbieterschnittstellen. Kein Versand an echte Konten. |
-| Weitere Prüfungen | Breiten von 320, 375, 768 und 1.280 Pixeln für den Zuordnungs- und Pfadeditor sowie die Offline-Anleitung. Vier SVG-Diagramme und acht Navigationsziele. HTML-IDs, Links, JavaScript-Syntax und Inhalt des Teams-Pakets geprüft. |
+| [Freigaben](tests/moderation5.cjs) | Leitung, Mitmoderation, zwei Gäste und Bühne. Freigabe im Fokus, Ablehnung, Rücknahme, Sperren nach Ablehnung, erneutes Einsenden, Kommentar nach Entfernung, verschiedene Quellen, 320/375/780 Pixel und Export ohne Q&A-Text. |
+| [Menüs](tests/menus5.cjs) und [Live](tests/live5.cjs) | Hauptdialoge, Verbindungstest mit zwei Browserseiten, Q&A, Export, Fernbedienung und Entzug, Vergleiche, Gegenpositionen und Gruppenuntergrenzen. |
+| [Spiele](tests/play5.browser.cjs) | Teams, Bildziel, Bilderrätsel, Zeichnungen, Audio- und Videopausen, zwei Aufgabenfolgen und private Mediendaten. |
+| [Befragungen](tests/survey5.browser.cjs) | Kombinierte Regeln, freiwillige Rückfrage, englische Feldtexte, mobile Entwürfe, Zwischenstand und bewertete Übung mit Einladung. |
+| [Veranstaltungen](tests/events5.browser.cjs) und [API](tests/events5.test.mjs) | Rechte, private Antworten, Zeitfenster, überlappende Unterstützungen, trennen nach Neustart, Rollenwechsel, Archiv und Löschen abgelaufener Veranstaltungen. |
+| [Teamarbeit](tests/hosted.cjs) und [MCP](tests/metrics-mcp.test.mjs) | Gemeinsames Bearbeiten und Kommentieren, geprüfte Dokumentauszüge mit simuliertem Modell, Ein- und Ausgabe des Adapters mit simuliertem Dienst. |
 
 **Beispiel für das Trennen.** Zwölf Tabs haben A unterstützt, neun B, davon fünf beide. Der Modelltest prüft 16 gemeinsame Stimmen und anschließend wieder 12 und 9. Danach prüft er neue Gruppenstimmen, eine Rücknahme mit mehreren Ebenen und einen zurückgehaltenen Kommentar. Der Browsertest verwendet drei Unterstützungen von zwei Tabs. Nach dem Bündeln sind zwei Stimmen sichtbar, beim Trennen wieder eine und zwei. Nach erneutem Zusammenführen und Zurückziehen einer Stimme bleibt eine übrig.
 
@@ -23,13 +30,19 @@ Stand 17. Dezember 2026 · SHA-256 der geprüften `index.html` ist `5f886066eedb
 Im Repository-Stamm mit Node.js 24 und Python 3 ausführen. Die lokalen Servertests benötigen freie Loopback-Ports. Chromium nutzt eigene Testprofile. Die Entwicklungsabhängigkeiten sind für den Live-Betrieb entbehrlich.
 
 ```sh
-node --test tests/echo.test.cjs tests/qa.test.cjs tests/echo4.test.cjs tests/server.test.mjs
+node --test tests/*.test.cjs tests/*.test.mjs
 npm install --no-save --package-lock=false playwright
 npx playwright install chromium
 node tests/browser.cjs
 node tests/echo3.cjs
 node tests/hosted.cjs
 node tests/bridges.cjs
+node tests/moderation5.cjs
+node tests/menus5.cjs
+node tests/live5.cjs
+node tests/play5.browser.cjs
+node tests/survey5.browser.cjs
+node tests/events5.browser.cjs
 python3 -m venv .venv
 .venv/bin/python -m pip install "playwright>=1.48" Pillow zxing-cpp
 .venv/bin/python -m playwright install chromium

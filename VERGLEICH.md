@@ -1,5 +1,7 @@
 # Echo 4 im Vergleich mit AhaSlides und Typeform
 
+> Diese Dokumentation beschreibt einen früheren Stand. [Echo 5 mit den aktuellen Abläufen, Betriebsarten und Grenzen](ECHO-5.md)
+
 Stand 17. Dezember 2026 · [Echo öffnen](https://godmodeai2025.github.io/Echo/) · [Bedienung](README.md) · [Prüfprotokoll](TESTS.md) · [Slido](SLIDO-VERGLEICH.md)
 
 Die [ausführliche Untersuchung für Echo 3](https://github.com/GodModeAI2025/Echo/blob/b6216e4/VERGLEICH.md) beschreibt die Ausgangslage, verlinkt die Quellen und enthält die ursprünglichen Vorschläge. Hier ist für die priorisierten Erweiterungen dokumentiert, was du in Echo 4 ausprobieren kannst. Das Ergebnis sind **31 Formate mit 74 Kombinationen aus Format und Darstellung**. Anbieter zählen Formate, Ansichten und Spiele unterschiedlich.

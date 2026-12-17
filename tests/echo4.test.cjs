@@ -94,11 +94,11 @@ test('Restoring an unapproved question never publishes it', () => {
   assert(splitGroup(a, b));
   assert.equal(b.status, 'pending');
 });
-test('31 formats and 74 layouts, private solutions and partial credit', () => {
+test('34 formats and 77 layouts, private solutions and partial credit', () => {
   const kinds = groups.flatMap(([, s]) => s.split(' '));
   assert.equal(
     kinds.reduce((s, k) => s + views(make(k)).length, 0),
-    74
+    77
   );
   for (const k of ['pairs', 'sequence', 'categories', 'gaps']) {
     const q = make(k),

@@ -6,6 +6,7 @@ const crypto = require('node:crypto');
   const key = crypto.randomBytes(24).toString('hex');
   const sent = [];
   const s = echoServer({
+    model: 'test-fixture',
     hookUser: 'owner',
     hookSecret: key,
     hook: 'https://example.test/receipt',
@@ -43,6 +44,12 @@ const crypto = require('node:crypto');
     );
     const importer = await c.newPage();
     await importer.goto(base);
+    await importer.click('#roomsSetup');
+    await importer.click('#teamStart');
+    await importer.fill('#adminCode', key);
+    await importer.click('#login3');
+    await importer.waitForSelector('#newSpace');
+    await importer.keyboard.press('Escape');
     await importer.click('#extras');
     const source = await c.newPage();
     await source.setContent(
@@ -62,24 +69,45 @@ const crypto = require('node:crypto');
       buffer: pdf
     });
     await importer.waitForFunction(
-      () =>
-        $('docList').childElementCount === 10 || $('fileStatus').textContent.includes('fehlgeschlagen')
+      () => $('docList').childElementCount === 10 || $('fileStatus').textContent.includes('fehlgeschlagen')
     );
     console.log('PDF', await importer.textContent('#fileStatus'));
     assert.equal(await importer.locator('#docList article').count(), 10);
+    const prompts = [];
+    await importer.route('**/api/echo', async (r) => {
+      const body = r.request().postDataJSON();
+      if (body.op !== 'ai') return r.continue();
+      prompts.push(body.text);
+      return r.fulfill({
+        json: {
+          items: [{ title: 'Mit wem testen?', opts: ['Test', 'Gruppe', 'Firma', 'Verein'], correct: 1 }]
+        }
+      });
+    });
+    const first = importer.locator('#docList article input[type=checkbox]').first();
+    await first.uncheck();
+    await importer.click('#source5');
+    await importer.fill('#goal5', 'Gruppenauswahl');
+    assert.equal(prompts.length, 0);
+    await importer.click('#makeQuiz');
+    await importer.locator('#quizOptions article').waitFor();
+    assert.equal(prompts.length, 1);
+    assert(!prompts[0].includes('Seite 1 ·'));
+    assert(prompts[0].includes('Seite 2 ·') && prompts[0].includes('Gruppenauswahl'));
+    assert.equal(await importer.evaluate(() => plan.some((q) => q.question === 'Mit wem testen?')), false);
+    await importer.locator('#quizOptions button').first().click();
+    await importer.click('#apply');
+    assert.match(await importer.evaluate(() => notes5.get(plan.at(-1))), /Seiten 2, 3/);
+    await first.check();
     await importer.click('#takePages');
-    assert.equal(
-      await importer.evaluate(() => plan.filter((x) => x.slide?.kind === 'image').length),
-      10
-    );
+    assert.equal(await importer.evaluate(() => plan.filter((x) => x.slide?.kind === 'image').length), 10);
     await importer.click('#extras');
     const zip = await importer.evaluate(async () =>
       Array.from(
         new Uint8Array(
           await new Blob(
             zipFiles({
-              'ppt/presentation.xml':
-                '<root xmlns:r="rels"><sldId r:id="rId3"/><sldId r:id="rId1"/></root>',
+              'ppt/presentation.xml': '<root xmlns:r="rels"><sldId r:id="rId3"/><sldId r:id="rId1"/></root>',
               'ppt/_rels/presentation.xml.rels':
                 '<Relationships><Relationship Id="rId1" Target="slides/slide1.xml"/><Relationship Id="rId3" Target="slides/slide3.xml"/></Relationships>',
               'ppt/slides/slide1.xml': '<root><p><t>Abschluss</t></p></root>',
@@ -119,6 +147,17 @@ const crypto = require('node:crypto');
     await h.click('#newSpace');
     await h.fill('#planTitle', 'Rückblick');
     await h.click('#publish3');
+    await h.locator('#sharedList').getByText('Gemeinsam bearbeiten', { exact: true }).click();
+    const team = h.locator('#contextBody5');
+    await team.getByText('Folie bearbeiten', { exact: true }).first().click();
+    await h.fill('#editBody .titleInput', 'Wie war der Tag heute?');
+    await h.click('#apply');
+    await team.getByText('Im Team gespeichert.', { exact: true }).waitFor();
+    await team.locator('h3').filter({ hasText: 'Wie war der Tag heute?' }).waitFor();
+    await team.getByText('Kommentieren', { exact: true }).first().click();
+    await team.locator('article p').filter({ hasText: 'Campus' }).waitFor();
+    await h.click('#context5 .dismiss');
+    console.log('PASS team editing, revision and comment');
     await h.getByText('Als Umfrage öffnen', { exact: true }).click();
     await h.locator('#sharedList').getByText('Link kopieren', { exact: true }).click();
     const link = await h.evaluate(() => window.copied);
@@ -196,9 +235,7 @@ const crypto = require('node:crypto');
     assert.equal(sent.length, 1);
     assert.equal(JSON.parse(sent[0]).submissions, 1);
     assert(!sent[0].includes('Was gut läuft'));
-    console.log(
-      'PASS hosted flow editing, path change, mobile finish, funnel and opt-in count delivery'
-    );
+    console.log('PASS hosted flow editing, path change, mobile finish, funnel and opt-in count delivery');
 
     assert.deepEqual(errors, []);
     console.log('PASS server-backed survey without host tab, results, advance questions, closure');

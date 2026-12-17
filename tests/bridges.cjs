@@ -15,7 +15,7 @@ const path = require('node:path');
     const sdk = {
       'res.cdn.office.net': 'window.microsoftTeams={app:{initialize:async()=>window.initialized=true}}',
       'appsforoffice.microsoft.com':
-        'window.Office={onReady:async()=>{},CoercionType:{Image:"image"},AsyncResultStatus:{Succeeded:"ok"},context:{document:{setSelectedDataAsync:(x,o,fn)=>{window.inserted=[x.length,o.coercionType];fn({status:"ok"})}}}}',
+        'window.Office={onReady:async()=>{},CoercionType:{Image:"image",SlideRange:"slides"},AsyncResultStatus:{Succeeded:"ok"},context:{document:{getSelectedDataAsync:(x,f)=>{window.observed=window.fakeSlide;f({status:"ok",value:{slides:[{id:window.fakeSlide||1,index:1}]}})},setSelectedDataAsync:(x,o,fn)=>{window.inserted=[x.length,o.coercionType];fn({status:"ok"})}}}}',
       'binaries.webex.com':
         'window.Webex={Application:class{onReady(){}setShareUrl(...args){window.shared=args}}}',
       'appssdk.zoom.us':
@@ -49,7 +49,10 @@ const path = require('node:path');
           headers: { 'access-control-allow-origin': '*' }
         });
       }
-      if (r.request().url() === base) return r.fulfill({ body: '<!doctype html><title>Test</title>' });
+      if (r.request().url() === base)
+        return r.fulfill({
+          body: '<!doctype html><title>Test</title><script>window.onmessage=e=>document.title=e.data.type;window.parent.postMessage({type:"echo-ready5",round:1,advance:true},location.origin)</script>'
+        });
       return r.abort();
     });
     c.on('page', (p) => p.on('pageerror', (e) => errors.push(e.message)));
@@ -57,6 +60,23 @@ const path = require('node:path');
       const page = await c.newPage();
       await page.goto(base + 'integrations/bridge.html?app=' + app);
       if (app === 'powerpoint') {
+        await page.fill('#control5', link);
+        await page.click('#pair5');
+        assert(await page.isHidden('#controller5'));
+        await page.fill('#control5', base + '#remote=' + 'b'.repeat(32) + '.' + 'c'.repeat(32));
+        await page.click('#pair5');
+        await page.waitForSelector('#map5');
+        await page.evaluate(() => (window.fakeSlide = 3));
+        await page.click('#map5');
+        await page.check('#watch5');
+        await page.evaluate(() => (window.fakeSlide = 2));
+        await page.waitForFunction(() => window.observed === 2, undefined, { timeout: 3500 });
+        await page.evaluate(() => (window.fakeSlide = 3));
+        await page.waitForFunction(
+          () => document.querySelector('#controller5').contentDocument.title === 'echo-next-slide5'
+        );
+        await page.click('#disconnect5');
+        assert(await page.isHidden('#controller5'));
         await page.setInputFiles('#image', path.join(__dirname, '..', 'integrations', 'logo.png'));
         await page.click('#insert');
         await page.waitForFunction(() => window.inserted?.[1] === 'image');
@@ -71,7 +91,7 @@ const path = require('node:path');
           await page.click('#share');
           assert.deepEqual(
             await page.evaluate(() => window.shared),
-            app === 'webex' ? [link, link, 'Echo 4'] : true
+            app === 'webex' ? [link, link, 'Echo 5'] : true
           );
         }
         await page.click('#enter');

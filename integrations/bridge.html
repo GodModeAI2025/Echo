@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
-    <title>Echo 4 · Präsentation</title>
+    <title>Echo 5 · Präsentation</title>
     <style>
       body {
         font: 16px/1.5 system-ui;
@@ -54,7 +54,7 @@
     <script defer src="bridge.js"></script>
   </head>
   <body>
-    <h1>Echo 4</h1>
+    <h1>Echo 5</h1>
     <p id="state" role="status">Verbindung wird vorbereitet …</p>
     <div id="join" hidden>
       <label
@@ -64,6 +64,18 @@
       <button id="share" hidden>Im Meeting teilen</button>
     </div>
     <div id="office" hidden>
+      <h2>Live-Steuerung</h2>
+      <p>In der laufenden Sitzung „Fernbedienung“ öffnen. Den geheimen Steuerlink nur hier einsetzen, niemals auf einer Folie.</p>
+      <input type="password" id="control5" aria-label="Steuerlink" autocomplete="off">
+      <button id="pair5">Verbinden</button>
+      <button hidden id="disconnect5">Steuerung lösen</button>
+      <div id="automation5" hidden>
+      <button id="map5">Ausgewählte Folie mit der nächsten Frage verknüpfen</button>
+      <button id="clear5" hidden>Verknüpfungen entfernen</button>
+      <label><input id="watch5" type="checkbox" style="width:auto;display:inline"> Folienauswahl beobachten</label>
+      <p id="slide5" role="status"></p></div>
+      <iframe id="controller5" title="Echo-Fernbedienung" hidden referrerpolicy="no-referrer"></iframe>
+      <h2>Feste Bilder</h2>
       <p>Wähle die PNG-Datei aus „Teilen“ oder „Bericht &amp; Export“.</p>
       <label>QR-Code oder Diagramm<input id="image" type="file" accept="image/png" /></label
       ><button id="insert">In Folie einfügen</button>

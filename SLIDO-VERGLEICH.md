@@ -1,5 +1,7 @@
 # Echo und Slido im Vergleich
 
+> Diese Dokumentation beschreibt einen früheren Stand. [Echo 5 mit den aktuellen Abläufen, Betriebsarten und Grenzen](ECHO-5.md)
+
 **Stand 17. Dezember 2026 · Echo 4**
 
 Grundlage sind die [deutsche Slido-Produktseite](https://www.slido.com/de/produkt) und die verlinkten Detailseiten. Die Spalte zu Echo beschreibt den Stand im Repository. Bei den externen Integrationen sind Installation und Freigabe noch erforderlich. Der [Vergleich mit AhaSlides und Typeform](VERGLEICH.md) behandelt zusätzliche Anwendungsfälle.

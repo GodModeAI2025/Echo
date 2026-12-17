@@ -66,7 +66,7 @@ const assert = require('node:assert/strict'),
     await extra.goto(base);
     await extra.setViewportSize({ width: 360, height: 800 });
     await extra.click('#allFormats');
-    assert.equal(await extra.locator('.tileBtn').count(), 31);
+    assert.equal(await extra.locator('.tileBtn').count(), 34);
     assert(await extra.evaluate(() => $('library').scrollWidth <= $('library').clientWidth));
     await extra.click('.tileBtn[data-kind=choice]');
     for (const width of [320, 360, 375, 500, 768, 1024, 1440]) {
@@ -91,7 +91,7 @@ const assert = require('node:assert/strict'),
     assert.deepEqual(await extra.evaluate(() => plan.at(-1).slide.opts), ['Rot', 'Blau']);
     await extra.close();
     const kinds = await h.evaluate(() => groups.flatMap((g) => g[1].split(' ')));
-    assert.equal(kinds.length, 31);
+    assert.equal(kinds.length, 34);
     for (const k of kinds) {
       if (k === 'classic') {
         await h.click('.editQ');
@@ -101,10 +101,7 @@ const assert = require('node:assert/strict'),
         await h.click('.tileBtn[data-kind=' + k + ']');
       }
       if (['image', 'pin'].includes(k)) {
-        await h.setInputFiles(
-          '#editBody input[type=file]',
-          path.join(__dirname, '..', 'Echo-Vorschau.png')
-        );
+        await h.setInputFiles('#editBody input[type=file]', path.join(__dirname, '..', 'Echo-Vorschau.png'));
         await h.waitForSelector('#editBody img');
         if (k === 'pin') await h.click('#editBody .pinBox');
       }
@@ -182,6 +179,15 @@ const assert = require('node:assert/strict'),
           break;
         case 'scales':
           for (const b of await v.locator('input[type=range]').all()) await b.press('End');
+          break;
+        case 'nps':
+          await v.locator('.rates button').last().click();
+          break;
+        case 'dropdown':
+          await v.locator('select').selectOption('1');
+          break;
+        case 'checkmatrix':
+          for (const field of await v.locator('fieldset').all()) await field.locator('input').first().check();
           break;
         case 'cloud':
           await v.locator('input').first().fill('Idee');
@@ -316,7 +322,15 @@ const assert = require('node:assert/strict'),
         await h.locator('#toReview .primary').first().click();
         await h.click('#modClose');
       }
-      if (k === 'open') await h.click('#rateText');
+      if (k === 'open') {
+        await h.click('#rateText');
+        await g.waitForSelector('#voteWall .reactions button');
+        await h.click('#show');
+        await g.waitForFunction(() => !guestInfo.voting && !$('voting').hidden && !$('voting').inert);
+        assert.equal(await g.locator('#voteWall .reactions button').count(), 0);
+        await h.click('#show');
+        await h.click('#rateText');
+      }
       if (k === 'qa') {
         await h.evaluate(() => {
           const c = active();
@@ -363,17 +377,7 @@ const assert = require('node:assert/strict'),
         assert(await g.isHidden('#phoneSummary'));
       }
       if (
-        [
-          'choice',
-          'quiz',
-          'written',
-          'sequence',
-          'categories',
-          'pairs',
-          'gaps',
-          'pin',
-          'guess'
-        ].includes(k)
+        ['choice', 'quiz', 'written', 'sequence', 'categories', 'pairs', 'gaps', 'pin', 'guess'].includes(k)
       ) {
         if (['quiz', 'written', 'sequence', 'categories', 'pairs', 'gaps'].includes(k)) {
           await h.click('#lock');
@@ -426,13 +430,7 @@ const assert = require('node:assert/strict'),
     await h.click('#archive');
     await h.locator('#historyList article summary').first().click();
     assert(!(await h.textContent('#historyList')).includes('FORM_PRIVATE'));
-    console.log(
-      'PASS all',
-      kinds.length,
-      'formats and',
-      seen,
-      'layouts, archive, actual CSV and JSON files'
-    );
+    console.log('PASS all', kinds.length, 'formats and', seen, 'layouts, archive, actual CSV and JSON files');
     assert.deepEqual(errors, []);
     await stage.close();
     await g.close();

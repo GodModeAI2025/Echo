@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Echo 5 · Veranstaltungen</title>
+    <link rel="stylesheet" href="/events.css" />
+    <script defer src="/events-qr.js"></script>
+    <script defer src="/events-qa.js"></script>
+    <script defer src="/events.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a id="home" href="/">Echo <span>5</span></a
+        ><span id="who">Veranstaltungen</span>
+        <div id="nav" class="line"></div>
+      </div>
+    </header>
+    <main>
+      <div class="line" id="network" role="status">
+        <span id="status">Verbindung wird aufgebaut …</span
+        ><button hidden id="retry">Erneut versuchen</button>
+      </div>
+      <section id="login" hidden class="card narrow">
+        <small>Organisation</small>
+        <h1>Veranstaltungen</h1>
+        <p>
+          Fragen im Vorfeld sammeln, die Diskussion live begleiten und später am selben Link Antworten
+          veröffentlichen.
+        </p>
+        <form id="auth">
+          <label
+            >Persönlicher Teamschlüssel<input
+              type="password"
+              id="key"
+              autocomplete="off"
+              placeholder="Bei SSO leer lassen"
+          /></label>
+          <button class="primary">Anmelden</button>
+        </form>
+        <p class="hint">
+          Der Schlüssel bleibt nur bis zum Schließen oder Neuladen dieser Seite im Arbeitsspeicher. Gäste
+          öffnen den Link ihrer Veranstaltung.
+        </p>
+      </section>
+      <section id="dashboard" hidden>
+        <small>Organisation</small>
+        <h1>Veranstaltungen</h1>
+        <div class="grid">
+          <div>
+            <div class="line">
+              <h2>Meine Fragerunden</h2>
+              <button id="refreshList">Aktualisieren</button>
+            </div>
+            <div id="events"></div>
+          </div>
+          <form class="card" id="newEvent">
+            <h2>Veranstaltung anlegen</h2>
+            <label
+              >Name<input id="name" maxlength="100" placeholder="z. B. Austausch zur Strategie" required
+            /></label>
+            <label
+              >Teilnahme<select id="access">
+                <option value="open">Offen · eine Stimme je Browserkennung</option>
+                <option value="restricted">Geschlossen · eine Stimme je Einladung</option>
+              </select></label
+            >
+            <p class="hint">
+              Die Zugangsart bleibt fest. Beiträge sind zunächst moderiert. Auch bei einer geschlossenen Runde
+              kann ein Link weitergegeben werden.
+            </p>
+            <button class="primary">Anlegen</button>
+          </form>
+        </div>
+      </section>
+      <section id="event" hidden>
+        <div class="line"><small id="phase"></small><span id="accessInfo" class="hint"></span></div>
+        <h1 id="title"></h1>
+        <div id="roomLine" class="line">
+          <label>Raum<select id="room"></select></label>
+          <div id="tools" class="line"></div>
+        </div>
+        <p id="times" class="hint" hidden></p>
+        <div id="editor"></div>
+        <div id="guest">
+          <form id="ask" class="card">
+            <label
+              >Deine Frage<textarea
+                id="question"
+                maxlength="500"
+                rows="2"
+                placeholder="Was möchtest du wissen?"
+                required
+              ></textarea>
+            </label>
+            <div id="suggest"></div>
+            <div class="line">
+              <button class="primary">Frage senden</button><span id="review" class="hint"></span>
+            </div>
+          </form>
+          <p id="privacy" class="hint"></p>
+          <details id="mine">
+            <summary>Meine Fragen und privaten Antworten</summary>
+            <div id="inbox"></div>
+          </details>
+        </div>
+        <div id="spot"></div>
+        <div class="line split">
+          <h2 id="heading">Publikumsfragen</h2>
+          <span id="stats" class="hint"></span>
+        </div>
+        <div id="filters" class="line">
+          <label>Anzeige<select id="filter"></select></label>
+          <label
+            >Reihenfolge<select id="sort">
+              <option value="popular">Meiste Stimmen</option>
+              <option value="recent">Neueste zuerst</option>
+              <option value="first">Älteste zuerst</option>
+              <option value="few">Wenigste Stimmen</option>
+            </select></label
+          >
+          <label>Suche<input id="search" type="search" placeholder="Thema oder Text" /></label>
+        </div>
+        <div id="bulk" class="line"></div>
+        <div id="posts"></div>
+        <div id="pages" class="line"></div>
+      </section>
+      <noscript>Diese Seite benötigt JavaScript.</noscript>
+    </main>
+    <dialog id="dialog" aria-labelledby="dialogTitle">
+      <div class="line split">
+        <h2 id="dialogTitle"></h2>
+        <button id="close" type="button">Schließen</button>
+      </div>
+      <div id="content"></div>
+      <p id="error" role="alert"></p>
+    </dialog>
+  </body>
+</html>

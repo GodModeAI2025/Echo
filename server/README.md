@@ -2,6 +2,13 @@
 
 Die öffentliche GitHub-Pages-Fassung führt Live-Sitzungen in Browsern durch. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) liefert statische Dateien aus. Der folgende separate Dienst bedient gemeinsame Pläne, dauerhaft geöffnete Fragebögen und Modellaufrufe auf dem eigenen System.
 
+## Echo 5 auf dem eigenen Server
+
+- [Veranstaltungen](EVENTS.md) unter `/events` bieten eine dauerhafte Fragerunde mit Räumen, Stimmrecht, Archiven und getrennter Leitung. Offene Direktsitzungen werden dort nicht übernommen.
+- [Befragungen und Übungen](../SURVEYS.md) bieten persönliche Links, Fristen, Kontingente, begrenzte Quizversuche und freiwillige Zwischenstände.
+- Unter **Gemeinsam bearbeiten** öffnet ihr den gespeicherten Plan. Folien und Kommentare werden regelmäßig aktualisiert. Gleichzeitige Änderungen derselben Folie brauchen eine Konfliktentscheidung. Bereits veröffentlichte Umfragen behalten ihre eigene Kopie.
+- Optional liefert ein [MCP-Adapter](MCP.md) aggregierte Kennzahlen des angemeldeten Kontos.
+
 ## Lokal mit Node.js 24 ausprobieren
 
 Im Repository-Stamm in einer POSIX-Shell ausführen. Die Zugangsschlüssel sind persönlich. Halte die Werte aus Git, Protokollen und den geteilten Links heraus.
@@ -14,10 +21,10 @@ node server/server.mjs
 
 Der Dienst lauscht standardmäßig auf [127.0.0.1:8787](http://127.0.0.1:8787/). Für die Anmeldung wird der Wert zum jeweiligen Benutzernamen aus der eigenen Schlüsselverwaltung benötigt. Der obige Testschlüssel ist in der startenden Shell in `ECHO_USERS` verfügbar. Für einen dauerhaften Betrieb hinterlege ein geschütztes JSON-Objekt mit Benutzername und jeweils eigenem zufälligen Schlüssel als Umgebungsvariable. Verwende mindestens 32 Zeichen je Wert. Gib als `ECHO_DB` einen dauerhaften, privaten Dateipfad außerhalb des Webverzeichnisses an. Die SQLite-Datei enthält Klartextdaten.
 
-1. Öffne die vom Teamserver ausgelieferte Echo-Startseite und wähle **Räume & Team → Server prüfen**. Melde dich mit dem eigenen Schlüssel an.
+1. Öffne die vom Teamserver ausgelieferte Echo-Startseite und wähle **Räume & Team → Server prüfen & verbinden**. Melde dich mit dem eigenen Schlüssel an.
 2. Erstelle einen Bereich. Die Person, die ihn erstellt hat, kann weitere konfigurierte Konten unter **Mitglieder** hinzufügen, entfernen und gespeicherte Einträge löschen. Mitglieder können Pläne lesen und als neue Fassung speichern. Sie können Umfragen veröffentlichen, schließen sowie gesammelte Antworten einschließlich Einzelangaben ansehen.
-3. Speichere den aktuellen Plan. Wähle **Als Umfrage öffnen** und kopiere den Link. Verwende einen Plan ohne Quiz und Bestenliste. Der Server stellt eine Kopie ohne Lösungsschlüssel bereit. Teilnehmende können den Link benutzen, solange die Umfrage geöffnet und der Server erreichbar ist.
-4. Über **Ergebnisse** lassen sich die Auswertung und die Einzelantworten abrufen. Eine wiederholte Einreichung mit derselben Tab-Kennung ersetzt den früheren Datensatz. Bei offenen Fragen, Ideen und Q&A lassen sich unterschiedliche Wortlaute als noch zu prüfende Fragen in die nächste Live-Runde übernehmen. Die Übernahme ist eine Momentaufnahme. Es gelten 200 Fragen je Live-Sitzung und 280 Zeichen je Frage.
+3. Speichere den aktuellen Plan. Wähle **Als Umfrage öffnen** und kopiere den Link. Für Quizfragen beachte die [unterstützten Übungen](../SURVEYS.md). Live-Bestenlisten und zeitgebundene Spiele bleiben im moderierten Modus. Der Server stellt eine Kopie ohne Lösungsschlüssel bereit. Teilnehmende können den Link benutzen, solange die Umfrage geöffnet und der Server erreichbar ist.
+4. Über **Ergebnisse** lassen sich die Auswertung und die Einzelantworten abrufen. Eine wiederholte Einreichung mit derselben Tab-Kennung ersetzt den früheren Datensatz. Bei offenen Fragen, Ideen und Q&A lassen sich unterschiedliche Wortlaute als noch zu prüfende Fragen in die nächste Live-Runde übernehmen. Die Übernahme ist eine Momentaufnahme. Es gelten 500 Fragen je Live-Sitzung und 280 Zeichen je Frage.
 5. **Schließen** sperrt weitere Einsendungen. **Löschen** entfernt beim Eigentümer die Umfrage mit den zugehörigen Datensätzen. Gesicherte Kopien, Datenbankreste und bereits heruntergeladene Berichte unterliegen der eigenen Löschregel.
 
 ## Betrieb und Zugang
@@ -34,11 +41,11 @@ Ein lokaler [Ollama-Dienst](https://docs.ollama.com/api/generate) mit installier
 
 ## Grenzen
 
-Der Server ist eine einzelne Instanz mit SQLite und getrennten Planfassungen. Er übernimmt keine laufende WebRTC-Sitzung und stellt keine beendete Live-Runde wieder her. Gleichzeitiges Bearbeiten derselben Planfassung, automatische Verzeichnissynchronisierung, Hochverfügbarkeit und ein TURN-Dienst sind nicht enthalten. Die [Tests](../TESTS.md) prüfen den Dienst lokal inklusive Rollen und simulierten Proxy-Headern.
+Der Server ist eine einzelne Instanz mit SQLite und getrennten Planfassungen. Er übernimmt keine laufende WebRTC-Sitzung und stellt keine beendete Live-Runde wieder her. Automatische Verzeichnissynchronisierung, Hochverfügbarkeit und ein TURN-Dienst sind nicht enthalten. Die [Tests](../TESTS.md) prüfen den Dienst lokal inklusive Rollen und simulierten Proxy-Headern.
 
-## Echo 4 und Antwortpfade
+## Echo 5 und Antwortpfade
 
-Verwende Client und Server gemeinsam in Version 4. Der HTTP-Header `X-Echo-Request` hat den Wert `4`. Der Server ergänzt die Tabellen beim Start. Sichere eine vorhandene Datenbank vor dem Versionswechsel und teste den Betrieb zuerst mit einer Kopie. Bestehende aktive Sitzungen vor dem Wechsel abschließen.
+Verwende Client und Server gemeinsam in Version 5. Der HTTP-Header `X-Echo-Request` hat den Wert `5`. Der bestehende Endpunkt `/api/echo` akzeptiert auch `4` für ältere Anfragen. Der Server ergänzt die Tabellen beim Start. Sichere eine vorhandene Datenbank vor dem Versionswechsel und teste den Betrieb zuerst mit einer Kopie. Bestehende aktive Sitzungen vor dem Wechsel abschließen.
 
 Die Seitenstatistik für schrittweise Formulare und Umfragen speichert die gehashte zufällige Tab-Kennung, Umfrage, Folie und Feld, Zeitpunkt sowie Aufruf und Weiterklick. Das gilt auch bei Abbruch. Eingabewerte werden erst bei einer Abgabe gesendet. Die Navigationsdaten verfallen beim Löschen der zugehörigen Umfrage. Das Schließen beendet die weitere Erfassung. Unter **Ergebnisse** zeigt der Server aggregierte Werte. Einzelantworten sind im Arbeitsbereich weiterhin für berechtigte Mitglieder abrufbar.
 

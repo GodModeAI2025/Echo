@@ -122,7 +122,28 @@ const assert = require('node:assert/strict'),
       await g.waitForFunction(() => $('postText').value === '');
     };
     await a.fill('#qaName', 'Mia');
-    await ask(a, 'Wann startet unser Pilotprojekt in Berlin?');
+    const original = 'Ich würde gerne wissen, ob Frau Müller 2027 nicht dabei ist?';
+    await a.fill('#postText', original);
+    assert.equal(await a.textContent('#shortPreview5'), 'Kürzer · Ist Frau Müller 2027 nicht dabei?');
+    assert.equal(await a.inputValue('#postText'), original);
+    await a.click('#shortApply5');
+    assert.equal(await a.inputValue('#postText'), 'Ist Frau Müller 2027 nicht dabei?');
+    await a.click('#shortApply5');
+    assert.equal(await a.inputValue('#postText'), original);
+    await a.fill('#postText', 'Könnten Sie bitte erklären, warum die Kosten nicht um 2,5 % sinken?');
+    assert.equal(
+      await a.textContent('#shortPreview5'),
+      'Kürzer · Könnten Sie erklären, warum die Kosten nicht um 2,5 % sinken?'
+    );
+    await a.fill('#postText', 'Wann geht es los?');
+    assert.equal(await a.isVisible('#shortQuestion5'), false);
+    await a.fill('#postText', 'Meine Frage: Wann startet unser Pilotprojekt in Berlin?');
+    await a.click('#shortApply5');
+    assert.equal(await a.inputValue('#postText'), 'Wann startet unser Pilotprojekt in Berlin?');
+    assert.equal(await a.textContent('#postStatus'), '');
+    assert.equal(await h.evaluate(() => posts.size), 0);
+    await a.click('#post');
+    await a.waitForFunction(() => !$('postText').value && $('shortQuestion5').hidden);
     await mod.click('#inbox .primary');
     await b.waitForFunction(() => guestFeed.size === 1);
     await b.fill('#postText', 'Wann startet das Pilotprojekt in Berlin?');
@@ -196,9 +217,7 @@ const assert = require('node:assert/strict'),
     await mod.selectOption('#wallSize', '10');
     await stage.waitForFunction(() => lastScreen.wall.length === 7);
     assert(!(await stage.evaluate(() => JSON.stringify(lastScreen).includes('Testwort'))));
-    assert(
-      await mod.evaluate(() => [...posts.values()].every((p) => !p.author && !p.liked && !p.authors))
-    );
+    assert(await mod.evaluate(() => [...posts.values()].every((p) => !p.author && !p.liked && !p.authors)));
 
     await h.click('#inviteTeam');
     await h.click('#revokeTeam');
@@ -211,9 +230,7 @@ const assert = require('node:assert/strict'),
     assert(!JSON.stringify(data).includes('Testwort'));
     assert(!JSON.stringify(data).includes('Mia'));
     assert.deepEqual(errors, []);
-    console.log(
-      'PASS access, co-host, votes, merge, comments, moderation, Top 5/10, reconnect, privacy'
-    );
+    console.log('PASS access, co-host, votes, merge, comments, moderation, Top 5/10, reconnect, privacy');
     await h.click('#assistQA');
     await h.locator('#analysisList article input').first().fill('Pilotprojekt');
     await h.click('#applyAnalysis');
@@ -240,10 +257,7 @@ const assert = require('node:assert/strict'),
     for (const width of [320, 375, 768, 1280]) {
       await h.setViewportSize({ width, height: 800 });
       await h.click('#qaTab');
-      assert(
-        await h.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-        'host Q&A ' + width
-      );
+      assert(await h.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'host Q&A ' + width);
     }
     await h.click('#reports');
     await h.click('#exportMore');
@@ -257,11 +271,7 @@ const assert = require('node:assert/strict'),
     console.log('PASS lobby, moderation topics, QR, XLSX, PNG and privacy choices');
     await h.click('#exportDialog .dismiss');
     await h.click('#qaTab');
-    await h
-      .locator('#published article')
-      .filter({ hasText: 'unser' })
-      .getByText('Nachfrage starten')
-      .click();
+    await h.locator('#published article').filter({ hasText: 'unser' }).getByText('Nachfrage starten').click();
     await h.waitForSelector('#editor[open]');
     await h.click('#apply');
     await a.waitForSelector('.flow4 .rates button');
@@ -280,17 +290,14 @@ const assert = require('node:assert/strict'),
       await g.locator('.end4').filter({ hasText: ending }).waitFor();
     }
     await h.waitForFunction(() => active().votes.size === 3);
-    assert.deepEqual(
-      await h.evaluate(() => report().runden[0].verlauf.map((x) => x.gesendet)),
-      [3, 1, 1, 1]
-    );
+    assert.deepEqual(await h.evaluate(() => report().runden[0].verlauf.map((x) => x.gesendet)), [3, 1, 1, 1]);
     assert(!JSON.stringify(await h.evaluate(() => report())).includes('Mehr Zeit'));
     await h.click('#review');
     for (let j = 0; j < 3; j++) await h.locator('#toReview .primary').first().click();
     await h.click('#modClose');
     await h.click('#reports');
     await h.waitForSelector('#tasks4 .field');
-    assert.equal(await h.locator('#tasks4 .field').count(), 3);
+    assert.equal(await h.locator('#tasks4 label.field').filter({ hasText: 'Maßnahme' }).count(), 3);
     await h.locator('#tasks4 .field input').first().fill('Zeitfenster anpassen');
     await h.evaluate(() => {
       const field = document.activeElement,
@@ -313,9 +320,7 @@ const assert = require('node:assert/strict'),
     await h.uncheck('#includeQA');
     assert(!(await h.evaluate(() => JSON.stringify(reportSelection()))).includes('Pilotprojekt'));
     await h.click('#exportDialog .dismiss');
-    console.log(
-      'PASS split from helper, Q&A follow-up, all three paths, step counts, approved actions'
-    );
+    console.log('PASS split from helper, Q&A follow-up, all three paths, step counts, approved actions');
 
     await h.click('#present');
     await h.click('#finish');
