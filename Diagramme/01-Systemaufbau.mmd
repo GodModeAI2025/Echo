@@ -1,17 +1,14 @@
 flowchart TB
-    Web["Statischer HTTPS-Webhost"]
-    Signal["PeerJS Cloud"]
-    Stun["Google STUN"]
-    Web -->|index.html| Clients
-    Signal <-.->|Signalisierung| Clients
-    Stun <-.->|Adresssuche| Clients
-    subgraph Clients["Echo im Browser"]
+    Web["HTTPS-Webhost mit index.html"] --> Clients
+    Signal["PeerJS Cloud für Signalisierung"] <-.-> Clients
+    Stun["Google STUN zur Adresssuche"] <-.-> Clients
+    subgraph Clients["Echo in den Browsern"]
         direction TB
-        Mobile["Handy der teilnehmenden Person"]
-        Host["Präsentationsbrowser"]
+        Mobile["Je ein Tab pro Teilnahme"]
+        Host["Moderation und Sitzungszustand"]
         Mobile <-->|WebRTC-Datenkanal| Host
         Mobile -->|Optionaler Ton im Raum| Host
     end
-    Host --> View["Live-Diagramm"]
-    Host --> Local["Optionales lokales Archiv"]
-    Host --> Files["CSV und JSON"]
+    Host -->|Öffentliche Ansicht| Screen["Bühnenfenster"]
+    Host -->|Optional| Local[("IndexedDB")]
+    Host --> Download["CSV, JSON und Druck"]

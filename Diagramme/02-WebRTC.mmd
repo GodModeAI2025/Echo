@@ -1,21 +1,24 @@
 sequenceDiagram
-    participant H as Präsentation
+    participant H as Moderation
     participant S as PeerJS Cloud
-    participant T as Handy
+    participant T as Teilnahme
     H->>S: Raum als Peer registrieren
-    H-->>T: QR-Code mit Teilnahmelink zeigen
+    H-->>T: QR-Code mit Teilnahmelink
     T->>S: Verbindungsangebot für den Raum
     S->>H: Angebot zustellen
     H->>S: Verbindungsantwort
     S->>T: Antwort zustellen
-    Note over H,T: ICE prüft die Routen mit STUN-Unterstützung
+    Note over H,T: ICE prüft die Routen mit STUN
     Note over H,T: Direkter verschlüsselter Datenkanal steht
     T->>H: hello mit Tab-Kennung
-    H->>T: question mit Runde, Frage und eigenem Wert
+    H->>T: question mit Runde und eigener Antwort
     T->>H: vote mit Runde und Wert
-    H->>H: Prüfen und zählen
-    H->>T: ack mit Runde und Wert
-    opt Nächste Frage
-        H->>T: question für die folgende Runde
+    H->>H: Prüfen, speichern und zählen
+    H->>T: question mit accepted und gezähltem Wert
+    opt Freigegebener Zwischenstand auf Handys
+        H->>T: stats nach eigener Abgabe
     end
-    H->>T: finished beim Beenden
+    T->>H: ask mit Publikumsfrage
+    H->>H: Moderation prüft den Beitrag
+    H->>T: qaItem nach Freigabe
+    H->>T: end beim Beenden

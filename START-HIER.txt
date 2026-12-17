@@ -1,33 +1,39 @@
-Echo · Schnellstart
+ECHO 2
+Live-Abstimmung, Quiz und Fragen aus dem Publikum
 
-Öffne https://godmodeai2025.github.io/Echo/ oder die lokale index.html.
-Sie enthält die gesamte Anwendung mit WebRTC, Audio, lokaler Speicherung
-und Export. Die Datei kann einzeln auf einer statischen Website liegen.
+Für den Betrieb brauchst du nur die Datei index.html.
 
-Für eine Abstimmung mit mehreren Geräten
+Schnell ausprobieren
+1. Öffne index.html im Browser und wähle Vorlagen → Alle Formate.
+2. Öffne Live → Beispieldaten ansehen. Mit Weiter wechselst du die Vorschau.
+3. Probiere auch Eigenes Tempo mit der Vorlage Feedback oder Nur Q&A aus.
+
+Gemeinsam mit mehreren Geräten
 1. Stelle index.html unter einer für alle erreichbaren HTTPS-Adresse bereit.
-2. Wähle am Präsentationsgerät unter „Alle Formate“ aus 23 Formaten.
-   Über „Skala 1–5“ kannst du die erste Folie ändern.
-3. Aktiviere bei Bedarf Publikumsfragen und lokale Speicherung.
-   Berichte können auch Formulardaten und Freitexte enthalten.
-   Wähle „Sitzung starten“.
-4. Alle scannen denselben QR-Code einmal. Lass den Präsentationstab geöffnet.
-5. Exportiere die Ergebnisse bei Bedarf vor dem Schließen als CSV oder JSON.
+   Ein lokaler Dateipfad auf deinem Gerät ist für andere Geräte unbrauchbar.
+2. Öffne die Adresse am Gastgebergerät. Prüfe vor dem Start die Einstellungen
+   für das lokale Archiv, die Handyansicht und die Übernahme von Texten.
+3. Starte die Sitzung und klicke auf Bühne öffnen. Teile nur dieses Fenster.
+   Der Arbeitstab enthält auch den privaten Posteingang und die Auswertung.
+4. Alle scannen denselben QR-Code einmal. Lass den Arbeitstab geöffnet.
+5. Gib Wortwolken, Freitexte und Publikumsfragen bewusst frei.
+   Im Quiz wählst du Quiz starten und nach dem Schließen Auflösen.
+6. Beende die Sitzung und exportiere bei Bedarf CSV, JSON oder PDF per Druck.
 
-Ein lokaler Dateipfad auf deinem Rechner ist für andere Geräte nicht erreichbar.
-Für den WebRTC-Verbindungsaufbau verwendet Echo öffentliche Dienste.
-Die hörbare Tonübertragung funktioniert für die klassische Skala 1–5.
+Echo verwendet öffentliche PeerJS-Signalisierung und STUN. Antworten laufen
+direkt zwischen den Browsern. Hörbare Töne sind ein optionaler Zusatzweg
+für moderierte 5er-Skalen oder Einfachauswahl mit bis zu fünf Optionen.
 
 Im Paket
-  README.md             Bedienung und Hinweise zur Bereitstellung
-  ARCHITEKTUR.md        Technische Dokumentation mit Mermaid-Diagrammen
-  ARCHITEKTUR.html      Offline lesbare Fassung mit eingebetteten Diagrammen
-  Diagramme/            Vier Grafiken als PNG, SVG und Mermaid-Quelltext
+  README.md             Bedienung und Bereitstellung
+  SLIDO-VERGLEICH.md    Funktionsvergleich mit Quellen und Grenzen
+  ARCHITEKTUR.md        Komponenten, Datenflüsse und Protokollbeispiele
+  ARCHITEKTUR.html      Offline lesbare Technikdokumentation
+  Diagramme/            Vier Grafiken in PNG, SVG und Mermaid
   Echo-Vorschau.png     Ansicht der Vorbereitung
-  Echo-Formate.png      Alle 23 Frage- und Folienformate
-  tests/                Modell- und Browsertests
+  TESTS.md              Testbericht und Anleitung zum Nachprüfen
+  Tests/                Optionale Entwicklertests
   LICENSE               MIT-Lizenz
   Vorversionen/         Ältere Einzelvarianten für Audio oder WebRTC
 
-Die Vorversionen dienen dem Vergleich. Verwende für eine laufende Sitzung
-auf allen Geräten dieselbe Version. Für den Betrieb genügt index.html.
+Verwende für eine laufende Sitzung auf allen Geräten dieselbe index.html.

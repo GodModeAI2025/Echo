@@ -1,89 +1,79 @@
 # Echo
 
-**[Echo öffnen](https://godmodeai2025.github.io/Echo/)** · [Formatübersicht](Echo-Formate.png) · [Architektur](ARCHITEKTUR.md) · [Offline-Dokumentation](ARCHITEKTUR.html)
+**Ein QR-Code für die ganze Veranstaltung.** Stelle Fragen, sammle Ideen und moderiere ein Live-Quiz. Echo läuft als [einzelne HTML-Datei](index.html). Der Browser der Moderation zählt die Antworten. Alle anderen öffnen dieselbe Datei über einen gemeinsamen Link.
 
-Mit Echo leitest du eine Live-Abstimmung, einen Workshop oder ein Quiz. Dein Browser stellt die Fragen und wertet die Antworten aus. Die Gruppe scannt einmal den QR-Code und bleibt für alle Folien im selben Tab. Die Anwendung läuft ohne Konto und ohne eigenen Anwendungsserver.
+[Vergleich mit Slido](SLIDO-VERGLEICH.md) · [Architektur und Datenflüsse](ARCHITEKTUR.md) · [Offline-Dokumentation](ARCHITEKTUR.html) · [Testbericht](TESTS.md)
 
-![Vorbereitung einer Sitzung in Echo](Echo-Vorschau.png)
+![Echo mit Fragenplan, Skala und drei Arten der Durchführung](Echo-Vorschau.png)
 
 ## In fünf Schritten zur ersten Sitzung
 
-1. **Format wählen.** Klicke in der ersten Karte auf **Skala 1–5**, um das Format zu wechseln. Über **Alle Formate** oder **Frage oder Folie hinzufügen** fügst du eine weitere Folie an.
-2. **Vorbereiten.** Passe mit **Bearbeiten** Titel, Antwortmöglichkeiten und Ansicht an. Über **Vorschau** probierst du eine Antwort aus. Nutze die Pfeile zum Umsortieren und **Entwurf speichern** für eine lokale Kopie.
-3. **Einladen.** Aktiviere bei Bedarf **Publikumsfragen auf allen Folien** oder **Ergebnisse lokal speichern**. Wähle **Sitzung starten**. Klicke auf den QR-Code, um ihn zu vergrößern, oder kopiere den Link. Lass den Präsentationstab geöffnet.
-4. **Präsentieren.** Wechsle die Darstellung direkt über dem Ergebnis. Je nach Format kannst du Antworten verdecken, die Eingabe schließen, eine Lösung zeigen oder Ergebnisse auf den Handys freigeben. Das Symbol oben rechts vergrößert die Präsentation. Mit Esc kehrst du zurück. **Nächste Folie** schaltet die verbundenen Geräte gemeinsam weiter. Nach der letzten Folie kannst du spontan eine weitere hinzufügen.
-5. **Auswerten.** Wähle **Beenden** und exportiere die Ergebnisse bei Bedarf als CSV oder JSON. Der Export funktioniert auch ohne eingeschaltete Speicherung. **Auswertung → Lokales Archiv** zeigt bereits gespeicherte Sitzungen.
+1. **Bereitstellen** – Lege `index.html` unter einer gemeinsamen HTTPS-Adresse ab. Zum Ausprobieren am eigenen Rechner kannst du die Datei direkt öffnen. Ein QR-Code zu `file://` oder `localhost` führt auf anderen Geräten nicht zum Rechner der Moderation.
+2. **Vorbereiten** – Klicke auf eine Frage, um sie zu bearbeiten. Wähle **Frage hinzufügen** oder **Vorlagen → Alle Formate**. Über die Pfeile änderst du die Reihenfolge. **Live → Beispieldaten ansehen** erlaubt eine Vorschau. Die echte Sitzung beginnt bei Frage 1 mit leeren Ergebnissen.
+3. **Durchführen** – Wähle den Ablauf und prüfe **Anzeige und Datenschutz**. Klicke auf **Sitzung starten**. Öffne mit **Bühne öffnen** das öffentliche Fenster. **Teile mit dem Publikum nur dieses Fenster.** Der Arbeitstab enthält auch den privaten Posteingang und die Auswertung.
+4. **Teilnehmen** – Alle scannen denselben QR-Code einmal oder öffnen den kopierten Link. Niemand muss einen Code zurückscannen. Lass den Arbeitstab während der gesamten Sitzung geöffnet. Wiederholtes Laden dieses Tabs beendet die laufende Erhebung.
+5. **Auswerten** – Prüfe die noch offenen Beiträge. Wähle **Beenden** und sichere die Ergebnisse als CSV, JSON oder über **PDF / Druck**. Export ist auch bei ausgeschaltetem Archiv möglich.
 
-## Die 23 Formate
+## Welcher Ablauf passt?
 
-| Format | Eingabe oder Interaktion | Anzeige |
+| Modus | Vorgehen |
+| --- | --- |
+| **Moderiert** | Alle sehen gleichzeitig die aktive Frage. Du kannst schließen, wieder öffnen, Zwischenergebnisse verdecken oder zeigen und zur nächsten Frage wechseln. Nach der letzten vorbereiteten Frage lässt sich spontan eine weitere ergänzen. |
+| **Eigenes Tempo** | Jedes Gerät wechselt selbst mit **Zurück** und **Weiter**. Über **Ergebnisse von** bestimmst du die dargestellte Frage. Schließen sperrt nur diese Frage. **Vollständig** zählt Tabs mit einer Abgabe für jede Frage. Dieser Modus nutzt WebRTC und unterstützt alle Formate außer Quiz. |
+| **Nur Q&A** | Alle landen direkt bei **Fragen & Ideen**. Du brauchst keine Abstimmungsfrage. Im Bereich **Q&A** moderierst du die Beiträge, während die Bühne die veröffentlichte Liste zeigt. |
+
+Mit **Fragen & Ideen** kannst du Q&A auch zusätzlich zu den ersten beiden Abläufen öffnen. Die vier Vorlagen **Workshop**, **Feedback**, **Wissensquiz** und **Alle Formate** ersetzen nach Rückfrage den aktuellen Plan. **Entwurf speichern** legt einen bearbeitbaren Plan im aktuellen Browser ab. Ein neuer Entwurf ersetzt den bisherigen. Du kannst bis zu 50 Fragen vorbereiten.
+
+## Fragetypen und Wertung
+
+| Format | Abgabe | Ergebnis |
 | --- | --- | --- |
-| Skala 1–5 | Eine Zahl antippen, optional per Ton senden | 3D-Säulen, Balken oder Punkte und Mittelwert |
-| Bewertung | Sterne, Emojis oder Zahlen im gewählten Bereich | Balken, Säulen, Kreis, Ring oder Punkte |
-| Einfachauswahl | Eine Text- oder Bildoption | Fünf Diagrammtypen, Anzahl oder Prozent, optionale Lösung |
-| Mehrfachauswahl | Mehrere Optionen mit optionaler Obergrenze | Wie Einfachauswahl, zusätzlich Auswertung von Mehrfachnennungen |
-| Skalenmatrix | Mehrere Aussagen einzeln bewerten, optional überspringen | Mittelwert je Aussage oder Verteilung |
-| Wortwolke | Einen oder mehrere Begriffe eintragen | Gewichtete Wortwolke, Balken oder Liste |
-| Offene Frage | Textbeiträge schreiben, in einer zweiten Phase bewerten | Sprechblasen, mitlaufendes Raster, Liste oder Fokus |
-| Ideenboard | Vorschläge sammeln und mit Emojis bewerten | Pinnwand, Liste oder Fokus |
-| Fragen & Antworten | Fragen einreichen und hochstimmen | Moderation, Antworten, Themen, Sortierung und Fokus |
-| Rangfolge | Favoriten in der gewünschten Reihenfolge antippen | Rangliste mit Punkten und mittlerem Platz oder Balken |
-| 100 Punkte | Exakt 100 Punkte verteilen | Mittlere Punkte je Option als Balken, Ring, Kreis oder Punkte |
-| 2 × 2-Matrix | Je Eintrag einen Punkt auf zwei Achsen setzen | Mittelwerte oder Einzelpunkte, optional mit Hintergrundbild |
-| Zahl schätzen | Zahl im vorgegebenen Bereich eingeben | Histogramm oder Einzelpunkte, Median, Mittelwert und optionale Auflösung |
-| Bild markieren | Auf eine Stelle im Bild tippen | Markierungen oder Dichtekarte, optional mit Zielbereich und Trefferzahl |
-| Kurzformular | Text, E-Mail, Datum, Telefon, Zahl, Einzel- oder Mehrfachauswahl | Nur Rücklauf auf der Bühne, einzelne Angaben im Export |
-| Umfrage | Mehrere unterschiedliche Pflicht- oder Wahlfragen im eigenen Tempo gemeinsam absenden | Ergebnisse einzeln auswählen |
-| Quiz mit Auswahl | Eine richtige Option oder alle richtigen Optionen auswählen | Countdown, Auflösung, Punkte und Zwischenstand |
-| Quiz mit Texteingabe | Freie Antwort, mehrere Schreibweisen als Lösung möglich | Liste, Wortwolke oder Sprechblasen und Punkte |
-| Bestenliste | Punkte aller bisherigen Quizrunden | Podest oder Liste |
-| Anleitung | Teilnahmehinweise lesen und reagieren | Anleitung mit dem gemeinsamen QR-Code |
-| Text | Mit einem Emoji reagieren | Absatz, Aufzählung, Zitat, große Zahl oder Zeitstrahl |
-| Bild | Mit einem Emoji reagieren | Bild und Reaktionen |
-| Video | Video selbst laden und reagieren | YouTube, Vimeo oder direkt abspielbare HTTPS-Videodatei |
+| Skala | 1–5 oder 1–10, frei beschriftbare Endpunkte | Mittelwert, Anzahl und Prozent je Wert. Bei 1–5 animierte Three.js-Säulen. |
+| Einfachauswahl | Genau eine von zwei bis acht Optionen | Stimmen und Anteil je Option |
+| Mehrfachauswahl | Eine oder mehrere unterschiedliche Optionen | Anteil der Abstimmenden pro Option. Insgesamt sind mehr als 100 % möglich. |
+| Ranking | Alle Optionen mit Pfeilen sortieren, wichtigste zuerst | Bei `N` Optionen zählt der erste Platz `N` Punkte, der letzte einen Punkt. Angezeigt wird der Durchschnitt pro Stimmzettel. |
+| Wortwolke | Ein Begriff oder eine Wortgruppe bis 32 Zeichen | Freigegebene Begriffe, zusammengefasst nach Schreibweise ohne Beachtung der Groß- und Kleinschreibung |
+| Freitext | Bis zu 280 Zeichen | Freigegebene Beiträge als Textliste |
+| Quiz | Eine Antwort, wahlweise 10, 20, 30, 60, 120 Sekunden oder ohne Zeitlimit | Ein Punkt je richtiger Antwort. Gleichstände teilen sich den Rang. |
 
-![Auswahl der 23 Formate](Echo-Formate.png)
+Pro Tab und Frage gilt die letzte gültige Antwort. **Beim Quiz gilt die erste.** Wähle beim Erstellen die richtige Option über den Kreis links aus. Nach **Quiz starten** sehen alle die Frage. Der Countdown sperrt die Eingabe automatisch. Du kannst auch manuell schließen. **Auflösen** zeigt die Lösung und aktualisiert die Punkte. **Rangliste** zeigt die Gastnamen und Gesamtpunkte der aufgelösten Quizfragen. Beim Wechsel zur nächsten Frage bleibt die Wertung erhalten.
 
-## Zählung und Moderation
+## Beiträge moderieren
 
-- **Abstimmungen.** Pro Tab gilt die letzte gültige Antwort einer Runde. Bei Mehrfachauswahl beziehen sich Prozentwerte in Balken und Säulen auf die Zahl der abgegebenen Antworten. Kreis und Ring zeigen den Anteil an allen Nennungen. Die Rangfolge vergibt für Platz eins so viele Punkte, wie es Optionen gibt. Jeder weitere Platz bringt einen Punkt weniger. Ausgelassene Optionen zählen null.
-- **Quiz.** Warte mit **Quiz starten**, bis alle bereit sind. Der erste gültige Versuch zählt. Für eine richtige Antwort gibt es 1.000 Punkte. Mit Zeitbonus und Zeitlimit sinkt die Punktzahl vom Start bis zum Ende linear auf 500. Falsche Antworten erhalten null. Ein Zeitlimit von 0 deaktiviert den Countdown. Die Auflösung schließt die Eingabe. Quiznamen erscheinen auf der Bestenliste.
-- **Publikumsfragen.** Die Folie **Fragen & Antworten** sammelt Beiträge für eine Runde. Für einen unabhängigen, durchgehenden Fragenbereich aktiviere vor dem Start **Publikumsfragen auf allen Folien**. Freigegebene Fragen können hochgestimmt werden. Die Moderation sieht auch ungeprüfte Beiträge. Pausiere die Bildschirmfreigabe, bevor du diese öffnest.
-- **Formulare.** Die Antworten im Kurzformular sind für die Sitzungsleitung bestimmt und stehen einzeln im Export. Bei einer Umfrage können die Ergebnisse einschließlich Freitext auf der Präsentation erscheinen. Bitte erhebe nur Daten, die du wirklich benötigst, und informiere die Gruppe vorab.
-- **Medien.** Bilder werden im Browser verkleinert und direkt mit der Folie übertragen. Ein externes Video wird erst nach Auswahl von **Video laden** auf dem jeweiligen Gerät abgerufen. Dabei erhält der Anbieter Verbindungsdaten. Ob sich ein Video einbetten lässt, hängt von seiner Freigabe und dem Browser ab.
+- **Wortwolke und Freitext** – Wähle **Beiträge prüfen**. Erst nach Freigabe erscheint der Wortlaut. Wird ein freigegebener Beitrag geändert, muss die neue Fassung erneut geprüft werden. Über **Auswertung** kannst du während der Sitzung auch frühere Runden bearbeiten.
+- **Q&A** – Öffne den Posteingang und wähle **Freigeben** oder **Ablehnen**. Freigegebene Beiträge lassen sich hervorheben, beantworten, als beantwortet markieren oder entfernen. **Antworten** ermöglicht auch die Vergabe eines Themas. Die Themenfilter betreffen nur die eigene Ansicht. Auf der Bühne bleibt die vollständige öffentliche Liste.
+- **Unterstützung** – Andere Teilnehmende können einen Beitrag einmal unterstützen und die Unterstützung zurücknehmen. Hervorgehobene Beiträge stehen oben. Danach stehen offene Fragen vor beantworteten, innerhalb der Gruppen entscheidet die Unterstützung. **Eingang pausieren** stoppt neue Beiträge. Bis zu zehn Einreichungen pro Tab und 200 je Sitzung sind vorgesehen.
+- **Bühne** – Mit **Auf Bühne zeigen** wechselst du von der Abstimmung zu Q&A. **Abstimmung zeigen** oder der Wechsel zu **Live** bringt die Frage zurück. Die Fokusansicht im Arbeitstab vergrößert die Darstellung. Für die öffentliche Präsentation ist das eigene Bühnenfenster vorgesehen.
 
-## Verbindung und Grenzen
+## Welche Daten sehen und behalten die Geräte?
 
-Die öffentliche [PeerJS Cloud](https://peerjs.com/) vermittelt die WebRTC-Verbindung. Google STUN hilft bei der Adresssuche. Diese Dienste erhalten Verbindungsdaten wie IP-Adressen. Fragen und Stimmen gehen über verschlüsselte Datenkanäle zwischen den Browsern. Echo konfiguriert keinen TURN-Relayserver. Geräteisolation, Firewalls oder VPNs können die Verbindung verhindern. Beim Seitenabruf erhält der Webhost die üblichen HTTP-Anfragedaten. Die Raumkennung steht hinter dem Zeichen `#`.
+Die Moderation entscheidet vor dem Start unter **Anzeige und Datenschutz**, ob sichtbare Ergebnisse nach eigener Abgabe auch auf den Handys erscheinen und ob freigegebene Beiträge im Wortlaut in Auswertung, Archiv und Exporte eingehen. Beides ist anfangs ausgeschaltet. Ein nachträgliches Verdecken oder Entfernen kann bereits gelesene Inhalte, frühere Downloads und Bildschirmfotos nicht zurückholen.
 
-**Audio für die klassische Skala 1–5.** Aktiviere am Präsentationsgerät **Mikrofon starten**. Auf dem Handy öffnest du **Per Ton abstimmen**. Ohne WebRTC liest du die Frage auf der Präsentation ab und gibst die Foliennummer ein. Trenne Kopfhörer und sende einzeln. Prüfe, ob die vierstellige Kennung erscheint. Die Tonfolge ist hörbar und unverschlüsselt. Umgebungsgeräusche und gleichzeitige Töne können stören. Die übrigen Formate benötigen WebRTC.
+| Ort | Inhalt |
+| --- | --- |
+| Arbeitsspeicher der Moderation | Plan, Tab-Kennungen, eingegangene Antworten, Freigaben, Quizpunkte und Q&A. Ein Neuladen beendet die Sitzung. |
+| Handy | Pro Raum eine zufällige Kennung in `sessionStorage`, soweit verfügbar. Damit kann Echo nach einem Neuladen im selben Tab die eigene Antwort zuordnen. |
+| IndexedDB im Browser der Moderation | Ein Entwurf auf ausdrücklichen Wunsch. Die unabhängige Option **Ergebnisse lokal speichern** legt zusammengefasste Berichte an. Die Speicherung ist anfangs ausgeschaltet. |
+| Berichte und Dateien | Fragetexte, Optionen, Zeitpunkte und Summen. Bei aktivierter Textübernahme zusätzlich freigegebene Begriffe, Freitexte, Q&A-Beiträge, Themen und Antworten der Moderation. Keine Tab-IDs, Gastnamen, personenbezogenen Ranglisten oder Tonaufnahmen. |
 
-Wer den Link hat, kann teilnehmen. Weitere Tabs können neue Kennungen erhalten. Echo eignet sich für informelle Umfragen. Für geheime oder verbindliche Wahlen fehlen Zugangskontrolle und Identitätsprüfung. Alle Varianten, auch Umfragen im eigenen Tempo, benötigen eine laufende Präsentation. Es gibt keinen dauerhaft erreichbaren Umfrageserver und keine automatische KI-Gruppierung.
+**Auswertung → Lokales Archiv** öffnet die gespeicherten Berichte. Du kannst sie einzeln exportieren oder löschen. Einschalten während der Sitzung erfasst auch bisherige Runden. Ausschalten beendet weitere Aktualisierungen und lässt bestehende Kopien erhalten. Das Archiv stellt keine Live-Verbindung wieder her. Andere Seiten unter derselben Web-Origin können grundsätzlich auf denselben Browserspeicher zugreifen. Beim Löschen der Websitedaten oder Schließen privater Browsersitzungen können Daten verloren gehen.
 
-## Lokale Daten und Export
+- **CSV** ist für Tabellenkalkulationen gedacht. Die Datei enthält Zeilen je Option, Skalenwert oder freigegebenem Text sowie Zusammenfassungen. UTF-8 mit BOM, Semikolon als Trennzeichen und Dezimalkomma. Ein Apostroph entschärft typische Formelanfänge.
+- **JSON** bildet jede Runde mit ihren typspezifischen Ergebnissen ab. Ein Beispiel steht in der [Architektur](ARCHITEKTUR.md). Frühere 5er-Entwürfe und Berichte bleiben lesbar.
+- **PDF / Druck** öffnet den Druckdialog des Browsers für die aktuelle Auswertung. Dort kannst du abhängig vom Betriebssystem „Als PDF speichern“ wählen.
 
-- **Laufende Sitzung.** Die aktuelle Sitzung liegt im Arbeitsspeicher der Präsentation. Neuladen beendet sie. Das Handy hält eine zufällige Kennung pro Raum in `sessionStorage`, sofern verfügbar.
-- **Lokale Speicherung.** Ein Entwurf und mehrere Berichte können in IndexedDB liegen. Die Ergebnisspeicherung ist anfangs ausgeschaltet. Einschalten speichert auch bisherige Folien. Ausschalten beendet weitere Aktualisierungen. Gespeicherte Berichte kannst du im Archiv einzeln löschen. Das Archiv stellt keine Live-Verbindung wieder her.
-- **Berichte.** Je nach Format enthalten sie auch Bilder, Lösungen, Quiznamen, Textbeiträge, Einzelpositionen und Formularangaben. Sie enthalten keine Tab-Kennungen oder Tonaufnahmen. Andere Seiten unter derselben Web-Origin können grundsätzlich auf denselben Browserspeicher zugreifen. Beim Löschen der Websitedaten oder im privaten Modus können Daten verloren gehen.
-- **CSV** verwendet UTF-8 mit BOM und Semikolon. Die klassische Skala behält die bisherigen Ergebnisfelder. Andere Fragetypen verwenden mehrere Zeilen je Folie. Beim Kurzformular verbindet die Spalte „Datensatz“ die Felder einer Einsendung. Formelähnliche Texte erhalten ein vorangestelltes Apostroph.
-- **JSON** enthält die vollständige Folienkonfiguration und die typabhängigen Ergebnisse. Verwende dieses Format für die Weiterverarbeitung. Vorschaudaten bleiben außerhalb der Berichte.
+## Wenn die Direktverbindung fehlt
 
-## Betrieb und Tests
+Für den Verbindungsaufbau verwendet Echo die öffentliche [PeerJS Cloud](https://peerjs.com/) und Google STUN. Diese Dienste erhalten Verbindungsdaten wie IP-Adressen. Fragen und Antworten laufen nach Verbindungsaufbau über verschlüsselte WebRTC-Datenkanäle direkt zwischen den Browsern. Echo konfiguriert keinen TURN-Relayserver. Ein gemeinsames WLAN ist hilfreich, garantiert aber keine Verbindung. Geräteisolation, Firewalls oder VPNs können direkte Verbindungen verhindern.
 
-Für den Betrieb genügt die [index.html](index.html) auf einer gemeinsam erreichbaren HTTPS-Website. Ein lokaler Dateipfad ist auf fremden Geräten nicht erreichbar. Bei GitHub Pages liegen die Dateien im Stammverzeichnis von `main`. Es ist kein Build nötig. Verwende auf allen Geräten die gleiche Version und lade nach einem Update vor dem Sitzungsstart neu.
+Im selben Raum ist **Audio** zusätzlich für moderierte 5er-Skalen und Einfachauswahl mit bis zu fünf Optionen verfügbar. Aktiviere am Gastgebergerät **Mikrofon starten** und erlaube den Zugriff. Auf dem Handy öffnest du **Per Ton abstimmen**. Ohne WebRTC liest du die Frage auf der Bühne ab und gibst die angezeigte Fragenummer ein. Trenne Kopfhörer, sende einzeln und prüfe die vierstellige Empfangskennung auf der Bühne. Bei einer inkompatiblen Folgefrage stoppt Echo das Mikrofon. Starte es bei Bedarf erneut.
 
-```sh
-node --test tests/echo.test.cjs
-# Für den zusätzlichen Browsertest werden Playwright und Chromium benötigt.
-node tests/browser.cjs
-```
+Die hörbaren Töne sind unverschlüsselt, nachahmbar und störanfällig. Wer den Einladungslink besitzt, kann teilnehmen. Neue Tabs oder Geräte können neue Kennungen erhalten. Echo eignet sich für informelle Umfragen. Für rechtsverbindliche Wahlen oder sensible personenbezogene Daten fehlen Identitätsprüfung und belastbare Geheimhaltung.
 
-Der Browsertest vermittelt echte WebRTC-Datenkanäle lokal zwischen Chromium-Tabs. Er prüft die Formatwahl, Abstimmung, Moderation, den Wiedereinstieg, synthetische Töne und Exporte. Die öffentliche Vermittlung, physische Mikrofone und die Wiedergabe externer Videos benötigen einen gesonderten Praxistest.
+## Betrieb und Lizenz
 
-## Formatvergleich
+Zum Betrieb genügt `index.html` auf einer statischen HTTPS-Website. Bei GitHub Pages wählst du **Settings → Pages → Deploy from a branch → main → / (root)**, sobald die Datei im Hauptverzeichnis des Repositorys liegt. Ein eigener Anwendungsserver, Paketmanager oder Build-Schritt entfällt.
 
-Als Orientierung dienen die dokumentierten [Frage- und Quizformate von Mentimeter](https://help.mentimeter.com/en/articles/6385783-what-s-the-difference-between-quiz-slides-and-question-slides), die [Ergebnisansichten](https://help.mentimeter.com/en/articles/2350085-change-the-results-layout-for-your-menti), [Inhaltsfolien](https://help.mentimeter.com/en/articles/410480-content-slides-in-menti-live), [Slido-Umfragen](https://community.slido.com/interactive-poll-types-210), [Ideen](https://community.slido.com/interactive-poll-types-210/create-and-run-an-ideas-poll-8010) und [Quizregeln](https://community.slido.com/interactive-poll-types-210/create-and-run-a-quiz-538). Echo setzt die Formate eigenständig um. Funktionen und Wertungen unterscheiden sich im Detail.
+[Three.js](https://threejs.org/), [PeerJS](https://peerjs.com/), [QR Code Generator](https://github.com/kazuhikoarase/qrcode-generator) und die Schrift [Manrope](https://github.com/sharanda/manrope) sind mit Lizenzhinweisen in der HTML-Datei enthalten. Ohne WebGL zeigt Echo ein CSS-Balkendiagramm.
 
-## Lizenz
-
-[MIT](LICENSE). Die Datei enthält [Three.js](https://threejs.org/), [PeerJS](https://peerjs.com/), [QR Code Generator](https://github.com/kazuhikoarase/qrcode-generator) und die Schrift [Manrope](https://github.com/sharanda/manrope). Die zugehörigen Lizenzhinweise stehen in der HTML-Datei.
+Echo steht unter der [MIT-Lizenz](LICENSE).
