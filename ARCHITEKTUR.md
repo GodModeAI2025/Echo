@@ -11,7 +11,7 @@ Echo ist eine browserbasierte Umfrage mit einem gemeinsamen QR-Code, moderiertem
 | Wie viele Dateien werden zum Betrieb benötigt? | Eine statisch ausgelieferte `index.html` mit CSS, JavaScript, Bibliotheken, Symbolen und Schrift. |
 | Was passiert beim Scannen? | Das Handy lädt dieselbe Datei und entnimmt dem URL-Fragment die Raumkennung. Die Moderation muss keinen Code scannen. |
 | Fließen die Antworten direkt? | Ja. Nach dem Verbindungsaufbau trägt ein verschlüsselter WebRTC-Datenkanal die Nutzdaten zwischen zwei Browsern. Der optionale Schallweg ist hörbar und unverschlüsselt. |
-| Welche externen Dienste gibt es? | Den statischen Webhost, die öffentliche PeerJS Cloud zur Signalisierung und Google STUN zur Adresssuche. Echo betreibt keinen eigenen Anwendungsserver und konfiguriert keinen TURN-Relayserver. |
+| Welche externen Dienste gibt es? | Den statischen Webhost, die öffentliche PeerJS Cloud zur Signalisierung und Google STUN zur Adresssuche. Bei Videoabruf zusätzlich den jeweiligen Anbieter. Echo betreibt keinen eigenen Anwendungsserver und konfiguriert keinen TURN-Relayserver. |
 | Wo bleiben die Daten? | Standardmäßig im laufenden Tab. Auf Wunsch schreibt der Browser der Moderation Entwurf und Ergebnisberichte in IndexedDB. Downloads werden im Dateisystem abgelegt. |
 | Was passiert beim Schließen? | Die Moderation und die Annahme weiterer Antworten enden. Ein gespeicherter Bericht lässt sich später lesen und exportieren. |
 
@@ -55,6 +55,9 @@ Der lesbare Anwendungscode steht im letzten Skriptblock der HTML-Datei. Die davo
 | Bereich | Bausteine im Quelltext | Aufgabe |
 | --- | --- | --- |
 | Planung | `makeQuestion()`, `validQuestion()`, `setupPlan()` | Fragen erstellen, Optionen und Quizlösung prüfen, sortieren, Vorlagen und lokalen Entwurf laden |
+| Erweiterter Editor | `formats`, `groups`, `editSlide()`, `validate()`, `wrapSlide()` | 23 Frage- und Folienformate konfigurieren, im gleichen Plan wie die sieben Basisformate speichern |
+| Teilnahme | `ballot()`, `accepts()`, `publicQuestion()` | Eingabe passend zur Folie aufbauen, am Host validieren und Lösungen vor der Freigabe zurückhalten |
+| Erweiterte Ergebnisse | `richResult()`, `boardRows()`, `paint()`, `detailReport()` | Formatabhängig aggregieren und für Bühne, Handy und Bericht aufbereiten |
 | Sitzungssteuerung | `begin()`, `makeCard()`, `setRound()`, `finish()` | Zustand der Runden, Sichtbarkeit, Antwortzeit und Ende der Sitzung verwalten |
 | Einladung | QR Code Generator 1.4.4, `invite()` | Eine Einladung als QR-Code und kopierbaren Link darstellen |
 | WebRTC | PeerJS 1.5.5, `launch()`, `accept()`, `connect()` | Verbindungen herstellen, Tab-Kennung zuordnen, nach Abbrüchen erneut verbinden |
@@ -100,10 +103,10 @@ sequenceDiagram
 1. Die Moderation erzeugt mit `crypto.getRandomValues` eine zufällige 128-Bit-Raumkennung. Sie registriert `echo-<room>` über den gesicherten PeerJS-Signalisierungsdienst auf `0.peerjs.com:443`.
 2. Jedes Handy lädt nach dem Scan dieselbe HTML-Datei. Es erzeugt eine eigene Peer-ID mit dem Präfix `v-` und eine getrennte Tab-Kennung für den Raum. Soweit möglich, bleibt die Tab-Kennung in `sessionStorage` unter `echo-<room>` verfügbar.
 3. Über PeerJS tauschen die Endpunkte Verbindungsbeschreibungen und ICE-Kandidaten aus. ICE prüft mögliche Netzwerkwege. `stun:stun.l.google.com:19302` hilft, die nach außen verwendete Adresse zu ermitteln. Ein direkt nutzbarer Weg kann innerhalb eines LANs oder über das Internet entstehen.
-4. Eine zuverlässige WebRTC-Datenverbindung transportiert JSON-Nachrichten über SCTP und DTLS. Echo überträgt darüber keine Mikrofonspur. Der PeerJS-Dienst dient der Signalisierung. Ohne geeigneten direkten Netzwerkweg bleibt der Datenkanal geschlossen.
+4. Eine zuverlässige WebRTC-Datenverbindung transportiert die Nachrichten über SCTP und DTLS. PeerJS verwendet die binäre Serialisierung (`binary`) und kann größere Nachrichten wie Folien mit verkleinerten Bildern in Teilen übertragen. Die Beispiele zeigen die logischen Nachrichten als JSON. Echo überträgt darüber keine Mikrofonspur. Der PeerJS-Dienst dient der Signalisierung. Ohne geeigneten direkten Netzwerkweg bleibt der Datenkanal geschlossen.
 5. Das Handy sendet `hello`. Die Moderation bindet die Kennung an die konkrete Verbindung. Eine neue Verbindung derselben Kennung ersetzt die ältere. Bei `vote` bestimmt der Host den Stimmschlüssel aus der Verbindung. Ein selbst mitgeschicktes Kennungsfeld in einer Stimme hat keine Wirkung.
 
-### Beispiel einer tatsächlichen Abgabe
+### Beispiel einer Abgabe im Basisformat
 
 Der folgende Ausschnitt enthält vier Nachrichten aus einem Test mit ausgeschaltetem Q&A. Die Richtung wechselt bei jeder Zeile. `null` steht für eine noch fehlende Stimme.
 
@@ -125,6 +128,8 @@ Die Antwort des Hosts ist erneut ein `question`-Datensatz. `accepted: true` best
 | `ask`, `like` | Handy → Host | Beitrag einreichen oder Unterstützung setzen und zurücknehmen |
 | `qaReset`, `qaItem`, `qaRemove` | Host → Handy | Öffentliche Liste beim Beitritt aufbauen, einen Beitrag ändern oder entfernen |
 | `qaPause`, `qaStatus` | Host → Handy | Pausenstatus und Rückmeldung an die einreichende Person |
+| `react` | Handy → Host | Freigegebenen Beitrag einer Folie bewerten |
+| `reactions` | Host → Handy | Liste mit sichtbaren Beiträgen und Reaktionen aktualisieren |
 | `end` | Host → Handy | Sitzung beenden und gegebenenfalls den eigenen Quizstand mitteilen |
 
 Das System prüft die Nummer der Runde. Bei moderierten Sitzungen gilt die aktive Frage für alle. Bei Fragebögen gilt die pro Kennung gewählte Seite. Eine nachträglich eingehende Stimme zu einer früheren Frage wandert dadurch nicht in die nächste Runde.
@@ -192,7 +197,7 @@ Eine Rundenkarte enthält die Fragendefinition, eine `Map` der Stimmen, Freigabe
 
 Die Verteilung lautet `[0, 0, 1, 0, 2]`. Der Mittelwert ist `13 / 3`. Die Live-Ansicht zeigt 4,3, der Bericht enthält 4,3333. Ohne Stimmen bleibt der Mittelwert `null`. Die Höhe der 3D-Säulen bezieht sich auf die größte Häufigkeit der Runde. Anzahl und gerundeter Prozentwert stehen darunter. Fehlt WebGL, übernimmt eine CSS-Darstellung.
 
-### Prüfung der Antworttypen
+### Prüfung der sieben Basisformate
 
 | Interner Typ | Gültige Nutzlast und Auswertung |
 | --- | --- |
@@ -204,15 +209,23 @@ Die Verteilung lautet `[0, 0, 1, 0, 2]`. Der Mittelwert ist `13 / 3`. Die Live-A
 | `text` | Bis 280 Zeichen. Nur die freigegebene Fassung gelangt in die öffentliche Textliste. |
 | `quiz` | Eine gültige Optionsnummer nach dem gemeinsamen Start. Die erste gültige Antwort bleibt fest. |
 
-Der Editor begrenzt den Plan auf 50 Fragen, eine Frage auf 120 Zeichen, Optionen auf zwei bis acht unterschiedliche Einträge mit je 60 Zeichen und Skalenbeschriftungen auf 32 Zeichen. Textlängen entsprechen JavaScript-Stringlängen. Emoji können mehrere Einheiten belegen.
+Der Plan ist auf 50 Fragen oder Folien begrenzt. Der Schnelleditor erlaubt pro Frage 120 Zeichen, zwei bis acht unterschiedliche Optionen mit je 60 Zeichen und Skalenbeschriftungen mit bis zu 32 Zeichen. Textlängen entsprechen JavaScript-Stringlängen. Emoji können mehrere Einheiten belegen.
+
+### Erweiterte Folien
+
+Eine erweiterte Folie trägt die Konfiguration in `q.slide`. Ihr interner Typ ist `detail` oder bei einem Quiz `quiz`. Die aktuelle Frage enthält nach dem Start die bereinigte Folie in `slide`. Die Funktion `publicQuestion()` entfernt auch aus Unterfragen Lösungsschlüssel, Zielpunkte und Musterantworten. Auswahlindizes im erweiterten Datenmodell beginnen bei null. Die Audioübertragung zählt weiterhin ab eins.
+
+Der Editor speichert Ansicht und Grenzen pro Format. Die Moderation validiert die Antworten formatabhängig. Eine Punkteverteilung muss beispielsweise genau 100 ergeben, bei der Rangfolge sind doppelte Plätze ungültig. Eine Bildmarkierung wird relativ zum Bild gespeichert. Für ein Kurzformular oder eine Umfrage wird jedes Feld einzeln geprüft.
+
+Bei sichtbaren Ergebnissen enthält `info.detail` die passenden Daten für die Darstellung. Kurzformulare enthalten auf der Bühne keine Einzelantworten. Bei einer Umfrage können bereits die Zahlen erscheinen, während die Moderation die Texte prüft. Das Ideenboard und die Publikumsfragen auf einer Folie haben jeweils eine eigene Beitragsliste. Das sitzungsweite Q&A läuft getrennt davon.
 
 ### Was die einzelnen Ansichten erhalten
 
 - **Moderation** – Ungeprüfte Wörter, Texte und Q&A-Beiträge bleiben im Arbeitstab. Bei einer geänderten Antwort erlischt die frühere Freigabe. Eine Freigabe prüft erneut, ob sie noch zur angezeigten Fassung gehört.
 - **Bühne** – `publicView()` erzeugt einen eigenen Datensatz. Bei verdeckten Ergebnissen bleiben nur die Gesamtzahl und die zulässigen Beschriftungen sichtbar. Der Q&A-Bereich erhält ausschließlich veröffentlichte Beiträge, die Anzahl der Unterstützungen, Themen, Antworten und öffentliche Zustände.
-- **Handy** – `current()` liefert die eigene Abgabe. Bei aktivierter Ergebnisansicht sendet `updateStats()` nur bereits abstimmenden Geräten die sichtbaren Ergebnisse ihrer Frage. Textübersichten sind auf 40 Einträge und etwa 9.000 Byte für die Zeilen begrenzt. Weitere Texte bleiben auf der Bühne sichtbar. Ein Verdecken löscht die Anzeige im normalen Client. Frühere Kopien lassen sich nicht zurückrufen.
+- **Handy** – `current()` liefert die eigene Abgabe. Bei aktivierter Ergebnisansicht sendet `updateStats()` nur bereits abstimmenden Geräten die sichtbaren Ergebnisse ihrer Frage. Textübersichten der Basisformate sind auf 40 Einträge und etwa 9.000 Byte für die Zeilen begrenzt. Weitere Texte bleiben auf der Bühne sichtbar. Ein Verdecken löscht die Anzeige im normalen Client. Frühere Kopien lassen sich nicht zurückrufen.
 - **Q&A** – Neue Einreichungen sind privat. Nach Zustimmung sendet der Host je Beitrag ein öffentliches Objekt. Eine zufällige Beitrags-ID dient dem Aktualisieren und Entfernen. Autorenschlüssel und die Liste der Unterstützenden bleiben beim Host. Eine Kennung kann andere Beiträge einmal unterstützen und diese Wahl zurücknehmen. Themenfilter gelten lokal. Die Moderation kann neue Einreichungen pausieren.
-- **Quiz** – Während des Wartens bleiben Frage und Optionen beim Host. Nach dem Start erhalten die Geräte den Text, die Optionen und gegebenenfalls die verbleibende Zeit. Der Host prüft die Frist bei jeder Abgabe auch dann, wenn der Browser einen Timer verzögert. Erst **Auflösen** teilt die richtige Nummer mit. Jede richtige Antwort zählt einen Punkt. Gleiche Punktzahlen erhalten denselben Rang. Gastnamen und Einzelpunkte bleiben außerhalb von Archiv und Export. Die mitgelieferten Vorlagen sind öffentlich lesbare Beispiele.
+- **Quiz** – Während des Wartens bleiben Frage und Optionen beim Host. Nach dem Start erhalten die Geräte den Text, die Optionen und gegebenenfalls die verbleibende Zeit. Der Host prüft die Frist bei jeder Abgabe auch dann, wenn der Browser einen Timer verzögert. Erst **Auflösen** teilt die Lösung mit. Jede richtige Antwort zählt standardmäßig einen Punkt. Bei aktiviertem Zeitbonus mit Countdown zählt eine richtige Antwort je nach verbleibender Zeit 500 bis 1.000 Punkte. Das erweiterte Quiz kann auch direkt beim Folienwechsel beginnen. Gleiche Punktzahlen erhalten denselben Rang. Gastnamen und Einzelpunkte bleiben außerhalb von Archiv und Export. Die mitgelieferten Vorlagen sind öffentlich lesbare Beispiele.
 
 Eine Q&A-Sitzung kann ohne Fragekarten laufen. `board` öffnet dann direkt das Eingabeformular. Bei einem Fragebogen mit eigenem Tempo bleiben alle geöffneten Karten parallel verfügbar. `completeCount()` zählt die Kennungen, die in jeder Karte einen Eintrag haben. Eine eingereichte und später abgelehnte Textantwort zählt als Abgabe. Die Zahl der Freigaben ist separat ausgewiesen.
 
@@ -225,7 +238,7 @@ Eine Q&A-Sitzung kann ohne Fragekarten laufen. `board` öffnet dann direkt das E
 | Arbeitsspeicher | Plan, Einzelstimmen, Verbindungen, Freigaben, Quizwertung und Q&A für die laufende Seite. Nach dem Beenden bleibt die Auswertung im Tab verfügbar. |
 | `sessionStorage` | Zufällige Tab-Kennung auf dem Teilnehmergerät, sofern erlaubt. Ein Neuladen im selben Tab kann die Kennung wiederverwenden. |
 | IndexedDB `EchoHybridReports`, Version 1 | Object Store `sessions` mit Schlüsselpfad `id`. Der Entwurf verwendet `draft`. Jede Auswertung erhält einen unabhängigen Zufallsschlüssel. |
-| Entwurf | Fragetypen, Texte, Optionen, richtige Quizantworten, Zeitlimits und Ablauf. Lokale Entwürfe der früheren Version mit einer Textliste werden als 5er-Skalen geladen. |
+| Entwurf | Fragetypen, Texte, Optionen, richtige Quizantworten, Zeitlimits und Ablauf. Ältere Entwürfe mit einer Textliste werden als 5er-Skalen geladen. Folienlisten aus der früheren Galerie übernimmt `wrapSlide()` in den aktuellen Plan. |
 | Berichtsschema `version: 2` | Zusammengefasste Ergebnisse einschließlich Zeitpunkten, optionaler Q&A-Zahlen, Quiz-Trefferquote und Zahl vollständiger Fragebögen. Alte Skalenberichte bleiben lesbar. |
 | Export | Eine Datei enthält den jeweils berechneten Bericht ohne IndexedDB-Schlüssel. Der Druckdialog verwendet die aktuelle Auswertung und blendet Bedienelemente aus. |
 
@@ -233,7 +246,9 @@ Eine Q&A-Sitzung kann ohne Fragekarten laufen. `board` öffnet dann direkt das E
 
 Ausschalten lässt vorhandene Archivstände unverändert. Spätere Änderungen, etwa eine entfernte Frage, erreichen diese ältere Kopie dann nicht mehr. Gespeicherte Einträge lassen sich über **Lokales Archiv** löschen. Der lokale Speicher ist an Web-Origin und Browserprofil gebunden. Er kann in privaten Sitzungen oder nach einer Bereinigung fehlen.
 
-### Tatsächliches JSON-Beispiel
+Bei erweiterten Runden enthält JSON außerdem `typ`, `folie` und `ergebnis`. Bilder können die Datei vergrößern. Einzelpositionen, Schätzwerte und freigegebene Texte können Rückschlüsse auf Personen erlauben. Die Übernahme einzelner Kurzformularangaben wird vor dem Start unabhängig von der Textübernahme aktiviert. Ohne diese Freigabe enthält `ergebnis.answers` keine Datensätze. Die Druckansicht zeigt bei Formularen nur den Rücklauf. Die CSV ordnet die Formularfelder über **Option Nr.** derselben Einsendung zu.
+
+### JSON-Beispiel einer Basisskala
 
 Die folgenden Daten entstanden mit den drei Beispielstimmen aus Abschnitt 5. Die Testumgebung setzte Raumkennung und Zeitpunkte auf feste Werte und schaltete Q&A aus.
 
@@ -291,7 +306,8 @@ Die CSV enthält eine Kopfzeile und je eine Zeile pro Ausprägung. Sie verwendet
 | PeerJS Cloud | Verbindungsmetadaten, Peer-IDs, Angebote, Antworten zum Verbindungsaufbau und ICE-Kandidaten |
 | Google STUN | Netzwerkadresse und STUN-Anfragen zur Adresssuche |
 | Moderationsbrowser | Anwendungsdaten im Klartext am Endpunkt, einschließlich Eingaben vor der Freigabe und zufälliger Kennungen |
-| Andere Teilnehmende | Freigegebenes Q&A, gegebenenfalls sichtbare Ergebnisdaten nach eigener Abgabe, eigene Quizpunkte |
+| Andere Teilnehmende | Freigegebenes Q&A, gegebenenfalls sichtbare Ergebnisdaten nach eigener Abgabe, eigene Quizpunkte und bei einer Bestenliste Quiznamen und Punktestände |
+| Videoanbieter | Bei manuellem Laden eines Videos die Verbindungsdaten des abrufenden Geräts |
 | Personen im Raum | Sichtbarer Bildschirm und hörbare Tonfolgen. Die Inhalte einer laufenden Präsentation können fotografiert oder aufgenommen werden. |
 
 **Sicherheit und Verfügbarkeit.** Echo bietet informelle Teilnahme ohne Nutzerkonto. Eine Kennung belegt weder Identität noch Einmaligkeit. Anderen Parteien zugängliche Links können weitergegeben werden. Öffentliche Vermittlungsdienste haben in diesem Aufbau keine zugesicherte Verfügbarkeit. Bei Geräteisolation, Firewalls oder schwierigen NAT-Kombinationen kann WebRTC ohne TURN scheitern.

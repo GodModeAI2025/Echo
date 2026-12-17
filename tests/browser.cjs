@@ -61,20 +61,45 @@ const assert = require('node:assert/strict'),
     });
     const h = await c.newPage();
     await h.goto(base);
-    await h.waitForSelector('#queue textarea');
+    await h.waitForSelector('#queue .editQ');
     const extra = await c.newPage();
     await extra.goto(base);
     await extra.setViewportSize({ width: 360, height: 800 });
-    await extra.click('#formats');
+    await extra.click('#allFormats');
     assert.equal(await extra.locator('.tileBtn').count(), 23);
     assert(await extra.evaluate(() => $('library').scrollWidth <= $('library').clientWidth));
-    await extra.click('#library .dismiss');
+    await extra.click('.tileBtn[data-kind=choice]');
+    for (const width of [320, 360, 375, 500, 768, 1024, 1440]) {
+      await extra.setViewportSize({ width, height: 812 });
+      assert(
+        await extra.evaluate(
+          () =>
+            document.documentElement.scrollWidth <= innerWidth &&
+            $('editBody').scrollWidth <= $('editBody').clientWidth
+        ),
+        'editor width ' + width
+      );
+    }
+    await extra.click('#editor .dismiss');
+    await extra.click('#add');
+    await extra.click('#type-single');
+    await extra.fill('#entry', 'Farben');
+    await extra.locator('#optionInputs input').first().fill('Rot');
+    await extra.locator('#optionInputs input').last().fill('Blau');
+    await extra.click('#extendedEdit');
+    await extra.click('#apply');
+    assert.deepEqual(await extra.evaluate(() => plan.at(-1).slide.opts), ['Rot', 'Blau']);
     await extra.close();
     const kinds = await h.evaluate(() => groups.flatMap((g) => g[1].split(' ')));
     assert.equal(kinds.length, 23);
-    for (const k of kinds.slice(1)) {
-      await h.click('#add');
-      await h.click('.tileBtn[data-kind=' + k + ']');
+    for (const k of kinds) {
+      if (k === 'classic') {
+        await h.click('.editQ');
+        await h.click('#extendedEdit');
+      } else {
+        await h.click('#allFormats');
+        await h.click('.tileBtn[data-kind=' + k + ']');
+      }
       if (['image', 'pin'].includes(k)) {
         await h.setInputFiles(
           '#editBody input[type=file]',
@@ -84,7 +109,7 @@ const assert = require('node:assert/strict'),
         if (k === 'pin') await h.click('#editBody .pinBox');
       }
       if (k === 'video') await h.fill('#editBody input[type=url]', 'https://example.test/clip.mp4');
-      if (k === 'qa') await h.getByText('Beiträge erst nach Freigabe zeigen').check();
+
       if (k === 'guess') await h.locator('#editBody input[type=number]').last().fill('90');
       if (k === 'choice') await h.locator('#editBody .optionRow input[type=checkbox]').first().check();
       await h.click('#preview');
@@ -95,50 +120,51 @@ const assert = require('node:assert/strict'),
     }
     console.log('PASS editor and preview for all additional slides');
     await h.click('#savePlan');
-    await h.locator('#draftInfo').filter({ hasText: 'lokal gespeichert' }).waitFor();
+    await h.locator('#draftInfo').filter({ hasText: 'Browser gespeichert' }).waitFor();
     await h.reload();
     await h.click('#loadPlan');
     await h.locator('#draftInfo').filter({ hasText: 'Entwurf geladen' }).waitFor();
-    assert.equal(await h.locator('#queue textarea').count(), kinds.length);
-    await h.check('#allowFeed');
-    await h.check('#checkFeed');
+    assert.equal(await h.locator('#queue .editQ').count(), kinds.length);
+    await h.click('.more summary');
+    await h.check('#phoneResults');
+    await h.check('#withText');
+    await h.check('#withForms');
     await h.check('#preSave');
     await h.click('#go');
     await h.waitForSelector('#qr svg');
     await h.click('#copy');
     const url = await h.evaluate(() => window.copied);
     await h.locator('#state').filter({ hasText: 'Bereit zum Beitritt' }).waitFor();
+    const [stage] = await Promise.all([c.waitForEvent('page'), h.click('#project')]);
+    await stage.waitForFunction(() => !!lastScreen);
     const g = await c.newPage();
     await g.setViewportSize({ width: 375, height: 812 });
     await g.goto(url);
     let seen = 0;
     for (const [i, k] of kinds.entries()) {
+      console.log('Testing', k);
       if (i) await h.click('#start');
-      await g.waitForFunction(([k, i]) => online && slide.kind === k && round === i + 1, [k, i]);
+      await g.waitForFunction((i) => online && round === i + 1, i);
+      await stage.waitForFunction((i) => lastScreen.round === i + 1, i);
+      if (['quiz', 'written'].includes(k)) {
+        assert(await g.evaluate(() => guestInfo.waiting && !guestInfo.slide));
+        assert(await stage.evaluate(() => !lastScreen.slide));
+        await h.click('#lock');
+        await g.waitForFunction(() => !guestInfo.waiting);
+      }
+      assert.equal(await g.evaluate(() => guestQ.slide.kind), k);
       assert(
         await g.evaluate(
-          () => !['target', 'solution', 'correct', 'solutions'].some((key) => key in slide)
+          () => !['target', 'solution', 'correct', 'solutions'].some((key) => key in guestQ.slide)
         )
       );
-      if (k === 'classic') {
-        await g.click('#audience');
-        await g.fill('#askText', 'Wann ist Pause?');
-        await g.click('#ask');
-        await g.locator('#asked').filter({ hasText: 'Freigabe' }).waitFor();
-        assert(!(await g.textContent('#feed')).includes('Pause'));
-        await h.click('#audience');
-        await h.click('#reviewFeed');
-        await h.getByText('Freigeben', { exact: true }).click();
-        await h.click('#moderation .dismiss');
-        await h.click('#closeFeed');
-        await g.locator('#feed').filter({ hasText: 'Pause' }).waitFor();
-        await g.click('#feed button');
-        await g.click('#closeFeed');
-      }
-      if (['quiz', 'written'].includes(k)) {
-        assert.equal(await g.isDisabled('#send'), true);
-        await h.click('#lock');
-        await g.waitForFunction(() => !waiting);
+      if (k === 'video') {
+        // Only use a placeholder in the isolated local page, never fetch a video.
+        await stage.evaluate(() => {
+          window.testPlayer = document.createElement('video');
+          testPlayer.className = 'player';
+          $('resultArea').append(testPlayer);
+        });
       }
       const v = g.locator('#voting');
       const op = (index) => v.locator('.answers button').nth(index).click();
@@ -172,8 +198,7 @@ const assert = require('node:assert/strict'),
           await op(1);
           break;
         case 'points':
-          await g.click('#send');
-          assert.match(await g.textContent('#result'), /100/);
+          assert(await g.isDisabled('#send'));
           await v.getByText('Gleich verteilen').click();
           break;
         case 'grid':
@@ -203,41 +228,42 @@ const assert = require('node:assert/strict'),
           await v.locator('input').last().fill('  roma  ');
           break;
         case 'podium':
-          assert.match(await g.textContent('#guestBoard'), /Gast A/);
+          assert.match(await g.textContent('#voting'), /Gast A/);
           break;
         default:
           await v.locator('.reactions button').first().click();
       }
       if (k !== 'podium') {
-        assert(await g.evaluate(() => accepts(slide, readAnswer())), 'invalid UI ' + k);
+        assert(await g.evaluate(() => accepts(guestQ.slide, choice)), 'invalid UI ' + k);
         await g.click('#send');
         await g.locator('#result').filter({ hasText: '✓' }).waitFor();
-        assert.equal(await h.textContent('#total'), '1');
+        await h.waitForFunction(() => $('total').textContent === '1');
+      }
+      if (k === 'video') {
+        await stage.waitForFunction(
+          () => lastScreen.info.total === 1 && $('resultArea').querySelector('.chartBody')
+        );
+        assert(await stage.evaluate(() => testPlayer.isConnected));
       }
       if (k === 'rating') {
         const other = await c.newPage();
         await other.goto(url);
-        await other.waitForFunction(() => online && slide.kind === 'rating');
+        await other.waitForFunction(() => online && guestQ.slide.kind === 'rating');
         await other.locator('#voting .rates button').first().click();
         await other.click('#send');
-        await h.waitForFunction(() => votes.size === 2);
-        assert.equal(await h.evaluate(() => summary().mean), 3);
+        await h.waitForFunction(() => active().votes.size === 2);
+        assert.equal(await h.evaluate(() => richResult(active()).mean), 3);
         await other.locator('#voting .rates button').nth(2).click();
         await other.click('#send');
-        await h.waitForFunction(() => summary().mean === 4);
+        await h.waitForFunction(() => richResult(active()).mean === 4);
         await other.reload();
         await other.waitForFunction(() => online && confirmed === 3);
-        assert.equal(await h.textContent('#total'), '2');
+        await h.waitForFunction(() => $('total').textContent === '2');
         await other.close();
-        await g.click('#audience');
-        assert.match(await g.textContent('#feed'), /Pause/);
-        await g.click('#closeFeed');
-        await h.click('#share');
-        await g.locator('#shared').filter({ hasText: 'Live-Ergebnis' }).waitFor();
-        await h.click('#hideVotes');
-        await g.locator('#shared details').waitFor({ state: 'detached' });
-        await h.click('#hideVotes');
-        await h.click('#share');
+        await g.waitForSelector('#phoneSummary');
+        await h.click('#show');
+        await g.waitForSelector('#phoneSummary', { state: 'hidden' });
+        await h.click('#show');
       }
       if (k === 'classic') {
         const audio = await h.evaluate(async () => {
@@ -254,40 +280,46 @@ const assert = require('node:assert/strict'),
           return received.length === 1 && received[0] === pack;
         });
         assert(audio);
-        assert.equal(await h.textContent('#total'), '2');
+        await h.waitForFunction(() => $('total').textContent === '2');
         assert.equal(await h.textContent('#avg'), '3,0');
       }
-      if (k === 'open') await h.click('#phase');
-      if (k === 'qa') {
-        assert(!(await g.textContent('#guestBoard')).includes('Vorschlag'));
-        assert(!(await h.textContent('#results')).includes('Vorschlag'));
-        await h.click('#moderate');
-        await h.getByText('Freigeben', { exact: true }).click();
-        await h.click('#moderation .dismiss');
+      if (['cloud', 'open', 'qa', 'ideas', 'survey', 'written'].includes(k)) {
+        assert(await stage.evaluate(() => !JSON.stringify(lastScreen).includes('Vorschlag')));
+        await h.click('#review');
+        await h.locator('#toReview .primary').first().click();
+        await h.click('#modClose');
       }
+      if (k === 'open') await h.click('#rateText');
       if (['open', 'ideas', 'qa'].includes(k)) {
-        await g.locator('#guestBoard .reactions button').first().click();
-        await h.waitForFunction(() => ranked()[0].likes === 1);
+        await g.locator('#voteWall .reactions button').first().click();
+        await h.waitForFunction(() => boardRows(active())[0].likes === 1);
         assert.equal(
-          await h.locator('#results .noteCard b').filter({ hasText: 'Ein Vorschlag' }).count(),
+          await h.locator('#resultArea .noteCard b').filter({ hasText: 'Ein Vorschlag' }).count(),
           0
         );
       }
       if (k === 'survey') {
-        await h.click('#hideVotes');
-        await h.selectOption('#part', '1');
-        assert.match(await h.textContent('#results'), /Weiter so!/);
+        await h.click('#show');
+        await h.selectOption('#subQuestion', '1');
+        assert.match(await h.textContent('#resultArea'), /Weiter so!/);
       }
-      if (k === 'form') assert(!(await h.textContent('#results')).includes('FORM_PRIVATE'));
+      if (k === 'form') {
+        assert(!(await h.textContent('#resultArea')).includes('FORM_PRIVATE'));
+        assert(await stage.evaluate(() => !JSON.stringify(lastScreen).includes('FORM_PRIVATE')));
+        assert(await g.isHidden('#phoneSummary'));
+      }
       if (['choice', 'quiz', 'written', 'pin', 'guess'].includes(k)) {
-        await h.click('#solve');
-        await g.waitForFunction(() => locked);
-        assert.match(await g.textContent('#feedback'), /Richtig!/);
+        if (['quiz', 'written'].includes(k)) {
+          await h.click('#lock');
+          await h.click('#show');
+        } else await h.click('#answerKey');
+        await g.waitForFunction(() => guestInfo.locked && guestInfo.feedback);
+        assert.match(await g.textContent('#result'), /Richtig!/);
       }
       if (['quiz', 'written'].includes(k)) {
-        await h.click('#scores');
-        assert.match(await h.textContent('#results'), /Gast A/);
-        await h.click('#scores');
+        await h.click('#leaders');
+        assert.match(await h.textContent('#resultArea'), /Gast A/);
+        await h.click('#leaders');
       }
       const opts = await h.locator('#layout option').evaluateAll((a) => a.map((e) => e.value));
       for (const key of opts) {
@@ -300,7 +332,7 @@ const assert = require('node:assert/strict'),
     }
     assert(types.has('OFFER') && types.has('ANSWER'));
     await h.click('#finish');
-    await g.locator('#gquestion').filter({ hasText: 'Vielen Dank!' }).waitFor();
+    await g.waitForFunction(() => sessionEnded);
     const download = async (fmt) => {
       const [dl] = await Promise.all([h.waitForEvent('download'), h.click('#' + fmt)]);
       return fs.readFileSync(await dl.path(), 'utf8');
@@ -308,7 +340,8 @@ const assert = require('node:assert/strict'),
     const raw = await download('json'),
       report = JSON.parse(raw),
       csv = await download('csv');
-    assert.equal(report.publikumsfragen[0].likes, 1);
+    assert.equal(report.quiz.trefferquote, 100);
+    assert(!raw.includes('Gast A'));
     assert.deepEqual(
       report.runden.map((r) => r.typ),
       kinds
@@ -331,6 +364,75 @@ const assert = require('node:assert/strict'),
       'layouts, archive, actual CSV and JSON files'
     );
     assert.deepEqual(errors, []);
+    await stage.close();
+    await g.close();
+    await h.close();
+    // Load the previous format and keep both text and form export disabled.
+    {
+      const h = await c.newPage();
+      await h.goto(base);
+      await h.waitForSelector('#queue .editQ');
+      await h.evaluate(async () => {
+        await query('put', {
+          id: 'draft',
+          items: [make('cloud', 'Altformat'), make('form'), make('survey'), make('written')]
+        });
+      });
+      await h.click('#loadPlan');
+      await h.locator('#draftInfo').filter({ hasText: 'Entwurf geladen' }).waitFor();
+      assert.equal(await h.locator('.editQ').count(), 4);
+      assert(await h.isVisible('#formsHint'));
+      await h.click('#go');
+      const [stage] = await Promise.all([c.waitForEvent('page'), h.click('#project')]);
+      await stage.waitForFunction(() => !!lastScreen);
+      await h.waitForFunction(() => peer?.open);
+      await h.click('#copy');
+      const g = await c.newPage();
+      await g.goto(await h.evaluate(() => window.copied));
+      await g.waitForFunction(() => online);
+      await g.locator('#voting input').first().fill('Zurückgehalten');
+      await g.click('#send');
+      await h.waitForFunction(() => active().votes.size === 1);
+      await h.click('#review');
+      await h.click('#toReview .primary');
+      await h.click('#modClose');
+      await stage.waitForFunction(() => JSON.stringify(lastScreen).includes('Zurückgehalten'));
+      assert(!(await h.evaluate(() => JSON.stringify(report()).includes('Zurückgehalten'))));
+      await g.locator('#voting input').first().fill('Neue Version');
+      await g.click('#send');
+      await h.waitForFunction(() => active().approved.size === 0);
+      await stage.waitForFunction(() => lastScreen.info.detail.rows.length === 0);
+      await h.click('#start');
+      await g.waitForFunction(() => round === 2);
+      await g.locator('#voting input[type=text]').fill('FORM_PRIVATE');
+      await g.locator('#voting input[type=email]').fill('private@example.test');
+      await g.click('#send');
+      await h.waitForFunction(() => active().votes.size === 1);
+      assert(!(await h.evaluate(() => JSON.stringify(report()).includes('FORM_PRIVATE'))));
+      assert(!(await stage.evaluate(() => JSON.stringify(lastScreen).includes('FORM_PRIVATE'))));
+      await h.click('#start');
+      await g.waitForFunction(() => round === 3);
+      await g.locator('#voting .rates button').first().click();
+      await g.locator('#voting textarea').fill('NURPRIVAT');
+      await g.click('#send');
+      await h.waitForFunction(() => active().votes.size === 1);
+      assert(!(await h.evaluate(() => JSON.stringify(report()).includes('NURPRIVAT'))));
+      await h.click('#start');
+      await g.waitForFunction(() => round === 4);
+      await h.click('#lock');
+      await g.waitForFunction(() => !guestInfo.waiting);
+      await g.locator('#voting input').last().fill('ROM');
+      await g.click('#send');
+      await h.waitForFunction(() => active().votes.size === 1);
+      await h.click('#lock');
+      await h.click('#show');
+      await h.click('#finish');
+      const data = await h.evaluate(() => JSON.stringify(report()) + ' ' + csvData(report()));
+      for (const t of ['FORM_PRIVATE', 'NURPRIVAT', 'ROM', 'Neue Version', 'Zurückgehalten'])
+        assert(!data.includes(t), t);
+      console.log('PASS legacy draft + data minimization');
+      assert.deepEqual(errors, []);
+    }
   } finally {
     await browser.close();
   }

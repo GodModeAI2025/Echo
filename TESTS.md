@@ -2,11 +2,52 @@
 
 **Stand 17. Dezember 2026**
 
+## Zusammengeführte Fassung mit allen 23 Formaten
+
+SHA-256 der geprüften `index.html` ist `94d0b6efd307b715282af81205df527e9ddd4eacd48a63a398df6d77c804eb6b`.
+
+| Prüflauf | Ergebnis |
+| --- | --- |
+| [Modelltests](tests/echo.test.cjs) | 9 von 9 bestanden. Geprüft wurden zulässige Antworten, Auswertung, verschachtelte Fragen und das Zurückhalten von Lösungen. |
+| [Erweiterter Browsertest](tests/browser.cjs) in Chromium | Alle 23 Formate erstellt, in der Vorschau geöffnet und als Entwurf erneut geladen. Live-Sitzung mit Gast und separater Bühne, 65 Kombinationen aus Format und Ansicht durchlaufen. Moderation, Reaktionen, Quiz, Wiederverbindung, Archiv, CSV und JSON geprüft. |
+| Früherer Entwurf und Datensparsamkeit | Laden einer älteren Folienliste, erneute Freigabe nach Textänderung und Ausschluss der vorgesehenen Testtexte und Formularfelder aus CSV und JSON bestanden. Bei aktivierter Übernahme waren die Formulardaten im Export enthalten und auf der Bühne ausgeblendet. |
+| Darstellung | Editor für Einfachauswahl bei 320, 360, 375, 500, 768, 1.024 und 1.440 Pixeln ohne horizontalen Überlauf. Bei allen 23 Formaten die Breite der Gastseite geprüft. |
+| [Vier Szenarien aus Echo 2](tests/echo_e2e.py) in Chromium | Sowohl mit der gelieferten HTML-Datei als auch mit der integrierten Fassung bestanden. Beide QR-Codes dekodiert, zwei Teilnehmerseiten verbunden, vier Abläufe einschließlich Q&A, eigenem Tempo und Quiz mit Zehn-Sekunden-Timer ausgeführt. |
+| Offline-Dokumentation | In Chromium bei 320, 375, 768 und 1.280 Pixeln alle acht Navigationsziele aufgerufen und die vier eingebetteten SVG-Diagramme geprüft. Kein horizontaler Seitenüberlauf. |
+| Firefox | In dieser lokalen Testumgebung scheiterte der Aufbau des WebRTC-Datenkanals bei der ICE-Verbindungsprüfung. Ein vollständiger Firefox-Durchlauf ließ sich hier nicht bestätigen. |
+
+Die neuen Browserläufe verwenden isolierte Profile und lokale Vermittlung. Die Browser übertragen die Daten über echte WebRTC-Kanäle auf demselben Rechner. Der Test ersetzt die öffentliche Signalisierung und deaktiviert STUN. Der Videotest prüft mit einem Platzhalter, dass Reaktionen einen vorhandenen Player nicht entfernen. Externe Wiedergabe, physische Geräte, Akustik im Raum, öffentliche Vermittlung und das Veranstaltungsnetz waren nicht Teil dieser Läufe.
+
+## Tests wiederholen
+
+Für die Modelltests genügt Node.js. Die beiden Browserläufe erfordern Playwright mit Chromium. Die Python-Variante benötigt außerdem Pillow und zxing-cpp. Die Befehle sind für eine lokale Testkopie gedacht.
+
+```bash
+node --test tests/echo.test.cjs
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium
+node tests/browser.cjs
+
+python3 -m venv .venv
+.venv/bin/python -m pip install "playwright>=1.48" Pillow zxing-cpp
+.venv/bin/python -m playwright install chromium
+ECHO_BROWSER=chromium .venv/bin/python tests/echo_e2e.py
+```
+
+Der Python-Test verwendet ohne `ECHO_BROWSER` Firefox. Installiere diesen gegebenenfalls mit `.venv/bin/python -m playwright install firefox`. Beide Chromium-Tests können über `CHROMIUM_PATH` eine vorhandene Programmdatei verwenden. Das Paket für den eigentlichen Betrieb braucht nur die `index.html`.
+
+## Mitgelieferter Testbericht zur ursprünglichen Echo-2-Datei
+
+Die folgenden Angaben stammen aus dem [Bericht des ZIP-Pakets](https://github.com/GodModeAI2025/Echo/blob/40297d8/TESTS.md). Sie beziehen sich ausschließlich auf die dort angegebene Prüfsumme. Das gilt auch für die Aussagen zu Firefox, öffentlichen Diensten, Barrierefreiheit, Druck und WebGL.
+
+<details>
+<summary>Ergebnisse aus dem gelieferten Bericht anzeigen</summary>
+
 Getestet wurde die statische `index.html` mit der SHA-256-Prüfsumme `359870a64dd9c07acf1222d66e214ff8ce6d190e1fa333478189f762c2df57f3`. Die Tests verwendeten erfundene Inhalte in isolierten Browserprofilen.
 
-## Ergebnis
+### Ergebnisse laut Paket
 
-Die vier Szenarien des [mitgelieferten Browsertests](Tests/echo_e2e.py) liefen in Firefox erfolgreich durch. Ein zusätzlicher Durchlauf verwendete die öffentliche PeerJS-Vermittlung und zwei echte WebRTC-Verbindungen. Die HTML-Datei kam bei diesen Tests aus dem lokalen Projekt. Es wurde keine öffentliche Bereitstellung vorausgesetzt.
+Die vier Szenarien des [mitgelieferten Browsertests](https://github.com/GodModeAI2025/Echo/blob/40297d8/tests/echo_e2e.py) liefen in Firefox erfolgreich durch. Ein zusätzlicher Durchlauf verwendete die öffentliche PeerJS-Vermittlung und zwei echte WebRTC-Verbindungen. Die HTML-Datei kam bei diesen Tests aus dem lokalen Projekt. Es wurde keine öffentliche Bereitstellung vorausgesetzt.
 
 | Fall | Geprüftes Verhalten | Ergebnis |
 | --- | --- | --- |
@@ -27,27 +68,7 @@ Die vier Szenarien des [mitgelieferten Browsertests](Tests/echo_e2e.py) liefen i
 | Lokale Datei | Firefox öffnete die Einzeldatei einschließlich des lokalen Bühnenfensters und zeigte den Hinweis auf den lokalen Link. Die verwaltete Chromium-Umgebung sperrte `file://`, dort erfolgten die App-Tests über die Test-HTTPS-Adresse. | Firefox bestanden |
 | Dokumentation | Vier Mermaid-Quellen geparst, als SVG und PNG gerendert, Einbettung ohne JavaScript sowie die Navigation der Offline-Dokumentation bei 320, 375, 768 und 1.280 Pixeln geprüft. Die Protokoll- und Exportbeispiele stammen aus dem getesteten Programm. | Bestanden |
 
-## Die vier Kernfälle wiederholen
-
-Der Test benötigt Python, Playwright mit Firefox, Pillow und zxing-cpp. Für den Betrieb von Echo braucht man diese Werkzeuge nicht. Im entpackten Projektverzeichnis ausführen.
-
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install "playwright>=1.48" Pillow zxing-cpp
-.venv/bin/python -m playwright install firefox
-.venv/bin/python Tests/echo_e2e.py
-```
-
-Unter Windows liegt der Python-Interpreter der virtuellen Umgebung in `.venv\Scripts\python.exe`. Die Testumgebung muss lokale WebRTC-Datenkanäle erlauben. Die in der Anwendung konfigurierte STUN-Abfrage kann ausgehenden Netzwerkverkehr erzeugen.
-
-```text
-OK all_formats
-OK questions_only
-OK survey
-OK quiz_timer
-```
-
-Das Skript stellt den Testseiten die Datei direkt aus dem Projekt bereit. Es fängt den PeerJS-WebSocket zur Nachrichtenvermittlung lokal ab. Die Datenkanäle zwischen den Firefox-Seiten sind echte WebRTC-Verbindungen. Die Prüfung der öffentlichen PeerJS Cloud, die AudioWorklet-Schleife, die separaten Darstellungs- und Ausfalltests sowie die Dokumentationsprüfung erfolgten zusätzlich zum mitgelieferten Skript.
+</details>
 
 ## Grenzen und Praxistest
 

@@ -123,38 +123,38 @@ nav a:hover,nav a:focus-visible{background:#e2d9ff}
 figure svg{width:100%;height:auto} pre{max-width:100%} td,th{overflow-wrap:anywhere} h2{scroll-margin:20px}
 @media print{nav{display:none}figure svg{max-height:210mm}}
 </style></head><body><main><h1 id="echo-2--architektur-und-datenflüsse">Echo 2 – Architektur und Datenflüsse</h1>
-<p><strong>Technische Dokumentation zur Anwendung · 17. Dezember 2026</strong></p>
+<p><strong>Technische Dokumentation zur <a href="index.html">Anwendung</a> · 17. Dezember 2026</strong></p>
 <p>Echo ist eine browserbasierte Umfrage mit einem gemeinsamen QR-Code, moderiertem Q&amp;A und Quiz. <strong>Die Moderation führt die Sitzung in einem Browser-Tab.</strong> Dieser Tab verwaltet Fragen und Stimmen, prüft Eingaben, berechnet Ergebnisse und entscheidet, welche Inhalte öffentlich werden. Ein separates Fenster dient als Bühne.</p>
-
+<p><a href="README.md">Bedienungsanleitung</a> · <a href="SLIDO-VERGLEICH.md">Vergleich mit Slido</a> · <a href="TESTS.md">Testbericht</a></p>
 <nav aria-label="Inhalt"><a href="#1-systemaufbau">1. Systemaufbau</a><a href="#2-komponenten">2. Komponenten</a><a href="#3-webrtc-und-nachrichten">3. WebRTC und Nachrichten</a><a href="#4-audio-als-paralleler-eingangsweg">4. Audio als paralleler Eingangsweg</a><a href="#5-stimmen-moderation-und-sichtbarkeit">5. Stimmen, Moderation und Sichtbarkeit</a><a href="#6-speicherung-und-export">6. Speicherung und Export</a><a href="#7-datenschutz-und-betrieb">7. Datenschutz und Betrieb</a><a href="#technische-referenzen">Technische Referenzen</a></nav><div class="overflow"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Frage</th>
 <th>Kurzantwort</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Wie viele Dateien werden zum Betrieb benötigt?</td>
 <td>Eine statisch ausgelieferte <code>index.html</code> mit CSS, JavaScript, Bibliotheken, Symbolen und Schrift.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Was passiert beim Scannen?</td>
 <td>Das Handy lädt dieselbe Datei und entnimmt dem URL-Fragment die Raumkennung. Die Moderation muss keinen Code scannen.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Fließen die Antworten direkt?</td>
 <td>Ja. Nach dem Verbindungsaufbau trägt ein verschlüsselter WebRTC-Datenkanal die Nutzdaten zwischen zwei Browsern. Der optionale Schallweg ist hörbar und unverschlüsselt.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Welche externen Dienste gibt es?</td>
-<td>Den statischen Webhost, die öffentliche PeerJS Cloud zur Signalisierung und Google STUN zur Adresssuche. Echo betreibt keinen eigenen Anwendungsserver und konfiguriert keinen TURN-Relayserver.</td>
+<td>Den statischen Webhost, die öffentliche PeerJS Cloud zur Signalisierung und Google STUN zur Adresssuche. Bei Videoabruf zusätzlich den jeweiligen Anbieter. Echo betreibt keinen eigenen Anwendungsserver und konfiguriert keinen TURN-Relayserver.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Wo bleiben die Daten?</td>
 <td>Standardmäßig im laufenden Tab. Auf Wunsch schreibt der Browser der Moderation Entwurf und Ergebnisberichte in IndexedDB. Downloads werden im Dateisystem abgelegt.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Was passiert beim Schließen?</td>
 <td>Die Moderation und die Annahme weiterer Antworten enden. Ein gespeicherter Bericht lässt sich später lesen und exportieren.</td>
 </tr>
@@ -166,21 +166,21 @@ figure svg{width:100%;height:auto} pre{max-width:100%} td,th{overflow-wrap:anywh
 <h3 id="drei-ansichten-in-derselben-datei">Drei Ansichten in derselben Datei</h3>
 <div class="overflow"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Adresse</th>
 <th>Rolle und Berechtigungen</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code>https://example.org/Echo/</code></td>
 <td>Vorbereitung und Moderation. Die WebRTC-Registrierung beginnt mit <strong>Sitzung starten</strong>.</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>https://example.org/Echo/#join=a17c5193e50c4abba7069b765b5a422f</code></td>
 <td>Teilnahme. Ein Link gilt für die gesamte Sitzung. Der Tab erhält seine aktuelle Frage und seine eigene Antwort.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>#stage=&lt;zufälliger Schlüssel&gt;</code></td>
 <td>Öffentliche Bühne im Browser der Moderation. Sie erhält einen lokalen, gefilterten Datenstand über <code>BroadcastChannel</code>. Der Schlüssel ist von der Raumkennung unabhängig.</td>
 </tr>
@@ -192,64 +192,79 @@ figure svg{width:100%;height:auto} pre{max-width:100%} td,th{overflow-wrap:anywh
 <p>Der lesbare Anwendungscode steht im letzten Skriptblock der HTML-Datei. Die davor eingebetteten Bibliotheken lassen sich anhand ihrer Lizenzhinweise zuordnen.</p>
 <div class="overflow"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Bereich</th>
 <th>Bausteine im Quelltext</th>
 <th>Aufgabe</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Planung</td>
 <td><code>makeQuestion()</code>, <code>validQuestion()</code>, <code>setupPlan()</code></td>
 <td>Fragen erstellen, Optionen und Quizlösung prüfen, sortieren, Vorlagen und lokalen Entwurf laden</td>
 </tr>
-<tr class="even">
+<tr>
+<td>Erweiterter Editor</td>
+<td><code>formats</code>, <code>groups</code>, <code>editSlide()</code>, <code>validate()</code>, <code>wrapSlide()</code></td>
+<td>23 Frage- und Folienformate konfigurieren, im gleichen Plan wie die sieben Basisformate speichern</td>
+</tr>
+<tr>
+<td>Teilnahme</td>
+<td><code>ballot()</code>, <code>accepts()</code>, <code>publicQuestion()</code></td>
+<td>Eingabe passend zur Folie aufbauen, am Host validieren und Lösungen vor der Freigabe zurückhalten</td>
+</tr>
+<tr>
+<td>Erweiterte Ergebnisse</td>
+<td><code>richResult()</code>, <code>boardRows()</code>, <code>paint()</code>, <code>detailReport()</code></td>
+<td>Formatabhängig aggregieren und für Bühne, Handy und Bericht aufbereiten</td>
+</tr>
+<tr>
 <td>Sitzungssteuerung</td>
 <td><code>begin()</code>, <code>makeCard()</code>, <code>setRound()</code>, <code>finish()</code></td>
 <td>Zustand der Runden, Sichtbarkeit, Antwortzeit und Ende der Sitzung verwalten</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Einladung</td>
 <td>QR Code Generator 1.4.4, <code>invite()</code></td>
 <td>Eine Einladung als QR-Code und kopierbaren Link darstellen</td>
 </tr>
-<tr class="even">
+<tr>
 <td>WebRTC</td>
 <td>PeerJS 1.5.5, <code>launch()</code>, <code>accept()</code>, <code>connect()</code></td>
 <td>Verbindungen herstellen, Tab-Kennung zuordnen, nach Abbrüchen erneut verbinden</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Annahme</td>
 <td><code>valueOfVote()</code>, <code>storeVote()</code>, <code>keyFor()</code></td>
 <td>Typ, Reihenfolge, Zeitfenster und Wert prüfen. Die maßgebliche Entscheidung trifft der Host.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Moderation</td>
 <td><code>incomingQA()</code>, <code>openReview()</code>, <code>released()</code>, <code>sharePost()</code></td>
 <td>Private Eingänge und freigegebene Beiträge trennen, Themen setzen, Unterstützungen zählen</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Audio</td>
 <td>Web Audio API, <code>packetFor()</code>, <code>transmit()</code>, <code>Decoder</code>, <code>receive()</code></td>
 <td>Hörbare Symbole erzeugen und mit einem AudioWorklet lokal auswerten</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Auswertung</td>
 <td><code>counts()</code>, <code>quizScore()</code>, <code>highScores()</code>, <code>completeCount()</code></td>
 <td>Verteilungen, Rankings, Punktestand und vollständig ausgefüllte Fragebögen berechnen</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Anzeige</td>
 <td>Three.js r160, <code>chart()</code>, <code>drawView()</code>, <code>project()</code>, <code>showStats()</code></td>
 <td>Säulen, Balken, Wortwolke, Freitext, Q&amp;A und Quiz auf den jeweiligen Geräten zeigen</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Speicherung</td>
 <td><code>report()</code>, <code>query()</code>, <code>save()</code>, <code>showArchive()</code></td>
 <td>Datensparsame Berichte erzeugen und optionale lokale Kopien verwalten</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Export</td>
 <td><code>csvData()</code>, <code>downloadReport()</code>, <code>window.print()</code></td>
 <td>UTF-8-CSV und JSON erzeugen, die aktuelle Auswertung für den Druck formatieren</td>
@@ -263,61 +278,71 @@ figure svg{width:100%;height:auto} pre{max-width:100%} td,th{overflow-wrap:anywh
 <li>Die Moderation erzeugt mit <code>crypto.getRandomValues</code> eine zufällige 128-Bit-Raumkennung. Sie registriert <code>echo-&lt;room&gt;</code> über den gesicherten PeerJS-Signalisierungsdienst auf <code>0.peerjs.com:443</code>.</li>
 <li>Jedes Handy lädt nach dem Scan dieselbe HTML-Datei. Es erzeugt eine eigene Peer-ID mit dem Präfix <code>v-</code> und eine getrennte Tab-Kennung für den Raum. Soweit möglich, bleibt die Tab-Kennung in <code>sessionStorage</code> unter <code>echo-&lt;room&gt;</code> verfügbar.</li>
 <li>Über PeerJS tauschen die Endpunkte Verbindungsbeschreibungen und ICE-Kandidaten aus. ICE prüft mögliche Netzwerkwege. <code>stun:stun.l.google.com:19302</code> hilft, die nach außen verwendete Adresse zu ermitteln. Ein direkt nutzbarer Weg kann innerhalb eines LANs oder über das Internet entstehen.</li>
-<li>Eine zuverlässige WebRTC-Datenverbindung transportiert JSON-Nachrichten über SCTP und DTLS. Echo überträgt darüber keine Mikrofonspur. Der PeerJS-Dienst dient der Signalisierung. Ohne geeigneten direkten Netzwerkweg bleibt der Datenkanal geschlossen.</li>
+<li>Eine zuverlässige WebRTC-Datenverbindung transportiert die Nachrichten über SCTP und DTLS. PeerJS verwendet die binäre Serialisierung (<code>binary</code>) und kann größere Nachrichten wie Folien mit verkleinerten Bildern in Teilen übertragen. Die Beispiele zeigen die logischen Nachrichten als JSON. Echo überträgt darüber keine Mikrofonspur. Der PeerJS-Dienst dient der Signalisierung. Ohne geeigneten direkten Netzwerkweg bleibt der Datenkanal geschlossen.</li>
 <li>Das Handy sendet <code>hello</code>. Die Moderation bindet die Kennung an die konkrete Verbindung. Eine neue Verbindung derselben Kennung ersetzt die ältere. Bei <code>vote</code> bestimmt der Host den Stimmschlüssel aus der Verbindung. Ein selbst mitgeschicktes Kennungsfeld in einer Stimme hat keine Wirkung.</li>
 </ol>
-<h3 id="beispiel-einer-tatsächlichen-abgabe">Beispiel einer tatsächlichen Abgabe</h3>
+<h3 id="beispiel-einer-abgabe-im-basisformat">Beispiel einer Abgabe im Basisformat</h3>
 <p>Der folgende Ausschnitt enthält vier Nachrichten aus einem Test mit ausgeschaltetem Q&amp;A. Die Richtung wechselt bei jeder Zeile. <code>null</code> steht für eine noch fehlende Stimme.</p>
-<pre class="jsonl"><code>{"type":"hello","id":"d4c3b2a1a7ef4bd98d48d6821c4287b6"}
-{"type":"question","round":1,"total":1,"kind":"scale","question":"Wie hoch ist deine Motivation heute?","value":null,"locked":false,"waiting":false,"audio":true,"survey":false,"qa":false,"keepText":false,"persist":false,"remaining":null,"results":false,"scale":5,"left":"Sehr niedrig","right":"Sehr hoch"}
-{"type":"vote","round":1,"value":4}
-{"type":"question","round":1,"total":1,"kind":"scale","question":"Wie hoch ist deine Motivation heute?","value":4,"locked":false,"waiting":false,"audio":true,"survey":false,"qa":false,"keepText":false,"persist":false,"remaining":null,"results":false,"scale":5,"left":"Sehr niedrig","right":"Sehr hoch","accepted":true}</code></pre>
+<pre class="jsonl"><code>{&quot;type&quot;:&quot;hello&quot;,&quot;id&quot;:&quot;d4c3b2a1a7ef4bd98d48d6821c4287b6&quot;}
+{&quot;type&quot;:&quot;question&quot;,&quot;round&quot;:1,&quot;total&quot;:1,&quot;kind&quot;:&quot;scale&quot;,&quot;question&quot;:&quot;Wie hoch ist deine Motivation heute?&quot;,&quot;value&quot;:null,&quot;locked&quot;:false,&quot;waiting&quot;:false,&quot;audio&quot;:true,&quot;survey&quot;:false,&quot;qa&quot;:false,&quot;keepText&quot;:false,&quot;persist&quot;:false,&quot;remaining&quot;:null,&quot;results&quot;:false,&quot;scale&quot;:5,&quot;left&quot;:&quot;Sehr niedrig&quot;,&quot;right&quot;:&quot;Sehr hoch&quot;}
+{&quot;type&quot;:&quot;vote&quot;,&quot;round&quot;:1,&quot;value&quot;:4}
+{&quot;type&quot;:&quot;question&quot;,&quot;round&quot;:1,&quot;total&quot;:1,&quot;kind&quot;:&quot;scale&quot;,&quot;question&quot;:&quot;Wie hoch ist deine Motivation heute?&quot;,&quot;value&quot;:4,&quot;locked&quot;:false,&quot;waiting&quot;:false,&quot;audio&quot;:true,&quot;survey&quot;:false,&quot;qa&quot;:false,&quot;keepText&quot;:false,&quot;persist&quot;:false,&quot;remaining&quot;:null,&quot;results&quot;:false,&quot;scale&quot;:5,&quot;left&quot;:&quot;Sehr niedrig&quot;,&quot;right&quot;:&quot;Sehr hoch&quot;,&quot;accepted&quot;:true}</code></pre>
 <p>Die Antwort des Hosts ist erneut ein <code>question</code>-Datensatz. <code>accepted: true</code> bestätigt den gezählten Wert. <code>refused: true</code> kennzeichnet einen ungültigen oder verspäteten Versuch. Das Gerät erhält dabei den maßgeblichen aktuellen Stand. Beim Wiederverbinden kann es die bereits gezählte Stimme wieder anzeigen.</p>
 <div class="overflow"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Nachricht</th>
 <th>Richtung</th>
 <th>Verwendung</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code>hello</code>, <code>vote</code></td>
 <td>Handy → Host</td>
 <td>Verbindung zuordnen, einzelnen Wert oder Liste senden</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>step</code></td>
 <td>Handy → Host</td>
 <td>Im eigenen Tempo eine andere Frage anfordern. Jede Verbindung hat eine eigene aktuelle Seitennummer.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>question</code>, <code>board</code></td>
 <td>Host → Handy</td>
 <td>Persönlicher Fragenstand oder Einstieg in eine reine Q&amp;A-Sitzung</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>stats</code></td>
 <td>Host → Handy</td>
 <td>Optionale sichtbare Verteilung für die aktuelle Frage nach eigener Abgabe</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>ask</code>, <code>like</code></td>
 <td>Handy → Host</td>
 <td>Beitrag einreichen oder Unterstützung setzen und zurücknehmen</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>qaReset</code>, <code>qaItem</code>, <code>qaRemove</code></td>
 <td>Host → Handy</td>
 <td>Öffentliche Liste beim Beitritt aufbauen, einen Beitrag ändern oder entfernen</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>qaPause</code>, <code>qaStatus</code></td>
 <td>Host → Handy</td>
 <td>Pausenstatus und Rückmeldung an die einreichende Person</td>
 </tr>
-<tr class="even">
+<tr>
+<td><code>react</code></td>
+<td>Handy → Host</td>
+<td>Freigegebenen Beitrag einer Folie bewerten</td>
+</tr>
+<tr>
+<td><code>reactions</code></td>
+<td>Host → Handy</td>
+<td>Liste mit sichtbaren Beiträgen und Reaktionen aktualisieren</td>
+</tr>
+<tr>
 <td><code>end</code></td>
 <td>Host → Handy</td>
 <td>Sitzung beenden und gegebenenfalls den eigenen Quizstand mitteilen</td>
@@ -332,29 +357,29 @@ figure svg{width:100%;height:auto} pre{max-width:100%} td,th{overflow-wrap:anywh
 <p>Für die Beispielkennung aus Abschnitt 3 ändert ein Handy seine Antwort in Runde 1 von 4 auf 5. <code>packetFor()</code> erzeugt das Paket <code>a17dd4c3b2a15b2</code>.</p>
 <div class="overflow"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Feld</th>
 <th>Beispiel</th>
 <th>Herleitung</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Rundenkennung</td>
 <td><code>a17d</code></td>
 <td>Erste vier Hex-Zeichen des Raums <code>a17c</code> plus Rundennummer 1, modulo 65.536</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Stimmschlüssel</td>
 <td><code>d4c3b2a1</code></td>
 <td>Erste acht Hex-Zeichen der Tab-Kennung</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Wert</td>
 <td><code>5</code></td>
 <td>Skalenwert oder Nummer der Option</td>
 </tr>
-<tr class="even">
+<tr>
 <td>CRC-8</td>
 <td><code>b2</code></td>
 <td>Prüfsumme über die 13 vorangehenden Hex-Zeichen</td>
@@ -371,7 +396,7 @@ figure svg{width:100%;height:auto} pre{max-width:100%} td,th{overflow-wrap:anywh
 <p>Eine Rundenkarte enthält die Fragendefinition, eine <code>Map</code> der Stimmen, Freigabe- und Ablehnungsmengen, Sichtbarkeit, Sperre und Zeitgrenzen. <code>keyFor()</code> nimmt für beide audiofähigen Frageformen den kurzen Schlüssel. So ersetzen sich im selben Tab eingehende WebRTC- und Audiostimmen. Die anderen Formate, Q&amp;A und die Quizwertung nutzen die volle 128-Bit-Tab-Kennung.</p>
 <div class="overflow"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Aktion</th>
 <th>Stimmen im Arbeitsspeicher</th>
 <th>Anzahl</th>
@@ -379,13 +404,13 @@ figure svg{width:100%;height:auto} pre{max-width:100%} td,th{overflow-wrap:anywh
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>A sendet 4, B sendet 3 und C sendet 5 über WebRTC</td>
 <td>4, 3, 5</td>
 <td>3</td>
 <td>4,0</td>
 </tr>
-<tr class="even">
+<tr>
 <td>A sendet anschließend 5 per Ton</td>
 <td>5, 3, 5</td>
 <td>3</td>
@@ -394,86 +419,90 @@ figure svg{width:100%;height:auto} pre{max-width:100%} td,th{overflow-wrap:anywh
 </tbody>
 </table></div>
 <p>Die Verteilung lautet <code>[0, 0, 1, 0, 2]</code>. Der Mittelwert ist <code>13 / 3</code>. Die Live-Ansicht zeigt 4,3, der Bericht enthält 4,3333. Ohne Stimmen bleibt der Mittelwert <code>null</code>. Die Höhe der 3D-Säulen bezieht sich auf die größte Häufigkeit der Runde. Anzahl und gerundeter Prozentwert stehen darunter. Fehlt WebGL, übernimmt eine CSS-Darstellung.</p>
-<h3 id="prüfung-der-antworttypen">Prüfung der Antworttypen</h3>
+<h3 id="prüfung-der-sieben-basisformate">Prüfung der sieben Basisformate</h3>
 <div class="overflow"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Interner Typ</th>
 <th>Gültige Nutzlast und Auswertung</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code>scale</code></td>
 <td>Ganze Zahl innerhalb der gewählten Skala 1–5 oder 1–10</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>single</code></td>
 <td>Ganze Zahl von 1 bis zur Zahl der Optionen</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>multi</code></td>
 <td>Nicht leere Liste unterschiedlicher gültiger Indizes. Jede Auswahl wird gezählt, der Nenner ist die Zahl der Stimmzettel.</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>rank</code></td>
 <td>Vollständige Permutation aller Indizes. Bei <code>N</code> Optionen erhält Position <code>i</code> den Wert <code>N + 1 − i</code>. Sortierung nach Punktesumme, Anzeige als Mittelwert.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>words</code></td>
 <td>Ein Begriff bis 32 Zeichen. Nach Freigabe werden kompatible Unicode-Schreibweisen per NFKC und deutscher Kleinschreibung gruppiert.</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>text</code></td>
 <td>Bis 280 Zeichen. Nur die freigegebene Fassung gelangt in die öffentliche Textliste.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>quiz</code></td>
 <td>Eine gültige Optionsnummer nach dem gemeinsamen Start. Die erste gültige Antwort bleibt fest.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Der Editor begrenzt den Plan auf 50 Fragen, eine Frage auf 120 Zeichen, Optionen auf zwei bis acht unterschiedliche Einträge mit je 60 Zeichen und Skalenbeschriftungen auf 32 Zeichen. Textlängen entsprechen JavaScript-Stringlängen. Emoji können mehrere Einheiten belegen.</p>
+<p>Der Plan ist auf 50 Fragen oder Folien begrenzt. Der Schnelleditor erlaubt pro Frage 120 Zeichen, zwei bis acht unterschiedliche Optionen mit je 60 Zeichen und Skalenbeschriftungen mit bis zu 32 Zeichen. Textlängen entsprechen JavaScript-Stringlängen. Emoji können mehrere Einheiten belegen.</p>
+<h3 id="erweiterte-folien">Erweiterte Folien</h3>
+<p>Eine erweiterte Folie trägt die Konfiguration in <code>q.slide</code>. Ihr interner Typ ist <code>detail</code> oder bei einem Quiz <code>quiz</code>. Die aktuelle Frage enthält nach dem Start die bereinigte Folie in <code>slide</code>. Die Funktion <code>publicQuestion()</code> entfernt auch aus Unterfragen Lösungsschlüssel, Zielpunkte und Musterantworten. Auswahlindizes im erweiterten Datenmodell beginnen bei null. Die Audioübertragung zählt weiterhin ab eins.</p>
+<p>Der Editor speichert Ansicht und Grenzen pro Format. Die Moderation validiert die Antworten formatabhängig. Eine Punkteverteilung muss beispielsweise genau 100 ergeben, bei der Rangfolge sind doppelte Plätze ungültig. Eine Bildmarkierung wird relativ zum Bild gespeichert. Für ein Kurzformular oder eine Umfrage wird jedes Feld einzeln geprüft.</p>
+<p>Bei sichtbaren Ergebnissen enthält <code>info.detail</code> die passenden Daten für die Darstellung. Kurzformulare enthalten auf der Bühne keine Einzelantworten. Bei einer Umfrage können bereits die Zahlen erscheinen, während die Moderation die Texte prüft. Das Ideenboard und die Publikumsfragen auf einer Folie haben jeweils eine eigene Beitragsliste. Das sitzungsweite Q&amp;A läuft getrennt davon.</p>
 <h3 id="was-die-einzelnen-ansichten-erhalten">Was die einzelnen Ansichten erhalten</h3>
 <ul>
 <li><strong>Moderation</strong> – Ungeprüfte Wörter, Texte und Q&amp;A-Beiträge bleiben im Arbeitstab. Bei einer geänderten Antwort erlischt die frühere Freigabe. Eine Freigabe prüft erneut, ob sie noch zur angezeigten Fassung gehört.</li>
 <li><strong>Bühne</strong> – <code>publicView()</code> erzeugt einen eigenen Datensatz. Bei verdeckten Ergebnissen bleiben nur die Gesamtzahl und die zulässigen Beschriftungen sichtbar. Der Q&amp;A-Bereich erhält ausschließlich veröffentlichte Beiträge, die Anzahl der Unterstützungen, Themen, Antworten und öffentliche Zustände.</li>
-<li><strong>Handy</strong> – <code>current()</code> liefert die eigene Abgabe. Bei aktivierter Ergebnisansicht sendet <code>updateStats()</code> nur bereits abstimmenden Geräten die sichtbaren Ergebnisse ihrer Frage. Textübersichten sind auf 40 Einträge und etwa 9.000 Byte für die Zeilen begrenzt. Weitere Texte bleiben auf der Bühne sichtbar. Ein Verdecken löscht die Anzeige im normalen Client. Frühere Kopien lassen sich nicht zurückrufen.</li>
+<li><strong>Handy</strong> – <code>current()</code> liefert die eigene Abgabe. Bei aktivierter Ergebnisansicht sendet <code>updateStats()</code> nur bereits abstimmenden Geräten die sichtbaren Ergebnisse ihrer Frage. Textübersichten der Basisformate sind auf 40 Einträge und etwa 9.000 Byte für die Zeilen begrenzt. Weitere Texte bleiben auf der Bühne sichtbar. Ein Verdecken löscht die Anzeige im normalen Client. Frühere Kopien lassen sich nicht zurückrufen.</li>
 <li><strong>Q&amp;A</strong> – Neue Einreichungen sind privat. Nach Zustimmung sendet der Host je Beitrag ein öffentliches Objekt. Eine zufällige Beitrags-ID dient dem Aktualisieren und Entfernen. Autorenschlüssel und die Liste der Unterstützenden bleiben beim Host. Eine Kennung kann andere Beiträge einmal unterstützen und diese Wahl zurücknehmen. Themenfilter gelten lokal. Die Moderation kann neue Einreichungen pausieren.</li>
-<li><strong>Quiz</strong> – Während des Wartens bleiben Frage und Optionen beim Host. Nach dem Start erhalten die Geräte den Text, die Optionen und gegebenenfalls die verbleibende Zeit. Der Host prüft die Frist bei jeder Abgabe auch dann, wenn der Browser einen Timer verzögert. Erst <strong>Auflösen</strong> teilt die richtige Nummer mit. Jede richtige Antwort zählt einen Punkt. Gleiche Punktzahlen erhalten denselben Rang. Gastnamen und Einzelpunkte bleiben außerhalb von Archiv und Export. Die mitgelieferten Vorlagen sind öffentlich lesbare Beispiele.</li>
+<li><strong>Quiz</strong> – Während des Wartens bleiben Frage und Optionen beim Host. Nach dem Start erhalten die Geräte den Text, die Optionen und gegebenenfalls die verbleibende Zeit. Der Host prüft die Frist bei jeder Abgabe auch dann, wenn der Browser einen Timer verzögert. Erst <strong>Auflösen</strong> teilt die Lösung mit. Jede richtige Antwort zählt standardmäßig einen Punkt. Bei aktiviertem Zeitbonus mit Countdown zählt eine richtige Antwort je nach verbleibender Zeit 500 bis 1.000 Punkte. Das erweiterte Quiz kann auch direkt beim Folienwechsel beginnen. Gleiche Punktzahlen erhalten denselben Rang. Gastnamen und Einzelpunkte bleiben außerhalb von Archiv und Export. Die mitgelieferten Vorlagen sind öffentlich lesbare Beispiele.</li>
 </ul>
 <p>Eine Q&amp;A-Sitzung kann ohne Fragekarten laufen. <code>board</code> öffnet dann direkt das Eingabeformular. Bei einem Fragebogen mit eigenem Tempo bleiben alle geöffneten Karten parallel verfügbar. <code>completeCount()</code> zählt die Kennungen, die in jeder Karte einen Eintrag haben. Eine eingereichte und später abgelehnte Textantwort zählt als Abgabe. Die Zahl der Freigaben ist separat ausgewiesen.</p>
 <h2 id="6-speicherung-und-export">6. Speicherung und Export</h2>
 <p><code>report()</code> bildet einen Bericht aus den bereits geöffneten Runden. Bei ausschließlichem Q&amp;A ist <code>runden</code> leer. Standardmäßig enthält der Bericht für Publikumsbeiträge ausschließlich Zählwerte. Bei aktivierter Textübernahme werden auch freigegebene Inhalte übernommen. Fragetexte und Auswahloptionen der Moderation sind immer Teil der jeweiligen Runde.</p>
 <div class="overflow"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Speicher oder Datei</th>
 <th>Inhalt und Lebensdauer</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Arbeitsspeicher</td>
 <td>Plan, Einzelstimmen, Verbindungen, Freigaben, Quizwertung und Q&amp;A für die laufende Seite. Nach dem Beenden bleibt die Auswertung im Tab verfügbar.</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>sessionStorage</code></td>
 <td>Zufällige Tab-Kennung auf dem Teilnehmergerät, sofern erlaubt. Ein Neuladen im selben Tab kann die Kennung wiederverwenden.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>IndexedDB <code>EchoHybridReports</code>, Version 1</td>
 <td>Object Store <code>sessions</code> mit Schlüsselpfad <code>id</code>. Der Entwurf verwendet <code>draft</code>. Jede Auswertung erhält einen unabhängigen Zufallsschlüssel.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Entwurf</td>
-<td>Fragetypen, Texte, Optionen, richtige Quizantworten, Zeitlimits und Ablauf. Lokale Entwürfe der früheren Version mit einer Textliste werden als 5er-Skalen geladen.</td>
+<td>Fragetypen, Texte, Optionen, richtige Quizantworten, Zeitlimits und Ablauf. Ältere Entwürfe mit einer Textliste werden als 5er-Skalen geladen. Folienlisten aus der früheren Galerie übernimmt <code>wrapSlide()</code> in den aktuellen Plan.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Berichtsschema <code>version: 2</code></td>
 <td>Zusammengefasste Ergebnisse einschließlich Zeitpunkten, optionaler Q&amp;A-Zahlen, Quiz-Trefferquote und Zahl vollständiger Fragebögen. Alte Skalenberichte bleiben lesbar.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Export</td>
 <td>Eine Datei enthält den jeweils berechneten Bericht ohne IndexedDB-Schlüssel. Der Druckdialog verwendet die aktuelle Auswertung und blendet Bedienelemente aus.</td>
 </tr>
@@ -481,29 +510,30 @@ figure svg{width:100%;height:auto} pre{max-width:100%} td,th{overflow-wrap:anywh
 </table></div>
 <p><code>changed()</code> bündelt Aktualisierungen für die Anzeige und die optionale Speicherung. <code>save()</code> reiht Schreibvorgänge nacheinander ein. Eine Revisionsnummer überspringt überholte Aufträge. Beim Beenden stößt Echo die abschließende Speicherung direkt an. Warte vor dem Schließen auf <strong>Lokal gespeichert</strong>. Bei einem Datenbankfehler wird die Speicherung abgeschaltet, ein Hinweis erscheint und der Export bleibt verfügbar.</p>
 <p>Ausschalten lässt vorhandene Archivstände unverändert. Spätere Änderungen, etwa eine entfernte Frage, erreichen diese ältere Kopie dann nicht mehr. Gespeicherte Einträge lassen sich über <strong>Lokales Archiv</strong> löschen. Der lokale Speicher ist an Web-Origin und Browserprofil gebunden. Er kann in privaten Sitzungen oder nach einer Bereinigung fehlen.</p>
-<h3 id="tatsächliches-json-beispiel">Tatsächliches JSON-Beispiel</h3>
+<p>Bei erweiterten Runden enthält JSON außerdem <code>typ</code>, <code>folie</code> und <code>ergebnis</code>. Bilder können die Datei vergrößern. Einzelpositionen, Schätzwerte und freigegebene Texte können Rückschlüsse auf Personen erlauben. Die Übernahme einzelner Kurzformularangaben wird vor dem Start unabhängig von der Textübernahme aktiviert. Ohne diese Freigabe enthält <code>ergebnis.answers</code> keine Datensätze. Die Druckansicht zeigt bei Formularen nur den Rücklauf. Die CSV ordnet die Formularfelder über <strong>Option Nr.</strong> derselben Einsendung zu.</p>
+<h3 id="json-beispiel-einer-basisskala">JSON-Beispiel einer Basisskala</h3>
 <p>Die folgenden Daten entstanden mit den drei Beispielstimmen aus Abschnitt 5. Die Testumgebung setzte Raumkennung und Zeitpunkte auf feste Werte und schaltete Q&amp;A aus.</p>
 <pre class="json"><code>{
-  "version": 2,
-  "start": "2026-12-17T09:00:00.000Z",
-  "ende": "2026-12-17T09:02:00.000Z",
-  "modus": "Moderiert",
-  "texteEnthalten": false,
-  "runden": [
+  &quot;version&quot;: 2,
+  &quot;start&quot;: &quot;2026-12-17T09:00:00.000Z&quot;,
+  &quot;ende&quot;: &quot;2026-12-17T09:02:00.000Z&quot;,
+  &quot;modus&quot;: &quot;Moderiert&quot;,
+  &quot;texteEnthalten&quot;: false,
+  &quot;runden&quot;: [
     {
-      "nummer": 1,
-      "frage": "Wie hoch ist deine Motivation heute?",
-      "art": "scale",
-      "beginn": "2026-12-17T09:00:00.000Z",
-      "stand": "2026-12-17T09:02:00.000Z",
-      "stimmen": 3,
-      "durchschnitt": 4.3333,
-      "skala": 5,
-      "pole": [
-        "Sehr niedrig",
-        "Sehr hoch"
+      &quot;nummer&quot;: 1,
+      &quot;frage&quot;: &quot;Wie hoch ist deine Motivation heute?&quot;,
+      &quot;art&quot;: &quot;scale&quot;,
+      &quot;beginn&quot;: &quot;2026-12-17T09:00:00.000Z&quot;,
+      &quot;stand&quot;: &quot;2026-12-17T09:02:00.000Z&quot;,
+      &quot;stimmen&quot;: 3,
+      &quot;durchschnitt&quot;: 4.3333,
+      &quot;skala&quot;: 5,
+      &quot;pole&quot;: [
+        &quot;Sehr niedrig&quot;,
+        &quot;Sehr hoch&quot;
       ],
-      "verteilung": [
+      &quot;verteilung&quot;: [
         0,
         0,
         1,
@@ -515,42 +545,46 @@ figure svg{width:100%;height:auto} pre{max-width:100%} td,th{overflow-wrap:anywh
 }</code></pre>
 <h3 id="dieselbe-runde-als-csv">Dieselbe Runde als CSV</h3>
 <p>Die CSV enthält eine Kopfzeile und je eine Zeile pro Ausprägung. Sie verwendet UTF-8 mit BOM, Semikolon als Trennzeichen, CRLF-Zeilenenden und Dezimalkomma. <code>csvCell()</code> verdoppelt Anführungszeichen. Bei typischen Formelanfängen wie <code>=</code>, <code>+</code>, <code>-</code> und <code>@</code> setzt Echo ein Apostroph davor. Die Werte für die Gesamtzahl je Frage wiederholen sich pro Zeile. Summiere für eine Verteilung die Spalte <strong>Anzahl</strong>.</p>
-<pre class="csv"><code>"Beginn UTC";"Frage Nr.";"Typ";"Frage";"Stand UTC";"Stimmen gesamt";"Durchschnitt";"Option Nr.";"Option oder Beitrag";"Anzahl";"Prozent";"Punkte";"Ø Punkte";"Richtig";"Freigegeben";"Antwort der Moderation";"Beantwortet";"Zeitlimit (s)";"Modus";"Skala links";"Skala rechts";"Thema"
-"2026-12-17T09:00:00.000Z";"1";"Skala";"Wie hoch ist deine Motivation heute?";"2026-12-17T09:02:00.000Z";"3";"4,3333";"1";"1";"0";"0";"";"";"";"";"";"";"";"Moderiert";"Sehr niedrig";"Sehr hoch";""
-"2026-12-17T09:00:00.000Z";"1";"Skala";"Wie hoch ist deine Motivation heute?";"2026-12-17T09:02:00.000Z";"3";"4,3333";"2";"2";"0";"0";"";"";"";"";"";"";"";"Moderiert";"Sehr niedrig";"Sehr hoch";""
-"2026-12-17T09:00:00.000Z";"1";"Skala";"Wie hoch ist deine Motivation heute?";"2026-12-17T09:02:00.000Z";"3";"4,3333";"3";"3";"1";"33";"";"";"";"";"";"";"";"Moderiert";"Sehr niedrig";"Sehr hoch";""
-"2026-12-17T09:00:00.000Z";"1";"Skala";"Wie hoch ist deine Motivation heute?";"2026-12-17T09:02:00.000Z";"3";"4,3333";"4";"4";"0";"0";"";"";"";"";"";"";"";"Moderiert";"Sehr niedrig";"Sehr hoch";""
-"2026-12-17T09:00:00.000Z";"1";"Skala";"Wie hoch ist deine Motivation heute?";"2026-12-17T09:02:00.000Z";"3";"4,3333";"5";"5";"2";"67";"";"";"";"";"";"";"";"Moderiert";"Sehr niedrig";"Sehr hoch";""</code></pre>
+<pre class="csv"><code>&quot;Beginn UTC&quot;;&quot;Frage Nr.&quot;;&quot;Typ&quot;;&quot;Frage&quot;;&quot;Stand UTC&quot;;&quot;Stimmen gesamt&quot;;&quot;Durchschnitt&quot;;&quot;Option Nr.&quot;;&quot;Option oder Beitrag&quot;;&quot;Anzahl&quot;;&quot;Prozent&quot;;&quot;Punkte&quot;;&quot;Ø Punkte&quot;;&quot;Richtig&quot;;&quot;Freigegeben&quot;;&quot;Antwort der Moderation&quot;;&quot;Beantwortet&quot;;&quot;Zeitlimit (s)&quot;;&quot;Modus&quot;;&quot;Skala links&quot;;&quot;Skala rechts&quot;;&quot;Thema&quot;
+&quot;2026-12-17T09:00:00.000Z&quot;;&quot;1&quot;;&quot;Skala&quot;;&quot;Wie hoch ist deine Motivation heute?&quot;;&quot;2026-12-17T09:02:00.000Z&quot;;&quot;3&quot;;&quot;4,3333&quot;;&quot;1&quot;;&quot;1&quot;;&quot;0&quot;;&quot;0&quot;;&quot;&quot;;&quot;&quot;;&quot;&quot;;&quot;&quot;;&quot;&quot;;&quot;&quot;;&quot;&quot;;&quot;Moderiert&quot;;&quot;Sehr niedrig&quot;;&quot;Sehr hoch&quot;;&quot;&quot;
+&quot;2026-12-17T09:00:00.000Z&quot;;&quot;1&quot;;&quot;Skala&quot;;&quot;Wie hoch ist deine Motivation heute?&quot;;&quot;2026-12-17T09:02:00.000Z&quot;;&quot;3&quot;;&quot;4,3333&quot;;&quot;2&quot;;&quot;2&quot;;&quot;0&quot;;&quot;0&quot;;&quot;&quot;;&quot;&quot;;&quot;&quot;;&quot;&quot;;&quot;&quot;;&quot;&quot;;&quot;&quot;;&quot;Moderiert&quot;;&quot;Sehr niedrig&quot;;&quot;Sehr hoch&quot;;&quot;&quot;
+&quot;2026-12-17T09:00:00.000Z&quot;;&quot;1&quot;;&quot;Skala&quot;;&quot;Wie hoch ist deine Motivation heute?&quot;;&quot;2026-12-17T09:02:00.000Z&quot;;&quot;3&quot;;&quot;4,3333&quot;;&quot;3&quot;;&quot;3&quot;;&quot;1&quot;;&quot;33&quot;;&quot;&quot;;&quot;&quot;;&quot;&quot;;&quot;&quot;;&quot;&quot;;&quot;&quot;;&quot;&quot;;&quot;Moderiert&quot;;&quot;Sehr niedrig&quot;;&quot;Sehr hoch&quot;;&quot;&quot;
+&quot;2026-12-17T09:00:00.000Z&quot;;&quot;1&quot;;&quot;Skala&quot;;&quot;Wie hoch ist deine Motivation heute?&quot;;&quot;2026-12-17T09:02:00.000Z&quot;;&quot;3&quot;;&quot;4,3333&quot;;&quot;4&quot;;&quot;4&quot;;&quot;0&quot;;&quot;0&quot;;&quot;&quot;;&quot;&quot;;&quot;&quot;;&quot;&quot;;&quot;&quot;;&quot;&quot;;&quot;&quot;;&quot;Moderiert&quot;;&quot;Sehr niedrig&quot;;&quot;Sehr hoch&quot;;&quot;&quot;
+&quot;2026-12-17T09:00:00.000Z&quot;;&quot;1&quot;;&quot;Skala&quot;;&quot;Wie hoch ist deine Motivation heute?&quot;;&quot;2026-12-17T09:02:00.000Z&quot;;&quot;3&quot;;&quot;4,3333&quot;;&quot;5&quot;;&quot;5&quot;;&quot;2&quot;;&quot;67&quot;;&quot;&quot;;&quot;&quot;;&quot;&quot;;&quot;&quot;;&quot;&quot;;&quot;&quot;;&quot;&quot;;&quot;Moderiert&quot;;&quot;Sehr niedrig&quot;;&quot;Sehr hoch&quot;;&quot;&quot;</code></pre>
 <h2 id="7-datenschutz-und-betrieb">7. Datenschutz und Betrieb</h2>
 <div class="overflow"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Empfänger</th>
 <th>Mögliche Daten</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Statischer Webhost</td>
 <td>Übliche HTTP-Anfragedaten wie IP-Adresse, Zeitpunkt, Pfad und Browserinformationen</td>
 </tr>
-<tr class="even">
+<tr>
 <td>PeerJS Cloud</td>
 <td>Verbindungsmetadaten, Peer-IDs, Angebote, Antworten zum Verbindungsaufbau und ICE-Kandidaten</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Google STUN</td>
 <td>Netzwerkadresse und STUN-Anfragen zur Adresssuche</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Moderationsbrowser</td>
 <td>Anwendungsdaten im Klartext am Endpunkt, einschließlich Eingaben vor der Freigabe und zufälliger Kennungen</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Andere Teilnehmende</td>
-<td>Freigegebenes Q&amp;A, gegebenenfalls sichtbare Ergebnisdaten nach eigener Abgabe, eigene Quizpunkte</td>
+<td>Freigegebenes Q&amp;A, gegebenenfalls sichtbare Ergebnisdaten nach eigener Abgabe, eigene Quizpunkte und bei einer Bestenliste Quiznamen und Punktestände</td>
 </tr>
-<tr class="even">
+<tr>
+<td>Videoanbieter</td>
+<td>Bei manuellem Laden eines Videos die Verbindungsdaten des abrufenden Geräts</td>
+</tr>
+<tr>
 <td>Personen im Raum</td>
 <td>Sichtbarer Bildschirm und hörbare Tonfolgen. Die Inhalte einer laufenden Präsentation können fotografiert oder aufgenommen werden.</td>
 </tr>
@@ -559,33 +593,33 @@ figure svg{width:100%;height:auto} pre{max-width:100%} td,th{overflow-wrap:anywh
 <p><strong>Sicherheit und Verfügbarkeit.</strong> Echo bietet informelle Teilnahme ohne Nutzerkonto. Eine Kennung belegt weder Identität noch Einmaligkeit. Anderen Parteien zugängliche Links können weitergegeben werden. Öffentliche Vermittlungsdienste haben in diesem Aufbau keine zugesicherte Verfügbarkeit. Bei Geräteisolation, Firewalls oder schwierigen NAT-Kombinationen kann WebRTC ohne TURN scheitern.</p>
 <div class="overflow"><table>
 <thead>
-<tr class="header">
+<tr>
 <th>Störung</th>
 <th>Verhalten</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Signalisierung vorübergehend weg</td>
 <td>Echo versucht den Verbindungsaufbau erneut. Bestehende Direktverbindungen können weiterlaufen.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Einzelner Tab verliert die Verbindung</td>
 <td>Der Tab versucht erneut beizutreten. Mit derselben Kennung kann der Host die Antwort und im Fragebogen die zuletzt besuchte Seite zurückgeben.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Kein WebRTC beim Beitritt</td>
 <td>Für die unterstützten Formate steht die manuelle Tonübertragung bereit. Das Mikrofon der Moderation muss aktiv sein.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Pop-up blockiert</td>
 <td>Zweites Fenster für die Seite erlauben und <strong>Bühne öffnen</strong> erneut wählen. Nur dieses Fenster mit dem Publikum teilen.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Speicher gesperrt oder voll</td>
 <td>Das Archiv ist nicht verfügbar. Solange der Arbeitstab offen bleibt, können Ergebnisse exportiert werden.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Arbeitstab geschlossen oder neu geladen</td>
 <td>Die Live-Sitzung ist beendet. Eine neue Sitzung erhält einen neuen QR-Code. Ein Bericht ersetzt keinen laufenden Host.</td>
 </tr>
@@ -598,5 +632,4 @@ figure svg{width:100%;height:auto} pre{max-width:100%} td,th{overflow-wrap:anywh
 <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Broadcast_Channel_API">BroadcastChannel</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API">IndexedDB</a> und <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage">sessionStorage</a></li>
 <li><a href="https://threejs.org/docs/">Three.js</a>, <a href="https://github.com/kazuhikoarase/qrcode-generator">QR Code Generator</a> und <a href="https://github.com/sharanda/manrope">Manrope</a></li>
 </ul>
-</main>
-</body></html>
+</main></body></html>

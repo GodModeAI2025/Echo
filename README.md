@@ -1,6 +1,8 @@
-# Echo
+# Echo 2
 
-**Ein QR-Code für die ganze Veranstaltung.** Stelle Fragen, sammle Ideen und moderiere ein Live-Quiz. Echo läuft als [einzelne HTML-Datei](index.html). Der Browser der Moderation zählt die Antworten. Alle anderen öffnen dieselbe Datei über einen gemeinsamen Link.
+**[Echo öffnen](https://godmodeai2025.github.io/Echo/)** · [Alle 23 Formate](#die-23-formate) · [Schnellstart](START-HIER.txt)
+
+**Ein QR-Code für die ganze Veranstaltung.** Kombiniere 23 Frage- und Folienformate, sammle Ideen und moderiere ein Live-Quiz. Echo läuft als [einzelne HTML-Datei](index.html). Der Browser der Moderation zählt die Antworten. Alle anderen öffnen dieselbe Datei über einen gemeinsamen Link.
 
 [Vergleich mit Slido](SLIDO-VERGLEICH.md) · [Architektur und Datenflüsse](ARCHITEKTUR.md) · [Offline-Dokumentation](ARCHITEKTUR.html) · [Testbericht](TESTS.md)
 
@@ -9,7 +11,7 @@
 ## In fünf Schritten zur ersten Sitzung
 
 1. **Bereitstellen** – Lege `index.html` unter einer gemeinsamen HTTPS-Adresse ab. Zum Ausprobieren am eigenen Rechner kannst du die Datei direkt öffnen. Ein QR-Code zu `file://` oder `localhost` führt auf anderen Geräten nicht zum Rechner der Moderation.
-2. **Vorbereiten** – Klicke auf eine Frage, um sie zu bearbeiten. Wähle **Frage hinzufügen** oder **Vorlagen → Alle Formate**. Über die Pfeile änderst du die Reihenfolge. **Live → Beispieldaten ansehen** erlaubt eine Vorschau. Die echte Sitzung beginnt bei Frage 1 mit leeren Ergebnissen.
+2. **Vorbereiten** – Klicke auf eine Frage, um sie zu bearbeiten. Nutze **Frage hinzufügen** für die sieben Basisformate oder **Alle 23 Formate** für die vollständige Auswahl mit individuellen Ansichten und Vorschau. Über **Im erweiterten Editor öffnen** übernimmst du eine Basisfrage samt Eingaben. Über die Pfeile änderst du die Reihenfolge. **Live → Beispieldaten ansehen** erlaubt eine Vorschau. Die echte Sitzung beginnt bei Frage 1 mit leeren Ergebnissen.
 3. **Durchführen** – Wähle den Ablauf und prüfe **Anzeige und Datenschutz**. Klicke auf **Sitzung starten**. Öffne mit **Bühne öffnen** das öffentliche Fenster. **Teile mit dem Publikum nur dieses Fenster.** Der Arbeitstab enthält auch den privaten Posteingang und die Auswertung.
 4. **Teilnehmen** – Alle scannen denselben QR-Code einmal oder öffnen den kopierten Link. Niemand muss einen Code zurückscannen. Lass den Arbeitstab während der gesamten Sitzung geöffnet. Wiederholtes Laden dieses Tabs beendet die laufende Erhebung.
 5. **Auswerten** – Prüfe die noch offenen Beiträge. Wähle **Beenden** und sichere die Ergebnisse als CSV, JSON oder über **PDF / Druck**. Export ist auch bei ausgeschaltetem Archiv möglich.
@@ -19,12 +21,50 @@
 | Modus | Vorgehen |
 | --- | --- |
 | **Moderiert** | Alle sehen gleichzeitig die aktive Frage. Du kannst schließen, wieder öffnen, Zwischenergebnisse verdecken oder zeigen und zur nächsten Frage wechseln. Nach der letzten vorbereiteten Frage lässt sich spontan eine weitere ergänzen. |
-| **Eigenes Tempo** | Jedes Gerät wechselt selbst mit **Zurück** und **Weiter**. Über **Ergebnisse von** bestimmst du die dargestellte Frage. Schließen sperrt nur diese Frage. **Vollständig** zählt Tabs mit einer Abgabe für jede Frage. Dieser Modus nutzt WebRTC und unterstützt alle Formate außer Quiz. |
+| **Eigenes Tempo** | Jedes Gerät wechselt selbst mit **Zurück** und **Weiter**. Über **Ergebnisse von** bestimmst du die dargestellte Frage. Schließen sperrt nur diese Frage. **Vollständig** zählt Tabs mit einer Abgabe für jede Frage. Dieser Modus nutzt WebRTC und unterstützt alle Formate außer Quiz und Bestenliste. |
 | **Nur Q&A** | Alle landen direkt bei **Fragen & Ideen**. Du brauchst keine Abstimmungsfrage. Im Bereich **Q&A** moderierst du die Beiträge, während die Bühne die veröffentlichte Liste zeigt. |
 
-Mit **Fragen & Ideen** kannst du Q&A auch zusätzlich zu den ersten beiden Abläufen öffnen. Die vier Vorlagen **Workshop**, **Feedback**, **Wissensquiz** und **Alle Formate** ersetzen nach Rückfrage den aktuellen Plan. **Entwurf speichern** legt einen bearbeitbaren Plan im aktuellen Browser ab. Ein neuer Entwurf ersetzt den bisherigen. Du kannst bis zu 50 Fragen vorbereiten.
+Mit **Fragen & Ideen** kannst du Q&A auch zusätzlich zu den ersten beiden Abläufen öffnen. Die vier Vorlagen **Workshop**, **Feedback**, **Wissensquiz** und **7 Basisformate** ersetzen nach Rückfrage den aktuellen Plan. **Entwurf speichern** legt einen bearbeitbaren Plan im aktuellen Browser ab. Ein neuer Entwurf ersetzt den bisherigen. Du kannst bis zu 50 Fragen oder Folien vorbereiten. Echo übernimmt auch ältere Entwürfe mit einer Liste von Fragen oder Folien.
 
-## Fragetypen und Wertung
+## Die 23 Formate
+
+| Format | Eingabe oder Interaktion | Anzeige |
+| --- | --- | --- |
+| Skala 1–5 | Eine Zahl antippen, optional per Ton senden | 3D-Säulen, Balken oder Punkte und Mittelwert |
+| Bewertung | Sterne, Emojis oder Zahlen im gewählten Bereich | Balken, Säulen, Kreis, Ring oder Punkte |
+| Einfachauswahl | Eine Text- oder Bildoption, bei bis zu fünf Optionen auch per Ton | Fünf Diagrammtypen, Anzahl oder Prozent, optionale Lösung |
+| Mehrfachauswahl | Mehrere Optionen mit optionaler Obergrenze | Wie Einfachauswahl, zusätzlich Auswertung von Mehrfachnennungen |
+| Skalenmatrix | Mehrere Aussagen einzeln bewerten, optional überspringen | Mittelwert je Aussage oder Verteilung |
+| Wortwolke | Einen oder mehrere Begriffe eintragen | Gewichtete Wortwolke, Balken oder Liste |
+| Offene Frage | Textbeiträge schreiben, in einer zweiten Phase bewerten | Sprechblasen, mitlaufendes Raster, Liste oder Fokus |
+| Ideenboard | Vorschläge sammeln und mit Emojis bewerten | Pinnwand, Liste oder Fokus |
+| Fragen & Antworten | Fragen einreichen und hochstimmen | Moderation, Antworten, Themen, Sortierung und Fokus |
+| Rangfolge | Favoriten in der gewünschten Reihenfolge antippen | Rangliste mit Punkten und mittlerem Platz oder Balken |
+| 100 Punkte | Exakt 100 Punkte verteilen | Mittlere Punkte je Option als Balken, Ring, Kreis oder Punkte |
+| 2 × 2-Matrix | Je Eintrag einen Punkt auf zwei Achsen setzen | Mittelwerte oder Einzelpunkte, optional mit Hintergrundbild |
+| Zahl schätzen | Zahl im vorgegebenen Bereich eingeben | Histogramm oder Einzelpunkte, Median, Mittelwert und optionale Auflösung |
+| Bild markieren | Auf eine Stelle im Bild tippen | Markierungen oder Dichtekarte, optional mit Zielbereich und Trefferzahl |
+| Kurzformular | Text, E-Mail, Datum, Telefon, Zahl, Einzel- oder Mehrfachauswahl | Nur Rücklauf auf der Bühne, Einzelangaben nur nach Aktivierung in CSV und JSON |
+| Umfrage | Mehrere unterschiedliche Pflicht- oder Wahlfragen im eigenen Tempo gemeinsam absenden | Ergebnisse einzeln auswählen |
+| Quiz mit Auswahl | Eine richtige Option oder alle richtigen Optionen auswählen | Countdown, Auflösung, Punkte und Zwischenstand |
+| Quiz mit Texteingabe | Freie Antwort, mehrere Schreibweisen als Lösung möglich | Liste, Wortwolke oder Sprechblasen und Punkte |
+| Bestenliste | Punkte aller bisherigen Quizrunden | Podest oder Liste |
+| Anleitung | Teilnahmehinweise lesen und reagieren | Teilnahmehinweise und Reaktionen |
+| Text | Mit einem Emoji reagieren | Absatz, Aufzählung, Zitat, große Zahl oder Zeitstrahl |
+| Bild | Mit einem Emoji reagieren | Bild und Reaktionen |
+| Video | Video selbst laden und reagieren | YouTube, Vimeo oder direkt abspielbare HTTPS-Videodatei |
+
+![Auswahl der 23 Formate](Echo-Formate.png)
+
+Die Galerie bietet je nach Format eine oder mehrere Ergebnisansichten. Insgesamt ergeben sich 65 Kombinationen aus Format und Ansicht. Wechsle im Live-Bereich beispielsweise von der Verteilung zum Mittelwert oder von einer Liste zur Wortwolke. Bei Mehrfachauswahl beziehen sich Balken und Säulen in Prozent auf die abgegebenen Stimmzettel. Kreis und Ring zeigen den Anteil an allen Nennungen.
+
+**Erweiterte Quizfragen** erlauben mehrere richtige Optionen oder alternative Schreibweisen einer Textlösung. Ohne Zeitbonus gibt es einen Punkt je Treffer. Mit Zeitbonus und aktivem Countdown gibt es je nach Eingangszeit 500 bis 1.000 Punkte. Das Zeitlimit 0 schaltet den Countdown aus. Die Bestenliste fasst die aufgelösten Runden zusammen. Verwende innerhalb eines Wettbewerbs dieselbe Wertung.
+
+**Zwei Arten von Q&A** stehen zur Auswahl. Die Folie **Fragen & Antworten** sammelt Beiträge zu einem einzelnen Thema. **Fragen & Ideen** begleitet die gesamte Sitzung. Die Folie **Umfrage** fasst mehrere Felder zu einer gemeinsamen Abgabe zusammen. Im Modus **Eigenes Tempo** blättert dagegen jedes Gerät selbst durch den gesamten Plan.
+
+**Medien** werden auf unterschiedliche Weise geladen. Echo verkleinert Bilder lokal und überträgt sie mit der Folie. Erst mit **Video laden** kontaktiert das jeweilige Gerät den externen Anbieter. Dieser erhält Verbindungsdaten. Ob sich ein Video einbetten lässt, hängt von seiner Freigabe und dem Browser ab.
+
+## Die sieben Basisformate im Schnelleditor
 
 | Format | Abgabe | Ergebnis |
 | --- | --- | --- |
@@ -47,18 +87,18 @@ Pro Tab und Frage gilt die letzte gültige Antwort. **Beim Quiz gilt die erste.*
 
 ## Welche Daten sehen und behalten die Geräte?
 
-Die Moderation entscheidet vor dem Start unter **Anzeige und Datenschutz**, ob sichtbare Ergebnisse nach eigener Abgabe auch auf den Handys erscheinen und ob freigegebene Beiträge im Wortlaut in Auswertung, Archiv und Exporte eingehen. Beides ist anfangs ausgeschaltet. Ein nachträgliches Verdecken oder Entfernen kann bereits gelesene Inhalte, frühere Downloads und Bildschirmfotos nicht zurückholen.
+Die Moderation entscheidet vor dem Start unter **Anzeige und Datenschutz**, ob sichtbare Ergebnisse nach eigener Abgabe auch auf den Handys erscheinen und ob freigegebene Beiträge im Wortlaut in Auswertung, Archiv und Exporte eingehen. Ein dritter Schalter steuert ausdrücklich die Einzelangaben aus Kurzformularen. Alle drei Optionen sind anfangs ausgeschaltet. Auf der Bühne erscheint bei einem Kurzformular immer nur der Rücklauf. Ohne Übernahme lassen sich die Einzelangaben nach Sitzungsende nicht aus dem Bericht zurückholen. Ein nachträgliches Verdecken oder Entfernen kann bereits gelesene Inhalte, frühere Downloads und Bildschirmfotos nicht zurückholen.
 
 | Ort | Inhalt |
 | --- | --- |
 | Arbeitsspeicher der Moderation | Plan, Tab-Kennungen, eingegangene Antworten, Freigaben, Quizpunkte und Q&A. Ein Neuladen beendet die Sitzung. |
 | Handy | Pro Raum eine zufällige Kennung in `sessionStorage`, soweit verfügbar. Damit kann Echo nach einem Neuladen im selben Tab die eigene Antwort zuordnen. |
 | IndexedDB im Browser der Moderation | Ein Entwurf auf ausdrücklichen Wunsch. Die unabhängige Option **Ergebnisse lokal speichern** legt zusammengefasste Berichte an. Die Speicherung ist anfangs ausgeschaltet. |
-| Berichte und Dateien | Fragetexte, Optionen, Zeitpunkte und Summen. Bei aktivierter Textübernahme zusätzlich freigegebene Begriffe, Freitexte, Q&A-Beiträge, Themen und Antworten der Moderation. Keine Tab-IDs, Gastnamen, personenbezogenen Ranglisten oder Tonaufnahmen. |
+| Berichte und Dateien | Fragetexte, Optionen, Zeitpunkte und Summen. Je nach Format auch Bilder, Markierungen, Schätzwerte und bei aktivierter Formularübernahme die einzelnen Eingaben in CSV, JSON und dem lokalen Bericht. Bei aktivierter Textübernahme zusätzlich freigegebene Begriffe, Freitexte, Q&A-Beiträge, Themen und Antworten der Moderation. Echo fügt keine Tab-IDs, Quiznamen, personenbezogenen Ranglisten oder Tonaufnahmen hinzu. Freitext und Formularfelder können persönliche Daten enthalten. |
 
 **Auswertung → Lokales Archiv** öffnet die gespeicherten Berichte. Du kannst sie einzeln exportieren oder löschen. Einschalten während der Sitzung erfasst auch bisherige Runden. Ausschalten beendet weitere Aktualisierungen und lässt bestehende Kopien erhalten. Das Archiv stellt keine Live-Verbindung wieder her. Andere Seiten unter derselben Web-Origin können grundsätzlich auf denselben Browserspeicher zugreifen. Beim Löschen der Websitedaten oder Schließen privater Browsersitzungen können Daten verloren gehen.
 
-- **CSV** ist für Tabellenkalkulationen gedacht. Die Datei enthält Zeilen je Option, Skalenwert oder freigegebenem Text sowie Zusammenfassungen. UTF-8 mit BOM, Semikolon als Trennzeichen und Dezimalkomma. Ein Apostroph entschärft typische Formelanfänge.
+- **CSV** ist für Tabellenkalkulationen gedacht. Die Datei enthält Zeilen je Option, Skalenwert oder freigegebenem Text sowie Zusammenfassungen. UTF-8 mit BOM, Semikolon als Trennzeichen und Dezimalkomma. Ein Apostroph entschärft typische Formelanfänge. Bei Kurzformularen ordnet die Spalte „Option Nr.“ die einzelnen Felder einer Einsendung zu.
 - **JSON** bildet jede Runde mit ihren typspezifischen Ergebnissen ab. Ein Beispiel steht in der [Architektur](ARCHITEKTUR.md). Frühere 5er-Entwürfe und Berichte bleiben lesbar.
 - **PDF / Druck** öffnet den Druckdialog des Browsers für die aktuelle Auswertung. Dort kannst du abhängig vom Betriebssystem „Als PDF speichern“ wählen.
 
@@ -70,9 +110,13 @@ Im selben Raum ist **Audio** zusätzlich für moderierte 5er-Skalen und Einfacha
 
 Die hörbaren Töne sind unverschlüsselt, nachahmbar und störanfällig. Wer den Einladungslink besitzt, kann teilnehmen. Neue Tabs oder Geräte können neue Kennungen erhalten. Echo eignet sich für informelle Umfragen. Für rechtsverbindliche Wahlen oder sensible personenbezogene Daten fehlen Identitätsprüfung und belastbare Geheimhaltung.
 
+## Formatvergleich
+
+Als Orientierung dienen die dokumentierten [Frage- und Quizformate von Mentimeter](https://help.mentimeter.com/en/articles/6385783-what-s-the-difference-between-quiz-slides-and-question-slides), die [Ergebnisansichten](https://help.mentimeter.com/en/articles/2350085-change-the-results-layout-for-your-menti), [Inhaltsfolien](https://help.mentimeter.com/en/articles/410480-content-slides-in-menti-live), [Slido-Umfragen](https://community.slido.com/interactive-poll-types-210), [Ideen](https://community.slido.com/interactive-poll-types-210/create-and-run-an-ideas-poll-8010) und [Quizregeln](https://community.slido.com/interactive-poll-types-210/create-and-run-a-quiz-538). Echo setzt die Formate eigenständig um. Funktionen und Wertungen unterscheiden sich im Detail.
+
 ## Betrieb und Lizenz
 
-Zum Betrieb genügt `index.html` auf einer statischen HTTPS-Website. Bei GitHub Pages wählst du **Settings → Pages → Deploy from a branch → main → / (root)**, sobald die Datei im Hauptverzeichnis des Repositorys liegt. Ein eigener Anwendungsserver, Paketmanager oder Build-Schritt entfällt.
+Zum Betrieb genügt `index.html` auf einer statischen HTTPS-Website. Bei GitHub Pages wählst du **Settings → Pages → Deploy from a branch → main → / (root)**, sobald die Datei im Hauptverzeichnis des Repositorys liegt. Ein eigener Anwendungsserver, Paketmanager oder Build-Schritt entfällt. Lade nach einem Update die Seite vor der nächsten Sitzung auf allen Geräten neu. Der [Testbericht](TESTS.md) enthält die Befehle für die Modell- und Browsertests.
 
 [Three.js](https://threejs.org/), [PeerJS](https://peerjs.com/), [QR Code Generator](https://github.com/kazuhikoarase/qrcode-generator) und die Schrift [Manrope](https://github.com/sharanda/manrope) sind mit Lizenzhinweisen in der HTML-Datei enthalten. Ohne WebGL zeigt Echo ein CSS-Balkendiagramm.
 

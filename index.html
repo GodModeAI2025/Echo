@@ -2283,6 +2283,864 @@ body.projector .stats b {
   color: var(--dark);
 }
 
+select,
+.field input,
+.field textarea,
+.optionText,
+.allocation input {
+  font: inherit;
+  font-weight: 600;
+  background: white;
+  color: var(--ink);
+  border: 1px solid #dcd9e5;
+  border-radius: 10px;
+  padding: 10px 12px;
+  max-width: 100%;
+  min-width: 0;
+}
+select {
+  font-size: 14px;
+  cursor: pointer;
+}
+select:focus-visible,
+textarea:focus-visible,
+.aim:focus-visible {
+  outline: 3px solid #8050f3;
+  outline-offset: 2px;
+}
+.field {
+  display: grid;
+  gap: 6px;
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 700;
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+.field input,
+.field textarea,
+.optionText {
+  font-size: 16px;
+  width: 100%;
+}
+.field textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+input[type='range'],
+input[type='checkbox'] {
+  accent-color: var(--purple);
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  margin: 14px 0;
+  cursor: pointer;
+}
+.check input,
+.optionRow input[type='checkbox'] {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+.error,
+#editError {
+  color: var(--error);
+}
+.step,
+.kind {
+  color: var(--purple);
+  font-size: 14px;
+  font-weight: 800;
+}
+.step {
+  display: inline-block;
+  background: var(--pale);
+  padding: 4px 10px;
+  border-radius: 9px;
+}
+.kind {
+  border: 0;
+  min-height: 32px;
+  padding: 2px 6px;
+}
+.wide {
+  width: min(94vw, 900px);
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.tileBtn {
+  justify-content: flex-start;
+  padding: 11px;
+  text-align: left;
+  gap: 12px;
+}
+.symbol {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  height: 34px;
+  width: 34px;
+  background: var(--pale);
+  color: var(--dark);
+  font-size: 15px;
+  letter-spacing: -0.4px;
+  border-radius: 10px;
+  font-weight: 800;
+}
+.g1 {
+  background: #ffedf4;
+  color: #a62358;
+}
+.g2 {
+  background: #dbf6f1;
+  color: #07695e;
+}
+.g3 {
+  background: #e8f0ff;
+  color: #2c52a8;
+}
+.g4 {
+  background: #fff0d6;
+  color: #994708;
+}
+.g5 {
+  background: #ececf2;
+  color: #474366;
+}
+#library .row,
+#tryout .row:first-child,
+#moderation > .row {
+  background: white;
+}
+#catalogue h3 {
+  margin: 18px 0 4px;
+  font-size: 14px;
+  color: var(--sub);
+}
+.dismiss {
+  font-size: 23px;
+}
+#editor[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#editBody {
+  overflow: auto;
+  min-height: 0;
+  padding: 2px 8px;
+  overscroll-behavior: contain;
+}
+.editFoot {
+  padding-top: 16px;
+  border-top: 1px solid var(--edge);
+  margin-top: 12px;
+}
+#editError {
+  font-size: 14px;
+}
+.sub,
+.statement {
+  padding: 14px 0;
+  border-top: 1px solid var(--edge);
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+.sub .actions {
+  margin-top: 10px;
+}
+.optionRow,
+.pick,
+.reactions,
+.rates,
+.key,
+.allocation {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 0;
+}
+.pick {
+  margin: 8px 0;
+}
+.optionRow {
+  margin: 8px 0;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+.optionText {
+  flex: 1;
+}
+.pick .photo {
+  width: 32px;
+  height: 26px;
+  margin: 0;
+}
+.pick .plain {
+  min-width: 26px;
+}
+.pair,
+.trial {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.trial {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+.trial > div {
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 16px;
+}
+.trial h3 {
+  margin: 0 0 15px;
+}
+.photo {
+  display: block;
+  position: relative;
+  width: auto;
+  max-width: 100%;
+  max-height: 42vh;
+  margin: 12px auto;
+  object-fit: contain;
+  border-radius: 12px;
+}
+.player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: 0;
+  border-radius: 14px;
+}
+.answers,
+.rates,
+.reactions,
+.allocation {
+  margin: 13px 0;
+}
+.answers {
+  display: grid;
+  gap: 9px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.answers button {
+  justify-content: flex-start;
+  text-align: left;
+  min-height: 52px;
+  padding: 13px;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+  border-left: 5px solid var(--c, var(--purple));
+}
+.answers button .photo,
+.key .photo {
+  max-height: 88px;
+  max-width: 40%;
+  margin: 0;
+}
+.rates button {
+  flex: auto;
+  font-size: 17px;
+  border-bottom: 4px solid var(--c);
+  padding: 12px;
+  min-width: 46px;
+}
+.reactions button {
+  font-size: 15px;
+  padding: 7px 10px;
+}
+button.selected,
+button.selected:hover:enabled {
+  color: var(--dark);
+  border-color: #7855e2;
+  background: var(--pale);
+  box-shadow: inset 0 0 0 1px #7855e2;
+}
+.allocation span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.allocation input {
+  width: 68px;
+  padding: 10px 4px;
+  text-align: center;
+}
+.allocation button {
+  padding: 7px;
+  min-width: 36px;
+}
+.statement input {
+  width: 100%;
+  margin: 14px 0 0;
+}
+.displayControls {
+  gap: 6px;
+  margin: 12px 0;
+}
+.displayControls button,
+.displayControls select {
+  padding: 7px 10px;
+  font-size: 13px;
+  min-height: 36px;
+}
+.chartBody,
+.barList {
+  min-width: 0;
+}
+.barRow {
+  display: grid;
+  gap: 6px 14px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  margin: 15px 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.key {
+  flex-wrap: nowrap;
+  overflow-wrap: anywhere;
+}
+.key i,
+.dotStrip i {
+  display: block;
+  border-radius: 50%;
+  background: var(--tone);
+  height: 10px;
+  width: 10px;
+  flex-shrink: 0;
+}
+.detailTrack,
+.dotStrip,
+.axisTrack {
+  background: #f1eef7;
+  grid-column: 1/-1;
+  height: 14px;
+  border-radius: 8px;
+}
+.detailTrack > div {
+  background: var(--tone);
+  height: 100%;
+  border-radius: 8px;
+  transition:
+    width 0.25s,
+    height 0.25s;
+}
+.dotStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: none;
+  height: auto;
+}
+.dotStrip i {
+  width: 12px;
+  height: 12px;
+}
+.columns {
+  display: flex;
+  overflow-x: auto;
+  gap: 12px;
+  margin: 20px auto;
+}
+.columns .barRow {
+  display: flex;
+  flex-direction: column;
+  min-width: 64px;
+  flex: 1;
+  gap: 6px;
+  text-align: center;
+  margin: 0;
+  font-size: 14px;
+}
+.columns .detailTrack {
+  height: clamp(130px, 21vh, 300px);
+  width: min(68%, 66px);
+  display: flex;
+  align-items: end;
+}
+.columns .detailTrack > div {
+  width: 100%;
+}
+.columns .key {
+  order: 3;
+  max-width: 100%;
+}
+.columns .key i {
+  display: none;
+}
+.circleChart {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin: 20px 0;
+}
+.circleChart .barList {
+  flex: 1 1 200px;
+}
+.wheel {
+  position: relative;
+  width: min(48%, 280px);
+  min-width: 148px;
+  margin: auto;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  background: #efedf5;
+}
+.donut:after {
+  content: '';
+  position: absolute;
+  inset: 23%;
+  border-radius: 100%;
+  background: white;
+}
+.wordCloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-weight: 800;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
+  padding: 24px 0;
+  line-height: 1.16;
+  min-height: 210px;
+}
+.wordCloud span {
+  max-width: 100%;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+.wall {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  max-height: 52vh;
+  overflow-y: auto;
+  margin: 16px 0;
+  scroll-behavior: smooth;
+}
+.wall.list,
+.wall.spotlight {
+  grid-template-columns: 1fr;
+}
+.noteCard {
+  min-width: 0;
+  padding: 16px;
+  background: #f6f4fd;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+  font-weight: 650;
+  white-space: pre-wrap;
+}
+.noteCard:nth-child(3n + 2) {
+  background: #fff2eb;
+}
+.noteCard:nth-child(3n) {
+  background: #fceff7;
+}
+.bubbles .noteCard {
+  border-bottom-left-radius: 0;
+}
+.spotlight .noteCard {
+  font-size: clamp(24px, 3vw, 40px);
+  padding: 26px;
+}
+.chosen {
+  box-shadow: inset 0 0 0 2px var(--purple);
+}
+.axisTrack,
+.xy,
+.pinBox {
+  position: relative;
+  margin: 15px auto;
+  isolation: isolate;
+}
+.axisTrack.guesses {
+  height: 155px;
+}
+.axisTrack {
+  width: 95%;
+}
+.pinBox {
+  width: fit-content;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.pinBox .photo {
+  margin: 0;
+  max-height: 54vh;
+  height: auto;
+  width: 100%;
+  object-fit: fill;
+}
+.xy {
+  margin: 20px auto;
+  width: 90%;
+  aspect-ratio: 1.45;
+  background:
+    linear-gradient(90deg, transparent 49.8%, #ad9fd5 50%, transparent 50.2%),
+    linear-gradient(transparent 49.8%, #ad9fd5 50%, transparent 50.2%), #f5f2fc;
+  border: 1px solid #e1daef;
+  border-radius: 12px;
+}
+.xy img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  opacity: 0.5;
+  object-fit: fill;
+}
+.aim {
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+.dot,
+.target {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.dot {
+  display: grid;
+  place-items: center;
+  min-width: 19px;
+  height: 19px;
+  font-size: 11px;
+  background: var(--tone);
+  border: 2px solid white;
+  color: white;
+  font-weight: 800;
+  border-radius: 99px;
+  box-shadow: 0 1px 5px #1c14315c;
+}
+.xy .dot {
+  min-width: 26px;
+  height: 26px;
+}
+.target {
+  border: 3px dashed #008654;
+  background: #23d99438;
+}
+.heat {
+  background: radial-gradient(#ff3226bf 3%, #ffb3168a 32%, transparent 69%);
+  min-width: 60px;
+  height: 60px;
+  border: 0;
+  box-shadow: none;
+}
+.podium {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  margin: 22px 0;
+}
+.podium > div {
+  padding: 14px 8px;
+  color: white;
+  background: var(--purple);
+  text-align: center;
+  min-width: 0;
+  flex: 1;
+  min-height: 160px;
+  border-radius: 14px 14px 0 0;
+}
+.podium > div:nth-child(2) {
+  order: -1;
+  background: #8a40b6;
+  min-height: 115px;
+}
+.podium > div:nth-child(3) {
+  background: #b12a6a;
+  min-height: 90px;
+}
+.podium:empty,
+.barList:empty {
+  display: none;
+}
+.prose,
+.bullets,
+.timeline,
+.bigValue {
+  font-size: clamp(20px, 2.1vw, 36px);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 20px 0;
+  font-weight: 700;
+}
+.quote {
+  border-left: 6px solid var(--purple);
+  padding-left: 22px;
+}
+.number,
+.bigValue {
+  font-size: clamp(34px, 5vw, 70px);
+  letter-spacing: -0.05em;
+  color: var(--dark);
+}
+.timeline {
+  border-left: 2px solid var(--purple);
+  padding-left: 24px;
+}
+.timeline li,
+.bullets li {
+  margin: 14px 0;
+}
+.timeline li::marker,
+.bullets li::marker {
+  color: var(--purple);
+}
+.cover {
+  padding: 24px;
+  text-align: center;
+  background: var(--bg);
+  border-radius: 15px;
+}
+@media (max-width: 680px) {
+  .trial {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .tileBtn {
+    gap: 5px;
+    font-size: 12px;
+    padding: 8px 4px;
+    overflow-wrap: anywhere;
+  }
+  .symbol {
+    font-size: 12px;
+    width: 27px;
+    height: 29px;
+  }
+  .slideRow {
+    padding: 10px;
+  }
+  .wordCloud {
+    font-size: 13px;
+  }
+  .allocation {
+    gap: 5px;
+  }
+  .reactions {
+    gap: 4px;
+  }
+  .pair {
+    gap: 8px;
+  }
+  .optionRow {
+    flex-wrap: wrap;
+  }
+  .optionText {
+    min-width: 98px;
+  }
+  .optionRow .pick {
+    margin: 0;
+  }
+  #library,
+  #editor,
+  #tryout {
+    padding: 14px;
+  }
+  .field input,
+  .field textarea {
+    padding: 9px;
+  }
+  .rates button {
+    min-width: 34px;
+  }
+}
+.rates {
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  gap: 5px;
+}
+.rates button {
+  font-size: clamp(14px, 2vw, 17px);
+  padding: 11px 1px;
+  min-width: 0;
+}
+.pinBox .photo {
+  width: auto;
+  object-fit: contain;
+}
+#editBody .titleInput {
+  font-weight: 750;
+}
+#guest .answers button {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 901px) {
+  .invite {
+    position: sticky;
+    top: 14px;
+    align-self: start;
+  }
+}
+.ranked {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--edge);
+  padding: 16px 0;
+}
+.ranked .step {
+  text-align: center;
+}
+.ranked small {
+  display: block;
+  font-size: 0.81em;
+  margin-top: 3px;
+}
+.wordCloud {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+.wordStrip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 18px;
+  max-width: 100%;
+}
+.addLine {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 10px;
+  margin: 12px 0;
+}
+#allFormats,
+.plan section .addLine #add {
+  min-height: 48px;
+  margin: 0;
+}
+#slideTools {
+  margin: 8px 0 16px;
+  gap: 6px;
+}
+#slideTools > * {
+  font-size: 13px;
+  padding: 8px 10px;
+  min-height: 38px;
+}
+#voting,
+#voteWall,
+#phoneChart,
+.reportItem,
+#resultArea {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#voting button.selected {
+  background: var(--pale);
+  color: var(--dark);
+}
+#editBody .titleInput {
+  font-size: 16px;
+}
+#editBody label.field,
+#voting label.field {
+  display: grid;
+  gap: 5px;
+}
+#editor .row.editFoot {
+  display: flex;
+  flex-wrap: wrap;
+}
+#editor input[type='checkbox'] {
+  width: 19px;
+}
+#editor .dismiss,
+#library .dismiss,
+#tryout .dismiss {
+  font-size: 22px;
+}
+#library .tileBtn {
+  justify-content: flex-start;
+}
+#resultArea .xy {
+  width: min(90%, 54vh);
+}
+#resultArea .pinBox .photo {
+  max-height: 42vh;
+}
+#resultArea .xy ~ p.key {
+  display: inline-flex;
+  font-size: 0.81em;
+  margin: 4px 14px 0 0;
+}
+.projector #slideTools {
+  display: none !important;
+}
+@media (max-width: 600px) {
+  .addLine {
+    grid-template-columns: 1fr;
+  }
+  #editor > .row:first-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 6px;
+  }
+  #editTitle {
+    font-size: 19px;
+  }
+  #changeFormat {
+    font-size: 13px;
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    min-height: 34px;
+    padding: 3px 0;
+  }
+  #editor .dismiss {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  #slideTools select {
+    width: auto;
+    max-width: 100%;
+  }
+}
+@media print {
+  .wall,
+  .columns {
+    overflow: visible;
+    max-height: none;
+  }
+  .barRow,
+  .ranked,
+  .noteCard {
+    break-inside: avoid;
+  }
+  .player,
+  #tables button {
+    display: none;
+  }
+  .chartBody,
+  .xy,
+  .hist {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
 </style>
 </head>
 <body>
@@ -2313,7 +3171,7 @@ body.projector .stats b {
 <div class="row"><h2>Fragen <span id="howmany" class="badge">1</span></h2>
 <button class="subtle" id="templates"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18V6q0-2 2-2h5l2 3h7q2 0 2 2v2 M3 19l3-8h16l-3 9H4z"/></svg> Vorlagen</button></div>
 <div id="queue"></div>
-<button id="add"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Frage hinzufügen</button>
+<div class="addLine"><button id="add"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Frage hinzufügen</button><button id="allFormats" class="primary">Alle 23 Formate</button></div>
 <div id="previewStrip" class="scale" hidden>
  <div class="row"><b>Vorschau der Skala</b><button id="samplePlan" class="link"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12 M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0"/></svg> Mit Beispieldaten</button></div>
  <div class="examples" id="previewNumbers"></div>
@@ -2342,7 +3200,8 @@ body.projector .stats b {
 <p id="preHint">Ohne Archiv bleiben Ergebnisse bis zum Neuladen verfügbar.</p></div>
 <details class="more"><summary>Anzeige und Datenschutz</summary>
 <label class="leftCheck" id="phoneChoice"><input id="phoneResults" type="checkbox" autocomplete="off"> Sichtbare Ergebnisse nach der Abgabe auch auf den Handys zeigen</label>
-<label class="leftCheck"><input id="withText" type="checkbox" autocomplete="off"> Freigegebene Texte, Begriffe und Q&amp;A ins Archiv und in Exporte aufnehmen</label><p>Standardmäßig bleiben nur die Anzahlen. Weise die Gruppe vor dem Start auf die Auswahl hin.</p></details>
+<label class="leftCheck"><input id="withForms" type="checkbox" autocomplete="off"> Einzelangaben aus Kurzformularen in Archiv und Export übernehmen</label><label class="leftCheck"><input id="withText" type="checkbox" autocomplete="off"> Freigegebene Texte, Begriffe und Q&amp;A ins Archiv und in Exporte aufnehmen</label><p>Ohne Übernahme bleiben bei Textbeiträgen und Formularen nur die Anzahlen. Weise die Gruppe vor dem Start auf die Auswahl hin.</p></details>
+<p id="formsHint" hidden>Kurzformular im Plan. Wenn du einzelne Angaben für den Export brauchst, aktiviere die Übernahme unter „Anzeige und Datenschutz“.</p>
 <p id="planError" role="alert"></p>
 <button id="go" class="primary">Sitzung starten <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></aside>
 </div></div>
@@ -2357,7 +3216,11 @@ body.projector .stats b {
 <section class="card liveCard">
 <div class="row liveHeader"><div><h2 id="heading">Live-Ergebnisse</h2><p id="phase" role="status"></p></div>
 <div class="stats" role="status"><div><b id="total">0</b><small id="voteUnit">Stimmen</small></div><div id="average"><b id="avg">–</b><small id="avgUnit">Ø von 5</small></div><b class="tick" id="timer" hidden></b></div></div>
-<div id="canvasArea"><div id="plot" aria-hidden="true"><div id="bars"></div></div>
+<div class="actions" id="slideTools" hidden>
+<select id="layout" aria-label="Ansicht"></select><select id="subQuestion" aria-label="Teilfrage"></select>
+<select id="sorting" aria-label="Sortieren"><option value="popular">Beliebt</option><option value="recent">Neueste</option><option value="first">Älteste</option><option value="label">Thema</option></select>
+<button id="percent"></button><button id="rateText"></button><button id="answerKey"></button>
+</div><div id="canvasArea"><div id="plot" aria-hidden="true"><div id="bars"></div></div>
 <div class="labels" id="labels"></div><div class="row ends"><span id="low">Sehr niedrig</span><span id="high">Sehr hoch</span></div></div>
 <div id="resultArea" hidden></div>
 <div id="manage" class="actions" hidden>
@@ -2411,7 +3274,7 @@ body.projector .stats b {
 <section class="card" id="answerCard">
 <h2 id="chooseLabel">Dein Wert</h2>
 <div id="choices" role="group" aria-labelledby="chooseLabel"></div><div class="row ends" id="guestEnds"><span id="gLow">Sehr niedrig</span><span id="gHigh">Sehr hoch</span></div>
-<p id="guestTip"></p><button id="send" class="primary" disabled>Abstimmen</button><div id="result" role="status"></div>
+<div id="voting" hidden></div><div id="voteWall"></div><p id="guestTip"></p><button id="send" class="primary" disabled>Abstimmen</button><div id="result" role="status"></div>
 <div class="actions" id="steps" hidden><button id="prevStep">Zurück</button><button id="nextStep">Weiter</button></div>
 <div id="myPoints"></div>
 <div id="phoneSummary" hidden><h3 id="phoneCaption">Live-Ergebnisse</h3><div id="phoneChart"></div></div>
@@ -2433,10 +3296,14 @@ body.projector .stats b {
 <footer class="wrap"><button id="privacy" class="link">Verbindung und Datenschutz</button></footer>
 <dialog id="historyDialog" aria-labelledby="archiveTitle"><div class="row"><h2 id="archiveTitle">Lokales Archiv</h2><button class="plain" id="dismiss" aria-label="Archiv schließen"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
 <p>Gespeicherte Auswertungen in diesem Browser. Das Löschen der Websitedaten entfernt auch das Archiv.</p><div id="historyList"></div></dialog>
+<dialog id="library" class="wide"><div class="row"><h2>Format wählen</h2><button class="plain dismiss" aria-label="Schließen">×</button></div><div id="catalogue"></div></dialog>
+<dialog id="editor"><div class="row"><h2 id="editTitle"></h2><button id="changeFormat" class="link">Format wechseln</button><button class="plain dismiss" aria-label="Schließen">×</button></div>
+<div id="editBody"></div><div id="editError" role="alert" class="error"></div><div class="row editFoot"><button id="preview">Vorschau</button><button class="primary" id="apply">Übernehmen</button></div></dialog>
+<dialog id="tryout" class="wide"><div class="row"><h2 id="tryTitle"></h2><button class="plain dismiss" aria-label="Schließen">×</button></div><div class="trial"><div><h3>Teilnahme</h3><div id="tryAnswer"></div></div><div><h3>Präsentation · Testdaten</h3><div id="tryResult"></div></div></div></dialog>
 <dialog id="builder" aria-labelledby="buildTitle">
 <div class="row"><h2 id="buildTitle">Frage hinzufügen</h2><button class="plain" id="closeBuild" aria-label="Abbrechen"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
 <form id="editForm">
-<div class="formatGrid" id="formats" role="group" aria-label="Fragetyp"></div>
+<button id="extendedEdit" type="button" class="link">Im erweiterten Editor öffnen · 23 Formate</button><div class="formatGrid" id="formats" role="group" aria-label="Fragetyp"></div>
 <label>Frage<textarea rows="2" id="entry" required maxlength="120" placeholder="Was möchtest du fragen?"></textarea></label>
 <div id="scaleConfig"><label>Skala<select id="range"><option value="5">1 bis 5</option><option value="10">1 bis 10</option></select></label>
 <div class="twoCols"><label>Linker Pol<input id="left" maxlength="32"></label><label>Rechter Pol<input id="right" maxlength="32"></label></div></div>
@@ -2456,7 +3323,7 @@ body.projector .stats b {
 <dialog id="info" aria-labelledby="infoTitle"><div class="row"><h2 id="infoTitle">Echo · Hilfe und Datenschutz</h2><button class="plain" aria-label="Hilfe schließen" id="closeHelp"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
 <h3>Eine Sitzung starten</h3>
 <p>Öffne Echo über eine für alle erreichbare HTTPS-Adresse. Bereite die Fragen vor und starte die Sitzung. Die Teilnehmenden scannen den gemeinsamen QR-Code einmal. Klicke den Code an, um ihn zu vergrößern. Lass den Präsentationstab geöffnet. Neuladen beendet die Sitzung.</p>
-<h3>Abstimmen</h3>
+<h3>Weitere Formate</h3><p>Unter „Alle 23 Formate“ findest du unter anderem Bilder, Quiz mit Texteingabe, Ideenboard und Kurzformulare. Die Übernahme einzelner Kurzformularangaben muss die Moderation vor dem Start einschalten. Ein externer Videoanbieter erhält erst beim Laden Verbindungsdaten.</p><h3>Abstimmen</h3>
 <p>Pro Tab zählt die letzte Antwort pro Frage. Im Quiz gilt die erste Antwort. Der Timer startet auf das Signal der Moderation. Bei WebRTC bestätigt die Präsentation den Empfang direkt. Für Audio bei Skalen 1 bis 5 und Einfachauswahl mit bis zu fünf Optionen aktiviere das Mikrofon am Präsentationsgerät. Sende die hörbaren Töne einzeln und prüfe die Bestätigung auf der Präsentation. Ohne WebRTC lies die Frage dort ab und gib die Fragenummer am Handy ein.</p>
 <h3>Präsentation und Moderation</h3><p>Mit „Bühne öffnen“ zeigst du die öffentliche Ansicht in einem eigenen Fenster. Teile nur dieses Fenster. Texte und Publikumsfragen erscheinen erst nach Freigabe. Bei der Option „Eigenes Tempo“ beantwortet jede Person die Fragen unabhängig, solange diese Sitzung läuft.</p><h3>Fragen &amp; Ideen</h3><p>Mit „Nur Q&amp;A“ sammelst du Beiträge ohne vorgegebene Fragen. Im Q&amp;A-Bereich gibst du Fragen frei, ordnest ihnen über „Antworten“ ein Thema zu und kannst den Eingang pausieren. Die Filter gelten für das jeweilige Gerät. Die Bühne zeigt alle freigegebenen Beiträge.</p>
 <h3>Ergebnisse</h3><p>„Anzeige und Datenschutz“ erlaubt optional die Anzeige auf dem Handy nach der eigenen Abgabe. Verdecken blendet die Verteilung aus. Über „Auswertung“ kannst du einzelne Textbeiträge bis zum Sitzungsende prüfen, auch aus früheren Runden. Im Quiz zählt ein Punkt je richtiger Antwort. Gleichstände teilen sich den Rang.</p>
@@ -4977,7 +5844,445 @@ var qrcode = function() {
     isUnifiedPlanSupported:${this.isUnifiedPlanSupported()}`}constructor(){this.isIOS="undefined"!=typeof navigator&&["iPad","iPhone","iPod"].includes(navigator.platform),this.supportedBrowsers=["firefox","chrome","safari"],this.minFirefoxVersion=59,this.minChromeVersion=72,this.minSafariVersion=605}},el=e=>!e||/^[A-Za-z0-9]+(?:[ _-][A-Za-z0-9]+)*$/.test(e),eh=()=>Math.random().toString(36).slice(2),eu={iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:["turn:eu-0.turn.peerjs.com:3478","turn:us-0.turn.peerjs.com:3478"],username:"peerjs",credential:"peerjsp"}],sdpSemantics:"unified-plan"},ef=new class extends n{noop(){}blobToArrayBuffer(e,t){let n=new FileReader;return n.onload=function(e){e.target&&t(e.target.result)},n.readAsArrayBuffer(e),n}binaryStringToArrayBuffer(e){let t=new Uint8Array(e.length);for(let n=0;n<e.length;n++)t[n]=255&e.charCodeAt(n);return t.buffer}isSecure(){return"https:"===location.protocol}constructor(...e){super(...e),this.CLOUD_HOST="0.peerjs.com",this.CLOUD_PORT=443,this.chunkedBrowsers={Chrome:1,chrome:1},this.defaultConfig=eu,this.browser=ed.getBrowser(),this.browserVersion=ed.getVersion(),this.pack=s,this.unpack=i,this.supports=function(){let e,t={browser:ed.isBrowserSupported(),webRTC:ed.isWebRTCSupported(),audioVideo:!1,data:!1,binaryBlob:!1,reliable:!1};if(!t.webRTC)return t;try{let n;e=new RTCPeerConnection(eu),t.audioVideo=!0;try{n=e.createDataChannel("_PEERJSTEST",{ordered:!0}),t.data=!0,t.reliable=!!n.ordered;try{n.binaryType="blob",t.binaryBlob=!ed.isIOS}catch(e){}}catch(e){}finally{n&&n.close()}}catch(e){}finally{e&&e.close()}return t}(),this.validateId=el,this.randomToken=eh}};"use strict";var em=new class{get logLevel(){return this._logLevel}set logLevel(e){this._logLevel=e}log(...e){this._logLevel>=3&&this._print(3,...e)}warn(...e){this._logLevel>=2&&this._print(2,...e)}error(...e){this._logLevel>=1&&this._print(1,...e)}setLogFunction(e){this._print=e}_print(e,...t){let n=["PeerJS: ",...t];for(let e in n)n[e]instanceof Error&&(n[e]="("+n[e].name+") "+n[e].message);e>=3?console.log(...n):e>=2?console.warn("WARNING",...n):e>=1&&console.error("ERROR",...n)}constructor(){this._logLevel=0}},e_={},eg=Object.prototype.hasOwnProperty,ey="~";function eC(){}function ev(e,t,n){this.fn=e,this.context=t,this.once=n||!1}function eb(e,t,n,r,i){if("function"!=typeof n)throw TypeError("The listener must be a function");var s=new ev(n,r||e,i),o=ey?ey+t:t;return e._events[o]?e._events[o].fn?e._events[o]=[e._events[o],s]:e._events[o].push(s):(e._events[o]=s,e._eventsCount++),e}function eT(e,t){0==--e._eventsCount?e._events=new eC:delete e._events[t]}function eS(){this._events=new eC,this._eventsCount=0}Object.create&&(eC.prototype=Object.create(null),new eC().__proto__||(ey=!1)),eS.prototype.eventNames=function(){var e,t,n=[];if(0===this._eventsCount)return n;for(t in e=this._events)eg.call(e,t)&&n.push(ey?t.slice(1):t);return Object.getOwnPropertySymbols?n.concat(Object.getOwnPropertySymbols(e)):n},eS.prototype.listeners=function(e){var t=ey?ey+e:e,n=this._events[t];if(!n)return[];if(n.fn)return[n.fn];for(var r=0,i=n.length,s=Array(i);r<i;r++)s[r]=n[r].fn;return s},eS.prototype.listenerCount=function(e){var t=ey?ey+e:e,n=this._events[t];return n?n.fn?1:n.length:0},eS.prototype.emit=function(e,t,n,r,i,s){var o=ey?ey+e:e;if(!this._events[o])return!1;var a,c,p=this._events[o],d=arguments.length;if(p.fn){switch(p.once&&this.removeListener(e,p.fn,void 0,!0),d){case 1:return p.fn.call(p.context),!0;case 2:return p.fn.call(p.context,t),!0;case 3:return p.fn.call(p.context,t,n),!0;case 4:return p.fn.call(p.context,t,n,r),!0;case 5:return p.fn.call(p.context,t,n,r,i),!0;case 6:return p.fn.call(p.context,t,n,r,i,s),!0}for(c=1,a=Array(d-1);c<d;c++)a[c-1]=arguments[c];p.fn.apply(p.context,a)}else{var l,h=p.length;for(c=0;c<h;c++)switch(p[c].once&&this.removeListener(e,p[c].fn,void 0,!0),d){case 1:p[c].fn.call(p[c].context);break;case 2:p[c].fn.call(p[c].context,t);break;case 3:p[c].fn.call(p[c].context,t,n);break;case 4:p[c].fn.call(p[c].context,t,n,r);break;default:if(!a)for(l=1,a=Array(d-1);l<d;l++)a[l-1]=arguments[l];p[c].fn.apply(p[c].context,a)}}return!0},eS.prototype.on=function(e,t,n){return eb(this,e,t,n,!1)},eS.prototype.once=function(e,t,n){return eb(this,e,t,n,!0)},eS.prototype.removeListener=function(e,t,n,r){var i=ey?ey+e:e;if(!this._events[i])return this;if(!t)return eT(this,i),this;var s=this._events[i];if(s.fn)s.fn!==t||r&&!s.once||n&&s.context!==n||eT(this,i);else{for(var o=0,a=[],c=s.length;o<c;o++)(s[o].fn!==t||r&&!s[o].once||n&&s[o].context!==n)&&a.push(s[o]);a.length?this._events[i]=1===a.length?a[0]:a:eT(this,i)}return this},eS.prototype.removeAllListeners=function(e){var t;return e?(t=ey?ey+e:e,this._events[t]&&eT(this,t)):(this._events=new eC,this._eventsCount=0),this},eS.prototype.off=eS.prototype.removeListener,eS.prototype.addListener=eS.prototype.on,eS.prefixed=ey,eS.EventEmitter=eS,e_=eS;var ek=function(e){return e.Data="data",e.Media="media",e}({}),eR=function(e){return e.BrowserIncompatible="browser-incompatible",e.Disconnected="disconnected",e.InvalidID="invalid-id",e.InvalidKey="invalid-key",e.Network="network",e.PeerUnavailable="peer-unavailable",e.SslUnavailable="ssl-unavailable",e.ServerError="server-error",e.SocketError="socket-error",e.SocketClosed="socket-closed",e.UnavailableID="unavailable-id",e.WebRTC="webrtc",e}({}),eP=function(e){return e.NegotiationFailed="negotiation-failed",e.ConnectionClosed="connection-closed",e}({}),ew=function(e){return e.NotOpenYet="not-open-yet",e.MessageToBig="message-too-big",e}({}),eE=function(e){return e.Binary="binary",e.BinaryUTF8="binary-utf8",e.JSON="json",e.None="raw",e}({}),ex=function(e){return e.Message="message",e.Disconnected="disconnected",e.Error="error",e.Close="close",e}({}),eD=function(e){return e.Heartbeat="HEARTBEAT",e.Candidate="CANDIDATE",e.Offer="OFFER",e.Answer="ANSWER",e.Open="OPEN",e.Error="ERROR",e.IdTaken="ID-TAKEN",e.InvalidKey="INVALID-KEY",e.Leave="LEAVE",e.Expire="EXPIRE",e}({});let eI="1.5.5";class eM extends e_.EventEmitter{start(e,t){this._id=e;let n=`${this._baseUrl}&id=${e}&token=${t}`;!this._socket&&this._disconnected&&(this._socket=new WebSocket(n+"&version="+eI),this._disconnected=!1,this._socket.onmessage=e=>{let t;try{t=JSON.parse(e.data),em.log("Server message received:",t)}catch(t){em.log("Invalid server message",e.data);return}this.emit(ex.Message,t)},this._socket.onclose=e=>{this._disconnected||(em.log("Socket closed.",e),this._cleanup(),this._disconnected=!0,this.emit(ex.Disconnected))},this._socket.onopen=()=>{this._disconnected||(this._sendQueuedMessages(),em.log("Socket open"),this._scheduleHeartbeat())})}_scheduleHeartbeat(){this._wsPingTimer=setTimeout(()=>{this._sendHeartbeat()},this.pingInterval)}_sendHeartbeat(){if(!this._wsOpen())return void em.log("Cannot send heartbeat, because socket closed");let e=JSON.stringify({type:eD.Heartbeat});this._socket.send(e),this._scheduleHeartbeat()}_wsOpen(){return!!this._socket&&1===this._socket.readyState}_sendQueuedMessages(){let e=[...this._messagesQueue];for(let t of(this._messagesQueue=[],e))this.send(t)}send(e){if(this._disconnected)return;if(!this._id)return void this._messagesQueue.push(e);if(!e.type)return void this.emit(ex.Error,"Invalid message");if(!this._wsOpen())return;let t=JSON.stringify(e);this._socket.send(t)}close(){this._disconnected||(this._cleanup(),this._disconnected=!0)}_cleanup(){this._socket&&(this._socket.onopen=this._socket.onmessage=this._socket.onclose=null,this._socket.close(),this._socket=void 0),clearTimeout(this._wsPingTimer)}constructor(e,t,n,r,i,s=5e3){super(),this.pingInterval=s,this._disconnected=!0,this._messagesQueue=[],this._baseUrl=(e?"wss://":"ws://")+t+":"+n+r+"peerjs?key="+i}}class eO{startConnection(e){let t=this._startPeerConnection();if(this.connection.peerConnection=t,this.connection.type===ek.Media&&e._stream&&this._addTracksToConnection(e._stream,t),e.originator){let n=this.connection,r={ordered:!!e.reliable},i=t.createDataChannel(n.label,r);n._initializeDataChannel(i),this._makeOffer()}else this.handleSDP("OFFER",e.sdp)}_startPeerConnection(){em.log("Creating RTCPeerConnection.");let e=new RTCPeerConnection(this.connection.provider.options.config);return this._setupListeners(e),e}_setupListeners(e){let t=this.connection.peer,n=this.connection.connectionId,r=this.connection.type,i=this.connection.provider;em.log("Listening for ICE candidates."),e.onicecandidate=e=>{e.candidate&&e.candidate.candidate&&(em.log(`Received ICE candidates for ${t}:`,e.candidate),i.socket.send({type:eD.Candidate,payload:{candidate:e.candidate,type:r,connectionId:n},dst:t}))},e.oniceconnectionstatechange=()=>{switch(e.iceConnectionState){case"failed":em.log("iceConnectionState is failed, closing connections to "+t),this.connection.emitError(eP.NegotiationFailed,"Negotiation of connection to "+t+" failed."),this.connection.close();break;case"closed":em.log("iceConnectionState is closed, closing connections to "+t),this.connection.emitError(eP.ConnectionClosed,"Connection to "+t+" closed."),this.connection.close();break;case"disconnected":em.log("iceConnectionState changed to disconnected on the connection with "+t);break;case"completed":e.onicecandidate=()=>{}}this.connection.emit("iceStateChanged",e.iceConnectionState)},em.log("Listening for data channel"),e.ondatachannel=e=>{em.log("Received data channel");let r=e.channel;i.getConnection(t,n)._initializeDataChannel(r)},em.log("Listening for remote stream"),e.ontrack=e=>{em.log("Received remote stream");let r=e.streams[0],s=i.getConnection(t,n);s.type===ek.Media&&this._addStreamToMediaConnection(r,s)}}cleanup(){em.log("Cleaning up PeerConnection to "+this.connection.peer);let e=this.connection.peerConnection;if(!e)return;this.connection.peerConnection=null,e.onicecandidate=e.oniceconnectionstatechange=e.ondatachannel=e.ontrack=()=>{};let t="closed"!==e.signalingState,n=!1,r=this.connection.dataChannel;r&&(n=!!r.readyState&&"closed"!==r.readyState),(t||n)&&e.close()}async _makeOffer(){let e=this.connection.peerConnection,t=this.connection.provider;try{let n=await e.createOffer(this.connection.options.constraints);em.log("Created offer."),this.connection.options.sdpTransform&&"function"==typeof this.connection.options.sdpTransform&&(n.sdp=this.connection.options.sdpTransform(n.sdp)||n.sdp);try{await e.setLocalDescription(n),em.log("Set localDescription:",n,`for:${this.connection.peer}`);let r={sdp:n,type:this.connection.type,connectionId:this.connection.connectionId,metadata:this.connection.metadata};if(this.connection.type===ek.Data){let e=this.connection;r={...r,label:e.label,reliable:e.reliable,serialization:e.serialization}}t.socket.send({type:eD.Offer,payload:r,dst:this.connection.peer})}catch(e){"OperationError: Failed to set local offer sdp: Called in wrong state: kHaveRemoteOffer"!=e&&(t.emitError(eR.WebRTC,e),em.log("Failed to setLocalDescription, ",e))}}catch(e){t.emitError(eR.WebRTC,e),em.log("Failed to createOffer, ",e)}}async _makeAnswer(){let e=this.connection.peerConnection,t=this.connection.provider;try{let n=await e.createAnswer();em.log("Created answer."),this.connection.options.sdpTransform&&"function"==typeof this.connection.options.sdpTransform&&(n.sdp=this.connection.options.sdpTransform(n.sdp)||n.sdp);try{await e.setLocalDescription(n),em.log("Set localDescription:",n,`for:${this.connection.peer}`),t.socket.send({type:eD.Answer,payload:{sdp:n,type:this.connection.type,connectionId:this.connection.connectionId},dst:this.connection.peer})}catch(e){t.emitError(eR.WebRTC,e),em.log("Failed to setLocalDescription, ",e)}}catch(e){t.emitError(eR.WebRTC,e),em.log("Failed to create answer, ",e)}}async handleSDP(e,t){t=new RTCSessionDescription(t);let n=this.connection.peerConnection,r=this.connection.provider;em.log("Setting remote description",t);try{await n.setRemoteDescription(t),em.log(`Set remoteDescription:${e} for:${this.connection.peer}`),"OFFER"===e&&await this._makeAnswer()}catch(e){r.emitError(eR.WebRTC,e),em.log("Failed to setRemoteDescription, ",e)}}async handleCandidate(e){em.log("handleCandidate:",e);try{await this.connection.peerConnection.addIceCandidate(e),em.log(`Added ICE candidate for:${this.connection.peer}`)}catch(e){this.connection.provider.emitError(eR.WebRTC,e),em.log("Failed to handleCandidate, ",e)}}_addTracksToConnection(e,t){if(em.log(`add tracks from stream ${e.id} to peer connection`),!t.addTrack)return em.error("Your browser does't support RTCPeerConnection#addTrack. Ignored.");e.getTracks().forEach(n=>{t.addTrack(n,e)})}_addStreamToMediaConnection(e,t){em.log(`add stream ${e.id} to media connection ${t.connectionId}`),t.addStream(e)}constructor(e){this.connection=e}}class eL extends e_.EventEmitter{emitError(e,t){em.error("Error:",t),this.emit("error",new eA(`${e}`,t))}}class eA extends Error{constructor(e,t){"string"==typeof t?super(t):(super(),Object.assign(this,t)),this.type=e}}class ej extends eL{get open(){return this._open}constructor(e,t,n){super(),this.peer=e,this.provider=t,this.options=n,this._open=!1,this.metadata=n.metadata}}class eB extends ej{get type(){return ek.Media}get localStream(){return this._localStream}get remoteStream(){return this._remoteStream}_initializeDataChannel(e){this.dataChannel=e,this.dataChannel.onopen=()=>{em.log(`DC#${this.connectionId} dc connection success`),this.emit("willCloseOnRemote")},this.dataChannel.onclose=()=>{em.log(`DC#${this.connectionId} dc closed for:`,this.peer),this.close()}}addStream(e){em.log("Receiving stream",e),this._remoteStream=e,super.emit("stream",e)}handleMessage(e){let t=e.type,n=e.payload;switch(e.type){case eD.Answer:this._negotiator.handleSDP(t,n.sdp),this._open=!0;break;case eD.Candidate:this._negotiator.handleCandidate(n.candidate);break;default:em.warn(`Unrecognized message type:${t} from peer:${this.peer}`)}}answer(e,t={}){if(this._localStream)return void em.warn("Local stream already exists on this MediaConnection. Are you answering a call twice?");for(let n of(this._localStream=e,t&&t.sdpTransform&&(this.options.sdpTransform=t.sdpTransform),this._negotiator.startConnection({...this.options._payload,_stream:e}),this.provider._getMessages(this.connectionId)))this.handleMessage(n);this._open=!0}close(){this._negotiator&&(this._negotiator.cleanup(),this._negotiator=null),this._localStream=null,this._remoteStream=null,this.provider&&(this.provider._removeConnection(this),this.provider=null),this.options&&this.options._stream&&(this.options._stream=null),this.open&&(this._open=!1,super.emit("close"))}constructor(e,t,n){super(e,t,n),this._localStream=this.options._stream,this.connectionId=this.options.connectionId||eB.ID_PREFIX+ef.randomToken(),this._negotiator=new eO(this),this._localStream&&this._negotiator.startConnection({_stream:this._localStream,originator:!0})}}eB.ID_PREFIX="mc_";class eU{_buildRequest(e){let t=this._options.secure?"https":"http",{host:n,port:r,path:i,key:s}=this._options,o=new URL(`${t}://${n}:${r}${i}${s}/${e}`);return o.searchParams.set("ts",`${Date.now()}${Math.random()}`),o.searchParams.set("version",eI),fetch(o.href,{referrerPolicy:this._options.referrerPolicy})}async retrieveId(){try{let e=await this._buildRequest("id");if(200!==e.status)throw Error(`Error. Status:${e.status}`);return e.text()}catch(t){em.error("Error retrieving ID",t);let e="";throw"/"===this._options.path&&this._options.host!==ef.CLOUD_HOST&&(e=" If you passed in a `path` to your self-hosted PeerServer, you'll also need to pass in that same path when creating a new Peer."),Error("Could not get an ID from the server."+e)}}async listAllPeers(){try{let e=await this._buildRequest("peers");if(200!==e.status){if(401===e.status){let e="";throw e=this._options.host===ef.CLOUD_HOST?"It looks like you're using the cloud server. You can email team@peerjs.com to enable peer listing for your API key.":"You need to enable `allow_discovery` on your self-hosted PeerServer to use this feature.",Error("It doesn't look like you have permission to list peers IDs. "+e)}throw Error(`Error. Status:${e.status}`)}return e.json()}catch(e){throw em.error("Error retrieving list peers",e),Error("Could not get list peers from the server."+e)}}constructor(e){this._options=e}}class eF extends ej{get type(){return ek.Data}_initializeDataChannel(e){this.dataChannel=e,this.dataChannel.onopen=()=>{em.log(`DC#${this.connectionId} dc connection success`),this._open=!0,this.emit("open")},this.dataChannel.onmessage=e=>{em.log(`DC#${this.connectionId} dc onmessage:`,e.data)},this.dataChannel.onclose=()=>{em.log(`DC#${this.connectionId} dc closed for:`,this.peer),this.close()}}close(e){if(e?.flush)return void this.send({__peerData:{type:"close"}});this._negotiator&&(this._negotiator.cleanup(),this._negotiator=null),this.provider&&(this.provider._removeConnection(this),this.provider=null),this.dataChannel&&(this.dataChannel.onopen=null,this.dataChannel.onmessage=null,this.dataChannel.onclose=null,this.dataChannel=null),this.open&&(this._open=!1,super.emit("close"))}send(e,t=!1){return this.open?this._send(e,t):void this.emitError(ew.NotOpenYet,"Connection is not open. You should listen for the `open` event before sending messages.")}async handleMessage(e){let t=e.payload;switch(e.type){case eD.Answer:await this._negotiator.handleSDP(e.type,t.sdp);break;case eD.Candidate:await this._negotiator.handleCandidate(t.candidate);break;default:em.warn("Unrecognized message type:",e.type,"from peer:",this.peer)}}constructor(e,t,n){super(e,t,n),this.connectionId=this.options.connectionId||eF.ID_PREFIX+eh(),this.label=this.options.label||this.connectionId,this.reliable=!!this.options.reliable,this._negotiator=new eO(this),this._negotiator.startConnection(this.options._payload||{originator:!0,reliable:this.reliable})}}eF.ID_PREFIX="dc_",eF.MAX_BUFFERED_AMOUNT=8388608;class eN extends eF{get bufferSize(){return this._bufferSize}_initializeDataChannel(e){super._initializeDataChannel(e),this.dataChannel.binaryType="arraybuffer",this.dataChannel.addEventListener("message",e=>this._handleDataMessage(e))}_bufferedSend(e){(this._buffering||!this._trySend(e))&&(this._buffer.push(e),this._bufferSize=this._buffer.length)}_trySend(e){if(!this.open)return!1;if(this.dataChannel.bufferedAmount>eF.MAX_BUFFERED_AMOUNT)return this._buffering=!0,setTimeout(()=>{this._buffering=!1,this._tryBuffer()},50),!1;try{this.dataChannel.send(e)}catch(e){return em.error(`DC#:${this.connectionId} Error when sending:`,e),this._buffering=!0,this.close(),!1}return!0}_tryBuffer(){if(!this.open||0===this._buffer.length)return;let e=this._buffer[0];this._trySend(e)&&(this._buffer.shift(),this._bufferSize=this._buffer.length,this._tryBuffer())}close(e){if(e?.flush)return void this.send({__peerData:{type:"close"}});this._buffer=[],this._bufferSize=0,super.close()}constructor(...e){super(...e),this._buffer=[],this._bufferSize=0,this._buffering=!1}}class ez extends eN{close(e){super.close(e),this._chunkedData={}}_handleDataMessage({data:e}){let t=i(e),n=t.__peerData;if(n)return"close"===n.type?void this.close():void this._handleChunk(t);this.emit("data",t)}_handleChunk(e){let t=e.__peerData,n=this._chunkedData[t]||{data:[],count:0,total:e.total};if(n.data[e.n]=new Uint8Array(e.data),n.count++,this._chunkedData[t]=n,n.total===n.count){delete this._chunkedData[t];let e=function(e){let t=0;for(let n of e)t+=n.byteLength;let n=new Uint8Array(t),r=0;for(let t of e)n.set(t,r),r+=t.byteLength;return n}(n.data);this._handleDataMessage({data:e})}}_send(e,t){let n=s(e);return n instanceof Promise?this._send_blob(n):!t&&n.byteLength>this.chunker.chunkedMTU?void this._sendChunks(n):void this._bufferedSend(n)}async _send_blob(e){let t=await e;if(t.byteLength>this.chunker.chunkedMTU)return void this._sendChunks(t);this._bufferedSend(t)}_sendChunks(e){let t=this.chunker.chunk(e);for(let e of(em.log(`DC#${this.connectionId} Try to send ${t.length} chunks...`),t))this.send(e,!0)}constructor(e,t,r){super(e,t,r),this.chunker=new n,this.serialization=eE.Binary,this._chunkedData={}}}class e$ extends eN{_handleDataMessage({data:e}){super.emit("data",e)}_send(e,t){this._bufferedSend(e)}constructor(...e){super(...e),this.serialization=eE.None}}class eV extends eN{_handleDataMessage({data:e}){let t=this.parse(this.decoder.decode(e)),n=t.__peerData;if(n&&"close"===n.type)return void this.close();this.emit("data",t)}_send(e,t){let n=this.encoder.encode(this.stringify(e));if(n.byteLength>=ef.chunkedMTU)return void this.emitError(ew.MessageToBig,"Message too big for JSON channel");this._bufferedSend(n)}constructor(...e){super(...e),this.serialization=eE.JSON,this.encoder=new TextEncoder,this.decoder=new TextDecoder,this.stringify=JSON.stringify,this.parse=JSON.parse}}class eG extends eL{get id(){return this._id}get options(){return this._options}get open(){return this._open}get socket(){return this._socket}get connections(){let e=Object.create(null);for(let[t,n]of this._connections)e[t]=n;return e}get destroyed(){return this._destroyed}get disconnected(){return this._disconnected}_createServerConnection(){let e=new eM(this._options.secure,this._options.host,this._options.port,this._options.path,this._options.key,this._options.pingInterval);return e.on(ex.Message,e=>{this._handleMessage(e)}),e.on(ex.Error,e=>{this._abort(eR.SocketError,e)}),e.on(ex.Disconnected,()=>{this.disconnected||(this.emitError(eR.Network,"Lost connection to server."),this.disconnect())}),e.on(ex.Close,()=>{this.disconnected||this._abort(eR.SocketClosed,"Underlying socket is already closed.")}),e}_initialize(e){this._id=e,this.socket.start(e,this._options.token)}_handleMessage(e){let t=e.type,n=e.payload,r=e.src;switch(t){case eD.Open:this._lastServerId=this.id,this._open=!0,this.emit("open",this.id);break;case eD.Error:this._abort(eR.ServerError,n.msg);break;case eD.IdTaken:this._abort(eR.UnavailableID,`ID "${this.id}" is taken`);break;case eD.InvalidKey:this._abort(eR.InvalidKey,`API KEY "${this._options.key}" is invalid`);break;case eD.Leave:em.log(`Received leave message from ${r}`),this._cleanupPeer(r),this._connections.delete(r);break;case eD.Expire:this.emitError(eR.PeerUnavailable,`Could not connect to peer ${r}`);break;case eD.Offer:{let e=n.connectionId,t=this.getConnection(r,e);if(t&&(t.close(),em.warn(`Offer received for existing Connection ID:${e}`)),n.type===ek.Media){let i=new eB(r,this,{connectionId:e,_payload:n,metadata:n.metadata});t=i,this._addConnection(r,t),this.emit("call",i)}else{if(n.type!==ek.Data)return void em.warn(`Received malformed connection type:${n.type}`);let i=new this._serializers[n.serialization](r,this,{connectionId:e,_payload:n,metadata:n.metadata,label:n.label,serialization:n.serialization,reliable:n.reliable});t=i,this._addConnection(r,t),this.emit("connection",i)}for(let n of this._getMessages(e))t.handleMessage(n);break}default:{if(!n)return void em.warn(`You received a malformed message from ${r} of type ${t}`);let i=n.connectionId,s=this.getConnection(r,i);s&&s.peerConnection?s.handleMessage(e):i?this._storeMessage(i,e):em.warn("You received an unrecognized message:",e)}}}_storeMessage(e,t){this._lostMessages.has(e)||this._lostMessages.set(e,[]),this._lostMessages.get(e).push(t)}_getMessages(e){let t=this._lostMessages.get(e);return t?(this._lostMessages.delete(e),t):[]}connect(e,t={}){if(t={serialization:"default",...t},this.disconnected){em.warn("You cannot connect to a new Peer because you called .disconnect() on this Peer and ended your connection with the server. You can create a new Peer to reconnect, or call reconnect on this peer if you believe its ID to still be available."),this.emitError(eR.Disconnected,"Cannot connect to new Peer after disconnecting from server.");return}let n=new this._serializers[t.serialization](e,this,t);return this._addConnection(e,n),n}call(e,t,n={}){if(this.disconnected){em.warn("You cannot connect to a new Peer because you called .disconnect() on this Peer and ended your connection with the server. You can create a new Peer to reconnect."),this.emitError(eR.Disconnected,"Cannot connect to new Peer after disconnecting from server.");return}if(!t)return void em.error("To call a peer, you must provide a stream from your browser's `getUserMedia`.");let r=new eB(e,this,{...n,_stream:t});return this._addConnection(e,r),r}_addConnection(e,t){em.log(`add connection ${t.type}:${t.connectionId} to peerId:${e}`),this._connections.has(e)||this._connections.set(e,[]),this._connections.get(e).push(t)}_removeConnection(e){let t=this._connections.get(e.peer);if(t){let n=t.indexOf(e);-1!==n&&t.splice(n,1)}this._lostMessages.delete(e.connectionId)}getConnection(e,t){let n=this._connections.get(e);if(!n)return null;for(let e of n)if(e.connectionId===t)return e;return null}_delayedAbort(e,t){setTimeout(()=>{this._abort(e,t)},0)}_abort(e,t){em.error("Aborting!"),this.emitError(e,t),this._lastServerId?this.disconnect():this.destroy()}destroy(){this.destroyed||(em.log(`Destroy peer with ID:${this.id}`),this.disconnect(),this._cleanup(),this._destroyed=!0,this.emit("close"))}_cleanup(){for(let e of this._connections.keys())this._cleanupPeer(e),this._connections.delete(e);this.socket.removeAllListeners()}_cleanupPeer(e){let t=this._connections.get(e);if(t)for(let e of t)e.close()}disconnect(){if(this.disconnected)return;let e=this.id;em.log(`Disconnect peer with ID:${e}`),this._disconnected=!0,this._open=!1,this.socket.close(),this._lastServerId=e,this._id=null,this.emit("disconnected",e)}reconnect(){if(this.disconnected&&!this.destroyed)em.log(`Attempting reconnection to server with ID ${this._lastServerId}`),this._disconnected=!1,this._initialize(this._lastServerId);else if(this.destroyed)throw Error("This peer cannot reconnect to the server. It has already been destroyed.");else if(this.disconnected||this.open)throw Error(`Peer ${this.id} cannot reconnect because it is not disconnected from the server!`);else em.error("In a hurry? We're still trying to make the initial connection!")}listAllPeers(e=e=>{}){this._api.listAllPeers().then(t=>e(t)).catch(e=>this._abort(eR.ServerError,e))}constructor(e,t){let n;if(super(),this._serializers={raw:e$,json:eV,binary:ez,"binary-utf8":ez,default:ez},this._id=null,this._lastServerId=null,this._destroyed=!1,this._disconnected=!1,this._open=!1,this._connections=new Map,this._lostMessages=new Map,e&&e.constructor==Object?t=e:e&&(n=e.toString()),t={debug:0,host:ef.CLOUD_HOST,port:ef.CLOUD_PORT,path:"/",key:eG.DEFAULT_KEY,token:ef.randomToken(),config:ef.defaultConfig,referrerPolicy:"strict-origin-when-cross-origin",serializers:{},...t},this._options=t,this._serializers={...this._serializers,...this.options.serializers},"/"===this._options.host&&(this._options.host=window.location.hostname),this._options.path&&("/"!==this._options.path[0]&&(this._options.path="/"+this._options.path),"/"!==this._options.path[this._options.path.length-1]&&(this._options.path+="/")),void 0===this._options.secure&&this._options.host!==ef.CLOUD_HOST?this._options.secure=ef.isSecure():this._options.host==ef.CLOUD_HOST&&(this._options.secure=!0),this._options.logFunction&&em.setLogFunction(this._options.logFunction),em.logLevel=this._options.debug||0,this._api=new eU(t),this._socket=this._createServerConnection(),!ef.supports.audioVideo&&!ef.supports.data)return void this._delayedAbort(eR.BrowserIncompatible,"The current browser does not support WebRTC");if(n&&!ef.validateId(n))return void this._delayedAbort(eR.InvalidID,`ID "${n}" is invalid`);n?this._initialize(n):this._api.retrieveId().then(e=>this._initialize(e)).catch(e=>this._abort(eR.ServerError,e))}}eG.DEFAULT_KEY="peerjs",window.peerjs={Peer:eG,util:ef},window.Peer=eG})();
 
 </script>
-<script>
+<script id="echo-model">
+// The same schema drives the editor, guest, validation and report.
+const formats = {
+  classic: ['Skala 1–5', '1–5', 'Wie hoch ist deine Motivation heute?', 'three bars dots'],
+  rating: [
+    'Bewertung',
+    '★',
+    'Wie gut hat dir die Veranstaltung gefallen?',
+    'bars columns dots pie donut'
+  ],
+  choice: [
+    'Einfachauswahl',
+    '◉',
+    'Womit starten wir?',
+    'bars columns pie donut dots',
+    ['Diskussion', 'Übung', 'Vortrag']
+  ],
+  multi: [
+    'Mehrfachauswahl',
+    '☑',
+    'Welche Themen interessieren dich?',
+    'bars columns pie donut dots',
+    ['Design', 'Technik', 'Moderation']
+  ],
+  scales: [
+    'Skalenmatrix',
+    '≋',
+    'Wie beurteilst du die folgenden Aspekte?',
+    'means spread',
+    ['Inhalt', 'Tempo', 'Praxisbezug']
+  ],
+  rank: [
+    'Rangfolge',
+    '↕',
+    'Was hat für dich Priorität?',
+    'order bars',
+    ['Qualität', 'Tempo', 'Kosten']
+  ],
+  points: [
+    '100 Punkte',
+    '100',
+    'Wie verteilst du das Budget?',
+    'bars donut pie dots',
+    ['Forschung', 'Entwicklung', 'Betrieb']
+  ],
+  grid: [
+    '2 × 2-Matrix',
+    '⊞',
+    'Wie schätzt du die Maßnahmen ein?',
+    'grid scatter',
+    ['Workshop', 'Pilotprojekt', 'Schulung']
+  ],
+  guess: ['Zahl schätzen', '#', 'Wie viele Menschen leben in der Stadt?', 'histogram dots'],
+  pin: ['Bild markieren', '⌖', 'Wo befindet sich der gesuchte Ort?', 'pins heat'],
+  cloud: ['Wortwolke', 'Aa', 'Was nimmst du heute mit?', 'cloud bars list'],
+  open: ['Offene Frage', '“', 'Was können wir verbessern?', 'bubbles flow list spotlight'],
+  ideas: ['Ideenboard', '✦', 'Welche Ideen möchtest du teilen?', 'board list spotlight'],
+  qa: ['Fragen & Antworten', '?', 'Was möchtest du wissen?', 'list board spotlight'],
+  form: ['Kurzformular', '☷', 'Wie dürfen wir dich erreichen?', 'private'],
+  survey: ['Umfrage', '▤', 'Dein Feedback', 'survey'],
+  quiz: [
+    'Quiz mit Auswahl',
+    '✓',
+    'Wie viele Seiten hat ein Würfel?',
+    'columns bars pie donut dots',
+    ['Vier', 'Sechs', 'Acht']
+  ],
+  written: [
+    'Quiz mit Texteingabe',
+    'Ab',
+    'Wie heißt die Hauptstadt von Italien?',
+    'list cloud bubbles'
+  ],
+  podium: ['Bestenliste', '♛', 'Quizstand', 'podium list'],
+  text: ['Text', 'T', 'Willkommen', 'text bullets quote number timeline'],
+  image: ['Bild', '▧', 'Unser Thema', 'image'],
+  video: ['Video', '▷', 'Film ab', 'video'],
+  intro: ['Anleitung', '▦', 'So machst du mit', 'intro'],
+  short: ['Kurztext'],
+  email: ['E-Mail'],
+  date: ['Datum'],
+  phone: ['Telefon'],
+  numeric: ['Zahl']
+};
+const layouts = {
+  three: '3D-Säulen',
+  bars: 'Balken',
+  columns: 'Säulen',
+  dots: 'Punkte',
+  pie: 'Kreis',
+  donut: 'Ring',
+  means: 'Mittelwerte',
+  spread: 'Verteilung',
+  order: 'Rangliste',
+  grid: 'Mittelwerte',
+  scatter: 'Einzelpunkte',
+  histogram: 'Histogramm',
+  pins: 'Markierungen',
+  heat: 'Dichtekarte',
+  cloud: 'Wortwolke',
+  list: 'Liste',
+  bubbles: 'Sprechblasen',
+  flow: 'Fließendes Raster',
+  spotlight: 'Im Fokus',
+  board: 'Pinnwand',
+  private: 'Rücklauf',
+  survey: 'Einzelfragen',
+  podium: 'Podest',
+  text: 'Absatz',
+  bullets: 'Aufzählung',
+  quote: 'Zitat',
+  number: 'Große Zahl',
+  timeline: 'Zeitstrahl',
+  image: 'Bild',
+  video: 'Video',
+  intro: 'Anleitung'
+};
+const groups = [
+  ['Auswahl & Bewertung', 'classic rating choice multi scales'],
+  ['Meinungen & Austausch', 'cloud open ideas qa'],
+  ['Priorisieren & Schätzen', 'rank points grid guess pin'],
+  ['Fragebögen', 'form survey'],
+  ['Quiz', 'quiz written podium'],
+  ['Inhalte', 'intro text image video']
+];
+const is = (q, s) => s.split(' ').includes(q.kind);
+const quiz = (q) => is(q, 'quiz written'),
+  content = (q) => is(q, 'text image video intro'),
+  board = (q) => is(q, 'ideas qa open'),
+  compound = (q) => is(q, 'form survey');
+const views = (q) => (formats[q.kind][3] || 'list').split(' ');
+const range = (n, lo = 0) => Array.from({ length: n }, (_, i) => i + lo);
+const sum = (a) => a.reduce((x, y) => x + y, 0),
+  avg = (a) => (a.length ? Number((sum(a) / a.length).toFixed(4)) : null);
+const unique = (a) => new Set(a).size === a.length,
+  folded = (s) => s.trim().normalize('NFC').toLocaleLowerCase('de');
+const inside = (v, l, h) => Number.isFinite(v) && v >= l && v <= h;
+const indexOfOption = (q, i) => Number.isInteger(i) && inside(i, 0, q.opts.length - 1);
+const fieldKinds = ['short', 'email', 'date', 'phone', 'numeric', 'choice', 'multi'];
+const nestedKinds = [
+  'classic',
+  'rating',
+  'choice',
+  'multi',
+  'scales',
+  'cloud',
+  'open',
+  'rank',
+  'points',
+  'grid',
+  'guess',
+  'pin',
+  'short',
+  'date',
+  'numeric',
+  'text',
+  'image'
+];
+function make(kind, title) {
+  const [name, , example, layout, opts] = formats[kind];
+  const q = {
+    kind,
+    title: title ?? example ?? name,
+    view: layout?.split(' ')[0] || 'list',
+    desc: '',
+    required: true,
+    hidden: quiz({ kind }) || kind === 'survey'
+  };
+  if (opts) {
+    q.opts = [...opts];
+    q.pics = opts.map(() => '');
+  }
+  if (is(q, 'classic rating scales'))
+    Object.assign(q, {
+      min: 1,
+      max: 5,
+      low: 'Sehr niedrig',
+      high: 'Sehr hoch',
+      style: kind === 'rating' ? 'stars' : 'number'
+    });
+  if (is(q, 'choice multi quiz')) q.correct = kind === 'quiz' ? [1] : [];
+  if (is(q, 'multi rank')) q.limit = 0;
+  if (is(q, 'open cloud ideas qa')) {
+    q.limit = kind === 'cloud' ? 3 : 5;
+    q.moderate = true;
+  }
+  if (quiz(q)) Object.assign(q, { seconds: 30, bonus: false, wait: true });
+  if (kind === 'quiz') q.exact = true;
+  if (kind === 'written') q.solutions = 'Rom\nRoma';
+  if (kind === 'grid') Object.assign(q, { x: 'Aufwand', y: 'Nutzen', min: 0, max: 10 });
+  if (kind === 'guess') Object.assign(q, { min: 0, max: 1000000, solution: '', unit: '' });
+  if (kind === 'pin') q.target = null;
+  if (kind === 'form') q.parts = [make('short', 'Vorname'), make('email', 'E-Mail')];
+  if (kind === 'survey') q.parts = [make('rating'), { ...make('open'), limit: 1, required: false }];
+  if (kind === 'text') q.body = 'Schön, dass du dabei bist.';
+  if (kind === 'intro')
+    q.body =
+      'Scanne den QR-Code mit der Kamera. Bleib im selben Tab. Die nächste Frage erscheint automatisch.';
+  if (kind === 'video') q.url = '';
+  return q;
+}
+function validate(q) {
+  if (!q.title.trim()) return 'Bitte eine Überschrift eingeben.';
+  if (q.opts) {
+    if (
+      q.opts.length < (is(q, 'grid scales') ? 1 : 2) ||
+      q.opts.some((s) => !s.trim()) ||
+      !unique(q.opts.map(folded))
+    )
+      return 'Jede Option braucht einen eigenen Namen.';
+    if (is(q, 'multi rank') && (!Number.isInteger(q.limit) || !inside(q.limit, 0, q.opts.length)))
+      return 'Bitte die maximale Auswahl prüfen.';
+  }
+  if (
+    is(q, 'rating scales grid guess') &&
+    !(Number.isFinite(q.min) && Number.isFinite(q.max) && q.min < q.max)
+  )
+    return 'Das Maximum muss größer als das Minimum sein.';
+  if (
+    is(q, 'rating scales grid') &&
+    (!Number.isSafeInteger(q.min) ||
+      !Number.isSafeInteger(q.max) ||
+      q.max - q.min > (q.kind === 'rating' ? 10 : 100))
+  )
+    return 'Bitte ganze Werte und eine kleinere Spanne wählen.';
+  if (
+    q.kind === 'guess' &&
+    (!Number.isFinite(q.max - q.min) || Math.max(Math.abs(q.max), Math.abs(q.min)) > 1e15)
+  )
+    return 'Bitte kleinere Zahlen wählen.';
+  if (q.kind === 'guess' && q.solution !== '' && !inside(q.solution, q.min, q.max))
+    return 'Die Lösung muss innerhalb des Bereichs liegen.';
+  if (q.kind === 'quiz' && !q.correct.length) return 'Bitte eine richtige Antwort markieren.';
+  if (q.kind === 'written' && !q.solutions.trim())
+    return 'Bitte mindestens eine richtige Antwort angeben.';
+  if (quiz(q) && (!Number.isInteger(q.seconds) || !inside(q.seconds, 0, 600)))
+    return 'Bitte 0 bis 600 Sekunden einstellen.';
+  if (is(q, 'open ideas qa cloud') && (!Number.isInteger(q.limit) || !inside(q.limit, 1, 20)))
+    return 'Bitte 1 bis 20 Beiträge erlauben.';
+  if (is(q, 'pin image') && !q.image) return 'Bitte ein Bild auswählen.';
+  if (q.kind === 'video' && !safeVideo(q.url)) return 'Bitte eine gültige HTTPS-Adresse eingeben.';
+  if (compound(q))
+    for (const [i, p] of q.parts.entries()) {
+      const error = validate(p);
+      if (error) return 'Feld ' + (i + 1) + ' · ' + error;
+    }
+  return '';
+}
+function safeVideo(s) {
+  try {
+    const u = new URL(s);
+    return u.protocol === 'https:' && !u.username && !u.password ? u : null;
+  } catch {
+    return null;
+  }
+}
+function publicQuestion(q) {
+  const { correct, solutions, solution, target, parts, ...visible } = q;
+  if (parts) visible.parts = parts.map(publicQuestion);
+  return visible;
+}
+function accepts(q, v) {
+  const seq = Array.isArray(v),
+    n = q.opts?.length,
+    count = seq ? v.length : 0;
+  const str = (s, max) => typeof s === 'string' && s.trim().length > 0 && s.length <= max;
+  if (content(q)) return ['👍', '👏', '❤️', '💡', '❓', '👎'].includes(v);
+  switch (q.kind) {
+    case 'classic':
+    case 'rating':
+      return Number.isInteger(v) && inside(v, q.min, q.max);
+    case 'choice':
+      return indexOfOption(q, v);
+    case 'quiz':
+      return q.exact
+        ? count > 0 && count <= n && v.every((i) => indexOfOption(q, i)) && unique(v)
+        : indexOfOption(q, v);
+    case 'multi':
+    case 'rank':
+      return count > 0 && count <= (q.limit || n) && v.every((i) => indexOfOption(q, i)) && unique(v);
+    case 'scales':
+      return (
+        count === n &&
+        v.some((x) => x !== null) &&
+        v.every((x) => (x === null ? q.skip : Number.isInteger(x) && inside(x, q.min, q.max)))
+      );
+    case 'points':
+      return count === n && v.every((x) => Number.isInteger(x) && inside(x, 0, 100)) && sum(v) === 100;
+    case 'grid':
+      return (
+        count === n &&
+        v.every((p) => Array.isArray(p) && p.length === 2 && p.every((x) => inside(x, q.min, q.max)))
+      );
+    case 'pin':
+      return count === 2 && v.every((x) => inside(x, 0, 100));
+    case 'guess':
+      return inside(v, q.min, q.max);
+    case 'cloud':
+    case 'open':
+    case 'qa':
+    case 'ideas':
+      return (
+        count > 0 &&
+        count <= q.limit &&
+        v.every((x) => str(x, q.kind === 'cloud' ? 35 : 500)) &&
+        unique(v.map(folded))
+      );
+    case 'form':
+    case 'survey':
+      return (
+        count === q.parts.length &&
+        q.parts.every((p, i) =>
+          content(p) ? v[i] === null : (!p.required && v[i] === null) || accepts(p, v[i])
+        )
+      );
+    case 'written':
+    case 'short':
+      return str(v, 240);
+    case 'numeric':
+      return Number.isFinite(v);
+    case 'email':
+      return str(v, 254) && /^[^\s@]+@[^\s@]+$/u.test(v);
+    case 'phone':
+      return str(v, 40) && /^[+\d() .-]+$/.test(v);
+    case 'date':
+      return (
+        str(v, 10) &&
+        /^\d{4}-\d\d-\d\d$/.test(v) &&
+        Number.isFinite(Date.parse(v)) &&
+        new Date(v).toISOString().slice(0, 10) === v
+      );
+    default:
+      return false;
+  }
+}
+function correctAnswer(q, v) {
+  if (q.kind === 'written') return q.solutions.split('\n').map(folded).includes(folded(v));
+  if (q.kind === 'multi' || (q.kind === 'quiz' && q.exact))
+    return v.length === q.correct.length && v.every((i) => q.correct.includes(i));
+  if (q.kind === 'pin' && q.target)
+    return v.every((x, i) => Math.abs(x - q.target[i]) <= q.target[i + 2] / 2);
+  if (q.kind === 'guess') return v === q.solution;
+  return q.correct?.includes(v);
+}
+function tally(values) {
+  const m = new Map();
+  for (const s of values) {
+    const key = folded(s);
+    if (!m.has(key)) m.set(key, { label: s.trim(), value: 0 });
+    m.get(key).value++;
+  }
+  return [...m.values()].sort((a, b) => b.value - a.value);
+}
+function results(q, all) {
+  const n = all.length,
+    rows = (labels, fn) => labels.map((label, i) => ({ label: String(label), value: fn(i) }));
+  if (content(q) || q.kind === 'written') return { rows: tally(all) };
+  switch (q.kind) {
+    case 'rating':
+    case 'classic': {
+      const nums = range(q.max - q.min + 1, q.min);
+      return { mean: avg(all), rows: rows(nums, (i) => all.filter((x) => x === nums[i]).length) };
+    }
+    case 'choice':
+    case 'quiz':
+    case 'multi':
+      return {
+        rows: rows(
+          q.opts,
+          (i) => all.filter((x) => (Array.isArray(x) ? x.includes(i) : x === i)).length
+        )
+      };
+    case 'scales': {
+      const lines = q.opts.map((label, i) => ({
+        label,
+        ...results(
+          { ...q, kind: 'rating' },
+          all.map((v) => v[i]).filter((x) => x !== null)
+        )
+      }));
+      return { lines, mean: avg(lines.map((l) => l.mean).filter((x) => x !== null)) };
+    }
+    case 'points':
+      return { rows: rows(q.opts, (i) => avg(all.map((v) => v[i])) ?? 0) };
+    case 'rank':
+      return {
+        rows: q.opts
+          .map((label, i) => {
+            const positions = all.map((v) => v.indexOf(i) + 1).filter(Boolean);
+            return {
+              label,
+              value: sum(positions.map((p) => q.opts.length - p + 1)),
+              first: positions.filter((p) => p === 1).length,
+              position: avg(positions)
+            };
+          })
+          .sort((a, b) => b.value - a.value)
+      };
+    case 'grid':
+      return {
+        items: q.opts.map((label, i) => ({
+          label,
+          points: all.map((v) => v[i]),
+          mean: [0, 1].map((d) => avg(all.map((v) => v[i][d])))
+        }))
+      };
+    case 'pin':
+      return { points: all };
+    case 'guess': {
+      const a = [...all].sort((a, b) => a - b);
+      return {
+        numbers: a,
+        mean: avg(a),
+        median: n ? avg([a[Math.floor((n - 1) / 2)], a[Math.floor(n / 2)]]) : null
+      };
+    }
+    case 'cloud':
+      return { rows: tally(all.flat()) };
+    case 'open':
+    case 'ideas':
+    case 'qa':
+      return { entries: all.flat().map((text) => ({ text, likes: 0 })) };
+    case 'form':
+      return { fields: q.parts.map((p) => p.title), answers: all };
+    case 'survey':
+      return {
+        parts: q.parts.map((p, i) => {
+          const a = all.map((v) => v[i]).filter((v) => v !== null);
+          return { count: a.length, result: results(p, a) };
+        })
+      };
+    case 'podium':
+      return { rows: [] };
+    default:
+      return { rows: tally(all.map(String)) };
+  }
+}
+</script>
+<script id="echo-app">
 'use strict';
 const $ = (id) => document.getElementById(id),
   colors = ['#6442df', '#9948da', '#c241bb', '#e34080', '#f56546'];
@@ -5142,7 +6447,7 @@ function packetFor(n, id, v) {
 }
 async function sendTone() {
   const n = online ? round : Number($('number').value),
-    v = choice;
+    v = guestQ?.slide?.kind === 'choice' ? choice + 1 : choice;
   if (!Number.isInteger(v) || v < 1 || v > 5 || guestLocked() || (online && !guestInfo?.audio)) return;
   if (!Number.isSafeInteger(n) || n < 1 || n > 65535) {
     $('toneInfo').textContent = 'Bitte die Fragenummer eingeben.';
@@ -5161,7 +6466,7 @@ async function sendTone() {
       updateButtons();
       if (!online || round === n)
         $('toneInfo').textContent =
-          online && confirmed === v
+          online && confirmed === choice
             ? '✓ Stimme bestätigt.'
             : 'Prüfe auf der Bühne, ob #' +
               code +
@@ -5273,7 +6578,12 @@ function invite() {
     try {
       await navigator.clipboard.writeText(url.href);
       $('copy').textContent = 'Kopiert ✓';
-      setTimeout(() => ($('copy').innerHTML = '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2zM15 5a2 2 0 0 0-2-2H5q-2 0-2 2v8q0 2 2 2"/></svg> Link kopieren'), 1600);
+      setTimeout(
+        () =>
+          ($('copy').innerHTML =
+            '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2zM15 5a2 2 0 0 0-2-2H5q-2 0-2 2v8q0 2 2 2"/></svg> Link kopieren'),
+        1600
+      );
     } catch {
       prompt('Teilnahmelink', url.href);
     }
@@ -5447,6 +6757,8 @@ let paused = false,
   screenBus,
   stageWindow,
   lastScreen;
+let saveForms = false,
+  guestName = '';
 let cards = [],
   plan = [],
   currentTab = 'prepare',
@@ -5491,6 +6803,7 @@ const types = {
     'Eine richtige Antwort ergibt einen Punkt. Alle starten zusammen. Es zählt die erste gültige Antwort.'
   ]
 };
+Object.defineProperty(types, 'detail', { value: ['Folie'] });
 const optionType = (t) => ['single', 'multi', 'rank', 'quiz'].includes(t);
 const textual = (t) => t === 'words' || t === 'text';
 const fmt = (n, d = 1) =>
@@ -5519,6 +6832,7 @@ function makeQuestion(type, question, options = [], extra = {}) {
   };
 }
 function validQuestion(q) {
+  if (q?.slide) return Object.hasOwn(formats, q.slide.kind) && !validate(q.slide);
   if (!q || typeof q.type !== 'string' || !Object.hasOwn(types, q.type) || !clean(q.question, 120))
     return false;
   if (q.type === 'scale')
@@ -5539,6 +6853,7 @@ function validQuestion(q) {
   );
 }
 function valueOfVote(q, v) {
+  if (q.slide) return accepts(q.slide, v) ? v : null;
   if (textual(q.type)) return clean(v, q.type === 'words' ? 32 : 280) || null;
   const n = q.type === 'scale' ? q.scale : q.options.length;
   const inRange = (x) => Number.isInteger(x) && x >= 1 && x <= n;
@@ -5561,11 +6876,18 @@ function makeCard(q, n) {
     q,
     n,
     votes: new Map(),
+    scores: new Map(),
+    entries: [],
+    sort: 'popular',
+    part: 0,
+    percent: false,
+    resolved: false,
+    voting: false,
     approved: new Set(),
     rejected: new Set(),
     visible: q.type !== 'quiz' && !q.hidden,
-    locked: q.type === 'quiz',
-    waiting: q.type === 'quiz',
+    locked: q.type === 'quiz' && q.slide?.wait !== false,
+    waiting: q.type === 'quiz' && q.slide?.wait !== false,
     until: 0,
     opened: null,
     closed: null
@@ -5575,6 +6897,13 @@ const active = () => cards[round - 1];
 // Only the two audio-compatible formats use the shorter acoustic key.
 const keyFor = (c, id) => (audioOK(c.q) ? id.slice(0, 8) : id);
 function audioOK(q) {
+  if (q.slide)
+    return (
+      !survey &&
+      (q.slide.kind === 'classic' ||
+        (q.slide.kind === 'choice' && q.slide.opts.length <= 5) ||
+        (q.slide.kind === 'rating' && q.slide.min === 1 && q.slide.max === 5))
+    );
   return (
     !survey && ((q.type === 'scale' && q.scale === 5) || (q.type === 'single' && q.options.length <= 5))
   );
@@ -5584,6 +6913,18 @@ function counts(c, includeText = true) {
     kind = q.type,
     total = votes.size;
   const info = { total, rows: [], avg: null };
+  if (q.slide) {
+    info.detail = richResult(c, includeText);
+    if (q.slide.kind === 'classic') {
+      info.avg = info.detail.mean;
+      info.rows = info.detail.rows.map(({ label, value }) => ({
+        name: label,
+        num: value,
+        pct: total ? Math.round((value / total) * 100) : 0
+      }));
+    }
+    return info;
+  }
   if (textual(kind)) {
     info.approved = approved.size;
     if (includeText) {
@@ -5637,8 +6978,8 @@ function quizScore(id) {
     possible = 0;
   for (const c of cards)
     if (c.q.type === 'quiz' && c.opened && c.visible) {
-      possible++;
-      if (c.votes.get(id) === c.q.correct) points++;
+      possible += pointValue(c.q);
+      points += c.q.slide ? c.scores.get(id) || 0 : Number(c.votes.get(id) === c.q.correct);
     }
   return { points, possible };
 }
@@ -5678,9 +7019,20 @@ function reorder(parent, list, i, rerender, caption) {
     list.splice(i + offset, 0, list.splice(i, 1)[0]);
     rerender(i + offset, offset);
   }
-  button(parent, caption + ' nach oben', () => move(-1), 'plain moveUp', '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg>').disabled = i === 0;
-  button(parent, caption + ' nach unten', () => move(1), 'plain moveDown', '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>').disabled =
-    i === list.length - 1;
+  button(
+    parent,
+    caption + ' nach oben',
+    () => move(-1),
+    'plain moveUp',
+    '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg>'
+  ).disabled = i === 0;
+  button(
+    parent,
+    caption + ' nach unten',
+    () => move(1),
+    'plain moveDown',
+    '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>'
+  ).disabled = i === list.length - 1;
 }
 plan = [makeQuestion('scale', 'Wie hoch ist deine Motivation heute?')];
 
@@ -5740,7 +7092,7 @@ const templates = [
     ]
   ],
   [
-    'Alle Formate',
+    '7 Basisformate',
     'Sieben Fragen zum Thema Reisen',
     [
       makeQuestion('scale', 'Wie groß ist dein Fernweh?', [], { left: 'Gar nicht', right: 'Riesig' }),
@@ -5786,6 +7138,8 @@ function mode(enable, only = false) {
   $('onlyInfo').hidden = !qaOnly;
   $('qaOn').disabled = qaOnly;
   $('phoneChoice').hidden = qaOnly;
+  $('withForms').closest('label').hidden = qaOnly;
+  $('formsHint').hidden = qaOnly || $('withForms').checked || !plan.some((q) => q.slide?.kind === 'form');
   $('qaOn').closest('.setting').hidden = qaOnly;
   $('modeHint').textContent = qaOnly
     ? 'Sammelt und priorisiert Fragen und Ideen ohne vorgegebene Abstimmung. Nur WebRTC.'
@@ -5793,8 +7147,8 @@ function mode(enable, only = false) {
       ? 'Alle blättern selbst durch den Fragebogen. Der Gastgeber-Tab bleibt offen. Nur WebRTC, ohne Quiz.'
       : 'Du wechselst die Fragen für alle. WebRTC und Ton können parallel laufen.';
   $('planError').textContent =
-    survey && plan.some((q) => q.type === 'quiz')
-      ? 'Quiz benötigt einen gemeinsamen Start. Wähle „Moderiert“ oder entferne die Quizfragen.'
+    survey && plan.some(quizMode)
+      ? 'Quiz und Bestenliste benötigen einen gemeinsamen Start. Wähle „Moderiert“ oder entferne die Quizfolien.'
       : '';
   $('go').disabled = !!$('planError').textContent || plan.length === 0;
 }
@@ -5810,10 +7164,10 @@ function showPlan(target, dir) {
     node(
       label,
       'span',
-      types[q.type][0] +
+      richKind(q) +
         (q.type === 'scale'
           ? ' · 1–' + q.scale
-          : optionType(q.type)
+          : !q.slide && optionType(q.type)
             ? ' · ' + q.options.length + ' Optionen'
             : '') +
         (q.type === 'quiz' && q.seconds ? ' · ' + q.seconds + ' s' : '') +
@@ -5823,7 +7177,13 @@ function showPlan(target, dir) {
     edit.title = 'Frage bearbeiten';
     const actions = section(row, 'actions toolsQ');
     if (plan.length > 1) reorder(actions, plan, i, showPlan, 'Frage ' + (i + 1));
-    button(actions, 'Frage ' + (i + 1) + ' bearbeiten', () => editQuestion(i), 'plain', '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20l5-1L21 7l-4-4L5 15z M14.5 5.5l4 4 M13 20h8"/></svg>');
+    button(
+      actions,
+      'Frage ' + (i + 1) + ' bearbeiten',
+      () => editQuestion(i),
+      'plain',
+      '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20l5-1L21 7l-4-4L5 15z M14.5 5.5l4 4 M13 20h8"/></svg>'
+    );
     button(
       actions,
       'Frage ' + (i + 1) + ' duplizieren',
@@ -5859,7 +7219,7 @@ function showPlan(target, dir) {
     ).disabled = plan.length === 1;
   });
   $('draftInfo').textContent = '';
-  $('add').disabled = plan.length >= 50;
+  $('allFormats').disabled = $('add').disabled = plan.length >= 50;
   const first = plan[0];
   $('previewStrip').hidden = plan.length !== 1 || first.type !== 'scale';
   if (!$('previewStrip').hidden) {
@@ -5928,6 +7288,10 @@ function selectType(t) {
   if (optionType(t)) drawOptions();
 }
 function editQuestion(i = null) {
+  if (i !== null && plan[i].slide) {
+    editFormat(i, plan[i].slide);
+    return;
+  }
   const q = i === null ? makeQuestion('scale', '') : plan[i];
   editing = i;
   options = q.options?.length ? q.options.slice() : ['', ''];
@@ -5944,9 +7308,8 @@ function editQuestion(i = null) {
   $('builder').scrollTop = 0;
   $('entry').focus({ preventScroll: true });
 }
-function applyQuestion(e) {
-  e.preventDefault();
-  const q = makeQuestion(
+function readQuickQuestion() {
+  return makeQuestion(
     format,
     clean($('entry').value, 120),
     optionType(format) ? options.map((s) => clean(s, 60)) : [],
@@ -5959,6 +7322,10 @@ function applyQuestion(e) {
       right: clean($('right').value, 32) || 'Sehr hoch'
     }
   );
+}
+function applyQuestion(e) {
+  e.preventDefault();
+  const q = readQuickQuestion();
   if (!validQuestion(q)) {
     $('buildError').textContent = !q.question
       ? 'Bitte gib eine Frage ein.'
@@ -5978,6 +7345,7 @@ function applyQuestion(e) {
   showPlan();
 }
 function setupPlan() {
+  $('withForms').onchange = () => mode(survey, qaOnly);
   $('sync').onclick = () => mode(false);
   $('self').onclick = () => mode(true);
   $('only').onclick = () => mode(false, true);
@@ -6054,7 +7422,9 @@ function setupPlan() {
         $('draftInfo').textContent = 'Kein Entwurf in diesem Browser.';
         return;
       }
-      const items = draft.questions || draft.items.map((s) => makeQuestion('scale', s));
+      const items =
+        draft.questions ||
+        draft.items.map((s) => (typeof s === 'string' ? makeQuestion('scale', s) : wrapSlide(s)));
       if (!items.length || items.length > 50 || !items.every(validQuestion)) throw Error();
       if (!confirm('Aktuellen Plan durch den Entwurf ersetzen?')) return;
       plan = items;
@@ -6348,7 +7718,7 @@ function unreviewed(c) {
 }
 function openReview(card) {
   const c = card || reviewedCard || active();
-  if (!c || !textual(c.q.type) || sessionEnded) return;
+  if (!c || !reviewable(c.q) || sessionEnded) return;
   reviewedCard = c;
   $('modQuestion').textContent = c.n + ' · ' + c.q.question;
   const root = $('toReview');
@@ -6362,7 +7732,8 @@ function openReview(card) {
     const approved = c.approved.has(id);
     if (!approved) pendingCount++;
     const line = section(root, 'reviewLine', 'article');
-    node(line, 'h3', value);
+    node(line, 'h3', reviewText(c.q.slide, value));
+    if (approved && c.q.slide && board(c.q.slide)) editEntries(line, c, id);
     const actions = section(line, 'actions');
     if (!approved)
       button(
@@ -6374,6 +7745,7 @@ function openReview(card) {
             return;
           }
           c.approved.add(id);
+          if (c.q.slide) syncBoard(c);
           changed();
           syncOne(id);
           openReview();
@@ -6388,7 +7760,8 @@ function openReview(card) {
       }
       c.approved.delete(id);
       c.rejected.add(id);
-      c.votes.set(id, '');
+      if (!c.q.slide) c.votes.set(id, '');
+      else syncBoard(c);
       changed();
       syncOne(id);
       openReview();
@@ -6454,6 +7827,7 @@ function report() {
         stimmen: info.total,
         durchschnitt: info.avg == null ? null : Number(info.avg.toFixed(4))
       };
+      if (q.slide) return detailReport(c, r);
       if (q.type === 'scale') {
         r.skala = q.scale;
         r.pole = [q.left, q.right];
@@ -6491,7 +7865,10 @@ function report() {
   const quizzes = runden.filter((r) => r.art === 'quiz' && r.aufgeloest);
   if (quizzes.length) {
     const answers = quizzes.reduce((n, r) => n + r.stimmen, 0);
-    const correct = quizzes.reduce((n, r) => n + r.optionen.find((x) => x.richtig).stimmen, 0);
+    const correct = quizzes.reduce(
+      (n, r) => n + (r.richtig ?? r.optionen.find((x) => x.richtig).stimmen),
+      0
+    );
     data.quiz = {
       aufgeloest: quizzes.length,
       antworten: answers,
@@ -6552,7 +7929,7 @@ function csvData(data) {
       rows.push([
         data.start,
         r.nummer,
-        types[r.art || 'scale'][0],
+        r.folie ? formats[r.folie.kind][0] : types[r.art || 'scale'][0],
         r.frage,
         r.stand,
         r.stimmen,
@@ -6573,7 +7950,8 @@ function csvData(data) {
         r.pole?.[1],
         ''
       ]);
-    if (r.verteilung)
+    if (r.folie && !r.verteilung) detailCsv(r, line);
+    else if (r.verteilung)
       r.verteilung.forEach((v, i) =>
         line(i + 1, i + 1, v, r.stimmen ? Math.round((v / r.stimmen) * 100) : 0)
       );
@@ -6707,7 +8085,7 @@ function reportBody(el, data, live = false) {
   el.replaceChildren();
   for (const r of data.runden) {
     const item = section(el, 'reportItem', 'article');
-    tag(item, types[r.art || 'scale'][0]);
+    tag(item, r.folie ? formats[r.folie.kind][0] : types[r.art || 'scale'][0]);
     node(item, 'h3', r.nummer + '. ' + r.frage);
     node(
       item,
@@ -6718,7 +8096,8 @@ function reportBody(el, data, live = false) {
         (r.freigegeben != null ? ' · ' + r.freigegeben + ' freigegeben' : '') +
         (r.art === 'quiz' && !r.aufgeloest ? ' · nicht aufgelöst' : '')
     );
-    if (r.verteilung) {
+    if (r.folie) showDetailReport(item, r);
+    else if (r.verteilung) {
       const hist = section(item, 'hist');
       hist.style.setProperty('--size', r.verteilung.length);
       const max = Math.max(1, ...r.verteilung);
@@ -6768,7 +8147,11 @@ function reportBody(el, data, live = false) {
         ' Unterstützungen'
     );
     for (const p of a.beitraege || []) {
-      node(block, 'strong', '↑ ' + p.unterstuetzung + ' · ' + (p.thema ? p.thema + ' · ' : '') + p.text);
+      node(
+        block,
+        'strong',
+        '↑ ' + p.unterstuetzung + ' · ' + (p.thema ? p.thema + ' · ' : '') + p.text
+      );
       node(block, 'p', p.antwort || (p.beantwortet ? 'Beantwortet' : 'Offen'));
     }
   }
@@ -6805,7 +8188,8 @@ function summaryView() {
     (sessionEnded ? 'Beendet' : 'Live');
   $('dataRule').textContent = keepText
     ? 'Enthält auch freigegebene Texte, Begriffe und Q&A. Keine Teilnehmerkennungen.'
-    : 'Nur Fragen und zusammengefasste Ergebnisse. Ohne Teilnehmerkennungen und Publikumsbeiträge im Wortlaut.';
+    : 'Ohne Teilnehmerkennungen und freigegebene Publikumsbeiträge im Wortlaut.';
+  if (saveForms) $('dataRule').textContent += ' Einzelangaben aus Kurzformularen werden übernommen.';
   reportBody($('tables'), data, !sessionEnded);
 }
 let revision = 0;
@@ -6854,7 +8238,8 @@ async function showArchive() {
       );
       reportBody(section(details, 'archiveReport'), record);
       const buttons = section(block, 'actions');
-      for (const f of ['csv', 'json']) button(buttons, f.toUpperCase(), () => downloadReport(record, f));
+      for (const f of ['csv', 'json'])
+        button(buttons, f.toUpperCase(), () => downloadReport(record, f));
       button(buttons, 'Löschen', async () => {
         if (
           !confirm(
@@ -6881,7 +8266,7 @@ async function showArchive() {
   }
 }
 function setupStorage() {
-  $('persist').checked = $('preSave').checked = $('withText').checked = false;
+  $('persist').checked = $('preSave').checked = $('withText').checked = $('withForms').checked = false;
   $('persist').onchange = () => {
     revision++;
     $('saveError').textContent = '';
@@ -6922,6 +8307,14 @@ function sample(q) {
   c.waiting = c.locked = false;
   c.visible = q.type !== 'quiz';
   if (!preview) return c;
+  if (q.slide) {
+    examples(q.slide).forEach((v, i) => {
+      c.votes.set(i, v);
+      c.approved.add(i);
+      trackEntries(c, i, v);
+    });
+    return c;
+  }
   const options = ints(q.options?.length || 0);
   let votes = [1, 2, 2, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5];
   if (q.type === 'scale' && q.scale === 10) votes = [2, 2, 3, 4, 4, 6, 6, 7, 7, 7, 7, 8, 8, 8, 9, 10];
@@ -6977,6 +8370,7 @@ function publicView() {
     round,
     length: plan.length,
     kind: q.type,
+    ...(q.slide && !c.waiting ? slideInfo(c) : {}),
     question: c.waiting ? 'Die nächste Quizfrage folgt' : q.question,
     low: q.type === 'scale' ? q.left : '',
     high: q.type === 'scale' ? q.right : '',
@@ -7004,7 +8398,7 @@ function displayLabel(v) {
       ? (v.survey ? 'Fragebogen · ' : '') + 'Frage ' + v.round + ' von ' + v.length
       : 'Vorschau') +
     ' · ' +
-    types[v.kind][0]
+    (v.slide ? formats[v.slide.kind][0] : types[v.kind][0])
   );
 }
 function showBars(v, root) {
@@ -7107,15 +8501,27 @@ function drawView(v) {
   $('avgUnit').textContent = 'Ø von ' + v.scale;
   $('timer').hidden = !v.until;
   clockLabels();
-  const useChart = v.kind === 'scale' && v.scale === 5 && v.visible;
+  const useChart =
+    ((v.kind === 'scale' && v.scale === 5) || (v.slide?.view === 'three' && !v.slide.image)) &&
+    v.visible;
   $('canvasArea').hidden = !useChart;
   $('resultArea').hidden = useChart;
   const root = $('resultArea');
-  root.replaceChildren();
-  if (v.waiting) {
+  // Keep the loaded video attached during vote, timer and connection updates.
+  const videoKey = v.visible && !v.wall && v.slide?.kind === 'video'
+    ? JSON.stringify([v.room, v.round, v.slide.url, v.slide.desc, v.slide.title])
+    : '';
+  const playing = videoKey && root.dataset.videoKey === videoKey && root.querySelector('.player');
+  root.dataset.videoKey = videoKey;
+  if (!playing) root.replaceChildren();
+  if (playing) {
+    root.querySelector('.chartBody')?.remove();
+    if (v.info.total) graph(root, v.info.detail.rows, 'list');
+  } else if (v.waiting) {
     const wrap = section(root, 'quiet');
     const icon = section(wrap, 'eye', 'span');
-    icon.innerHTML = '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3h10v5q0 7-5 7T7 8Z M7 5H3v2q0 4 5 4M17 5h4v2q0 4-5 4M12 15v5M7 21h10"/></svg>';
+    icon.innerHTML =
+      '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3h10v5q0 7-5 7T7 8Z M7 5H3v2q0 4 5 4M17 5h4v2q0 4-5 4M12 15v5M7 21h10"/></svg>';
     node(wrap, 'h3', 'Bereit für das Quiz?');
     node(
       wrap,
@@ -7129,17 +8535,23 @@ function drawView(v) {
     const max = Math.max(1, ...values);
     draw(values.map((x) => x / max));
     $('labels').replaceChildren();
-    $('low').textContent = v.low;
-    $('high').textContent = v.high;
+    if (v.slide) {
+      $('average').hidden = false;
+      $('avgUnit').textContent = 'Ø von 5';
+    }
+    $('low').textContent = v.slide?.low ?? v.low;
+    $('high').textContent = v.slide?.high ?? v.high;
     for (const row of v.info.rows) {
       const el = node($('labels'), 'div', row.name);
       node(el, 'small', row.num + ' · ' + row.pct + ' %');
     }
   } else if (v.leaders) showLeaderboard(v.leaders, root);
+  else if (v.slide) drawSlide(root, v);
   else if (!v.visible && !v.info.rows.length) {
     const wrap = section(root, 'quiet');
     const icon = section(wrap, 'eye', 'span');
-    icon.innerHTML = '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10h14v11H5z M8 10V7a4 4 0 1 1 8 0v3 M12 14v3"/></svg>';
+    icon.innerHTML =
+      '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10h14v11H5z M8 10V7a4 4 0 1 1 8 0v3 M12 14v3"/></svg>';
     node(wrap, 'h3', 'Antworten sind verdeckt');
     if (v.kind === 'scale') node(wrap, 'p', '1 · ' + v.low + '   –   ' + v.scale + ' · ' + v.high);
   } else if (v.kind === 'words') showCloud(v, root);
@@ -7213,6 +8625,8 @@ function render() {
       : 'Frage hinzufügen'
     : 'Sitzung starten';
   $('audioPanel').hidden = !started || sessionEnded || qaOnly || !audioOK(active().q);
+  $('lock').hidden = $('show').hidden = false;
+  slideControls(active());
   if (qaOnly) {
     if (started) project(v);
     return;
@@ -7241,9 +8655,9 @@ function render() {
     else $('show').classList.remove('primary');
     $('leaders').hidden = !isQuiz || !c.visible;
     $('leaders').textContent = leaderView ? 'Verteilung' : 'Rangliste';
-    $('review').hidden = !textual(q.type);
+    $('review').hidden = !reviewable(q);
     $('review').textContent = 'Beiträge prüfen (' + unreviewed(c) + ')';
-    const rest = cards.filter((x) => x !== c && textual(x.q.type) && unreviewed(x) > 0);
+    const rest = cards.filter((x) => x !== c && reviewable(x.q) && unreviewed(x) > 0);
     const reminder = $('outstanding');
     reminder.hidden = !rest.length || sessionEnded;
     reminder.replaceChildren();
@@ -7350,7 +8764,7 @@ function current(id, c) {
     total: cards.length,
     kind: q.type,
     question: q.question,
-    value: state.votes.get(keyFor(state, id)) || null,
+    value: state.votes.get(keyFor(state, id)) ?? null,
     locked: state.locked,
     waiting: state.waiting,
     audio: audioOK(q),
@@ -7360,14 +8774,16 @@ function current(id, c) {
     persist: $('persist').checked,
     remaining: state.until ? Math.max(0, state.until - Date.now()) : null
   };
-  if (optionType(q.type) && !state.waiting) info.options = q.options;
+  if (q.slide) slideQuestion(info, state, id);
+  if (!q.slide && optionType(q.type) && !state.waiting) info.options = q.options;
   if (state.waiting) {
     info.question = 'Die nächste Quizfrage folgt';
     info.seconds = q.seconds;
   }
-  info.results = phoneResults && state.visible && info.value !== null;
+  info.results =
+    phoneResults && state.visible && info.value !== null && !(q.slide && is(q.slide, 'form podium'));
   if (q.type === 'scale') Object.assign(info, { scale: q.scale, left: q.left, right: q.right });
-  if (textual(q.type))
+  if (reviewable(q))
     info.moderation = state.approved.has(id)
       ? 'approved'
       : state.rejected.has(id)
@@ -7375,7 +8791,7 @@ function current(id, c) {
         : 'pending';
   if (q.type === 'quiz') {
     info.alias = aliases.get(id);
-    if (state.visible) info.solution = q.correct;
+    if (state.visible && !q.slide) info.solution = q.correct;
   }
   const score = quizScore(id);
   if (score.possible) Object.assign(info, score, { alias: aliases.get(id) });
@@ -7405,7 +8821,7 @@ function statsFrame(n) {
       info.rows.pop();
     info.more = all.length - info.rows.length;
   }
-  return { type: 'stats', round: n, kind: c.q.type, info };
+  return { type: 'stats', round: n, kind: c.q.type, info, ...(c.q.slide ? slideInfo(c) : {}) };
 }
 function sendStats(c, n, frame = statsFrame(n)) {
   const key = JSON.stringify(frame);
@@ -7417,13 +8833,18 @@ function updateStats() {
   for (const [id, c] of people) {
     const n = inboundRound(c),
       state = cards[n - 1];
-    if (!state.visible || !state.votes.get(keyFor(state, id))) continue;
+    if (
+      !state.visible ||
+      !state.votes.has(keyFor(state, id)) ||
+      (state.q.slide && is(state.q.slide, 'form podium'))
+    )
+      continue;
     if (!cache.has(n)) cache.set(n, statsFrame(n));
     sendStats(c, n, cache.get(n));
   }
 }
-function storeVote(c, id, value) {
-  if (sessionEnded || c.waiting || c.locked) return false;
+function storeVote(c, id, value, name) {
+  if (sessionEnded || c.waiting || c.locked || c.voting) return false;
   if (c.until && Date.now() >= c.until) {
     lockCard(c);
     syncAll();
@@ -7433,12 +8854,28 @@ function storeVote(c, id, value) {
   if (c.q.type === 'quiz' && c.votes.has(id)) return false;
   const v = valueOfVote(c.q, value);
   if (v === null) return false;
-  if (textual(c.q.type) && v !== c.votes.get(id)) {
+  if (c.q.slide) {
+    const s = c.q.slide;
+    if (quiz(s)) {
+      if (!cards.some((x) => x.q.type === 'quiz' && x.votes.has(id)) && clean(name, 28))
+        aliases.set(id, clean(name, 28));
+      const points =
+        pointValue(c.q) === 1
+          ? 1
+          : Math.round(
+              500 + 500 * Math.min(1, Math.max(0, (c.until - Date.now()) / (s.seconds * 1000)))
+            );
+      c.scores.set(id, correctAnswer(s, v) ? points : 0);
+    }
+    trackEntries(c, id, v);
+  }
+  if (reviewable(c.q) && !same(v, c.votes.get(id))) {
     c.approved.delete(id);
     c.rejected.delete(id);
   }
   c.votes.set(id, v);
-  if (textual(c.q.type) && c === reviewedCard && $('moderate').open) openReview();
+  if (c.q.slide && board(c.q.slide)) syncBoard(c);
+  if (reviewable(c.q) && c === reviewedCard && $('moderate').open) openReview();
   changed();
   return true;
 }
@@ -7495,13 +8932,17 @@ function accept(c) {
       syncOne(id);
       return;
     }
+    if (m.type === 'react' && !qaOnly && m.round === inboundRound(c)) {
+      reactTo(cards[m.round - 1], id, m);
+      return;
+    }
     if (m.type === 'vote' && !qaOnly) {
       if (m.round !== inboundRound(c)) {
         syncOne(id, { refused: true });
         return;
       }
       const card = cards[m.round - 1];
-      const ok = storeVote(card, keyFor(card, id), m.value);
+      const ok = storeVote(card, keyFor(card, id), m.value, m.alias);
       syncOne(id, ok ? { accepted: true } : { refused: true });
       return;
     }
@@ -7521,10 +8962,12 @@ function receive(packet) {
   if (packet.slice(0, 4) !== roundCode(round) || checksum(packet.slice(0, -2)) !== packet.slice(-2))
     return;
   const id = packet.slice(4, 12);
-  if (!storeVote(active(), id, Number(packet[12]))) return;
+  if (!storeVote(active(), id, Number(packet[12]) - (active().q.slide?.kind === 'choice' ? 1 : 0)))
+    return;
   $('audioReceipt').textContent =
     '✓ Ton #' + id.slice(4).toUpperCase() + ' · Frage ' + round + ' empfangen';
-  for (const person of people.keys()) if (person.slice(0, 8) === id) syncOne(person, { accepted: true });
+  for (const person of people.keys())
+    if (person.slice(0, 8) === id) syncOne(person, { accepted: true });
 }
 function changed() {
   if (!started) return;
@@ -7550,7 +8993,7 @@ function openCard(c) {
   c.opened ??= new Date().toISOString();
   c.locked = c.waiting;
   c.closed = null;
-  c.until = 0;
+  c.until = !c.waiting && c.q.type === 'quiz' && c.q.seconds ? Date.now() + c.q.seconds * 1000 : 0;
 }
 function toggleLock() {
   const c = active();
@@ -7558,7 +9001,10 @@ function toggleLock() {
     c.waiting = c.locked = false;
     if (c.q.seconds) c.until = Date.now() + c.q.seconds * 1000;
   } else if (!c.locked) lockCard(c);
-  else if (c.q.type !== 'quiz') openCard(c);
+  else if (c.q.type !== 'quiz') {
+    openCard(c);
+    c.resolved = false;
+  }
   syncAll();
   render();
   changed();
@@ -7567,6 +9013,7 @@ function reveal() {
   const c = active();
   if (c.q.type === 'quiz' && (c.waiting || !c.locked || c.visible)) return;
   c.visible = !c.visible;
+  if (!c.visible) c.resolved = false;
   syncAll();
   render();
   changed();
@@ -7587,19 +9034,14 @@ function advance() {
   const c = active();
   if (!c || sessionEnded || qaOnly || survey || (c.q.type === 'quiz' && !c.visible)) return;
   if (round === cards.length) {
-    editQuestion();
+    editFormat();
     return;
   }
   lockCard(c);
   setRound(round + 1);
 }
 function begin() {
-  if (
-    started ||
-    !plan.length ||
-    !plan.every(validQuestion) ||
-    (survey && plan.some((q) => q.type === 'quiz'))
-  ) {
+  if (started || !plan.length || !plan.every(validQuestion) || (survey && plan.some(quizMode))) {
     tab('prepare');
     return;
   }
@@ -7609,6 +9051,7 @@ function begin() {
   sessionStart = new Date().toISOString();
   allowQA = qaOnly || $('qaOn').checked;
   keepText = $('withText').checked;
+  saveForms = $('withForms').checked;
   phoneResults = !qaOnly && $('phoneResults').checked;
   $('toggleWall').hidden = qaOnly;
   cards = qaOnly ? [] : plan.map((q, i) => makeCard(q, i + 1));
@@ -7631,7 +9074,7 @@ function begin() {
 function finish() {
   if (!started || sessionEnded) return;
   const unchecked =
-    cards.filter((c) => textual(c.q.type)).reduce((n, c) => n + unreviewed(c), 0) +
+    cards.filter((c) => reviewable(c.q)).reduce((n, c) => n + unreviewed(c), 0) +
     [...posts.values()].filter((p) => p.status === 'pending').length;
   const note = unchecked
     ? ' Noch ungeprüfte Beiträge (' + unchecked + ') können danach nicht mehr freigegeben werden.'
@@ -7684,7 +9127,1700 @@ function tab(name) {
   if (name === 'reports') summaryView();
   window.scrollTo(0, 0);
 }
+const el = (parent, tag, cls = '', text) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  parent?.append(e);
+  return e;
+};
+function btn(root, label, fn, cls = '', hint) {
+  const b = el(root, 'button', cls, label);
+  b.type = 'button';
+  b.onclick = fn;
+  if (hint) {
+    b.title = hint;
+    b.setAttribute('aria-label', hint);
+  }
+  return b;
+}
+function selectBox(root, options, value, fn, aria) {
+  const s = el(root, 'select');
+  s.setAttribute('aria-label', aria);
+  for (const [key, name] of options) s.add(new Option(name, key));
+  s.value = value;
+  s.onchange = () => fn(s.value);
+  return s;
+}
+function input(root, label, value, fn, type = 'text', limit = 160) {
+  const l = el(root, 'label', 'field', label),
+    f = el(l, type === 'area' ? 'textarea' : 'input');
+  if (type !== 'area') f.type = type;
+  f.maxLength = limit;
+  f.value = value ?? '';
+  f.oninput = () => fn(type === 'number' ? (f.value === '' ? '' : f.valueAsNumber) : f.value);
+  return f;
+}
+function check(root, label, value, fn) {
+  const l = el(root, 'label', 'check'),
+    f = el(l, 'input');
+  f.type = 'checkbox';
+  f.checked = !!value;
+  f.onchange = () => fn(f.checked);
+  el(l, 'span', '', label);
+  return f;
+}
+const pretty = (x) => (x == null ? '–' : x.toLocaleString('de-DE', { maximumFractionDigits: 2 }));
+const palette = (i) => colors[i % colors.length];
+const optsFor = (kinds) => kinds.map((k) => [k, formats[k][0]]);
+function icon(root, kind) {
+  return el(
+    root,
+    'span',
+    'symbol g' + groups.findIndex((g) => g[1].split(' ').includes(kind)),
+    formats[kind][1]
+  );
+}
+function gallery(fn) {
+  const d = $('library'),
+    r = $('catalogue');
+  r.replaceChildren();
+  for (const [label, kinds] of groups) {
+    el(r, 'h3', '', label);
+    const box = el(r, 'div', 'tiles');
+    for (const k of kinds.split(' ')) {
+      const b = btn(
+        box,
+        '',
+        () => {
+          d.close();
+          fn(k);
+        },
+        'tileBtn'
+      );
+      icon(b, k);
+      el(b, 'span', '', formats[k][0]);
+      b.dataset.kind = k;
+    }
+  }
+  d.showModal();
+}
+function move(a, i, dir) {
+  a.splice(i + dir, 0, a.splice(i, 1)[0]);
+}
+async function picture(file, side = 1100) {
+  if (!file || !['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 15000000)
+    throw Error('Bitte JPEG, PNG oder WebP bis 15 MB wählen.');
+  const image = await createImageBitmap(file),
+    r = Math.min(1, side / Math.max(image.width, image.height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(r * image.width));
+  canvas.height = Math.max(1, Math.round(r * image.height));
+  const g = canvas.getContext('2d');
+  g.fillStyle = 'white';
+  g.fillRect(0, 0, canvas.width, canvas.height);
+  g.drawImage(image, 0, 0, canvas.width, canvas.height);
+  image.close();
+  return canvas.toDataURL('image/jpeg', 0.78);
+}
+function picker(root, src, fn, small = false) {
+  const box = el(root, 'div', 'pick');
+  const f = el(box, 'input');
+  f.type = 'file';
+  f.accept = 'image/png,image/jpeg,image/webp';
+  f.hidden = true;
+  f.onchange = async () => {
+    if (f.files.length)
+      try {
+        fn(await picture(f.files[0], small ? 280 : 1100));
+      } catch (e) {
+        alert(e.message);
+      }
+  };
+  const b = btn(
+    box,
+    small ? '▧' : src ? 'Bild wechseln' : 'Bild auswählen',
+    () => f.click(),
+    '',
+    'Bild auswählen'
+  );
+  if (src) {
+    if (small) {
+      b.textContent = '';
+      photo(b, src, 'Option');
+    }
+    btn(box, '×', () => fn(''), 'plain', 'Bild entfernen');
+  }
+}
+function editOptions(root, q, refresh) {
+  el(root, 'h3', '', q.kind === 'scales' ? 'Aussagen' : 'Optionen');
+  if (q.correct)
+    el(
+      root,
+      'p',
+      '',
+      q.kind === 'quiz'
+        ? 'Markiere mindestens eine richtige Option. Die Wertung legst du unten fest.'
+        : 'Optional kannst du richtige Antworten markieren und später auflösen.'
+    );
+  q.opts.forEach((s, i) => {
+    const row = el(root, 'div', 'optionRow');
+    if (q.correct) {
+      const c = el(row, 'input');
+      c.type = 'checkbox';
+      c.checked = q.correct.includes(i);
+      c.title = 'Als richtig markieren';
+      c.setAttribute('aria-label', 'Option ' + (i + 1) + ' ist richtig');
+      c.onchange = () => (q.correct = c.checked ? [...q.correct, i] : q.correct.filter((x) => x !== i));
+    }
+    const f = el(row, 'input', 'optionText');
+    f.value = s;
+    f.maxLength = 140;
+    f.placeholder = 'Option ' + (i + 1);
+    f.setAttribute('aria-label', f.placeholder);
+    f.oninput = () => (q.opts[i] = f.value);
+    if (q.correct)
+      picker(
+        row,
+        q.pics[i],
+        (v) => {
+          q.pics[i] = v;
+          refresh();
+        },
+        true
+      );
+    btn(
+      row,
+      '↑',
+      () => {
+        move(q.opts, i, -1);
+        move(q.pics, i, -1);
+        if (q.correct) q.correct = q.correct.map((j) => (j === i ? i - 1 : j === i - 1 ? i : j));
+        refresh();
+      },
+      'plain',
+      'Option nach oben'
+    ).disabled = !i;
+    btn(
+      row,
+      '×',
+      () => {
+        q.opts.splice(i, 1);
+        q.pics.splice(i, 1);
+        if (q.correct) q.correct = q.correct.filter((j) => j !== i).map((j) => (j > i ? j - 1 : j));
+        refresh();
+      },
+      'plain',
+      'Option entfernen'
+    ).disabled = q.opts.length <= (is(q, 'grid scales') ? 1 : 2);
+  });
+  btn(
+    root,
+    '+ Option',
+    () => {
+      q.opts.push('');
+      q.pics.push('');
+      refresh();
+      root.querySelectorAll('.optionText')[q.opts.length - 1]?.focus();
+    },
+    'link'
+  ).disabled = q.opts.length >= 40;
+}
+function configure(root, q, nested = false) {
+  const refresh = () => {
+    root.replaceChildren();
+    configure(root, q, nested);
+  };
+  const bind = (box, key, label, type = 'text', limit) =>
+    input(box, label, q[key], (v) => (q[key] = v), type, limit);
+  const toggle = (key, label) => check(root, label, q[key], (v) => (q[key] = v));
+  const group = () => el(root, 'div', 'pair');
+  const title = bind(root, 'title', nested ? 'Beschriftung' : 'Frage oder Titel', 'text', 240);
+  title.classList.add('titleInput');
+  if (!nested || q.opts || content(q)) bind(root, 'desc', 'Hinweis (optional)', 'text', 400);
+  if (nested && !content(q)) toggle('required', 'Pflichtfeld');
+  if (q.opts) editOptions(root, q, refresh);
+  if (is(q, 'multi rank')) bind(root, 'limit', 'Maximale Auswahl · 0 für alle', 'number');
+  if (is(q, 'rating scales grid guess')) {
+    const pair = group();
+    bind(pair, 'min', 'Minimum', 'number');
+    bind(pair, 'max', 'Maximum', 'number');
+    if (q.kind === 'rating') {
+      el(root, 'p', '', 'Bis zu elf Werte, z. B. 0 bis 10.');
+      selectBox(
+        root,
+        [
+          ['stars', 'Sterne'],
+          ['emoji', 'Emojis'],
+          ['number', 'Zahlen']
+        ],
+        q.style,
+        (v) => (q.style = v),
+        'Darstellung am Handy'
+      );
+    }
+    if (q.kind === 'scales') toggle('skip', '„Keine Angabe“ je Aussage anbieten');
+    if (q.kind === 'grid') {
+      const axes = group();
+      bind(axes, 'x', 'Waagerechte Achse');
+      bind(axes, 'y', 'Senkrechte Achse');
+    }
+    if (q.kind === 'guess') {
+      const g = group();
+      bind(g, 'unit', 'Einheit');
+      bind(g, 'solution', 'Lösung (optional)', 'number');
+    }
+  }
+  if (is(q, 'classic rating scales')) {
+    const l = group();
+    bind(l, 'low', 'Linkes Ende');
+    bind(l, 'high', 'Rechtes Ende');
+  }
+  if (board(q) || q.kind === 'cloud') {
+    bind(root, 'limit', q.kind === 'cloud' ? 'Wörter pro Person' : 'Beiträge pro Person', 'number');
+    if (!nested) el(root, 'p', '', 'Die Moderation prüft Beiträge vor der Anzeige.');
+  }
+  if (quiz(q)) {
+    if (q.kind === 'quiz') toggle('exact', 'Alle richtigen Optionen müssen ausgewählt sein');
+    toggle('wait', 'Auf Startsignal warten');
+    if (q.kind === 'written')
+      bind(root, 'solutions', 'Richtige Antworten · eine je Zeile', 'area', 1500);
+    bind(root, 'seconds', 'Zeit in Sekunden · 0 ohne Zeitlimit', 'number');
+    toggle('bonus', 'Zeitbonus aktivieren · 500–1.000 statt 1 Punkt je Treffer');
+  }
+  if (is(q, 'text intro')) bind(root, 'body', 'Inhalt · ein Punkt je Zeile', 'area', 3000);
+  if (q.kind === 'video')
+    bind(root, 'url', 'Video · HTTPS-Link zu YouTube, Vimeo oder einer Videodatei', 'url', 1000);
+  if (!is(q, 'video form survey podium intro') && !fieldKinds.slice(0, 5).includes(q.kind)) {
+    el(root, 'h3', '', is(q, 'image pin') ? 'Bild' : 'Bild (optional)');
+    picker(root, q.image, (v) => {
+      q.image = v;
+      q.target = null;
+      refresh();
+    });
+    if (q.image) {
+      bind(root, 'alt', 'Bildbeschreibung');
+      if (q.kind === 'pin') {
+        el(root, 'p', '', 'Optional kannst du im Bild das Zentrum der Lösung markieren.');
+        const box = pinBox(
+          root,
+          q,
+          [],
+          (p) => {
+            q.target = [...p, ...(q.target?.slice(2) || [20, 20])];
+            refresh();
+          },
+          true
+        );
+        if (q.target) {
+          const pair = group();
+          ['Breite', 'Höhe'].forEach((label, i) => {
+            const f = input(
+              pair,
+              label + ' (%)',
+              q.target[i + 2],
+              (x) => {
+                q.target[i + 2] = Number(x);
+                target(box, q.target);
+              },
+              'range'
+            );
+            f.min = 2;
+            f.max = 100;
+          });
+          btn(
+            root,
+            'Ziel entfernen',
+            () => {
+              q.target = null;
+              refresh();
+            },
+            'link'
+          );
+        }
+      } else photo(root, q.image, q.alt);
+    }
+  }
+  if (compound(q)) {
+    const form = q.kind === 'form',
+      kinds = form ? fieldKinds : nestedKinds;
+    el(
+      root,
+      'p',
+      '',
+      form
+        ? 'Einzelangaben erscheinen nur bei aktivierter Übernahme im Archiv und Export. Prüfe vor dem Start „Anzeige und Datenschutz“.'
+        : 'Die Teilnehmenden antworten im eigenen Tempo. Ergebnisse einschließlich Freitext können auf der Präsentation erscheinen. Für private Angaben nutze das Kurzformular.'
+    );
+    const fields = el(root, 'div', 'fields');
+    function rebuild(focus = -1) {
+      fields.replaceChildren();
+      q.parts.forEach((p, i) => {
+        const d = el(fields, 'details', 'sub');
+        d.open = i === focus;
+        const s = el(d, 'summary', '', i + 1 + ' · ' + formats[p.kind][0] + ' · ' + p.title);
+        const line = el(d, 'div', 'actions');
+        selectBox(
+          line,
+          optsFor(kinds),
+          p.kind,
+          (v) => {
+            q.parts[i] = make(v);
+            rebuild(i);
+          },
+          'Feldtyp'
+        );
+        btn(
+          line,
+          '↑',
+          () => {
+            move(q.parts, i, -1);
+            rebuild(i - 1);
+          },
+          '',
+          'Nach oben'
+        ).disabled = !i;
+        btn(line, 'Entfernen', () => {
+          q.parts.splice(i, 1);
+          rebuild();
+        }).disabled = q.parts.length === 1;
+        const sub = el(d, 'div');
+        configure(sub, p, true);
+        sub.addEventListener(
+          'input',
+          () => (s.textContent = i + 1 + ' · ' + formats[p.kind][0] + ' · ' + p.title)
+        );
+      });
+    }
+    rebuild();
+    btn(
+      root,
+      '+ Feld hinzufügen',
+      () => {
+        q.parts.push(make(form ? 'short' : 'choice'));
+        rebuild(q.parts.length - 1);
+      },
+      'link'
+    );
+  }
+  if (views(q).length > 1) {
+    el(root, 'h3', '', 'Ergebnisansicht');
+    selectBox(
+      root,
+      views(q).map((v) => [v, layouts[v]]),
+      q.view,
+      (v) => (q.view = v),
+      'Ergebnisansicht'
+    );
+  }
+  if (!nested && !content(q) && !is(q, 'form podium') && !quiz(q))
+    toggle('hidden', 'Ergebnisse zu Beginn verdecken');
+}
+function editSlide(q, done) {
+  q = structuredClone(q);
+  const d = $('editor'),
+    body = $('editBody');
+  $('editTitle').textContent = formats[q.kind][0];
+  $('editError').textContent = '';
+  body.replaceChildren();
+  configure(body, q);
+  function validSlide() {
+    const err = validate(q);
+    $('editError').textContent = err;
+    return !err;
+  }
+  $('preview').onclick = () => {
+    if (validSlide()) previewSlide(q);
+  };
+  $('apply').onclick = () => {
+    if (validSlide()) {
+      d.close();
+      done(q);
+    }
+  };
+  d.showModal();
+  body.scrollTop = 0;
+  body.querySelector('input').select();
+}
+function previewSlide(q) {
+  const d = $('tryout'),
+    a = $('tryAnswer'),
+    b = $('tryResult');
+  a.replaceChildren();
+  b.replaceChildren();
+  $('tryTitle').textContent = q.title;
+  const input = ballot(a, q, null);
+  const render = (values) => {
+    b.replaceChildren();
+    paint(b, q, results(q, values), values.length, { reveal: true });
+  };
+  if (!content(q) && q.kind !== 'podium') {
+    const warn = el(a, 'p', 'error');
+    btn(
+      a,
+      'Antwort testen',
+      () => {
+        const value = input();
+        if (!accepts(q, value)) {
+          warn.textContent = 'Bitte die Eingabe vervollständigen.';
+          return;
+        }
+        warn.textContent = '';
+        render([value]);
+      },
+      'primary'
+    );
+  }
+  render(examples(q));
+  d.showModal();
+}
+
+function photo(root, src, alt = '') {
+  if (typeof src !== 'string' || !src.startsWith('data:image/jpeg;base64,')) return;
+  const img = el(root, 'img', 'photo');
+  img.src = src;
+  img.alt = alt || '';
+  img.draggable = false;
+  return img;
+}
+function ends(root, a, b) {
+  const line = el(root, 'div', 'row ends');
+  el(line, 'span', '', a);
+  el(line, 'span', '', b);
+}
+function dot(box, [x, y], i = 0, label = '', cls = '') {
+  const e = el(box, 'span', 'dot ' + cls, label);
+  e.style.left = x + '%';
+  e.style.top = y + '%';
+  e.style.setProperty('--tone', palette(i));
+  return e;
+}
+function target(box, area) {
+  box.querySelector('.target')?.remove();
+  const [x, y, w, h] = area;
+  const e = el(box, 'div', 'target');
+  Object.assign(e.style, { left: x + '%', top: y + '%', width: w + '%', height: h + '%' });
+}
+function pointer(box, fn, start) {
+  box.tabIndex = 0;
+  box.setAttribute('role', 'group');
+  box.setAttribute('aria-label', 'Position mit Tippen oder Pfeiltasten wählen');
+  box.classList.add('aim');
+  let value = start || [50, 50];
+  box.onclick = (e) => {
+    const r = box.getBoundingClientRect();
+    value = [((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100].map((n) =>
+      Math.max(0, Math.min(100, +n.toFixed(2)))
+    );
+    fn(value);
+  };
+  box.onkeydown = (e) => {
+    const k = ['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown'].indexOf(e.key);
+    if (k < 0) return;
+    e.preventDefault();
+    value = value.slice();
+    value[k % 2] = Math.max(0, Math.min(100, value[k % 2] + (k < 2 ? -1 : 1)));
+    fn(value);
+  };
+}
+function pinBox(root, q, points, fn, reveal = false) {
+  const box = el(root, 'div', 'pinBox');
+  photo(box, q.image, q.alt);
+  for (const p of points) dot(box, p, 0, '', q.view === 'heat' && !fn ? 'heat' : '');
+  if (fn)
+    pointer(
+      box,
+      (p) => {
+        box.querySelectorAll('.dot').forEach((e) => e.remove());
+        dot(box, p);
+        fn(p);
+      },
+      points[0]
+    );
+  if (reveal && q.target) target(box, q.target);
+  return box;
+}
+function xy(root, q) {
+  el(root, 'small', 'axis', '↑ ' + q.y + ' · ' + q.max);
+  const g = el(root, 'div', 'xy');
+  if (q.image) photo(g, q.image, q.alt);
+  ends(root, q.min, q.x + ' → ' + q.max);
+  return g;
+}
+function ratingLabel(q, i) {
+  if (q.style === 'stars') return i + q.min + ' ★';
+  if (q.style === 'emoji')
+    return ['😞', '🙁', '😐', '🙂', '😄'][Math.round((4 * i) / (q.max - q.min))] + ' ' + (q.min + i);
+  return String(q.min + i);
+}
+function showContent(root, q) {
+  if (q.kind === 'video') {
+    const url = safeVideo(q.url);
+    if (!url) return;
+    el(root, 'p', '', url.hostname + ' erhält beim Abspielen deine Verbindungsdaten.');
+    btn(
+      root,
+      '▶ Video laden',
+      (e) => {
+        e.currentTarget.remove();
+        let src = '';
+        if (['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be'].includes(url.hostname)) {
+          const id = url.searchParams.get('v') || url.pathname.split('/').pop();
+          if (/^[\w-]{11}$/.test(id)) src = 'https://www.youtube-nocookie.com/embed/' + id;
+        } else if (
+          ['vimeo.com', 'www.vimeo.com'].includes(url.hostname) &&
+          /^\/\d+$/.test(url.pathname)
+        )
+          src = 'https://player.vimeo.com/video' + url.pathname;
+        const player = el(root, src ? 'iframe' : 'video', 'player');
+        player.src = src || url.href;
+        player.referrerPolicy = 'no-referrer';
+        player.title = q.title;
+        player.allowFullscreen = true;
+        player.controls = true;
+        const a = el(root, 'a', '', 'Video separat öffnen');
+        a.href = url.href;
+        a.rel = 'noopener noreferrer';
+        a.target = '_blank';
+      },
+      'primary'
+    );
+  } else {
+    if (q.image) photo(root, q.image, q.alt);
+    if (is(q, 'text intro')) {
+      if (['timeline', 'bullets'].includes(q.view)) {
+        const list = el(root, 'ul', q.view);
+        q.body
+          .split('\n')
+          .filter(Boolean)
+          .forEach((s) => el(list, 'li', '', s));
+      } else el(root, 'div', 'prose ' + q.view, q.body);
+    }
+  }
+}
+// Return a reader, so editing remains independent of incoming audience updates.
+function ballot(root, q, initial, onChange = () => {}) {
+  if (q.desc) el(root, 'p', '', q.desc);
+  if (content(q)) {
+    showContent(root, q);
+    el(root, 'p', '', 'Deine Reaktion');
+    return ballot(
+      root,
+      { ...make('choice'), opts: ['👍', '👏', '❤️', '💡', '❓', '👎'], pics: [], reaction: true },
+      ['👍', '👏', '❤️', '💡', '❓', '👎'].indexOf(initial),
+      onChange
+    );
+  }
+  if (q.image && !is(q, 'grid pin')) photo(root, q.image, q.alt);
+  let value = initial ?? null;
+  const read = () => value;
+  if (is(q, 'classic rating choice quiz multi')) {
+    const rate = is(q, 'classic rating'),
+      many = q.kind === 'multi' || (q.kind === 'quiz' && q.exact),
+      options = rate ? range(q.max - q.min + 1, q.min) : q.opts;
+    if (many)
+      el(
+        root,
+        'p',
+        '',
+        q.kind === 'quiz'
+          ? 'Wähle alle richtigen Antworten.'
+          : q.limit
+            ? 'Wähle bis zu ' + q.limit + ' Antworten.'
+            : 'Mehrere Antworten möglich.'
+      );
+    const buttons = el(root, 'div', rate ? 'rates' : q.reaction ? 'reactions' : 'answers');
+
+    if (rate) buttons.style.setProperty('--count', Math.min(5, options.length));
+    const refresh = () =>
+      [...buttons.children].forEach((b, i) => {
+        const v = rate ? options[i] : i,
+          selected = many ? value?.includes(i) : value === v;
+        b.setAttribute('aria-pressed', String(!!selected));
+        b.classList.toggle('selected', !!selected);
+        b.disabled = !!(many && !selected && q.limit && value?.length >= q.limit);
+      });
+    options.forEach((s, i) => {
+      const b = btn(buttons, '', () => {
+        if (many) value = value?.includes(i) ? value.filter((j) => j !== i) : [...(value || []), i];
+        else value = rate ? s : i;
+        refresh();
+        onChange();
+      });
+      b.style.setProperty('--c', palette(i));
+      if (q.pics?.[i]) photo(b, q.pics[i], s);
+      el(b, 'span', '', rate ? ratingLabel(q, i) : s);
+    });
+    refresh();
+    if (rate) ends(root, q.low, q.high);
+    return q.reaction ? () => options[value] : read;
+  }
+  if (q.kind === 'rank') {
+    value = value ? [...value] : [];
+    el(
+      root,
+      'p',
+      '',
+      'Tippe der Reihe nach auf deine Favoriten. Nochmal tippen entfernt einen Eintrag.' +
+        (q.limit ? ' Maximal ' + q.limit + '.' : '')
+    );
+    const box = el(root, 'div', 'answers');
+    function refresh() {
+      box.replaceChildren();
+      [...value, ...range(q.opts.length).filter((i) => !value.includes(i))].forEach((i) => {
+        const rank = value.indexOf(i);
+        const b = btn(
+          box,
+          (rank < 0 ? '+  ' : rank + 1 + '.  ') + q.opts[i],
+          () => {
+            if (rank < 0) value.push(i);
+            else value.splice(rank, 1);
+            refresh();
+            onChange();
+          },
+          rank < 0 ? '' : 'selected'
+        );
+        b.disabled = !!(rank < 0 && q.limit && value.length >= q.limit);
+      });
+    }
+    refresh();
+    return read;
+  }
+  if (q.kind === 'points') {
+    value = value?.slice() || q.opts.map(() => 0);
+    const total = el(root, 'strong', 'balance'),
+      fields = [];
+    const refresh = () => {
+      total.textContent = 100 - sum(value.map((v) => Number(v) || 0)) + ' Punkte übrig';
+      total.classList.toggle('error', sum(value) > 100);
+    };
+    q.opts.forEach((s, i) => {
+      const row = el(root, 'div', 'allocation');
+      el(row, 'span', '', s);
+      const adjust = (delta) => {
+        value[i] = Math.min(100, Math.max(0, (value[i] || 0) + delta));
+        f.value = value[i];
+        refresh();
+        onChange();
+      };
+      btn(row, '−', () => adjust(-1), '', 'Einen Punkt abziehen');
+      const f = el(row, 'input');
+      fields.push(f);
+      f.type = 'number';
+      f.min = 0;
+      f.max = 100;
+      f.value = value[i];
+      f.setAttribute('aria-label', s);
+      f.oninput = () => {
+        value[i] = f.valueAsNumber;
+        refresh();
+        onChange();
+      };
+      btn(row, '+', () => adjust(1), '', 'Einen Punkt addieren');
+    });
+    btn(
+      root,
+      'Gleich verteilen',
+      () => {
+        value = fields.map((f, i) =>
+          Number((f.value = Math.floor(100 / fields.length) + (i < 100 % fields.length ? 1 : 0)))
+        );
+        refresh();
+        onChange();
+      },
+      'link'
+    );
+    refresh();
+    return read;
+  }
+  if (q.kind === 'scales') {
+    value = value?.slice() || q.opts.map(() => undefined);
+    q.opts.forEach((s, i) => {
+      const block = el(root, 'div', 'statement'),
+        head = el(block, 'div', 'row');
+      el(head, 'strong', '', s);
+      const out = el(head, 'b', 'step', value[i] ?? '–');
+      const r = el(block, 'input');
+      r.type = 'range';
+      r.min = q.min;
+      r.max = q.max;
+      r.value = value[i] ?? Math.round((q.min + q.max) / 2);
+      r.setAttribute('aria-label', s);
+      const sync = () => {
+        value[i] = +r.value;
+        out.textContent = r.value;
+        onChange();
+      };
+      r.oninput = r.onclick = sync;
+      ends(block, q.low, q.high);
+      btn(block, 'Wert übernehmen', sync, 'link');
+      if (q.skip)
+        btn(
+          block,
+          'Keine Angabe',
+          () => {
+            value[i] = null;
+            out.textContent = 'Übersprungen';
+            onChange();
+          },
+          'link'
+        );
+    });
+    return read;
+  }
+  if (q.kind === 'grid') {
+    value = value?.slice() || q.opts.map(() => null);
+    el(root, 'p', '', 'Setze für jeden Eintrag einen Punkt.');
+    let active = 0;
+    const tabs = el(root, 'div', 'actions'),
+      box = xy(root, q),
+      caption = el(root, 'p');
+    const toPct = (p) =>
+      p.map((x, j) =>
+        j ? 100 - ((x - q.min) * 100) / (q.max - q.min) : ((x - q.min) * 100) / (q.max - q.min)
+      );
+    const refresh = () => {
+      tabs.replaceChildren();
+      box.querySelectorAll('.dot').forEach((d) => d.remove());
+      q.opts.forEach((s, i) => {
+        btn(
+          tabs,
+          (value[i] ? '✓ ' : '') + s,
+          () => {
+            active = i;
+            refresh();
+          },
+          active === i ? 'primary' : ''
+        );
+        if (value[i]) dot(box, toPct(value[i]), i, i + 1);
+      });
+      caption.textContent =
+        q.opts[active] +
+        (value[active] ? ' · ' + value[active].map(pretty).join(' / ') : ' · Noch offen');
+      pointer(
+        box,
+        (p) => {
+          value[active] = [p[0], 100 - p[1]].map(
+            (x) => +(q.min + (x * (q.max - q.min)) / 100).toFixed(2)
+          );
+          if (value.includes(null)) active = value.indexOf(null);
+          refresh();
+          onChange();
+        },
+        value[active] ? toPct(value[active]) : null
+      );
+    };
+    refresh();
+    return read;
+  }
+  if (q.kind === 'pin') {
+    el(root, 'p', '', 'Tippe auf das Bild, um deinen Punkt zu setzen.');
+    pinBox(root, q, value ? [value] : [], (p) => {
+      value = p;
+      onChange();
+    });
+    return read;
+  }
+  if (is(q, 'open cloud ideas qa')) {
+    const cloud = q.kind === 'cloud';
+    el(
+      root,
+      'p',
+      '',
+      (cloud ? 'Je ein Begriff pro Feld. ' : '') +
+        (q.limit === 1 ? '' : 'Bis zu ' + q.limit + (cloud ? ' Begriffe.' : ' Beiträge.')) +
+        (q.moderate ? ' Nach Freigabe sichtbar.' : '')
+    );
+    const box = el(root, 'div'),
+      fields = [];
+    const add = (s) => {
+      const f = input(
+        box,
+        (cloud ? 'Begriff ' : 'Beitrag ') + (fields.length + 1),
+        s,
+        onChange,
+        cloud ? 'text' : 'area',
+        cloud ? 35 : 500
+      );
+      fields.push(f);
+      more.hidden = fields.length >= q.limit;
+      return f;
+    };
+    const more = btn(root, cloud ? '+ Begriff' : '+ Beitrag', () => add('').focus(), 'link');
+    (value?.length ? value : ['']).forEach(add);
+    return () => fields.map((f) => f.value.trim()).filter(Boolean);
+  }
+  if (compound(q)) {
+    el(
+      root,
+      'p',
+      '',
+      q.kind === 'form'
+        ? 'Nur die Sitzungsleitung erhält die Angaben. Beachte den Speicherhinweis vor der Abgabe.'
+        : 'Alle Antworten zusammen abschicken. * Pflichtangabe. Freitext kann öffentlich angezeigt werden.'
+    );
+    const readers = q.parts.map((p, i) => {
+      const box = el(root, 'div', 'sub');
+      el(box, 'strong', '', p.title + (p.required && !content(p) ? ' *' : ''));
+      if (content(p)) {
+        showContent(box, p);
+        return () => null;
+      }
+      let touched = value?.[i] != null;
+      const field = ballot(box, p, value?.[i], () => {
+        touched = true;
+        onChange();
+      });
+      return () => (!p.required && !touched ? null : field());
+    });
+    return () =>
+      readers.map((get) => {
+        const x = get();
+        return x === '' || x == null || (Array.isArray(x) && x.every((y) => y == null)) ? null : x;
+      });
+  }
+  if (q.kind === 'podium') {
+    el(root, 'p', '', 'Die Platzierungen erscheinen auf der Präsentation.');
+    return () => null;
+  }
+  const number = is(q, 'guess numeric');
+  const f = input(
+    root,
+    q.kind === 'guess'
+      ? pretty(q.min) + ' – ' + pretty(q.max) + ' ' + q.unit
+      : q.kind === 'written'
+        ? 'Deine Antwort'
+        : formats[q.kind][0],
+    value,
+    onChange,
+    number ? 'number' : { phone: 'tel', email: 'email', date: 'date' }[q.kind] || 'text',
+    q.kind === 'email' ? 254 : 240
+  );
+  if (number) {
+    f.step = 'any';
+    if (q.kind === 'guess') {
+      f.min = q.min;
+      f.max = q.max;
+    }
+  }
+  return () => (number ? (f.value === '' ? null : f.valueAsNumber) : f.value.trim());
+}
+
+function examples(q) {
+  if (content(q)) return ['👏', '💡', '👍', '👍'];
+  if (q.kind === 'podium') return [];
+  if (q.kind === 'form') return [];
+  if (q.kind === 'survey') return [];
+  return range(12)
+    .map((i) => {
+      const n = q.opts?.length,
+        j = i * i + (i % 5),
+        x = j % n;
+      switch (q.kind) {
+        case 'classic':
+        case 'rating':
+          return q.min + (j % (q.max - q.min + 1));
+        case 'choice':
+        case 'quiz':
+          return q.kind === 'quiz' && q.exact ? [x] : x;
+        case 'multi':
+        case 'rank':
+          return range(Math.min(n, q.limit || n, 3)).map((k) => (k + x) % n);
+        case 'points':
+          return range(n).map((k) => (k === x ? 60 : 0) + (k === (x + 1) % n ? 40 : 0));
+        case 'grid':
+          return range(n).map((k) =>
+            [((j + k * 2) % 9) + 1, ((i + k * 3) % 9) + 1].map(
+              (a) => q.min + (a / 10) * (q.max - q.min)
+            )
+          );
+        case 'scales':
+          return range(n).map((k) => q.min + ((j + k) % (q.max - q.min + 1)));
+        case 'guess':
+          return +(q.min + ((q.max - q.min) * ((j % 13) + 1)) / 15).toFixed(2);
+        case 'pin':
+          return [20 + (j % 61), 25 + i * 4];
+        case 'cloud':
+          return [
+            [
+              'Neugier',
+              'Mut',
+              'Team',
+              'Erfahrung',
+              'Team',
+              'Klarheit',
+              'Austausch',
+              'Team',
+              'Freude',
+              'Mut',
+              'Team',
+              'Klarheit'
+            ][i]
+          ];
+        case 'written':
+          return i % 3 ? q.solutions.split('\n')[0] : 'Andere Antwort';
+        default:
+          return [
+            [
+              'Mehr Zeit für Fragen',
+              'Ein Austausch in kleinen Gruppen',
+              'Wir könnten gemeinsam ein Beispiel erarbeiten.',
+              'Was passiert als Nächstes?'
+            ][i % 4]
+          ];
+      }
+    })
+    .slice(0, board(q) ? 4 : 12);
+}
+function graph(root, rows, view, percent = false, denominator) {
+  const total = sum(rows.map((r) => r.value)),
+    scale = rows.reduce((m, r) => Math.max(m, r.value), 0.001);
+  const ring = view === 'donut' || view === 'pie';
+  const legend = el(root, 'div', ring ? 'circleChart' : 'chartBody');
+  if (ring) {
+    const wheel = el(legend, 'div', 'wheel ' + view);
+    let offset = 0;
+    if (total)
+      wheel.style.background =
+        'conic-gradient(' +
+        rows
+          .map((r, i) => {
+            const start = offset;
+            offset += (100 * r.value) / total;
+            return palette(i) + ' ' + start + '% ' + offset + '%';
+          })
+          .join(',') +
+        ')';
+  }
+  const box = el(legend, 'div', view === 'columns' ? 'columns' : 'barList');
+  if (!rows.length) el(box, 'p', '', 'Noch keine Antworten.');
+  rows.forEach(({ label, value }, i) => {
+    const row = el(box, 'div', 'barRow');
+    row.style.setProperty('--tone', palette(i));
+    const l = el(row, 'span', 'key');
+    el(l, 'i');
+    el(l, 'span', '', label);
+    const score = percent
+      ? pretty((100 * value) / ((ring ? total : denominator) || total || 1)) + ' %'
+      : pretty(value);
+    el(row, 'strong', '', score);
+    if (ring || view === 'list') return;
+    if (view === 'dots') {
+      const dots = el(row, 'div', 'dotStrip');
+      for (let j = 0; j < Math.ceil(value / Math.max(1, Math.ceil(scale / 45))); j++) el(dots, 'i');
+    } else {
+      const track = el(row, 'div', 'detailTrack');
+      const bar = el(track, 'div');
+      bar.style[view === 'columns' ? 'height' : 'width'] = (value / scale) * 100 + '%';
+    }
+  });
+  if (view === 'dots' && scale > 45)
+    el(root, 'p', '', 'Ein Punkt entspricht bis zu ' + Math.ceil(scale / 45) + ' Stimmen.');
+}
+function cloud(root, rows) {
+  if (!rows.length) {
+    el(root, 'p', '', 'Die ersten Begriffe erscheinen hier.');
+    return;
+  }
+  const box = el(root, 'div', 'wordCloud');
+  const max = rows[0].value;
+  // Place the largest word centrally with alternating rows above and below.
+  const words = rows.slice(0, 150);
+  const lines = Array.from(
+    { length: Math.min(words.length, Math.max(1, Math.ceil(Math.sqrt(words.length) * 1.5))) },
+    () => []
+  );
+  const weight = lines.map(() => 0);
+  words.forEach((word, i) => {
+    const row = weight.indexOf(Math.min(...weight));
+    lines[row].push(word);
+    weight[row] += Math.max(3, word.label.length + 1) * (0.9 + (2.6 * word.value) / max);
+  });
+  const stack = lines
+    .map((line, i) => ({ line, order: i % 2 ? -i : i }))
+    .sort((a, b) => a.order - b.order);
+  for (const { line } of stack) {
+    const strip = el(box, 'div', 'wordStrip');
+    line.forEach((word) => {
+      const { value, label } = word,
+        i = words.indexOf(word);
+      const e = el(strip, 'span', '', label);
+      e.style.color = palette(i);
+      e.style.fontSize = 0.82 + (2.65 * value) / max + 'em';
+      e.title = label + ' · ' + value;
+      e.setAttribute('aria-label', e.title);
+    });
+  }
+  if (rows.length > 150)
+    el(root, 'p', '', 'Die 150 häufigsten Begriffe. Alle Begriffe stehen im Export.');
+}
+function boardView(root, q, entries, mode) {
+  const list = entries.filter((a) => !a.pending);
+  if (!list.length) {
+    el(root, 'p', '', 'Hier erscheinen die freigegebenen Beiträge.');
+    return;
+  }
+  const box = el(root, 'div', 'wall ' + q.view);
+  const show = q.view === 'spotlight' ? [list.find((e) => e.focus) || list[0]] : list;
+  show.forEach((a) => {
+    const card = el(box, 'div', 'noteCard' + (a.focus ? ' chosen' : ''));
+    if (a.label) el(card, 'small', 'step', a.label);
+    el(card, 'div', '', a.text);
+    if (a.reply) el(card, 'p', '', 'Antwort · ' + a.reply);
+    if (a.done) el(card, 'small', '', '✓ Beantwortet');
+    if (a.likes || mode === 'guest' || is(q, 'qa ideas')) {
+      const tags = el(card, 'div', 'reactions');
+      for (const emoji of q.kind === 'ideas' ? ['👍', '👏', '💡', '💚', '🔥'] : ['▲']) {
+        if (mode === 'guest' && !guestLocked())
+          btn(
+            tags,
+            emoji + ' ' + (a.counts[emoji] || 0),
+            () => sendAction(a.id, emoji),
+            a.mine === emoji ? 'selected' : ''
+          );
+        else if (a.counts?.[emoji]) el(tags, 'b', '', emoji + ' ' + a.counts[emoji]);
+      }
+    }
+  });
+  if (q.view === 'flow') requestAnimationFrame(() => (box.scrollTop = box.scrollHeight));
+}
+function paint(root, q, r, n, { reveal = false, percent = false, mode = '', part = 0 } = {}) {
+  const view = q.view;
+  if (q.desc) el(root, 'p', '', q.desc);
+  if (content(q)) {
+    showContent(root, q);
+    if (n) graph(root, r.rows, 'list');
+    return;
+  }
+  if (q.image && !is(q, 'pin grid')) photo(root, q.image, q.alt);
+  if (q.kind === 'form') {
+    el(root, 'p', '', 'Hier ist nur die Zahl der abgegebenen Formulare sichtbar.');
+    el(root, 'strong', 'bigValue', n + (n === 1 ? ' Formular' : ' Formulare'));
+    return;
+  }
+  if (q.kind === 'survey') {
+    const p = q.parts[part],
+      a = r.parts[part];
+    el(root, 'h3', '', part + 1 + '. ' + p.title);
+    el(root, 'small', '', a.count + ' Antworten');
+    paint(root, p, a.result, a.count, { reveal, percent });
+    return;
+  }
+  if (q.kind === 'podium') {
+    if (!r.rows.length) {
+      el(root, 'p', '', 'Noch keine Quizpunkte.');
+      return;
+    }
+    const box = el(root, 'div', view === 'podium' ? 'podium' : '');
+    if (view === 'podium')
+      r.rows.slice(0, 3).forEach((a, i) => {
+        const s = el(box, 'div');
+        el(s, 'b', '', i + 1 + '. ' + a.label);
+        el(s, 'div', '', a.value + ' Pkt.');
+      });
+    if (view !== 'podium' || r.rows.length > 3)
+      graph(
+        root,
+        r.rows
+          .slice(view === 'podium' ? 3 : 0)
+          .map((a, i) => ({ ...a, label: i + (view === 'podium' ? 4 : 1) + '. ' + a.label })),
+        'list'
+      );
+    return;
+  }
+  if (is(q, 'classic rating scales guess')) {
+    const stats = el(root, 'div', 'actions');
+    el(stats, 'b', 'step', 'Ø ' + pretty(r.mean) + (q.unit ? ' ' + q.unit : ''));
+    if (q.kind === 'guess') el(stats, 'b', 'step', 'Median ' + pretty(r.median));
+  }
+  if (is(q, 'choice quiz multi') && q.pics?.some(Boolean)) {
+    const cards = el(root, 'div', 'tiles');
+    q.opts.forEach((s, i) => {
+      const c = el(cards, 'div');
+      photo(c, q.pics[i], s);
+      el(c, 'small', '', s);
+    });
+  }
+  if (q.kind === 'rank' && view === 'order') {
+    const list = el(root, 'div', 'rankList');
+    r.rows.forEach((row, i) => {
+      const line = el(list, 'div', 'ranked');
+      el(line, 'b', 'step', row.value ? i + 1 : '–');
+      const info = el(line, 'div');
+      el(info, 'strong', '', row.label);
+      el(info, 'small', '', 'Ø Platz ' + pretty(row.position) + ' · ' + row.first + ' × Platz 1');
+      el(line, 'strong', '', row.value + ' Pkt.');
+    });
+    el(
+      root,
+      'p',
+      '',
+      'Die erste Wahl erhält ' +
+        q.opts.length +
+        ' Punkte. Nicht gewählte Optionen erhalten null Punkte.'
+    );
+  } else if (board(q)) boardView(root, q, r.entries, mode);
+  else if (view === 'cloud') cloud(root, r.rows);
+  else if (q.kind === 'scales') {
+    for (const a of r.lines) {
+      const line = el(root, 'div', 'row statement');
+      el(line, 'strong', '', a.label);
+      el(line, 'b', 'step', 'Ø ' + pretty(a.mean));
+      if (view === 'means') {
+        const track = el(root, 'div', 'axisTrack');
+        if (a.mean !== null) dot(track, [((a.mean - q.min) / (q.max - q.min)) * 100, 50]);
+        ends(root, q.low, q.high);
+      } else graph(root, a.rows, 'columns');
+    }
+  } else if (q.kind === 'grid') {
+    const box = xy(root, q);
+    r.items.forEach(({ label, mean, points }, i) => {
+      if (n)
+        for (const p of view === 'scatter' ? points : [mean])
+          dot(
+            box,
+            [((p[0] - q.min) * 100) / (q.max - q.min), 100 - ((p[1] - q.min) * 100) / (q.max - q.min)],
+            i,
+            i + 1
+          );
+      const item = el(root, 'p', 'key');
+      item.style.setProperty('--tone', palette(i));
+      el(item, 'i');
+      el(item, 'span', '', i + 1 + '. ' + label + ' · ' + mean.map(pretty).join(' / '));
+    });
+  } else if (q.kind === 'pin') {
+    pinBox(root, q, r.points, null, reveal);
+    if (reveal && q.target)
+      el(
+        root,
+        'p',
+        '',
+        r.points.filter((p) => correctAnswer(q, p)).length + ' von ' + n + ' im Zielbereich'
+      );
+  } else if (q.kind === 'guess') {
+    if (view === 'histogram') {
+      const bins = range(6).map((i) => ({
+        label:
+          pretty(q.min + (i * (q.max - q.min)) / 6) +
+          ' – ' +
+          pretty(q.min + ((i + 1) * (q.max - q.min)) / 6),
+        value: 0
+      }));
+      r.numbers.forEach(
+        (x) => bins[Math.min(5, Math.floor(((x - q.min) * 6) / (q.max - q.min)))].value++
+      );
+      graph(root, bins, 'bars');
+    } else {
+      const box = el(root, 'div', 'axisTrack guesses');
+      r.numbers.forEach(
+        (v, i) =>
+          (dot(box, [((v - q.min) / (q.max - q.min)) * 100, 10 + (i % 6) * 15], i).title = pretty(v))
+      );
+      ends(root, pretty(q.min), pretty(q.max));
+    }
+  } else if (q.kind === 'written' && view === 'bubbles')
+    boardView(
+      root,
+      q,
+      r.rows.map((x) => ({ text: x.label + ' × ' + x.value }))
+    );
+  else {
+    const rows = r.rows.map((a, i) => ({
+      ...a,
+      label:
+        (q.kind === 'rank' ? i + 1 + '. ' : '') +
+        (reveal && q.correct?.includes(i) ? '✓ ' : '') +
+        a.label
+    }));
+    graph(
+      root,
+      rows,
+      view === 'three' ? 'columns' : view,
+      percent,
+      is(q, 'choice multi quiz rating classic') ? n : undefined
+    );
+    if (q.kind === 'points') el(root, 'p', '', 'Durchschnittliche Punkte je Option');
+    if (q.kind === 'rank')
+      el(
+        root,
+        'p',
+        '',
+        'Platz 1 erhält ' + q.opts.length + ' Punkte, jeder weitere Platz einen weniger.'
+      );
+    if (q.kind === 'multi' || (q.kind === 'quiz' && q.exact))
+      el(
+        root,
+        'p',
+        '',
+        view === 'pie' || view === 'donut' ? 'Anteil aller Nennungen' : 'Mehrfachnennungen möglich'
+      );
+    if (is(q, 'classic rating')) ends(root, q.low, q.high);
+  }
+  if (reveal) {
+    const sol =
+      q.kind === 'written'
+        ? q.solutions.split('\n').join(' / ')
+        : q.kind === 'guess'
+          ? q.solution
+          : q.correct?.map((i) => q.opts[i]).join(' · ');
+    if (sol !== undefined && sol !== '') el(root, 'p', 'solution', 'Lösung · ' + sol);
+  }
+}
+
+// Adapt rich slides to the same cards used by the quick editor and templates.
+const richKind = (q) => (q.slide ? formats[q.slide.kind][0] : types[q.type][0]);
+const quizMode = (q) => q.type === 'quiz' || q.slide?.kind === 'podium';
+const reviewable = (q) =>
+  textual(q.type) ||
+  (!!q.slide &&
+    (is(q.slide, 'open cloud qa ideas written') ||
+      (q.slide.kind === 'survey' && q.slide.parts.some((p) => is(p, 'short open cloud')))));
+const pointValue = (q) => (q.slide?.bonus && q.seconds ? 1000 : 1);
+function wrapSlide(s) {
+  return makeQuestion(quiz(s) ? 'quiz' : 'detail', s.title, [], {
+    slide: s,
+    seconds: s.seconds || 0,
+    hidden: !!s.hidden
+  });
+}
+function fromQuick(q) {
+  if (q.slide) return q.slide;
+  const kind = {
+    scale: q.scale === 5 ? 'classic' : 'rating',
+    single: 'choice',
+    multi: 'multi',
+    text: 'open',
+    words: 'cloud',
+    quiz: 'quiz',
+    rank: 'rank'
+  }[q.type];
+  const s = make(kind, q.question);
+  if (q.type === 'scale')
+    Object.assign(s, { low: q.left, high: q.right, max: q.scale, style: 'number' });
+  if (s.opts) {
+    s.opts = q.options.slice();
+    s.pics = s.opts.map(() => '');
+  }
+  if (q.type === 'quiz')
+    Object.assign(s, { correct: [q.correct - 1], seconds: q.seconds, bonus: false, exact: false });
+  if (textual(q.type)) s.limit = 1;
+  s.hidden = quiz(s) || q.hidden;
+  return s;
+}
+function saveSlide(s, i) {
+  const q = wrapSlide(s);
+  if (started) {
+    if (sessionEnded || survey || qaOnly || plan.length >= 50) return;
+    plan.push(q);
+    cards.push(makeCard(q, plan.length));
+    advance();
+    return;
+  }
+  if (i === null) {
+    if (plan.length >= 50) return;
+    plan.push(q);
+  } else plan[i] = q;
+  showPlan();
+}
+function editFormat(i = null, s = null) {
+  const open = (value) => {
+    editSlide(value, (v) => saveSlide(v, i));
+    $('changeFormat').onclick = () =>
+      gallery((k) => {
+        if (k === value.kind) return;
+        const title = $('editBody').querySelector('.titleInput').value;
+        $('editor').close();
+        open(make(k, title === formats[value.kind][2] ? undefined : title));
+      });
+  };
+  if (s) open(s);
+  else gallery((k) => open(make(k)));
+}
+function setupFormats() {
+  document.querySelectorAll('.dismiss').forEach((b) => (b.onclick = () => b.closest('dialog').close()));
+  $('allFormats').onclick = () => editFormat();
+  $('extendedEdit').onclick = () => {
+    const s = fromQuick(readQuickQuestion());
+    $('builder').close();
+    editFormat(editing, s);
+  };
+  $('layout').onchange = (e) => {
+    active().q.slide.view = e.target.value;
+    render();
+    changed();
+  };
+  $('percent').onclick = () => {
+    const c = active();
+    c.percent = !c.percent;
+    render();
+    changed();
+  };
+  $('subQuestion').onchange = (e) => {
+    active().part = Number(e.target.value);
+    render();
+    changed();
+  };
+  $('answerKey').onclick = () => {
+    const c = active();
+    if (!c.resolved) {
+      lockCard(c);
+      c.visible = true;
+    }
+    c.resolved = !c.resolved;
+    syncAll();
+    render();
+    changed();
+  };
+  $('rateText').onclick = () => {
+    const c = active();
+    c.voting = !c.voting;
+    c.visible = true;
+    syncAll();
+    render();
+    changed();
+  };
+  $('sorting').onchange = (e) => {
+    active().sort = e.target.value;
+    syncAll();
+    render();
+    changed();
+  };
+}
+function slideControls(c) {
+  const s = c?.q.slide;
+  $('slideTools').hidden = !s || !started || sessionEnded || qaOnly;
+  if ($('slideTools').hidden) return;
+  const dropdown = (id, items, val) => {
+    const select = $(id);
+    select.hidden = items.length <= 1;
+    if (select.dataset.round !== String(c.n)) {
+      select.replaceChildren();
+      items.forEach(([key, label]) => select.add(new Option(label, key)));
+      select.dataset.round = c.n;
+    }
+    select.value = String(val);
+  };
+  dropdown(
+    'layout',
+    views(s).map((v) => [v, layouts[v]]),
+    s.view
+  );
+  dropdown(
+    'subQuestion',
+    s.kind === 'survey' ? s.parts.map((p, i) => [i, i + 1 + '. ' + p.title]) : [],
+    c.part
+  );
+  $('percent').hidden = !is(s, 'rating multi choice quiz classic') || !c.visible;
+  $('percent').textContent = c.percent ? 'Anzahl' : 'Prozent';
+  $('answerKey').hidden =
+    quiz(s) || !(s.correct?.length || s.target || (s.kind === 'guess' && s.solution !== ''));
+  $('answerKey').textContent = c.resolved ? 'Lösung verbergen' : 'Auflösen';
+  $('rateText').hidden = s.kind !== 'open' || c.locked;
+  $('rateText').textContent = c.voting ? 'Weiter sammeln' : 'Beiträge bewerten';
+  $('sorting').hidden = !board(s);
+  $('sorting').value = c.sort;
+  $('show').hidden = content(s) || is(s, 'podium form');
+  $('lock').hidden = s.kind === 'podium';
+}
+// Records for reactions are kept private. The public view contains no owner keys.
+function trackEntries(c, id, value) {
+  if (!board(c.q.slide)) return;
+  c.entries = c.entries.filter((a) => a.owner !== id || value.includes(a.text));
+  for (const text of value)
+    if (!c.entries.some((a) => a.owner === id && a.text === text))
+      c.entries.push({
+        owner: id,
+        key: token(),
+        text,
+        react: new Map(),
+        label: '',
+        reply: '',
+        focus: false,
+        done: false
+      });
+}
+function boardRows(c, id) {
+  const rows = c.entries
+    .filter((a) => c.approved.has(a.owner))
+    .map((a) => {
+      const counts = {};
+      for (const emoji of a.react.values()) counts[emoji] = (counts[emoji] || 0) + 1;
+      const row = {
+        text: a.text,
+        likes: a.react.size,
+        counts,
+        reply: a.reply,
+        focus: a.focus,
+        done: a.done,
+        label: a.label
+      };
+      if (id) {
+        row.id = a.key;
+        row.mine = a.react.get(id) || '';
+      }
+      return row;
+    });
+  if (c.sort === 'recent') rows.reverse();
+  if (c.sort === 'popular') rows.sort((a, b) => b.likes - a.likes);
+  if (c.sort === 'label') rows.sort((a, b) => a.label.localeCompare(b.label, 'de'));
+  return rows.sort((a, b) => Number(b.focus) - Number(a.focus) || Number(a.done) - Number(b.done));
+}
+function syncBoard(c) {
+  for (const [id, p] of people)
+    if (inboundRound(p) === c.n)
+      send(p, {
+        type: 'reactions',
+        round: c.n,
+        items: canReact(c) ? boardRows(c, id) : []
+      });
+}
+function canReact(c) {
+  const s = c.q.slide;
+  return !!s && board(s) && c.visible && (s.kind !== 'open' || c.voting);
+}
+function reactTo(c, id, m) {
+  if (!c || !canReact(c) || c.locked) return;
+  const a = c.entries.find((a) => a.key === m.key && c.approved.has(a.owner));
+  const allowed = c.q.slide.kind === 'ideas' ? ['👍', '👏', '💡', '💚', '🔥'] : ['▲'];
+  if (!a || !allowed.includes(m.emoji)) return;
+  if (a.react.get(id) === m.emoji) a.react.delete(id);
+  else a.react.set(id, m.emoji);
+  syncBoard(c);
+  changed();
+}
+function sendAction(key, emoji) {
+  if (online) send(channel, { type: 'react', round, key, emoji });
+}
+function editEntries(line, c, id) {
+  for (const a of c.entries.filter((a) => a.owner === id)) {
+    const box = el(line, 'div', 'sub');
+    el(box, 'strong', '', a.text);
+    const buttons = el(box, 'div', 'actions');
+    function act(label, fn) {
+      btn(
+        buttons,
+        label,
+        () => {
+          if (reviewedCard !== c || !c.entries.includes(a) || !c.approved.has(id) || sessionEnded)
+            return;
+          fn();
+          syncBoard(c);
+          changed();
+          reviewState = null;
+          openReview(c);
+        },
+        'link'
+      );
+    }
+    act(a.focus ? 'Lösen' : 'Hervorheben', () => {
+      for (const t of c.entries) t.focus = t === a && !t.focus;
+    });
+    act('Thema', () => {
+      const s = prompt('Thema', a.label);
+      if (s !== null) a.label = s.slice(0, 50);
+    });
+    act('Antworten', () => {
+      const s = prompt('Antwort', a.reply);
+      if (s !== null) {
+        a.reply = s.slice(0, 500);
+        a.done = !!a.reply;
+      }
+    });
+    act(a.done ? 'Wieder öffnen' : 'Beantwortet', () => (a.done = !a.done));
+  }
+}
+function reviewText(s, v) {
+  if (s?.kind === 'survey')
+    return (
+      s.parts
+        .map((p, i) =>
+          is(p, 'open short cloud') && v[i] !== null ? p.title + ' · ' + [v[i]].flat().join(' / ') : ''
+        )
+        .filter(Boolean)
+        .join('\n') || 'Ohne Freitext'
+    );
+  return Array.isArray(v) ? v.join(' · ') : String(v);
+}
+function acceptedValues(c, includeText) {
+  const s = c.q.slide,
+    values = [];
+  for (const [id, v] of c.votes) {
+    if (v == null) continue;
+    if (!reviewable(c.q) || (includeText && c.approved.has(id))) values.push(v);
+    else if (s.kind === 'survey')
+      values.push(v.map((x, i) => (is(s.parts[i], 'open short cloud') ? null : x)));
+  }
+  return values;
+}
+function richResult(c, includeText = true, archive = false) {
+  const s = c.q.slide;
+  if (s.kind === 'form')
+    return {
+      fields: s.parts.map((p) => p.title),
+      answers: archive && saveForms ? [...c.votes.values()] : []
+    };
+  if (s.kind === 'podium')
+    return { rows: archive ? [] : highScores().map((r) => ({ label: r.name, value: r.points })) };
+  if (board(s)) return { entries: includeText ? boardRows(c) : [] };
+  const r = results(s, acceptedValues(c, includeText));
+  if (archive && s.kind === 'written' && !includeText) r.rows = [];
+  return r;
+}
+function slideInfo(c) {
+  const s = c.q.slide;
+  const revealed = c.q.type === 'quiz' ? c.visible : c.visible && !!c.resolved;
+  const visible = publicQuestion(s);
+  if (revealed)
+    for (const k of ['correct', 'solutions', 'solution', 'target'])
+      if (s[k] !== undefined) visible[k] = s[k];
+  return { slide: visible, part: c.part, revealed, percent: c.percent };
+}
+function drawSlide(root, v) {
+  const s = v.slide;
+  if (!v.visible) {
+    if (s.desc) el(root, 'p', '', s.desc);
+    if (s.image) photo(root, s.image, s.alt);
+    s.opts?.forEach((label, i) => {
+      const item = el(root, 'div', 'key statement');
+      if (s.pics?.[i]) photo(item, s.pics[i], label);
+      el(item, 'strong', '', label);
+    });
+    el(root, 'p', 'cover', 'Ergebnisse verdeckt');
+    return;
+  }
+  paint(root, s, v.info.detail, v.info.total, { part: v.part, percent: v.percent, reveal: v.revealed });
+}
+function detailReport(c, r) {
+  const s = c.q.slide;
+  r.typ = s.kind;
+  r.folie = publicQuestion(s);
+  r.ergebnis = richResult(c, keepText, true);
+  if (reviewable(c.q)) r.freigegeben = c.approved.size;
+  if (quiz(s)) {
+    r.aufgeloest = c.visible;
+    r.zeitlimitSekunden = s.seconds;
+    if (c.visible) r.richtig = [...c.votes.values()].filter((v) => correctAnswer(s, v)).length;
+  }
+  if (c.resolved || (quiz(s) && c.visible)) r.folie = slideInfo(c).slide;
+  if (s.kind === 'classic') {
+    r.verteilung = r.ergebnis.rows.map((a) => a.value);
+    r.skala = 5;
+    r.pole = [s.low, s.high];
+  }
+  if (r.ergebnis.mean != null) r.durchschnitt = r.ergebnis.mean;
+  return r;
+}
+function showDetailReport(item, r) {
+  if (r.typ === 'podium') {
+    el(item, 'p', '', 'Die personenbezogene Rangliste bleibt in der Sitzung.');
+    return;
+  }
+  if (r.typ === 'form') {
+    el(
+      item,
+      'p',
+      '',
+      r.ergebnis.answers.length
+        ? 'Die Formulardaten sind im Export enthalten.'
+        : 'Nur die Anzahl der Einsendungen wurde übernommen.'
+    );
+    return;
+  }
+  if (r.typ === 'survey')
+    r.folie.parts.forEach((s, i) => {
+      const a = r.ergebnis.parts[i];
+      el(item, 'h3', '', s.title);
+      paint(item, s, a.result, a.count, { reveal: true });
+    });
+  else paint(item, r.folie, r.ergebnis, r.stimmen, { reveal: true });
+}
+function detailCsv(r, line) {
+  if (r.typ === 'form' && r.ergebnis.answers.length) {
+    r.ergebnis.answers.forEach((a, i) =>
+      a.forEach((x, j) => {
+        const p = r.folie.parts[j],
+          v =
+            x == null
+              ? ''
+              : p.kind === 'choice'
+                ? p.opts[x]
+                : p.kind === 'multi'
+                  ? x.map((k) => p.opts[k]).join(' | ')
+                  : String(x);
+        line(i + 1, p.title + ' · ' + v);
+      })
+    );
+    return;
+  }
+  let count = 0;
+  function visit(x, path) {
+    if (x && typeof x === 'object') {
+      for (const [k, v] of Object.entries(x)) visit(v, path ? path + '.' + k : k);
+      return;
+    }
+    if (typeof x === 'number') line('', path, x);
+    else line('', path + ' · ' + String(x ?? ''));
+    count++;
+  }
+  visit(r.ergebnis, '');
+  if (!count) line();
+}
+function guestWall(items) {
+  const box = $('voteWall');
+  box.replaceChildren();
+  if (items?.length && guestQ?.slide) boardView(box, { ...guestQ.slide, view: 'list' }, items, 'guest');
+}
+function guestInput(s) {
+  const root = $('voting');
+  root.replaceChildren();
+  $('chooseLabel').textContent = formats[s.kind][0];
+  $('guestEnds').hidden = true;
+  $('guestTip').textContent = reviewable(guestQ)
+    ? 'Die Moderation prüft Textbeiträge vor der Veröffentlichung.'
+    : '';
+  if (s.kind === 'podium') {
+    paint(root, s, { rows: guestInfo.ranking || [] }, 0);
+    return;
+  }
+  if (quiz(s) && !guestInfo.played)
+    input(root, 'Quizname (öffentlich, optional)', guestName, (v) => (guestName = v), 'text', 28);
+  const read = ballot(root, s, confirmed, () => {
+    choice = read();
+    updateButtons();
+  });
+}
+function slideQuestion(info, c, id) {
+  const s = c.q.slide;
+  if (c.waiting) return;
+  info.slide = publicQuestion(s);
+  if (s.kind === 'form') info.saveForms = saveForms;
+  if (s.kind === 'podium') info.ranking = highScores().map((r) => ({ label: r.name, value: r.points }));
+  if (board(s)) {
+    info.voting = c.voting;
+    info.items = canReact(c) ? boardRows(c, id) : [];
+  }
+  if (quiz(s)) {
+    info.alias = aliases.get(id);
+    info.played = cards.some((x) => x.q.type === 'quiz' && x.votes.has(id));
+  }
+  if (c.visible && (quiz(s) || c.resolved)) {
+    const sol =
+      s.kind === 'written'
+        ? s.solutions.split('\n').join(' / ')
+        : s.kind === 'guess'
+          ? String(s.solution)
+          : s.correct?.map((i) => s.opts[i]).join(' · ');
+    info.feedback =
+      (info.value === null
+        ? 'Keine Antwort. '
+        : correctAnswer(s, info.value)
+          ? '✓ Richtig! '
+          : 'Leider falsch. ') + (sol || '');
+  }
+}
+
 function setupHost() {
+  setupFormats();
   decorate();
   draw = chart();
   setupPlan();
@@ -7738,6 +10874,8 @@ function updateButtons() {
   if (field) field.disabled = !!locked || pending !== null;
   for (const b of $('choices').querySelectorAll('.rankLine button'))
     b.disabled = !!locked || pending !== null || b.dataset.blocked === 'true';
+  $('voting').inert = !!locked || pending !== null || !!guestInfo?.voting;
+  $('send').hidden = guestQ?.slide?.kind === 'podium' || !!guestInfo?.voting;
   $('send').disabled = !online || !!locked || pending !== null || !ok || same(choice, confirmed);
   $('send').textContent =
     pending !== null
@@ -7784,6 +10922,15 @@ function drawRank(target, dir) {
   }
 }
 function drawChoices() {
+  $('voting').hidden = !guestQ.slide || !!guestInfo?.voting;
+  $('voting').replaceChildren();
+  $('voteWall').replaceChildren();
+  $('choices').hidden = !!guestQ.slide || !!guestInfo?.waiting;
+  if (guestQ.slide) {
+    $('choices').replaceChildren();
+    guestInput(guestQ.slide);
+    return;
+  }
   const root = $('choices'),
     q = guestQ;
   root.replaceChildren();
@@ -7849,6 +10996,7 @@ function showVoteStatus(m) {
     label = m.seconds
       ? 'Nach dem Start hast du ' + m.seconds + ' Sekunden Zeit.'
       : 'Die Moderation startet gleich das Quiz.';
+  else if (m.feedback) label = m.feedback;
   else if (m.solution) {
     label =
       (confirmed === m.solution
@@ -7863,7 +11011,7 @@ function showVoteStatus(m) {
   } else if (m.refused) label = 'Diese Antwort konnte nicht gewertet werden.';
   else if (m.moderation === 'hidden') label = 'Dein Beitrag wurde nicht freigegeben.';
   else if (confirmed !== null) {
-    if (textual(m.kind))
+    if (m.moderation)
       label =
         m.moderation === 'approved'
           ? '✓ Freigegeben.'
@@ -7885,6 +11033,12 @@ function showVoteStatus(m) {
     : '';
 }
 function policyText(m) {
+  if (m.slide?.kind === 'form') {
+    $('policy').textContent = m.saveForms
+      ? 'Die Sitzungsleitung kann deine Formularangaben exportieren und lokal archivieren.'
+      : 'Deine Eingaben gehen an die Sitzungsleitung. Im Bericht erscheint nur die Anzahl.';
+    return;
+  }
   $('policy').textContent =
     (m.persist ? 'Lokales Archiv aktiv. ' : 'Lokales Archiv aus. ') +
     (m.keepText
@@ -7912,7 +11066,8 @@ function showStats(m) {
     n +
     (n === 1 ? ' Antwort' : ' Antworten') +
     (m.info.avg != null ? ' · Ø ' + fmt(m.info.avg) : '');
-  if (m.kind === 'words') showCloud(v, root);
+  if (m.slide) drawSlide(root, v);
+  else if (m.kind === 'words') showCloud(v, root);
   else if (m.kind === 'text') {
     if (!m.info.rows.length) node(root, 'p', 'Noch keine freigegebenen Beiträge.');
     for (const r of m.info.rows) node(root, 'blockquote', r.name);
@@ -7958,6 +11113,10 @@ function message(m) {
     policyText(m);
     return;
   }
+  if (m.type === 'reactions' && m.round === round && guestQ?.slide) {
+    guestWall(m.items);
+    return;
+  }
   if (m.type === 'stats') {
     showStats(m);
     return;
@@ -7979,9 +11138,14 @@ function message(m) {
     left: m.left,
     right: m.right
   });
+  if (m.slide) q.slide = m.slide;
   if (m.waiting && m.kind === 'quiz') {
     if (m.value !== null || !m.locked || m.options) return;
-  } else if (!validQuestion(q) || (m.value !== null && valueOfVote(q, m.value) === null)) return;
+  } else if (
+    (q.slide ? !Object.hasOwn(formats, q.slide.kind) : !validQuestion(q)) ||
+    (m.value !== null && valueOfVote(q, m.value) === null)
+  )
+    return;
   const changedQuestion = m.round !== round || !guestInfo || offlineShown;
   const reset =
     changedQuestion ||
@@ -8011,7 +11175,7 @@ function message(m) {
   round = m.round;
   $('number').value = round;
   status('Verbunden', true);
-  $('groom').textContent = 'Frage ' + round + ' von ' + m.total + ' · ' + types[q.type][0];
+  $('groom').textContent = 'Frage ' + round + ' von ' + m.total + ' · ' + richKind(q);
   $('gquestion').textContent = m.question;
   $('guestNav').hidden = !m.qa;
   $('steps').hidden = !m.survey;
@@ -8026,6 +11190,12 @@ function message(m) {
   }
   $('choices').hidden = $('chooseLabel').hidden = !!m.waiting;
   if (reset) drawChoices();
+  if (q.slide) {
+    $('voting').hidden = !!m.voting;
+    $('choices').hidden = true;
+    if (m.items) guestWall(m.items);
+    if (q.slide.kind === 'form') $('guestTip').textContent = $('policy').textContent;
+  }
   showVoteStatus(m);
   updateButtons();
   updateAsk();
@@ -8049,7 +11219,7 @@ function offlineView() {
   $('tonePanel').open = true;
 }
 function connect() {
-  const c = (channel = peer.connect(hostId, { reliable: true, serialization: 'json' }));
+  const c = (channel = peer.connect(hostId, { reliable: true, serialization: 'binary' }));
   if (!c) {
     recover();
     return;
@@ -8112,17 +11282,28 @@ function setupGuest() {
   $('prevStep').onclick = () => send(channel, { type: 'step', round: round - 1 });
   $('nextStep').onclick = () => send(channel, { type: 'step', round: round + 1 });
   $('send').onclick = () => {
-    if (guestLocked() || pending !== null) return;
+    if (guestLocked() || guestInfo?.voting || pending !== null) return;
     if (!online || !channel?.open) {
       recover();
       return;
     }
     pending = valueOfVote(guestQ, choice);
-    if (pending === null) return;
+    if (pending === null) {
+      $('result').textContent = 'Bitte alle erforderlichen Eingaben prüfen.';
+      return;
+    }
     updateButtons();
     $('result').textContent = '';
     ackTimer = setTimeout(recover, 8000);
-    if (!send(channel, { type: 'vote', round, value: pending })) recover();
+    if (
+      !send(channel, {
+        type: 'vote',
+        round,
+        value: pending,
+        ...(guestQ.slide && quiz(guestQ.slide) ? { alias: guestName } : {})
+      })
+    )
+      recover();
   };
   setTimeout(offlineView, 4500);
   launch();
@@ -8165,6 +11346,5 @@ setInterval(() => {
     }
   }
 }, 200);
-
 </script>
 </body></html>

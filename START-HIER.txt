@@ -4,7 +4,9 @@ Live-Abstimmung, Quiz und Fragen aus dem Publikum
 Für den Betrieb brauchst du nur die Datei index.html.
 
 Schnell ausprobieren
-1. Öffne index.html im Browser und wähle Vorlagen → Alle Formate.
+1. Öffne https://godmodeai2025.github.io/Echo/ oder die lokale index.html.
+   Wähle Alle 23 Formate für eigene Fragen, Quiz und Inhaltsfolien.
+   Unter Vorlagen → 7 Basisformate findest du eine fertige Beispielsitzung.
 2. Öffne Live → Beispieldaten ansehen. Mit Weiter wechselst du die Vorschau.
 3. Probiere auch Eigenes Tempo mit der Vorlage Feedback oder Nur Q&A aus.
 
@@ -12,7 +14,9 @@ Gemeinsam mit mehreren Geräten
 1. Stelle index.html unter einer für alle erreichbaren HTTPS-Adresse bereit.
    Ein lokaler Dateipfad auf deinem Gerät ist für andere Geräte unbrauchbar.
 2. Öffne die Adresse am Gastgebergerät. Prüfe vor dem Start die Einstellungen
-   für das lokale Archiv, die Handyansicht und die Übernahme von Texten.
+   für das lokale Archiv und die Handyansicht. Die Übernahme freigegebener
+   Texte und die Einzelangaben aus Kurzformularen sind getrennt schaltbar.
+   Standardmäßig bleiben bei beiden nur die Anzahlen.
 3. Starte die Sitzung und klicke auf Bühne öffnen. Teile nur dieses Fenster.
    Der Arbeitstab enthält auch den privaten Posteingang und die Auswertung.
 4. Alle scannen denselben QR-Code einmal. Lass den Arbeitstab geöffnet.
@@ -32,7 +36,8 @@ Im Paket
   Diagramme/            Vier Grafiken in PNG, SVG und Mermaid
   Echo-Vorschau.png     Ansicht der Vorbereitung
   TESTS.md              Testbericht und Anleitung zum Nachprüfen
-  Tests/                Optionale Entwicklertests
+  Echo-Formate.png      Alle 23 Frage- und Folienformate
+  tests/                Modelltests und Browsertests
   LICENSE               MIT-Lizenz
   Vorversionen/         Ältere Einzelvarianten für Audio oder WebRTC
 

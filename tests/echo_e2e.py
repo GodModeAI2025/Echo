@@ -7,6 +7,7 @@ PeerJS-Nachrichten. Die eigentlichen WebRTC-Kanäle laufen zwischen Browserseite
 
 from contextlib import contextmanager
 import csv
+import os
 import io
 import json
 from pathlib import Path
@@ -47,6 +48,12 @@ def room(browser):
     context = browser.new_context(viewport={"width": 1366, "height": 865})
     context.set_default_timeout(15000)
     connect_signalling(context)
+    context.add_init_script("""
+        const PeerConnection = window.RTCPeerConnection;
+        window.RTCPeerConnection = class extends PeerConnection {
+          constructor(config, ...args) { super({...config, iceServers: []}, ...args); }
+        };
+    """)
     context.route(URL + "**", lambda route: route.fulfill(
         body=APP.read_bytes(), content_type="text/html; charset=utf-8"
     ))
@@ -285,11 +292,18 @@ def quiz_timer(host):
 
 if __name__ == "__main__":
     with sync_playwright() as playwright:
-        firefox = playwright.firefox.launch()
+        engine = os.environ.get("ECHO_BROWSER", "firefox")
+        browser = (playwright.chromium.launch(
+            executable_path=os.environ.get("CHROMIUM_PATH"),
+            args=["--disable-webgl", "--mute-audio", "--disable-background-networking"],
+        ) if engine == "chromium" else playwright.firefox.launch(firefox_user_prefs={
+            "media.peerconnection.ice.loopback": True,
+            "media.peerconnection.ice.obfuscate_host_addresses": False,
+        }))
         try:
             for scenario in [all_formats, questions_only, survey, quiz_timer]:
-                with room(firefox) as page:
+                with room(browser) as page:
                     scenario(page)
                 print("OK", scenario.__name__, flush=True)
         finally:
-            firefox.close()
+            browser.close()
