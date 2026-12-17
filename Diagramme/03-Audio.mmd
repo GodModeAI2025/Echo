@@ -1,0 +1,7 @@
+flowchart TD
+    A["Handy kodiert Antwort"] --> B["Lautsprecher"]
+    B -->|Schall im Raum| D["Mikrofon"]
+    D --> E["AudioWorklet dekodiert"]
+    E --> F{"Paket gültig?"}
+    F -->|Ja| G["Stimme setzen"]
+    F -->|Nein| I["Verwerfen"]

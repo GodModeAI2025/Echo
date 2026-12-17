@@ -1,0 +1,28 @@
+Echo · Schnellstart
+
+Öffne nach dem Entpacken index.html für die aktuelle Hybridversion.
+Sie enthält die gesamte Anwendung mit WebRTC, Audio, lokaler Speicherung
+und Export. Die Datei kann einzeln auf einer statischen Website liegen.
+
+Für eine Abstimmung mit mehreren Geräten
+1. Stelle index.html unter einer für alle erreichbaren HTTPS-Adresse bereit.
+2. Öffne diese Adresse am Präsentationsgerät und bereite deine Fragen vor.
+3. Aktiviere bei Bedarf „Ergebnisse lokal speichern“ und starte die Sitzung.
+4. Alle scannen denselben QR-Code einmal. Lass den Präsentationstab geöffnet.
+5. Exportiere die Ergebnisse bei Bedarf vor dem Schließen als CSV oder JSON.
+
+Ein lokaler Dateipfad auf deinem Rechner ist für andere Geräte nicht erreichbar.
+Für den WebRTC-Verbindungsaufbau verwendet Echo öffentliche Dienste.
+Die hörbare Tonübertragung ist eine zusätzliche Option im selben Raum.
+
+Im Paket
+  README.md             Bedienung und Hinweise zur Bereitstellung
+  ARCHITEKTUR.md        Technische Dokumentation mit Mermaid-Diagrammen
+  ARCHITEKTUR.html      Offline lesbare Fassung mit eingebetteten Diagrammen
+  Diagramme/            Vier Grafiken als PNG, SVG und Mermaid-Quelltext
+  Echo-Vorschau.png     Ansicht der Vorbereitung
+  LICENSE               MIT-Lizenz
+  Vorversionen/         Ältere Einzelvarianten für Audio oder WebRTC
+
+Die Vorversionen dienen dem Vergleich. Verwende für eine laufende Sitzung
+auf allen Geräten dieselbe Version. Für den Betrieb genügt index.html.

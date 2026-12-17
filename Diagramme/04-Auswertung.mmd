@@ -1,0 +1,9 @@
+flowchart TD
+    W["Geprüfte WebRTC-Stimme"] --> V["votes.set mit Schlüssel und Wert"]
+    A["Geprüfte Audiostimme"] --> V
+    V --> R["render aktualisiert die Live-Ansicht"]
+    V --> S["snapshot berechnet den Rundenbericht"]
+    S --> M["Sitzungsbericht im Arbeitsspeicher"]
+    M -->|Speicherung aktiviert| D[("IndexedDB")]
+    M -->|Direkter Export| X["CSV oder JSON"]
+    D -->|Export aus dem Archiv| X
