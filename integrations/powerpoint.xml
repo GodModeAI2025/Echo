@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="TaskPaneApp">
+ <Id>35f0f825-3399-4cca-988a-3ca4362c0324</Id>
+ <Version>3.0.0.0</Version>
+ <ProviderName>Echo</ProviderName>
+ <DefaultLocale>de-DE</DefaultLocale>
+ <DisplayName DefaultValue="Echo 3"/>
+ <Description DefaultValue="Teilnahme-QR und Echo-Diagramme auf Folien einfügen"/>
+ <IconUrl DefaultValue="https://godmodeai2025.github.io/Echo/integrations/logo.png"/>
+ <SupportUrl DefaultValue="https://github.com/GodModeAI2025/Echo"/>
+ <Hosts><Host Name="Presentation"/></Hosts>
+ <DefaultSettings><SourceLocation DefaultValue="https://godmodeai2025.github.io/Echo/integrations/bridge.html?app=powerpoint"/></DefaultSettings>
+ <Permissions>ReadWriteDocument</Permissions>
+</OfficeApp>

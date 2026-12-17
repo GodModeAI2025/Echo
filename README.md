@@ -1,12 +1,35 @@
-# Echo 2
+# Echo 3
 
 **[Echo öffnen](https://godmodeai2025.github.io/Echo/)** · [Alle 23 Formate](#die-23-formate) · [Schnellstart](START-HIER.txt)
 
 **Ein QR-Code für die ganze Veranstaltung.** Kombiniere 23 Frage- und Folienformate, sammle Ideen und moderiere ein Live-Quiz. Echo läuft als [einzelne HTML-Datei](index.html). Der Browser der Moderation zählt die Antworten. Alle anderen öffnen dieselbe Datei über einen gemeinsamen Link.
 
-[Vergleich mit Slido](SLIDO-VERGLEICH.md) · [Architektur und Datenflüsse](ARCHITEKTUR.md) · [Offline-Dokumentation](ARCHITEKTUR.html) · [Testbericht](TESTS.md)
+[AhaSlides & Typeform](VERGLEICH.md) · [Vergleich mit Slido](SLIDO-VERGLEICH.md) · [Architektur und Datenflüsse](ARCHITEKTUR.md) · [Offline-Dokumentation](ARCHITEKTUR.html) · [Testbericht](TESTS.md)
 
 ![Echo mit Fragenplan, Skala und drei Arten der Durchführung](Echo-Vorschau.png)
+
+## Publikumsfragen sammeln und zusammenführen
+
+1. Wähle **Nur Q&A** für eine Fragerunde oder lass **Fragen & Ideen** parallel zur Präsentation aktiv. Unter **Fragerunde** wählst du Freigabe, Wortfilter, freiwillige öffentliche Namen, Kommentare, Zugangscode und die Anzahl der Fragen auf der Bühne.
+2. Starte die Sitzung, öffne die Bühne und teile ausschließlich dieses Fenster. Über den QR-Code können Gäste Fragen stellen. Beim Schreiben schlägt Echo ähnliche öffentliche Fragen vor. Mit **Unterstützen** stimmt ein Gast für einen Beitrag. Er kann die Unterstützung zurücknehmen.
+3. Unter **Q&A** findest du den privaten Posteingang. Entscheide über **Freigeben** und **Ablehnen**. Bei direkter Freigabe hält der aktivierte Wortfilter auffällige Einsendungen zur Prüfung zurück. Wortfilter können Begriffe übersehen und unverdächtige Inhalte markieren.
+4. Wähle an der gewünschten Hauptfrage **Ähnliche Frage bündeln** oder **Zusammenführen**. Vergleiche beide Formulierungen und die Vorschau der gemeinsamen Stimmenzahl. Bestätige erst danach. Das Bündeln lässt sich in dieser Version nicht rückgängig machen.
+5. Hebe bei Bedarf eine Frage hervor oder markiere sie als beantwortet. Die Bühne zeigt alle, die ersten fünf oder die ersten zehn Fragen. Die Gäste können weiterhin die vollständige öffentliche Liste durchsehen.
+
+**Beispiel mit Überschneidung**. Zwölf Tabs haben Frage A unterstützt, neun Frage B und fünf davon beide. Nach dem Zusammenführen zählt Echo **16** Unterstützungen. Es gilt eine Stimme je Tab-Kennung. Ein weiterer Tab kann eine neue Kennung erhalten. Die Autoren können ihre eigene Frage nicht zusätzlich unterstützen. Frühere Unterstützungen eines jetzt beteiligten Autors bleiben erhalten und können zurückgenommen werden.
+
+Die Hauptfrage bestimmt den öffentlichen Wortlaut, Namen und Freigabestatus. Die zweite Formulierung bleibt nur für die Moderation sichtbar. Antworten und Kommentare bleiben erhalten. Ungeprüfte Kommentare bleiben zurückgehalten. Bei der Sortierung steht eine Hervorhebung an erster Stelle. Danach folgen offene vor beantworteten Fragen, anschließend mehr Stimmen und bei Gleichstand die neuere Hauptfrage.
+
+![Echo 3 mit privatem Posteingang, gebündelter Frage und Kommentar](Echo-Moderation.png)
+
+## Was außerdem neu ist
+
+- **Mitmoderation** erzeugt im Q&A-Bereich einen geheimen Link. Mitmoderierende können auch ungeprüfte Fragen und Kommentare lesen, Beiträge verwalten und Themen, Reihenfolge und Freigabemodus beeinflussen. Sie erhalten keine Tab-Kennungen, Wählerlisten oder Formularantworten. **Zugang widerrufen** beendet alle Mitmoderationen und entwertet den Link.
+- **Themen & Stimmung** schlägt zu freigegebenen Fragen und Ideen Themen und eine grobe Stimmung vor. Prüfe beides vor der Übernahme. Die Einschätzung verwendet lokal Wörter, keine belastbare Messung der Stimmung im Raum. Der optionale Teamserver kann ein Modell für Themen und Quizvorschläge aufrufen.
+- **Design** stellt Titel, Schrift, eigene Akzentfarbe, vier Farbvorlagen und Logo für die Sitzung ein. **Werkzeuge** exportiert oder lädt einen Plan einschließlich Lösungen. Gib Pläne nur an berechtigte Personen weiter.
+- **Räume & Team** öffnet eine Kopie des Plans pro Tab. Starte jeden Raum separat. Suche in einem weiteren Vorbereitungstab aktive Räume desselben Browserprofils und teile den gemeinsamen Link oder QR-Code für bis zu zehn Räume. Er enthält eine feste Auswahl. Die Räume haben unabhängige Stimmen und Moderationen.
+- **Auswertung → Bericht & Export** bietet auswählbare Inhalte, Excel, Google Sheets, JSON und Diagramme als PNG oder für die Zwischenablage. Der Anteil aktiver Tabs zählt einmalig verbundene Tabs mit Beitrag, Kommentar, Unterstützung, Reaktion oder Abstimmung. Audio fließt nicht in diese Quote ein. Das lokale Archiv vergleicht mehrere gespeicherte Sitzungen mit Beteiligungsdaten.
+- **Optionale Dienste**. [Teamserver und SSO-Proxy](server/README.md) ermöglichen gemeinsame Planfassungen, Vorabfragen und länger laufende Umfragen. [Präsentations- und Konferenzbausteine](integrations/README.md) benötigen Installation, Registrierung oder eine eigene Client-ID. Auf GitHub Pages laufen die browserbasierten Funktionen ohne diesen Server.
 
 ## In fünf Schritten zur ersten Sitzung
 
@@ -81,13 +104,19 @@ Pro Tab und Frage gilt die letzte gültige Antwort. **Beim Quiz gilt die erste.*
 ## Beiträge moderieren
 
 - **Wortwolke und Freitext** – Wähle **Beiträge prüfen**. Erst nach Freigabe erscheint der Wortlaut. Wird ein freigegebener Beitrag geändert, muss die neue Fassung erneut geprüft werden. Über **Auswertung** kannst du während der Sitzung auch frühere Runden bearbeiten.
-- **Q&A** – Öffne den Posteingang und wähle **Freigeben** oder **Ablehnen**. Freigegebene Beiträge lassen sich hervorheben, beantworten, als beantwortet markieren oder entfernen. **Antworten** ermöglicht auch die Vergabe eines Themas. Die Themenfilter betreffen nur die eigene Ansicht. Auf der Bühne bleibt die vollständige öffentliche Liste.
+- **Q&A** – Öffne den Posteingang und wähle **Freigeben** oder **Ablehnen**. Freigegebene Beiträge lassen sich hervorheben, beantworten, als beantwortet markieren oder entfernen. **Antworten** ermöglicht auch die Vergabe eines Themas. Die Themenfilter betreffen nur die eigene Ansicht. Auf der Bühne gilt die gewählte Begrenzung auf alle, fünf oder zehn Fragen.
 - **Unterstützung** – Andere Teilnehmende können einen Beitrag einmal unterstützen und die Unterstützung zurücknehmen. Hervorgehobene Beiträge stehen oben. Danach stehen offene Fragen vor beantworteten, innerhalb der Gruppen entscheidet die Unterstützung. **Eingang pausieren** stoppt neue Beiträge. Bis zu zehn Einreichungen pro Tab und 200 je Sitzung sind vorgesehen.
 - **Bühne** – Mit **Auf Bühne zeigen** wechselst du von der Abstimmung zu Q&A. **Abstimmung zeigen** oder der Wechsel zu **Live** bringt die Frage zurück. Die Fokusansicht im Arbeitstab vergrößert die Darstellung. Für die öffentliche Präsentation ist das eigene Bühnenfenster vorgesehen.
 
+Auf den einzelnen Folien **Fragen & Antworten**, **Ideenboard** und **Offene Frage** kannst du freigegebene Beiträge über **Beiträge prüfen** zusammenführen. Wähle unter der Hauptfrage eine zweite aus. Bei unterschiedlichen Emoji-Reaktionen desselben Tabs hat die Reaktion an der Hauptfrage Vorrang. Kommentare, Mitmoderation und die Top-Ansicht gehören zur sitzungsweiten Fragerunde.
+
 ## Welche Daten sehen und behalten die Geräte?
 
-Die Moderation entscheidet vor dem Start unter **Anzeige und Datenschutz**, ob sichtbare Ergebnisse nach eigener Abgabe auch auf den Handys erscheinen und ob freigegebene Beiträge im Wortlaut in Auswertung, Archiv und Exporte eingehen. Ein dritter Schalter steuert ausdrücklich die Einzelangaben aus Kurzformularen. Alle drei Optionen sind anfangs ausgeschaltet. Auf der Bühne erscheint bei einem Kurzformular immer nur der Rücklauf. Ohne Übernahme lassen sich die Einzelangaben nach Sitzungsende nicht aus dem Bericht zurückholen. Ein nachträgliches Verdecken oder Entfernen kann bereits gelesene Inhalte, frühere Downloads und Bildschirmfotos nicht zurückholen.
+Die Moderation entscheidet vor dem Start unter **Anzeige und Datenschutz**, ob sichtbare Ergebnisse nach eigener Abgabe auch auf den Handys erscheinen und ob freigegebene Beiträge im Wortlaut in Auswertung, Archiv und Exporte eingehen. Ein dritter Schalter steuert ausdrücklich die Einzelangaben aus Kurzformularen. Diese Optionen sind anfangs ausgeschaltet. Auf der Bühne erscheint bei einem Kurzformular immer nur der Rücklauf. Ohne Übernahme lassen sich die Einzelangaben nach Sitzungsende nicht aus dem Bericht zurückholen. Ein nachträgliches Verdecken oder Entfernen kann bereits gelesene Inhalte, frühere Downloads und Bildschirmfotos nicht zurückholen.
+
+Der gesonderte Excel-Export je Tab ist ebenfalls standardmäßig aus. Aktivierst du ihn vor dem Start, erscheinen die Antworten zu geeigneten Fragen unter fortlaufenden Tab-Nummern. Er enthält keine Q&A-Beiträge, offenen Texte, Textquizze, Kurzformulare oder Umfragefolien. Solche Nummern sind Pseudonyme. Informiere die Gruppe vorab. Der Export ist nur im aktuellen Moderationstab möglich.
+
+Serverumfragen haben eine andere Aufbewahrung. Sie speichern alle abgeschickten Antworten im gewählten Team-Arbeitsbereich bis zur Löschung. Die folgende Übersicht betrifft den Live-Betrieb.
 
 | Ort | Inhalt |
 | --- | --- |
@@ -108,15 +137,17 @@ Für den Verbindungsaufbau verwendet Echo die öffentliche [PeerJS Cloud](https:
 
 Im selben Raum ist **Audio** zusätzlich für moderierte 5er-Skalen und Einfachauswahl mit bis zu fünf Optionen verfügbar. Aktiviere am Gastgebergerät **Mikrofon starten** und erlaube den Zugriff. Auf dem Handy öffnest du **Per Ton abstimmen**. Ohne WebRTC liest du die Frage auf der Bühne ab und gibst die angezeigte Fragenummer ein. Trenne Kopfhörer, sende einzeln und prüfe die vierstellige Empfangskennung auf der Bühne. Bei einer inkompatiblen Folgefrage stoppt Echo das Mikrofon. Starte es bei Bedarf erneut.
 
-Die hörbaren Töne sind unverschlüsselt, nachahmbar und störanfällig. Wer den Einladungslink besitzt, kann teilnehmen. Neue Tabs oder Geräte können neue Kennungen erhalten. Echo eignet sich für informelle Umfragen. Für rechtsverbindliche Wahlen oder sensible personenbezogene Daten fehlen Identitätsprüfung und belastbare Geheimhaltung.
+Die hörbaren Töne sind unverschlüsselt, nachahmbar und störanfällig. Mit dem Einladungslink und gegebenenfalls dem separat übermittelten Zugangscode kann man teilnehmen. Zugangscode und tabweiser Export deaktivieren den Ton. Neue Tabs oder Geräte können neue Kennungen erhalten. Echo eignet sich für informelle Umfragen. Für rechtsverbindliche Wahlen oder sensible personenbezogene Daten fehlen Identitätsprüfung und belastbare Geheimhaltung.
 
 ## Formatvergleich
+
+[Vergleich mit AhaSlides und Typeform samt Vorschlägen](VERGLEICH.md) · [Stand gegenüber Slido](SLIDO-VERGLEICH.md)
 
 Als Orientierung dienen die dokumentierten [Frage- und Quizformate von Mentimeter](https://help.mentimeter.com/en/articles/6385783-what-s-the-difference-between-quiz-slides-and-question-slides), die [Ergebnisansichten](https://help.mentimeter.com/en/articles/2350085-change-the-results-layout-for-your-menti), [Inhaltsfolien](https://help.mentimeter.com/en/articles/410480-content-slides-in-menti-live), [Slido-Umfragen](https://community.slido.com/interactive-poll-types-210), [Ideen](https://community.slido.com/interactive-poll-types-210/create-and-run-an-ideas-poll-8010) und [Quizregeln](https://community.slido.com/interactive-poll-types-210/create-and-run-a-quiz-538). Echo setzt die Formate eigenständig um. Funktionen und Wertungen unterscheiden sich im Detail.
 
 ## Betrieb und Lizenz
 
-Zum Betrieb genügt `index.html` auf einer statischen HTTPS-Website. Bei GitHub Pages wählst du **Settings → Pages → Deploy from a branch → main → / (root)**, sobald die Datei im Hauptverzeichnis des Repositorys liegt. Ein eigener Anwendungsserver, Paketmanager oder Build-Schritt entfällt. Lade nach einem Update die Seite vor der nächsten Sitzung auf allen Geräten neu. Der [Testbericht](TESTS.md) enthält die Befehle für die Modell- und Browsertests.
+Für den Live-Betrieb genügt `index.html` auf einer statischen HTTPS-Website. Bei GitHub Pages wählst du **Settings → Pages → Deploy from a branch → main → / (root)**, sobald die Datei im Hauptverzeichnis des Repositorys liegt. Ein eigener Anwendungsserver, Paketmanager oder Build-Schritt entfällt. Lade nach einem Update die Seite vor der nächsten Sitzung auf allen Geräten neu. Der [Testbericht](TESTS.md) enthält die Befehle für die Modell- und Browsertests.
 
 [Three.js](https://threejs.org/), [PeerJS](https://peerjs.com/), [QR Code Generator](https://github.com/kazuhikoarase/qrcode-generator) und die Schrift [Manrope](https://github.com/sharanda/manrope) sind mit Lizenzhinweisen in der HTML-Datei enthalten. Ohne WebGL zeigt Echo ein CSS-Balkendiagramm.
 

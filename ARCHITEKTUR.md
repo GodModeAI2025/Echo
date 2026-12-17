@@ -1,4 +1,4 @@
-# Echo 2 – Architektur und Datenflüsse
+# Echo 3 – Architektur und Datenflüsse
 
 **Technische Dokumentation zur [Anwendung](index.html) · 17. Dezember 2026**
 
@@ -16,6 +16,8 @@ Echo ist eine browserbasierte Umfrage mit einem gemeinsamen QR-Code, moderiertem
 | Was passiert beim Schließen? | Die Moderation und die Annahme weiterer Antworten enden. Ein gespeicherter Bericht lässt sich später lesen und exportieren. |
 
 ## 1. Systemaufbau
+
+Das Diagramm beschreibt den Betrieb einer **Live-Sitzung**. In Echo 3 können weitere Browser über einen rollenbeschränkten Datenkanal bei der Q&A-Moderation helfen. Ein optionaler eigener [Teamserver](server/README.md) stellt unabhängig vom Live-Raum Umfragen und Pläne über HTTP bereit. Die GitHub-Pages-Fassung benötigt diesen Dienst nur für die dort beschriebenen Zusatzfunktionen. Die anderen drei Diagramme zeigen jeweils den grundlegenden Ablauf einer Live-Sitzung.
 
 ```mermaid
 flowchart TB
@@ -36,13 +38,16 @@ flowchart TB
 
 Das System hat eine Sternstruktur. Jedes teilnehmende Gerät hält eine eigene Verbindung zur Moderation. Die Handys müssen sich untereinander weder finden noch verbinden. Das Hostgerät übernimmt die Arbeit für alle Teilnehmenden. Seine verfügbare Bandbreite, Browserressourcen und Erreichbarkeit bestimmen die praktische Gruppengröße.
 
-### Drei Ansichten in derselben Datei
+### Ansichten in derselben Datei
 
 | Adresse | Rolle und Berechtigungen |
 | --- | --- |
 | `https://example.org/Echo/` | Vorbereitung und Moderation. Die WebRTC-Registrierung beginnt mit **Sitzung starten**. |
 | `https://example.org/Echo/#join=a17c5193e50c4abba7069b765b5a422f` | Teilnahme. Ein Link gilt für die gesamte Sitzung. Der Tab erhält seine aktuelle Frage und seine eigene Antwort. |
 | `#stage=<zufälliger Schlüssel>` | Öffentliche Bühne im Browser der Moderation. Sie erhält einen lokalen, gefilterten Datenstand über `BroadcastChannel`. Der Schlüssel ist von der Raumkennung unabhängig. |
+| `#moderate=<Raum>.<Geheimnis>` | Mitmoderation von Publikumsfragen, unabhängig von der öffentlichen Einladung. Geheimen Link ausschließlich vertraulich teilen. |
+| `#rooms=…` | Feste Liste von Live-Teilnahmelinks mit Raumnamen, ohne Zugangscodes. |
+| `#survey=<Kennung>` | Auf dem Teamserver gespeicherter Fragebogen. Die Server-API erhält die Kennung und die eingereichten Antworten. |
 
 Der Gastgeber erstellt das QR-Bild lokal. `invite()` entfernt vorhandene URL-Parameter und setzt das Fragment `#join=…`. Die statische Seite muss deshalb auch ohne Abfrageparameter erreichbar sein. Der Browser sendet Fragmente beim HTTP-Abruf nicht an den Webhost. Die Raumkennung wird beim anschließenden Verbindungsaufbau Teil der bei PeerJS bekannten Host-ID. Wer den Einladungslink besitzt, kann teilnehmen.
 
@@ -50,7 +55,7 @@ Die Bühne verwendet dasselbe Browserprofil und dieselbe Origin wie der Arbeitst
 
 ## 2. Komponenten
 
-Der lesbare Anwendungscode steht im letzten Skriptblock der HTML-Datei. Die davor eingebetteten Bibliotheken lassen sich anhand ihrer Lizenzhinweise zuordnen.
+Die Anwendung ist in die Skriptblöcke `echo-model`, `echo-qa` und `echo-app` der HTML-Datei gegliedert. Die davor eingebetteten Bibliotheken lassen sich anhand ihrer Lizenzhinweise zuordnen.
 
 | Bereich | Bausteine im Quelltext | Aufgabe |
 | --- | --- | --- |
@@ -106,7 +111,7 @@ sequenceDiagram
 4. Eine zuverlässige WebRTC-Datenverbindung transportiert die Nachrichten über SCTP und DTLS. PeerJS verwendet die binäre Serialisierung (`binary`) und kann größere Nachrichten wie Folien mit verkleinerten Bildern in Teilen übertragen. Die Beispiele zeigen die logischen Nachrichten als JSON. Echo überträgt darüber keine Mikrofonspur. Der PeerJS-Dienst dient der Signalisierung. Ohne geeigneten direkten Netzwerkweg bleibt der Datenkanal geschlossen.
 5. Das Handy sendet `hello`. Die Moderation bindet die Kennung an die konkrete Verbindung. Eine neue Verbindung derselben Kennung ersetzt die ältere. Bei `vote` bestimmt der Host den Stimmschlüssel aus der Verbindung. Ein selbst mitgeschicktes Kennungsfeld in einer Stimme hat keine Wirkung.
 
-### Beispiel einer Abgabe im Basisformat
+### Beispiel einer Abgabe im Basisformat aus Echo 2
 
 Der folgende Ausschnitt enthält vier Nachrichten aus einem Test mit ausgeschaltetem Q&A. Die Richtung wechselt bei jeder Zeile. `null` steht für eine noch fehlende Stimme.
 
@@ -121,11 +126,14 @@ Die Antwort des Hosts ist erneut ein `question`-Datensatz. `accepted: true` best
 
 | Nachricht | Richtung | Verwendung |
 | --- | --- | --- |
+| `challenge`, `prove` | Beide Richtungen | Optionaler Zugangscode bzw. Geheimnis für die Mitmoderation. Der Host gibt vor der Zulassung keine Fragedaten frei. |
+| `brand` | Host → Handy | Sitzungsname, Farbe, Schrift und optionales Logo |
+| `modState`, `modCommand`, `modPreview` | Host ↔ Mitmoderation | Posteingang ohne Autorenkennungen, Moderationsaktionen, Stimmenvorschau |
 | `hello`, `vote` | Handy → Host | Verbindung zuordnen, einzelnen Wert oder Liste senden |
 | `step` | Handy → Host | Im eigenen Tempo eine andere Frage anfordern. Jede Verbindung hat eine eigene aktuelle Seitennummer. |
 | `question`, `board` | Host → Handy | Persönlicher Fragenstand oder Einstieg in eine reine Q&A-Sitzung |
 | `stats` | Host → Handy | Optionale sichtbare Verteilung für die aktuelle Frage nach eigener Abgabe |
-| `ask`, `like` | Handy → Host | Beitrag einreichen oder Unterstützung setzen und zurücknehmen |
+| `ask`, `like`, `comment` | Handy → Host | Beitrag einreichen oder Unterstützung setzen und zurücknehmen |
 | `qaReset`, `qaItem`, `qaRemove` | Host → Handy | Öffentliche Liste beim Beitritt aufbauen, einen Beitrag ändern oder entfernen |
 | `qaPause`, `qaStatus` | Host → Handy | Pausenstatus und Rückmeldung an die einreichende Person |
 | `react` | Handy → Host | Freigegebenen Beitrag einer Folie bewerten |
@@ -186,6 +194,16 @@ flowchart TD
     D --> X["CSV oder JSON"]
 ```
 
+### Zusammengeführte Fragen
+
+Die Funktion `mergePreview()` bildet die Vereinigungsmenge der Unterstützerkennungen beider aktiven Beiträge. Der Host berechnet die Menge bei der Bestätigung erneut. Bei gleichzeitig eintreffenden Stimmen kann das Endergebnis von der Vorschau abweichen. Wenn eine Frage inzwischen entfernt, zusammengeführt oder freigegeben wurde, muss die Moderation die Auswahl erneut prüfen.
+
+`joinThreads()` behält die Hauptfrage. Der öffentliche Text, der angezeigte Name und die Freigabe der Hauptfrage bleiben bestehen. Die zweite ID wird aus der öffentlichen Ansicht entfernt. Das gemeinsame Objekt übernimmt die Menge beider Autoren und Unterstützer. Frühere Autoren können eine bestehende Unterstützung zurückziehen. Kommentare behalten ihren Freigabestatus. Eine zweite abweichende Moderationsantwort bleibt als Antwort der Moderation erhalten. Solange mindestens eine Frage offen war, bleibt die Gruppe offen.
+
+`teamSnapshot()` gibt der Mitmoderation auch die noch nicht freigegebenen Texte und die Formulierungen vor dem Zusammenführen. Die öffentlichen Geräte bekommen ausschließlich freigegebene Kommentare sowie die Gesamtzahl der ursprünglichen Fragen. Der reduzierte Bericht behält keine zweite Originalformulierung. Die Bühnenbegrenzung ist eine Darstellungsoption. Das Publikum kann im Feed weiterhin alle freigegebenen Fragen sehen.
+
+Die getrennten Fragenfolien führen ihre Reaktionen als Map nach Kennung zusammen. Bei einer Überschneidung hat die erste Reaktion an der Hauptfrage Vorrang. Die lokale Ähnlichkeitsfunktion gewichtet gemeinsame Begriffe und Zeichenfolgen. Sie verändert die Daten nie von sich aus.
+
 ### Ein gemeinsamer Zustand pro Runde
 
 Eine Rundenkarte enthält die Fragendefinition, eine `Map` der Stimmen, Freigabe- und Ablehnungsmengen, Sichtbarkeit, Sperre und Zeitgrenzen. `keyFor()` nimmt für beide audiofähigen Frageformen den kurzen Schlüssel. So ersetzen sich im selben Tab eingehende WebRTC- und Audiostimmen. Die anderen Formate, Q&A und die Quizwertung nutzen die volle 128-Bit-Tab-Kennung.
@@ -221,10 +239,10 @@ Bei sichtbaren Ergebnissen enthält `info.detail` die passenden Daten für die D
 
 ### Was die einzelnen Ansichten erhalten
 
-- **Moderation** – Ungeprüfte Wörter, Texte und Q&A-Beiträge bleiben im Arbeitstab. Bei einer geänderten Antwort erlischt die frühere Freigabe. Eine Freigabe prüft erneut, ob sie noch zur angezeigten Fassung gehört.
+- **Moderation** – Ungeprüfte Wörter und Texte bleiben im Arbeitstab. Den Q&A-Posteingang sehen auch zugelassene Mitmoderierende. Bei einer geänderten Antwort erlischt die frühere Freigabe. Eine Freigabe prüft erneut, ob sie noch zur angezeigten Fassung gehört.
 - **Bühne** – `publicView()` erzeugt einen eigenen Datensatz. Bei verdeckten Ergebnissen bleiben nur die Gesamtzahl und die zulässigen Beschriftungen sichtbar. Der Q&A-Bereich erhält ausschließlich veröffentlichte Beiträge, die Anzahl der Unterstützungen, Themen, Antworten und öffentliche Zustände.
 - **Handy** – `current()` liefert die eigene Abgabe. Bei aktivierter Ergebnisansicht sendet `updateStats()` nur bereits abstimmenden Geräten die sichtbaren Ergebnisse ihrer Frage. Textübersichten der Basisformate sind auf 40 Einträge und etwa 9.000 Byte für die Zeilen begrenzt. Weitere Texte bleiben auf der Bühne sichtbar. Ein Verdecken löscht die Anzeige im normalen Client. Frühere Kopien lassen sich nicht zurückrufen.
-- **Q&A** – Neue Einreichungen sind privat. Nach Zustimmung sendet der Host je Beitrag ein öffentliches Objekt. Eine zufällige Beitrags-ID dient dem Aktualisieren und Entfernen. Autorenschlüssel und die Liste der Unterstützenden bleiben beim Host. Eine Kennung kann andere Beiträge einmal unterstützen und diese Wahl zurücknehmen. Themenfilter gelten lokal. Die Moderation kann neue Einreichungen pausieren.
+- **Q&A** – Bei manueller Freigabe bleiben neue Einreichungen zunächst privat. Nach Freigabe oder bei aktivierter direkter Veröffentlichung ohne Filtertreffer sendet der Host je Beitrag ein öffentliches Objekt. Eine zufällige Beitrags-ID dient dem Aktualisieren und Entfernen. Autorenschlüssel und die Liste der Unterstützenden bleiben beim Host. Eine Kennung kann andere Beiträge einmal unterstützen und diese Wahl zurücknehmen. Themenfilter gelten lokal. Die Moderation kann neue Einreichungen pausieren.
 - **Quiz** – Während des Wartens bleiben Frage und Optionen beim Host. Nach dem Start erhalten die Geräte den Text, die Optionen und gegebenenfalls die verbleibende Zeit. Der Host prüft die Frist bei jeder Abgabe auch dann, wenn der Browser einen Timer verzögert. Erst **Auflösen** teilt die Lösung mit. Jede richtige Antwort zählt standardmäßig einen Punkt. Bei aktiviertem Zeitbonus mit Countdown zählt eine richtige Antwort je nach verbleibender Zeit 500 bis 1.000 Punkte. Das erweiterte Quiz kann auch direkt beim Folienwechsel beginnen. Gleiche Punktzahlen erhalten denselben Rang. Gastnamen und Einzelpunkte bleiben außerhalb von Archiv und Export. Die mitgelieferten Vorlagen sind öffentlich lesbare Beispiele.
 
 Eine Q&A-Sitzung kann ohne Fragekarten laufen. `board` öffnet dann direkt das Eingabeformular. Bei einem Fragebogen mit eigenem Tempo bleiben alle geöffneten Karten parallel verfügbar. `completeCount()` zählt die Kennungen, die in jeder Karte einen Eintrag haben. Eine eingereichte und später abgelehnte Textantwort zählt als Abgabe. Die Zahl der Freigaben ist separat ausgewiesen.
@@ -239,7 +257,7 @@ Eine Q&A-Sitzung kann ohne Fragekarten laufen. `board` öffnet dann direkt das E
 | `sessionStorage` | Zufällige Tab-Kennung auf dem Teilnehmergerät, sofern erlaubt. Ein Neuladen im selben Tab kann die Kennung wiederverwenden. |
 | IndexedDB `EchoHybridReports`, Version 1 | Object Store `sessions` mit Schlüsselpfad `id`. Der Entwurf verwendet `draft`. Jede Auswertung erhält einen unabhängigen Zufallsschlüssel. |
 | Entwurf | Fragetypen, Texte, Optionen, richtige Quizantworten, Zeitlimits und Ablauf. Ältere Entwürfe mit einer Textliste werden als 5er-Skalen geladen. Folienlisten aus der früheren Galerie übernimmt `wrapSlide()` in den aktuellen Plan. |
-| Berichtsschema `version: 2` | Zusammengefasste Ergebnisse einschließlich Zeitpunkten, optionaler Q&A-Zahlen, Quiz-Trefferquote und Zahl vollständiger Fragebögen. Alte Skalenberichte bleiben lesbar. |
+| Berichtsschema `version: 3` | Zusammengefasste Ergebnisse einschließlich Zeitpunkten, optionaler Q&A-Zahlen, Quiz-Trefferquote und Zahl vollständiger Fragebögen. Alte Skalenberichte bleiben lesbar. |
 | Export | Eine Datei enthält den jeweils berechneten Bericht ohne IndexedDB-Schlüssel. Der Druckdialog verwendet die aktuelle Auswertung und blendet Bedienelemente aus. |
 
 `changed()` bündelt Aktualisierungen für die Anzeige und die optionale Speicherung. `save()` reiht Schreibvorgänge nacheinander ein. Eine Revisionsnummer überspringt überholte Aufträge. Beim Beenden stößt Echo die abschließende Speicherung direkt an. Warte vor dem Schließen auf **Lokal gespeichert**. Bei einem Datenbankfehler wird die Speicherung abgeschaltet, ein Hinweis erscheint und der Export bleibt verfügbar.
@@ -248,7 +266,11 @@ Ausschalten lässt vorhandene Archivstände unverändert. Spätere Änderungen, 
 
 Bei erweiterten Runden enthält JSON außerdem `typ`, `folie` und `ergebnis`. Bilder können die Datei vergrößern. Einzelpositionen, Schätzwerte und freigegebene Texte können Rückschlüsse auf Personen erlauben. Die Übernahme einzelner Kurzformularangaben wird vor dem Start unabhängig von der Textübernahme aktiviert. Ohne diese Freigabe enthält `ergebnis.answers` keine Datensätze. Die Druckansicht zeigt bei Formularen nur den Rücklauf. Die CSV ordnet die Formularfelder über **Option Nr.** derselben Einsendung zu.
 
-### JSON-Beispiel einer Basisskala
+### Ergänzungen in Version 3
+
+`raum` enthält den Sitzungstitel. `beteiligung` enthält die Zahl jemals verbundener und aktiver Tabs, die Quote sowie aggregierte Stimmungsschätzungen. Zusätzliche Q&A-Werte zählen gebündelte Fragen und öffentliche Kommentare. Die Textübernahme steuert auch den Wortlaut öffentlicher Kommentare. Ein gesonderter Tab-Export enthält eine fortlaufende Tab-Nummer und geeignete Antworten ohne Freitexte, Kurzformulare oder Umfragefolien. Er ist vor dem Start ausdrücklich zu aktivieren und schaltet Audio aus. XLSX wird im Browser als ZIP mit XML-Tabellen erzeugt. Das Archiv bewahrt die optionalen Texte und Formulardaten entsprechend den Einstellungen, keine Tab-Nummernliste.
+
+### JSON-Beispiel einer Basisskala aus Version 2
 
 Die folgenden Daten entstanden mit den drei Beispielstimmen aus Abschnitt 5. Die Testumgebung setzte Raumkennung und Zeitpunkte auf feste Werte und schaltete Q&A aus.
 
@@ -320,6 +342,14 @@ Die CSV enthält eine Kopfzeile und je eine Zeile pro Ausprägung. Sie verwendet
 | Pop-up blockiert | Zweites Fenster für die Seite erlauben und **Bühne öffnen** erneut wählen. Nur dieses Fenster mit dem Publikum teilen. |
 | Speicher gesperrt oder voll | Das Archiv ist nicht verfügbar. Solange der Arbeitstab offen bleibt, können Ergebnisse exportiert werden. |
 | Arbeitstab geschlossen oder neu geladen | Die Live-Sitzung ist beendet. Eine neue Sitzung erhält einen neuen QR-Code. Ein Bericht ersetzt keinen laufenden Host. |
+
+### Zugangsgrenzen
+
+Der WebRTC-Host fordert bei einem Zugangscode und bei der Mitmoderation eine Antwort auf eine zufällige Herausforderung an. Die Implementierung verwendet PBKDF2 mit SHA-256, 150.000 Iterationen und einem aus Raum und Zufallswert gebildeten Salt. Der Code steht nicht im Teilnahme-QR. Bei aktiviertem Zugangscode ist der akustische Weg ausgeschaltet. Wähle einen langen, individuellen Code. Kurze Codes können erraten werden. Das Verfahren ist kein Identitätsnachweis und wurde nicht unabhängig sicherheitsgeprüft.
+
+Der vollständige geheime Mitmoderationslink genügt zur Ausübung dieser Rolle. Er kann in der Browserhistorie stehen. Beim Widerruf werden die Berechtigung und alle aktiven Moderationsverbindungen aufgehoben. Lokale Kopien bereits sichtbarer Inhalte bleiben möglich.
+
+Die unabhängige Team-API nutzt persönliche Schlüssel oder eine [abgesicherte Proxy-Identität](server/README.md). Eine dauerhafte Umfrage speichert alle abgeschickten Einzelantworten in SQLite. Ausgewählte Texte erreichen das lokale Modell nur über den optionalen Teamserver. [Externe Plattformen](integrations/README.md) erhalten bei Nutzung der jeweiligen Integration Verbindungsdaten und die ausdrücklich übergebenen Inhalte.
 
 ## Technische Referenzen
 

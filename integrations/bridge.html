@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Echo 3 · Präsentation</title>
+    <style>
+      body {
+        font: 16px/1.5 system-ui;
+        color: #261f3a;
+        background: #faf9ff;
+        margin: 18px;
+      }
+      button,
+      input,
+      a {
+        font: inherit;
+        margin: 6px 0;
+        display: block;
+      }
+      button,
+      input {
+        box-sizing: border-box;
+        width: 100%;
+        border: 1px solid #d6d1de;
+        padding: 12px;
+        border-radius: 12px;
+      }
+      button {
+        background: #613bd6;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      a {
+        color: #5130c2;
+      }
+      iframe {
+        width: 100%;
+        height: 75vh;
+        border: 0;
+      }
+      h1 {
+        font-size: 24px;
+      }
+      #state {
+        overflow-wrap: anywhere;
+      }
+      [hidden] {
+        display: none;
+      }
+    </style>
+    <script defer src="bridge.js"></script>
+  </head>
+  <body>
+    <h1>Echo 3</h1>
+    <p id="state" role="status">Verbindung wird vorbereitet …</p>
+    <div id="join" hidden>
+      <label
+        >Öffentlicher Echo-Teilnahmelink<input type="url" id="url" placeholder="https://…/#join=…"
+      /></label>
+      <button id="enter">Teilnehmen</button>
+      <button id="share" hidden>Im Meeting teilen</button>
+    </div>
+    <div id="office" hidden>
+      <p>Wähle die PNG-Datei aus „Teilen“ oder „Bericht &amp; Export“.</p>
+      <label>QR-Code oder Diagramm<input id="image" type="file" accept="image/png" /></label
+      ><button id="insert">In Folie einfügen</button>
+    </div>
+    <a id="launch" href="../" target="_blank" rel="noopener">Echo in einem neuen Fenster öffnen</a>
+    <iframe hidden title="Teilnahme" id="view"></iframe>
+  </body>
+</html>

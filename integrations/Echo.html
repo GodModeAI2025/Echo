@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <base target="_blank" />
+    <meta charset="utf-8" />
+  </head>
+  <body style="font: 15px/1.6 Arial; color: #221e32">
+    <a href="https://godmodeai2025.github.io/Echo/" rel="noopener">Echo öffnen</a>
+    <p>Speichere in Echo den QR-Code oder ein Diagramm als PNG.</p>
+    <label>Bild<input id="file" type="file" accept="image/png" /></label>
+    <p>
+      <label>Teilnahmelink (optional)<br /><input type="url" id="link" /></label>
+    </p>
+    <button
+      id="submit"
+      style="border: 0; border-radius: 10px; background: #613bd6; color: white; padding: 10px"
+    >
+      Auf Folie einfügen
+    </button>
+    <p id="note"></p>
+    <script>
+      document.getElementById('submit').onclick = () => {
+        const input = document.getElementById('file').files[0],
+          note = document.getElementById('note');
+        if (!input || input.type !== 'image/png' || input.size > 8000000) {
+          note.textContent = 'Bitte PNG bis 8 MB wählen.';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () =>
+          google.script.run
+            .withSuccessHandler(() => (note.textContent = 'Bild eingefügt.'))
+            .withFailureHandler((e) => (note.textContent = e.message))
+            .insertEcho(reader.result, document.getElementById('link').value.trim());
+        reader.readAsDataURL(input);
+      };
+    </script>
+  </body>
+</html>

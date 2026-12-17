@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f8f8fb">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Echo für Live-Abstimmungen. Fragen vorbereiten, per QR-Code einladen und die Verteilung der Stimmen direkt sehen.">
-<title>Echo · Live-Abstimmung</title>
+<title>Echo 3 · Live-Abstimmung</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%236044dc'/%3E%3Cpath d='M8 18v6m6-11v15m6-21v24m6-20v15m6-10v5' stroke='white' stroke-width='3.7' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 @font-face {
@@ -681,7 +681,7 @@ footer {
   margin: 20px 0 0;
   background: repeating-linear-gradient(to top, #eae8f0 0 1px, transparent 1px 25%);
 }
-canvas,
+#plot canvas,
 #bars {
   position: absolute;
   inset: 0;
@@ -3141,13 +3141,377 @@ button.selected:hover:enabled {
     print-color-adjust: exact;
   }
 }
+.studio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+  align-items: center;
+}
+.studio button,
+.studio select,
+.window3 .actions button,
+.studio label {
+  font-size: 13px;
+  min-height: 39px;
+}
+.studio button,
+.studio select {
+  padding: 7px 11px;
+}
+.studio label {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  margin: 0;
+}
+.studio label select {
+  width: auto;
+  margin: 0;
+}
+.stageTop .actions {
+  flex-wrap: wrap;
+}
+.window3 {
+  width: min(94vw, 560px);
+  max-height: 91dvh;
+  overflow: auto;
+  padding: clamp(16px, 4vw, 27px);
+  overscroll-behavior: contain;
+}
+.window3 label {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  margin: 15px 0;
+}
+.window3 input:not([type='checkbox']),
+.window3 textarea,
+.window3 select {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  min-width: 0;
+}
+.window3 .leftCheck {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.window3 .actions {
+  margin: 12px 0;
+}
+.window3 p,
+.window3 summary,
+#qaNotice,
+.conversation,
+.sources,
+#similarGuest {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.window3 .dismiss,
+.window3 .row > button[aria-label='Schließen'] {
+  font-size: 21px;
+  padding: 4px 12px;
+  border: 0;
+}
+.preview3,
+#similarGuest:not(:empty) {
+  border-radius: 14px;
+  padding: 16px;
+  background: var(--pale);
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+#qaConsole {
+  padding: 12px 16px;
+  border: 1px solid var(--edge);
+  background: white;
+  border-radius: 15px;
+}
+#qaConsole #inviteTeam {
+  margin-left: auto;
+}
+#qaNotice:empty,
+#e3note:empty {
+  display: none;
+}
+.post .actions {
+  flex-wrap: wrap;
+}
+.post .actions strong {
+  padding: 3px 9px;
+  border-radius: 10px;
+  background: var(--pale);
+  color: var(--dark);
+}
+.post .actions button {
+  min-height: 38px;
+}
+.post details {
+  margin: 10px 0;
+}
+.conversation summary,
+.sources summary {
+  color: var(--dark);
+  font-weight: 700;
+  cursor: pointer;
+}
+#nameLabel {
+  font-size: 14px;
+  display: block;
+  margin: 10px 0;
+}
+#qaName {
+  display: block;
+  width: 100%;
+}
+#badgeImage {
+  max-height: 42px;
+  max-width: 95px;
+  object-fit: contain;
+}
+#themePreview img {
+  max-height: 70px;
+  max-width: 50%;
+  vertical-align: middle;
+  margin-right: 12px;
+}
+#sessionLabel {
+  max-width: 40vw;
+  overflow-wrap: anywhere;
+}
+#host #sessionLabel {
+  font-size: 18px;
+}
+#sessionLabel:not(:empty) {
+  color: var(--dark);
+  font-weight: 800;
+  display: block;
+  margin-bottom: 8px;
+}
+.projector #sessionLabel {
+  font-size: 22px;
+}
+#swatches button {
+  border-left: 7px solid var(--swatch);
+}
+#swatches button[aria-pressed='true'] {
+  background: var(--pale);
+}
+#gateError,
+#e3error,
+.problem {
+  color: var(--error);
+}
+input[type='color'] {
+  height: 43px;
+  padding: 3px;
+}
+#qaHost h1 {
+  overflow-wrap: anywhere;
+}
+#teamLink {
+  font-size: 13px;
+}
+#themePreview {
+  border-left: 5px solid var(--purple);
+}
+#extraMetrics {
+  margin: 16px 0;
+}
+#extraMetrics .summaryline {
+  margin: 7px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 68px;
+  gap: 7px;
+}
+#extraMetrics progress {
+  width: 100%;
+  accent-color: var(--purple);
+}
+.window3 .row,
+.window3 .actions,
+.studio,
+.reportHeader > .actions {
+  flex-wrap: wrap;
+}
+.window3 h2 {
+  flex: 1;
+}
+@media (max-width: 620px) {
+  .studio > button {
+    flex: auto;
+  }
+  #qaConsole #inviteTeam {
+    margin: 0;
+  }
+  #qaConsole label {
+    width: 100%;
+    justify-content: space-between;
+  }
+  #qaConsole label.leftCheck {
+    justify-content: flex-start;
+  }
+  #qaHost .reportHeader,
+  .stageTop {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  #qaHost .reportHeader .actions,
+  #inviteTools {
+    flex-wrap: wrap;
+  }
+  .window3 .row > h2 {
+    font-size: 20px;
+  }
+  #badgeImage {
+    max-width: 63px;
+  }
+}
+@media print {
+  .studio,
+  #exportDialog,
+  .window3 {
+    display: none !important;
+  }
+}
+#workspace #lobbyQr svg {
+  max-width: 210px;
+  display: block;
+  margin: auto;
+}
+#portal3 {
+  max-width: 730px;
+  margin: 40px auto;
+}
+#portal3 .primary {
+  margin: 20px auto;
+}
+#portal3 .answer {
+  margin: 20px 0;
+}
+#memberList article,
+#sharedList article,
+#analysisList article,
+#quizOptions article {
+  border-top: 1px solid var(--edge);
+  margin: 14px 0;
+  padding-top: 10px;
+  overflow-wrap: anywhere;
+}
+#streamPlayer:empty {
+  display: none;
+}
+#streamPlayer {
+  margin: 1em auto;
+  max-width: 900px;
+}
+#streamPlayer iframe,
+#streamPlayer video {
+  width: 100%;
+  aspect-ratio: 16/9;
+}
+.studio .leftCheck,
+.window3 .leftCheck {
+  font-size: 14px;
+}
+#sessionLabel {
+  max-width: 100%;
+  margin-top: 8px;
+}
+#qaName {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--edge);
+  font-size: 16px;
+}
+#qaHost .actions {
+  gap: 7px;
+}
+#qaHost .post h3 {
+  margin: 8px 0;
+}
+#qaHost .post {
+  padding: 16px 0;
+}
+#qaHost .post.pinned {
+  padding-left: 12px;
+}
+#qaHost .post .actions button {
+  font-size: 13px;
+  padding: 6px 10px;
+}
+#qaHost .post .actions .link {
+  padding: 6px;
+}
+#qaConsole .leftCheck {
+  margin: 0;
+}
+#sessionLabel:empty {
+  display: none;
+}
+.settings .studio {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.settings .studio button {
+  width: 100%;
+  padding: 7px 3px;
+}
+#studio3 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+#studio3 button {
+  padding: 7px 3px;
+}
+#qaHost .actions button,
+.studio button {
+  white-space: normal;
+}
+#exportDialog .actions {
+  gap: 6px;
+}
+#analysis3 #analysisList input {
+  max-width: 100%;
+}
+#nameLabel {
+  font-weight: 700;
+}
+.window3 .row > button[aria-label='Schließen'] {
+  min-height: 44px;
+}
+@media (max-width: 600px) {
+  #qaHost .actions button {
+    min-height: 42px;
+  }
+  #storage .reportHeader > div,
+  #storage .reportHeader {
+    flex-wrap: wrap;
+  }
+  .stageTop .actions {
+    gap: 4px;
+  }
+  #sessionLabel {
+    margin: 5px 0;
+  }
+  #historyList article .actions {
+    flex-wrap: wrap;
+  }
+}
 </style>
 </head>
 <body>
 <header><div class="wrap top">
 <div class="brand"><svg class="logo" viewBox="0 0 44 44" aria-hidden="true">
 <defs><linearGradient id="l" x1="0" x2="1" y1="0.5" y2="0.5"><stop stop-color="#5636dc"/><stop offset=".54" stop-color="#8f43ec"/><stop offset="1" stop-color="#f25b76"/></linearGradient></defs>
-<path d="M4 20v7m9-14v19m9-26v31m9-27v19m9-12v7" stroke="url(#l)" stroke-width="5.6" fill="none" stroke-linecap="round"/></svg>Echo</div>
+<path d="M4 20v7m9-14v19m9-26v31m9-27v19m9-12v7" stroke="url(#l)" stroke-width="5.6" fill="none" stroke-linecap="round"/></svg><img id="badgeImage" alt="" hidden>Echo <small style="font-size:13px;color:var(--purple)">3</small></div>
 <nav id="tabs" aria-label="Ansicht">
 <button id="prepare"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20l5-1L21 7l-4-4L5 15z M14.5 5.5l4 4 M13 20h8"/></svg>Vorbereitung</button>
 <button id="present"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 8a5.66 5.66 0 0 0 0 8m8-8a5.66 5.66 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14 M13.5 12a1.5 1.5 0 1 1-3 0a1.5 1.5 0 1 1 3 0"/></svg>Live</button>
@@ -3157,7 +3521,7 @@ button.selected:hover:enabled {
 <div class="actions tools"><span id="state" class="status" role="status">Bereit</span><button class="plain" id="help" aria-label="Hilfe und Datenschutz" title="Hilfe und Datenschutz"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0a10 10 0 1 0 20 0 M9 9a3 3 0 1 1 4 2.8c-1 .4-1 1-1 2.2m0 3h.01"/></svg></button></div>
 </div></header>
 <noscript>Echo benötigt JavaScript im Browser.</noscript>
-<main class="wrap">
+<main class="wrap"><div id="sessionLabel"></div>
 <div id="host">
 <div id="preparation">
 <div class="hero">
@@ -3192,6 +3556,9 @@ button.selected:hover:enabled {
 </section>
 <aside class="card settings">
 <h2>Durchführung</h2>
+<div id="studio3" class="studio actions">
+<button id="qaSetup">Fragerunde</button><button id="themeSetup">Design</button><button id="roomsSetup">Räume &amp; Team</button><button id="extras">Werkzeuge</button>
+</div>
 <div class="seg" id="modes" role="group" aria-label="Durchführung"><button id="sync" aria-pressed="true">Moderiert</button><button id="self" aria-pressed="false">Eigenes Tempo</button><button id="only" aria-pressed="false">Nur Q&amp;A</button></div>
 <p id="modeHint">Du wechselst die Fragen für alle. WebRTC und Ton können parallel laufen.</p>
 <div class="setting"><label class="save"><input type="checkbox" role="switch" id="qaOn" checked>Fragen &amp; Ideen</label>
@@ -3200,14 +3567,14 @@ button.selected:hover:enabled {
 <p id="preHint">Ohne Archiv bleiben Ergebnisse bis zum Neuladen verfügbar.</p></div>
 <details class="more"><summary>Anzeige und Datenschutz</summary>
 <label class="leftCheck" id="phoneChoice"><input id="phoneResults" type="checkbox" autocomplete="off"> Sichtbare Ergebnisse nach der Abgabe auch auf den Handys zeigen</label>
-<label class="leftCheck"><input id="withForms" type="checkbox" autocomplete="off"> Einzelangaben aus Kurzformularen in Archiv und Export übernehmen</label><label class="leftCheck"><input id="withText" type="checkbox" autocomplete="off"> Freigegebene Texte, Begriffe und Q&amp;A ins Archiv und in Exporte aufnehmen</label><p>Ohne Übernahme bleiben bei Textbeiträgen und Formularen nur die Anzahlen. Weise die Gruppe vor dem Start auf die Auswahl hin.</p></details>
+<label class="leftCheck"><input type="checkbox" autocomplete="off" id="perTab"> Separaten Excel-Export je Tab erlauben (ohne Texte, Q&amp;A, Formulare und Umfragefolien). Schaltet Audio aus. Vorab Teilnehmer informieren.</label><label class="leftCheck"><input id="withForms" type="checkbox" autocomplete="off"> Einzelangaben aus Kurzformularen in Archiv und Export übernehmen</label><label class="leftCheck"><input id="withText" type="checkbox" autocomplete="off"> Freigegebene Texte, Begriffe und Q&amp;A ins Archiv und in Exporte aufnehmen</label><p>Ohne Übernahme bleiben bei Textbeiträgen und Formularen nur die Anzahlen. Weise die Gruppe vor dem Start auf die Auswahl hin.</p></details>
 <p id="formsHint" hidden>Kurzformular im Plan. Wenn du einzelne Angaben für den Export brauchst, aktiviere die Übernahme unter „Anzeige und Datenschutz“.</p>
-<p id="planError" role="alert"></p>
+<p id="e3note"></p><p id="planError" role="alert"></p>
 <button id="go" class="primary">Sitzung starten <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></aside>
 </div></div>
 <div id="stage" hidden>
 <div class="stageTop row"><span class="tag" id="room"></span><div class="actions">
-<button class="subtle" id="project" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V5q0-2 2-2 M12 17v4M7 21h10"/></svg> Bühne öffnen</button>
+<button id="inviteTools" hidden>Teilen</button><button class="subtle" id="project" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V5q0-2 2-2 M12 17v4M7 21h10"/></svg> Bühne öffnen</button>
 <button class="plain" id="expand" title="Fokusansicht der Moderation" aria-label="Fokusansicht der Moderation" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div></div>
 <h1 id="question"></h1>
 <div id="previewNav" class="row" hidden><button id="prevPreview">Zurück</button><strong id="previewIndex"></strong><button id="nextPreview">Weiter</button></div>
@@ -3248,17 +3615,21 @@ button.selected:hover:enabled {
 <div class="row reportHeader"><h1>Fragen &amp; Ideen</h1><div class="actions">
 <button id="openWall"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V5q0-2 2-2 M12 17v4M7 21h10"/></svg> Bühne öffnen</button><button id="toggleWall" class="primary">Auf Bühne zeigen</button>
 </div></div>
+<div id="qaConsole" class="studio actions"><label>Bühne <select id="wallSize" aria-label="Anzahl Fragen auf der Bühne"><option value="0">Alle Fragen</option><option value="5">Top 5</option><option value="10">Top 10</option></select></label>
+<label class="leftCheck"><input id="qaAuto" type="checkbox"> Direkte Freigabe</label>
+<button id="assistQA">Themen &amp; Stimmung</button><button id="inviteTeam">Mitmoderation</button></div>
+<p id="qaNotice" role="status"></p>
 <div class="grid board"><section class="card"><div class="row"><h2>Posteingang</h2><button class="subtle" id="qaPause">Eingang pausieren</button></div>
 <p>Nur hier sichtbar. Teile bei der Moderation ausschließlich das separate Bühnenfenster.</p>
 <div id="inbox"></div></section>
 <section class="card"><h2>Freigegeben</h2><p>Nach Unterstützung sortiert. Hervorgehobene Beiträge stehen oben.</p><label class="filter" hidden>Thema<select id="hostFilter"></select></label><div id="published"></div></section></div></div>
 <div id="storage" hidden>
-<div class="row reportHeader"><h1>Auswertung</h1><div class="actions"><button id="archive"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v5H3z M5 9v11h14V9M10 13h4"/></svg> Lokales Archiv</button><button class="primary" hidden id="restart">Neue Sitzung <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div></div>
+<div class="row reportHeader"><h1>Auswertung</h1><div class="actions"><button id="exportMore" hidden>Bericht &amp; Export</button><button id="archive"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v5H3z M5 9v11h14V9M10 13h4"/></svg> Lokales Archiv</button><button class="primary" hidden id="restart">Neue Sitzung <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div></div>
 <div class="grid">
 <section class="card">
 <div class="row"><h2>Ergebnisse</h2><div class="actions"><button id="csv" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> CSV</button><button id="print" disabled>PDF / Druck</button><button id="json" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> JSON</button></div></div>
 <p id="scope">Nach dem Start erscheinen hier alle Fragen mit den Ergebnissen.</p>
-<div id="metrics"></div><div id="tables"></div>
+<div id="metrics"></div><div id="extraMetrics"></div><div id="tables"></div>
 </section>
 <aside class="card"><label class="save"><input type="checkbox" autocomplete="off" id="persist" role="switch">Diese Sitzung lokal speichern</label>
 <p id="dataRule">Echo speichert die Fragen und zusammengefassten Ergebnisse im Browser. Keine Teilnehmerkennungen.</p>
@@ -3267,7 +3638,7 @@ button.selected:hover:enabled {
 </div>
 </div>
 </div>
-<div hidden id="guest">
+<div hidden id="guest"><div id="streamPlayer"></div>
 <div id="guestNav" class="seg" hidden role="group" aria-label="Mitmachen"><button id="gVote" aria-pressed="true">Abstimmen</button><button id="gQA" aria-pressed="false">Fragen &amp; Ideen</button></div>
 <div id="guestPoll">
 <div class="row"><div class="tag" id="groom"></div><b class="tick" id="guestTime" hidden></b></div><h1 id="gquestion" aria-live="polite"></h1>
@@ -3286,14 +3657,335 @@ button.selected:hover:enabled {
 <section class="card" id="guestQA" hidden>
 <button class="subtle" id="quizNotice" hidden>Quiz läuft · Zur Frage</button>
 <h1>Fragen &amp; Ideen</h1>
-<p>Die Moderation prüft deinen Beitrag vor der Veröffentlichung. Bitte keine persönlichen Daten eingeben.</p>
-<form id="ask"><label>Dein Beitrag<textarea id="postText" rows="3" maxlength="280" placeholder="Was möchtest du wissen?" required></textarea></label>
-<button class="primary" id="post">Einreichen</button></form>
+<p><span id="qaPolicy">Die Moderation prüft deinen Beitrag vor der Veröffentlichung.</span></p>
+<label id="nameLabel" hidden>Öffentlicher Name (optional)<input id="qaName" maxlength="36" placeholder="Anonym bleiben" autocomplete="off"></label><form id="ask"><label>Dein Beitrag<textarea id="postText" rows="3" maxlength="280" placeholder="Was möchtest du wissen?" required></textarea></label>
+<div id="similarGuest"></div><button class="primary" id="post">Einreichen</button></form>
 <div id="postStatus" role="status"></div>
 <label class="filter" hidden>Thema<select id="guestFilter"></select></label><div id="questionsFeed"></div></section>
 <p id="policy"></p>
 </div></main>
 <footer class="wrap"><button id="privacy" class="link">Verbindung und Datenschutz</button></footer>
+<dialog id="qaConfig" class="window3">
+  <form method="dialog">
+    <div class="row">
+      <h2>Fragerunde &amp; Zugang</h2>
+      <button aria-label="Schließen">×</button>
+    </div>
+    <p>Gilt für „Nur Q&amp;A“ und die sitzungsweiten Fragen.</p>
+    <label class="leftCheck">
+      <input id="automatic" type="checkbox" />
+      Fragen und Kommentare direkt veröffentlichen
+    </label>
+    <label class="leftCheck">
+      <input id="names" type="checkbox" checked />
+      Freiwillige, öffentliche Namen erlauben
+    </label>
+    <label class="leftCheck">
+      <input id="discussion" type="checkbox" checked />
+      Kommentare zu Fragen erlauben
+    </label>
+    <label class="leftCheck">
+      <input id="filter" type="checkbox" checked />
+      Auffällige Wörter zur Prüfung zurückhalten
+    </label>
+    <label>
+      Eigene Filterwörter, mit Komma getrennt
+      <input id="blocked" maxlength="400" placeholder="Wort, weiteres Wort" />
+    </label>
+    <p>
+      Der Wortfilter erkennt einzelne Schreibweisen. Bei manueller Freigabe bleiben alle Einsendungen
+      zunächst privat.
+    </p>
+    <label>
+      Anzeige auf der Bühne
+      <select id="top">
+        <option value="0">Alle Fragen</option>
+        <option value="5">Top 5</option>
+        <option value="10">Top 10</option>
+      </select>
+    </label>
+    <label class="leftCheck">
+      <input id="hideCount" type="checkbox" />
+      Stimmzähler der Abstimmungen ausblenden
+    </label>
+    <label>
+      Zugangscode für die ganze Live-Sitzung
+      <input
+        id="access"
+        type="password"
+        maxlength="100"
+        placeholder="Optional · mindestens 6 Zeichen"
+        autocomplete="new-password"
+      />
+    </label>
+    <p>Code separat weitergeben. Bei aktivem Code ist die Tonübertragung aus.</p>
+    <button class="primary">Fertig</button>
+  </form>
+</dialog>
+<dialog id="themeDialog" class="window3">
+  <form method="dialog">
+    <div class="row">
+      <h2>Design der Sitzung</h2>
+      <button aria-label="Schließen">×</button>
+    </div>
+    <label>
+      Titel oder Raumname
+      <input id="venue" maxlength="54" placeholder="Echo" />
+    </label>
+    <div id="swatches" class="actions"></div>
+    <label>
+      Akzentfarbe
+      <input type="color" id="accent" value="#613bd6" />
+    </label>
+    <label>
+      Schrift
+      <select id="face">
+        <option>Manrope</option>
+        <option>Arial</option>
+        <option>Georgia</option>
+        <option>Verdana</option>
+      </select>
+    </label>
+    <label>
+      Logo oder Hintergrundmotiv für den Kopfbereich
+      <input id="badgeFile" type="file" accept="image/png,image/webp,image/jpeg" />
+    </label>
+    <div class="actions">
+      <button type="button" class="link" id="clearBadge">Logo entfernen</button>
+      <button type="button" class="link" id="plainTheme">Zurücksetzen</button>
+    </div>
+    <div class="preview3" id="themePreview"></div>
+    <p>Das Design gilt für Bühne und Teilnahme. Mit „Entwurf speichern“ behältst du es lokal.</p>
+    <button class="primary">Fertig</button>
+  </form>
+</dialog>
+<dialog id="mergeDialog" class="window3">
+  <div class="row">
+    <h2>Fragen zusammenführen</h2>
+    <button class="dismiss" aria-label="Schließen">×</button>
+  </div>
+  <p>Diese Hauptfrage bleibt stehen</p>
+  <h3 id="mergeTarget"></h3>
+  <label>
+    Zweite Frage
+    <select id="mergeSelect"></select>
+  </label>
+  <p id="mergeSource"></p>
+  <div class="preview3">
+    <b id="mergeCount"></b>
+    <p id="mergeVisibility"></p>
+  </div>
+  <p>
+    Gleiche Tab-Kennungen zählen einmal. Freigegebene Kommentare und Antworten bleiben erhalten. Die
+    ursprüngliche zweite Frage ist nur für die Moderation einsehbar. Das Bündeln lässt sich nicht
+    rückgängig machen.
+  </p>
+  <button id="mergeConfirm" class="primary">Fragen zusammenführen</button>
+</dialog>
+<dialog id="commentDialog" class="window3">
+  <form id="commentForm">
+    <div class="row">
+      <h2>Kommentieren</h2>
+      <button type="button" class="dismiss" aria-label="Schließen">×</button>
+    </div>
+    <p id="commentQuestion"></p>
+    <label>
+      Dein Kommentar
+      <textarea id="commentBody" required maxlength="280"></textarea>
+    </label>
+    <p>Verwendet den Namen aus dem Fragefeld, falls eingetragen.</p>
+    <p id="commentStatus" role="status"></p>
+    <button class="primary">Kommentar senden</button>
+  </form>
+</dialog>
+<dialog id="gate" class="window3">
+  <form id="unlock">
+    <h2>Geschützte Sitzung</h2>
+    <label>
+      Zugangscode
+      <input id="code" type="password" maxlength="100" required autocomplete="off" />
+    </label>
+    <p id="gateError" role="alert"></p>
+    <button class="primary">Beitreten</button>
+  </form>
+</dialog>
+<dialog id="teamDialog" class="window3">
+  <div class="row">
+    <h2>Mitmoderation</h2>
+    <button class="dismiss" aria-label="Schließen">×</button>
+  </div>
+  <p>
+    Wer diesen geheimen Link besitzt, kann den Q&amp;A-Posteingang lesen, Fragen freigeben, bündeln,
+    beantworten und entfernen. Teile ihn nur mit deinem Team. Der Link gilt bis zum Widerruf oder
+    Sitzungsende.
+  </p>
+  <input aria-label="Einladung zur Mitmoderation" id="teamLink" readonly />
+  <div class="actions">
+    <button id="teamCopy" class="primary">Link kopieren</button>
+    <button id="revokeTeam">Zugang widerrufen</button>
+  </div>
+  <p id="teamCount"></p>
+</dialog>
+<dialog id="exportDialog" class="window3">
+  <div class="row">
+    <h2>Bericht &amp; Export</h2>
+    <button class="dismiss" aria-label="Schließen">×</button>
+  </div>
+  <p>Wähle die Inhalte für den Export. Die Datenschutzeinstellungen der Sitzung bleiben wirksam.</p>
+  <label class="leftCheck">
+    <input id="includeQA" type="checkbox" checked />
+    Publikumsfragen
+  </label>
+  <label class="leftCheck">
+    <input id="includePoll" type="checkbox" checked />
+    Abstimmungen und Quiz
+  </label>
+  <label class="leftCheck">
+    <input id="includeStats" type="checkbox" checked />
+    Beteiligung
+  </label>
+  <div class="actions">
+    <button id="xlsx" class="primary">Excel (.xlsx)</button>
+    <button id="sheets">Google Sheets</button>
+    <button id="jsonSelection">JSON</button>
+  </div>
+  <button id="tabExcel" hidden>Separater Excel-Export je Tab</button>
+  <h3>Diagramm als Bild</h3>
+  <select id="imageRound" aria-label="Diagramm"></select>
+  <canvas id="previewChart" style="width: 100%; margin-top: 12px" width="1200" height="760"></canvas>
+  <div class="actions">
+    <button id="pngFile">PNG speichern</button>
+    <button id="pngClipboard">Bild kopieren</button>
+  </div>
+  <p id="exportNote" role="status"></p>
+</dialog>
+<dialog id="analysis3" class="window3">
+  <div class="row">
+    <h2>Themen &amp; Stimmung</h2>
+    <button class="dismiss" aria-label="Schließen">×</button>
+  </div>
+  <p>
+    Lokale Vorschläge beruhen auf häufigen Begriffen und einem kleinen Wortschatz. Prüfe Ironie, Kontext
+    und Mehrdeutigkeit selbst. Nur das Thema wird veröffentlicht.
+  </p>
+  <button id="ai3">Vorschläge mit Team-KI</button>
+  <p id="analysisNote" role="status"></p>
+  <div id="analysisList"></div>
+  <button id="applyAnalysis" class="primary">Geprüfte Themen übernehmen</button>
+</dialog>
+<dialog id="tools3" class="window3">
+  <div class="row">
+    <h2>Werkzeuge</h2>
+    <button class="dismiss" aria-label="Schließen">×</button>
+  </div>
+  <h3>Quiz aus einem Thema</h3>
+  <p>
+    Die optionale Team-KI erstellt bis zu fünf Vorschläge. Prüfe die richtigen Antworten vor der
+    Übernahme.
+  </p>
+  <label>
+    Thema oder Ausgangstext
+    <textarea id="quizTopic" maxlength="4000" rows="3"></textarea>
+  </label>
+  <button id="makeQuiz">Quiz vorschlagen</button>
+  <div id="quizOptions"></div>
+  <p id="toolsNote" role="status"></p>
+  <h3>Plan austauschen</h3>
+  <p>Enthält Bilder und Lösungen. Keine Stimmen, Zugangscodes oder Einladungen.</p>
+  <button id="planExport">Plan herunterladen</button>
+  <label>
+    Plan laden
+    <input type="file" id="planImport" accept="application/json" />
+  </label>
+  <a id="integrations" href="integrations/" target="_blank" rel="noopener">
+    Einbindung in Präsentationen und Konferenzen
+  </a>
+</dialog>
+<dialog id="share3" class="window3">
+  <div class="row">
+    <h2>Teilnahme teilen</h2>
+    <button class="dismiss" aria-label="Schließen">×</button>
+  </div>
+  <label>
+    Teilnahmelink
+    <input readonly id="link3" />
+  </label>
+  <div class="actions">
+    <button id="shareCopy">Link kopieren</button>
+    <button id="qrExport">QR-Code als PNG</button>
+    <button id="systemShare">Teilen …</button>
+  </div>
+  <label>
+    Für Webseiten und Livestreams
+    <textarea id="embed3" readonly rows="4"></textarea>
+  </label>
+  <p>
+    Füge die Teilnahme neben deinem Livestream ein. Das Einbetten muss auf der Website erlaubt sein.
+  </p>
+  <label>
+    Link zur gemeinsamen Ansicht mit Video
+    <input id="streamUrl" placeholder="HTTPS-Adresse eines Videos oder Streams" type="url" />
+  </label>
+  <button id="copyStream">Videolink kopieren</button>
+  <p id="streamNote" role="status"></p>
+</dialog>
+<dialog id="workspace" class="window3">
+  <div class="row">
+    <h2>Räume &amp; Team</h2>
+    <button class="dismiss" aria-label="Schließen">×</button>
+  </div>
+  <h3>Parallele Räume</h3>
+  <p>
+    Öffne pro Raum eine Kopie des Plans in einem eigenen Tab. Gib jedem Raum unter „Design“ einen Namen
+    und starte ihn. Lass alle Moderationstabs geöffnet.
+  </p>
+  <button id="newRoom">Raum mit diesem Plan öffnen</button>
+  <button id="roomList">Aktive Räume suchen</button>
+  <div id="activeRooms"></div>
+  <div id="lobbyQr"></div>
+  <p id="roomMessage" role="status"></p>
+  <h3>Team-Arbeitsbereiche</h3>
+  <p id="workInfo">
+    Geteilte Pläne, Vorabfragen, dauerhafte Umfragen und KI benötigen den optionalen Echo-Server. Auf
+    GitHub Pages funktionieren Live-Räume direkt.
+  </p>
+  <button id="teamStart">Server prüfen</button>
+  <div id="server3" hidden>
+    <label>
+      Persönlicher Schlüssel (bei SSO leer lassen)
+      <input id="adminCode" type="password" autocomplete="off" />
+    </label>
+    <button id="login3">Anmelden</button>
+    <button id="logout3">Abmelden</button>
+    <div id="spaceTools" hidden>
+      <label>
+        Arbeitsbereich
+        <select id="teamSpace"></select>
+      </label>
+      <div class="actions">
+        <button id="newSpace">Neuer Bereich</button>
+        <button id="members3">Mitglieder</button>
+      </div>
+      <div id="memberList"></div>
+      <label>
+        Name des Plans oder Fragebogens
+        <input id="planTitle" maxlength="70" />
+      </label>
+      <button id="publish3">Plan im Team speichern</button>
+      <p>
+        Beim Veröffentlichen als Umfrage bleiben die Antworten auf diesem Server bis zur Löschung
+        abrufbar. Informiere die Gruppe vorab.
+      </p>
+      <div id="sharedList"></div>
+    </div>
+  </div>
+  <p id="spaceStatus" role="status"></p>
+</dialog>
+<section id="portal3" hidden class="card wrap">
+  <h1 id="portalHeading"></h1>
+  <p id="portalNote"></p>
+  <div id="portalBody"></div>
+</section>
 <dialog id="historyDialog" aria-labelledby="archiveTitle"><div class="row"><h2 id="archiveTitle">Lokales Archiv</h2><button class="plain" id="dismiss" aria-label="Archiv schließen"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
 <p>Gespeicherte Auswertungen in diesem Browser. Das Löschen der Websitedaten entfernt auch das Archiv.</p><div id="historyList"></div></dialog>
 <dialog id="library" class="wide"><div class="row"><h2>Format wählen</h2><button class="plain dismiss" aria-label="Schließen">×</button></div><div id="catalogue"></div></dialog>
@@ -3323,13 +4015,13 @@ button.selected:hover:enabled {
 <dialog id="info" aria-labelledby="infoTitle"><div class="row"><h2 id="infoTitle">Echo · Hilfe und Datenschutz</h2><button class="plain" aria-label="Hilfe schließen" id="closeHelp"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
 <h3>Eine Sitzung starten</h3>
 <p>Öffne Echo über eine für alle erreichbare HTTPS-Adresse. Bereite die Fragen vor und starte die Sitzung. Die Teilnehmenden scannen den gemeinsamen QR-Code einmal. Klicke den Code an, um ihn zu vergrößern. Lass den Präsentationstab geöffnet. Neuladen beendet die Sitzung.</p>
-<h3>Weitere Formate</h3><p>Unter „Alle 23 Formate“ findest du unter anderem Bilder, Quiz mit Texteingabe, Ideenboard und Kurzformulare. Die Übernahme einzelner Kurzformularangaben muss die Moderation vor dem Start einschalten. Ein externer Videoanbieter erhält erst beim Laden Verbindungsdaten.</p><h3>Abstimmen</h3>
+<h3>Echo 3 · Fragen bündeln</h3><p>Unter „Q&amp;A“ bei der Hauptfrage „Zusammenführen“ wählen. Prüfe die zweite Frage und die Zahl der gemeinsamen Stimmen. Jede Tab-Kennung zählt einmal. Kommentare und Antworten bleiben erhalten. Nur die Moderation sieht die ursprünglichen Formulierungen. Die Bühne zeigt wahlweise alle Fragen, Top 5 oder Top 10. Der geheime Link „Mitmoderation“ gibt Zugriff auf den Posteingang.</p><h3>Teamserver</h3><p>Team-Umfragen speichern alle Antwortdaten bis zur Löschung. Die Live-Sitzung läuft unabhängig davon. Die optionale KI benötigt einen eingerichteten Teamserver. Google Sheets empfängt Daten erst nach Freigabe beim Export. Unter „Anzeige und Datenschutz“ ist ein gesonderter Export geschlossener Antworten je Tab möglich.</p><h3>Weitere Formate</h3><p>Unter „Alle 23 Formate“ findest du unter anderem Bilder, Quiz mit Texteingabe, Ideenboard und Kurzformulare. Die Übernahme einzelner Kurzformularangaben muss die Moderation vor dem Start einschalten. Ein externer Videoanbieter erhält erst beim Laden Verbindungsdaten.</p><h3>Abstimmen</h3>
 <p>Pro Tab zählt die letzte Antwort pro Frage. Im Quiz gilt die erste Antwort. Der Timer startet auf das Signal der Moderation. Bei WebRTC bestätigt die Präsentation den Empfang direkt. Für Audio bei Skalen 1 bis 5 und Einfachauswahl mit bis zu fünf Optionen aktiviere das Mikrofon am Präsentationsgerät. Sende die hörbaren Töne einzeln und prüfe die Bestätigung auf der Präsentation. Ohne WebRTC lies die Frage dort ab und gib die Fragenummer am Handy ein.</p>
-<h3>Präsentation und Moderation</h3><p>Mit „Bühne öffnen“ zeigst du die öffentliche Ansicht in einem eigenen Fenster. Teile nur dieses Fenster. Texte und Publikumsfragen erscheinen erst nach Freigabe. Bei der Option „Eigenes Tempo“ beantwortet jede Person die Fragen unabhängig, solange diese Sitzung läuft.</p><h3>Fragen &amp; Ideen</h3><p>Mit „Nur Q&amp;A“ sammelst du Beiträge ohne vorgegebene Fragen. Im Q&amp;A-Bereich gibst du Fragen frei, ordnest ihnen über „Antworten“ ein Thema zu und kannst den Eingang pausieren. Die Filter gelten für das jeweilige Gerät. Die Bühne zeigt alle freigegebenen Beiträge.</p>
-<h3>Ergebnisse</h3><p>„Anzeige und Datenschutz“ erlaubt optional die Anzeige auf dem Handy nach der eigenen Abgabe. Verdecken blendet die Verteilung aus. Über „Auswertung“ kannst du einzelne Textbeiträge bis zum Sitzungsende prüfen, auch aus früheren Runden. Im Quiz zählt ein Punkt je richtiger Antwort. Gleichstände teilen sich den Rang.</p>
+<h3>Präsentation und Moderation</h3><p>Mit „Bühne öffnen“ zeigst du die öffentliche Ansicht in einem eigenen Fenster. Teile nur dieses Fenster. Publikumsfragen und Kommentare können mit direkter Freigabe sofort erscheinen. Auffällige Wörter hält der aktivierte Wortfilter zurück. Bei der Option „Eigenes Tempo“ beantwortet jede Person die Fragen unabhängig, solange diese Sitzung läuft.</p><h3>Fragen &amp; Ideen</h3><p>Mit „Nur Q&amp;A“ sammelst du Beiträge ohne vorgegebene Fragen. Im Q&amp;A-Bereich gibst du Fragen frei, ordnest ihnen über „Antworten“ ein Thema zu und kannst den Eingang pausieren. Die Filter gelten für das jeweilige Gerät. Die Bühne zeigt alle freigegebenen Beiträge.</p>
+<h3>Ergebnisse</h3><p>„Anzeige und Datenschutz“ erlaubt optional die Anzeige auf dem Handy nach der eigenen Abgabe. Verdecken blendet die Verteilung aus. Über „Auswertung“ kannst du einzelne Textbeiträge bis zum Sitzungsende prüfen, auch aus früheren Runden. Im Quiz zählt standardmäßig ein Punkt je richtiger Antwort. Mit Zeitbonus und Countdown gibt es 500 bis 1.000 Punkte. Gleichstände teilen sich den Rang.</p>
 <h3>Verbindung</h3>
 <p>Die PeerJS Cloud vermittelt die Verbindung. Google STUN hilft bei der Adresssuche. Diese Dienste erhalten Netzwerkdaten wie IP-Adressen. Fragen und Stimmen gehen direkt über verschlüsselte WebRTC-Datenkanäle. Geräteisolation, VPNs oder Firewalls können Direktverbindungen verhindern.</p>
-<p>Bei Audio wertet Echo das Mikrofonsignal lokal aus. Es speichert keine Aufnahmen. Tonfolgen sind unverschlüsselt und nachahmbar. Alle mit dem Link können teilnehmen. Echo eignet sich nur für informelle Umfragen.</p>
+<p>Bei Audio wertet Echo das Mikrofonsignal lokal aus. Es speichert keine Aufnahmen. Tonfolgen sind unverschlüsselt und nachahmbar. Ohne Zugangscode können alle mit dem Link teilnehmen. Zugangscode oder tabweiser Export schalten den Ton aus. Echo eignet sich nur für informelle Umfragen.</p>
 <h3>Lokale Daten</h3>
 <p>Das Handy merkt sich pro Sitzung eine zufällige Kennung im Tab. Die Präsentation hält Stimmen im Arbeitsspeicher. Entwürfe und Auswertungen speicherst du bei Bedarf im lokalen Browser (IndexedDB). Freigegebene Texte und Beiträge können im Archiv und in Exporten enthalten sein, wenn die Moderation dies vorab eingestellt hat. Auswertungen und Exporte enthalten die Fragen, Zeitpunkte und zusammengefasste Ergebnisse. Nutze CSV oder JSON für eine dauerhafte Kopie.</p>
 </dialog>
@@ -6282,6 +6974,106 @@ function results(q, all) {
   }
 }
 </script>
+<script id="echo-qa">
+// Matching can suggest a review. Only the moderator may join two threads.
+const noise = new Set(
+  'der die das den dem des ein eine eines einer einen einem oder und aber ich du es im bei für von aus zu zum zur wie was welche wann wer wo warum weshalb gibt ist sind wird wäre werden wir unser unsere uns ihr sie es das denn es auch noch jetzt schon man haben hat habe kann können könnten bitte'.split(
+    ' '
+  )
+);
+function terms(text) {
+  return [
+    ...new Set(
+      text
+        .normalize('NFKC')
+        .toLowerCase()
+        .replaceAll('ß', 'ss')
+        .match(/[\p{L}\d]+/gu)
+        ?.filter((w) => !noise.has(w) && w.length > 1)
+        .map((w) => (w.length > 5 ? w.replace(/(ern|en|er|es|e|s)$/, '') : w)) || []
+    )
+  ];
+}
+function similarity(a, b) {
+  if (a.toLowerCase().trim() === b.toLowerCase().trim()) return 1;
+  const x = terms(a),
+    y = terms(b);
+  if (!x.length || !y.length) return 0;
+  const shared = x.filter((w) => y.includes(w)).length;
+  const grams = (s) =>
+    new Set(
+      s.flatMap((w) => Array.from({ length: Math.max(1, w.length - 2) }, (_, i) => w.slice(i, i + 3)))
+    );
+  const A = grams(x),
+    B = grams(y);
+  const dice = (2 * [...A].filter((w) => B.has(w)).length) / (A.size + B.size);
+  return Math.max(0.85 * dice, (0.6 * 2 * shared) / (x.length + y.length) + 0.4 * dice);
+}
+function sortedQA(a, b) {
+  return (
+    Number(b.pinned) - Number(a.pinned) ||
+    Number(a.answered) - Number(b.answered) ||
+    b.likes - a.likes ||
+    b.order - a.order
+  );
+}
+function mergePreview(a, b) {
+  if (!a || !b || a === b || ![a, b].every((p) => ['pending', 'approved'].includes(p.status)))
+    return null;
+  const voters = new Set([...a.liked, ...b.liked]);
+  return { voters, count: voters.size, overlap: a.liked.size + b.liked.size - voters.size };
+}
+function joinThreads(a, b) {
+  const combined = mergePreview(a, b);
+  if (!combined) return false;
+  a.liked = combined.voters;
+  for (const id of b.authors) a.authors.add(id);
+  a.sources.push({ text: b.text, name: b.name, topic: b.topic }, ...b.sources);
+  a.comments.push(...b.comments);
+  if (b.reply && a.reply !== b.reply) {
+    if (!a.reply) a.reply = b.reply;
+    else a.comments.push({ text: b.reply, status: 'approved', official: true });
+  }
+  a.topic ||= b.topic;
+  a.pinned ||= b.pinned;
+  a.answered = a.answered && b.answered;
+  // A pending target stays private until explicit approval.
+  b.status = 'merged';
+  b.into = a.id;
+  b.liked.clear();
+  b.comments = [];
+  b.sources = [];
+  return true;
+}
+function toneOf(text) {
+  const words = text.toLowerCase().match(/[\p{L}]+/gu) || [];
+  let score = 0;
+  for (const [i, w] of words.entries()) {
+    const m =
+      /^(super|toll|danke|gut|gut[e]+|hilfreich|klasse|sehrgut|besser|great|excellent|love|happy|prima|dankeschön|perfekt|positiv|zufrieden|good|helpful|thanks)$/.test(
+        w
+      )
+        ? 1
+        : /^(schlecht\w*|problem\w*|nervig|ärger\w*|sorge\w*|teuer|enttäuscht|fehler\w*|schwierig|unzufrieden|schlimm|mies|negativ|bad|hate|awful|worst)$/.test(
+              w
+            )
+          ? -1
+          : 0;
+    score += m * (/^(nicht|kein|nie|not)$/.test(words[i - 1]) ? -1 : 1);
+  }
+  return score > 0 ? 'positiv' : score < 0 ? 'negativ' : 'neutral';
+}
+function localTopics(items) {
+  const all = items.map((p) => terms(p.text));
+  const freq = new Map();
+  for (const words of all) for (const w of words) freq.set(w, (freq.get(w) || 0) + 1);
+  return items.map((p, i) => {
+    const best = all[i].sort((a, b) => freq.get(b) - freq.get(a) || b.length - a.length)[0];
+    const full = (p.text.match(/[\p{L}\d]+/gu) || []).find((w) => terms(w)[0] === best);
+    return { topic: full && best ? full.slice(0, 24) : 'Sonstiges', tone: toneOf(p.text) };
+  });
+}
+</script>
 <script id="echo-app">
 'use strict';
 const $ = (id) => document.getElementById(id),
@@ -6714,9 +7506,15 @@ function chart() {
 }
 
 // The host owns the only live copy of all votes. All three views run the same file.
-const guest = location.hash.startsWith('#join='),
+const modParts = location.hash.slice(10).split('.'),
+  teamSecret = modParts[1];
+const guest = location.hash.startsWith('#join=') || location.hash.startsWith('#moderate='),
   projector = location.hash.startsWith('#stage=');
-let room = guest ? location.hash.slice(6) : token();
+let room = location.hash.startsWith('#moderate=')
+  ? modParts[0]
+  : guest
+    ? location.hash.slice(6).split('&')[0]
+    : token();
 const screenKey = projector ? location.hash.slice(7) : token();
 const stepsById = new Map(),
   people = new Map(),
@@ -6757,6 +7555,7 @@ let paused = false,
   screenBus,
   stageWindow,
   lastScreen;
+let perTab = false;
 let saveForms = false,
   guestName = '';
 let cards = [],
@@ -6897,6 +7696,7 @@ const active = () => cards[round - 1];
 // Only the two audio-compatible formats use the shorter acoustic key.
 const keyFor = (c, id) => (audioOK(c.q) ? id.slice(0, 8) : id);
 function audioOK(q) {
+  if (accessKey || perTab) return false;
   if (q.slide)
     return (
       !survey &&
@@ -7138,8 +7938,10 @@ function mode(enable, only = false) {
   $('onlyInfo').hidden = !qaOnly;
   $('qaOn').disabled = qaOnly;
   $('phoneChoice').hidden = qaOnly;
+  $('perTab').closest('label').hidden = qaOnly;
   $('withForms').closest('label').hidden = qaOnly;
-  $('formsHint').hidden = qaOnly || $('withForms').checked || !plan.some((q) => q.slide?.kind === 'form');
+  $('formsHint').hidden =
+    qaOnly || $('withForms').checked || !plan.some((q) => q.slide?.kind === 'form');
   $('qaOn').closest('.setting').hidden = qaOnly;
   $('modeHint').textContent = qaOnly
     ? 'Sammelt und priorisiert Fragen und Ideen ohne vorgegebene Abstimmung. Nur WebRTC.'
@@ -7404,7 +8206,8 @@ function setupPlan() {
     try {
       await query('put', {
         id: 'draft',
-        version: 2,
+        version: 3,
+        brand,
         questions: plan,
         items: plan.map((q) => q.question),
         survey,
@@ -7428,6 +8231,7 @@ function setupPlan() {
       if (!items.length || items.length > 50 || !items.every(validQuestion)) throw Error();
       if (!confirm('Aktuellen Plan durch den Entwurf ersetzen?')) return;
       plan = items;
+      if (draft.brand) setBrand(draft.brand);
       survey = !!draft.survey;
       $('qaOn').checked = draft.qa !== false;
       showPlan();
@@ -7449,6 +8253,27 @@ function setupPlan() {
 }
 
 // Q&A has a separate channel of public events. Neither authors nor voter lists are broadcast.
+const helper = location.hash.startsWith('#moderate=');
+const team = new Set(),
+  reached = new Set(),
+  engaged = new Set();
+let moderatorKey = '',
+  accessKey = '',
+  passcode = '',
+  modOnly = false;
+let settings = {
+  automatic: false,
+  names: true,
+  discussion: true,
+  filter: true,
+  blocked: '',
+  top: 0,
+  hideCount: false
+};
+const isThread = (p) => p && ['pending', 'approved'].includes(p.status);
+const isAuthor = (p, id) => p.authors?.has(id);
+const qaCount = (p) => p.likes ?? p.liked?.size ?? 0;
+const qaNotice = (msg) => ($('qaNotice').textContent = msg);
 function publicPost(p) {
   return {
     id: p.id,
@@ -7458,119 +8283,476 @@ function publicPost(p) {
     topic: p.topic,
     pinned: p.pinned,
     answered: p.answered,
-    likes: p.liked.size
+    name: p.name,
+    likes: qaCount(p),
+    combined: 1 + p.sources.length,
+    comments: p.comments
+      .filter((x) => x.status === 'approved')
+      .map(({ id, text, name, official }) => ({ id, text, name, official }))
   };
-}
-function qaSort(a, b) {
-  return (
-    Number(b.pinned) - Number(a.pinned) ||
-    Number(a.answered) - Number(b.answered) ||
-    b.likes - a.likes ||
-    b.order - a.order
-  );
 }
 function released() {
   return [...posts.values()]
     .filter((p) => p.status === 'approved')
     .map(publicPost)
-    .sort(qaSort);
+    .sort(sortedQA);
+}
+function topWall() {
+  const all = released();
+  return settings.top ? all.slice(0, settings.top) : all;
 }
 function sharePost(p, id, c) {
   if (p.status === 'approved')
     send(c, {
       type: 'qaItem',
-      item: { ...publicPost(p), mine: id === p.author, liked: p.liked.has(id) }
+      item: { ...publicPost(p), mine: isAuthor(p, id), liked: p.liked.has(id) }
     });
   else send(c, { type: 'qaRemove', key: p.id });
 }
 function syncQA(id, c) {
   if (!allowQA) return;
-  send(c, { type: 'qaReset', paused });
+  send(c, {
+    type: 'qaReset',
+    paused,
+    automatic: settings.automatic,
+    names: settings.names,
+    discussion: settings.discussion
+  });
   for (const p of posts.values()) if (p.status === 'approved') sharePost(p, id, c);
 }
-function publish(p) {
-  for (const [id, c] of people) sharePost(p, id, c);
+function qaRefresh(...items) {
+  for (const [id, c] of people) for (const p of items) sharePost(p, id, c);
   refreshBoard();
   changed();
+  teamSync();
+}
+function badText(s) {
+  if (!settings.filter) return false;
+  const words = s
+    .normalize('NFKC')
+    .toLowerCase()
+    .split(/[^\p{L}\d]+/u);
+  return ('arschloch,idiot,scheiße,scheisse,hurensohn,fuck,shit,asshole,bitch,' + settings.blocked)
+    .toLowerCase()
+    .split(',')
+    .some((w) => w.trim() && words.includes(w.trim()));
 }
 function incomingQA(id, c, m) {
   if (!allowQA) return;
-  const note = (message, accepted = false) => send(c, { type: 'qaStatus', message, accepted });
-  if (m.type === 'ask') {
-    const value = clean(m.text, 280);
-    if (!value) {
-      note('Bitte gib einen Beitrag mit höchstens 280 Zeichen ein.');
-      return;
-    }
-    if (paused) {
-      note('Der Eingang ist zurzeit pausiert.');
-      return;
-    }
-    const mine = [...posts.values()].filter((p) => p.author === id);
-    if (mine.some((p) => p.text === value)) {
-      note('Du hast diesen Beitrag bereits eingereicht.');
-      return;
-    }
-    if (mine.length >= 10 || posts.size >= 200) {
-      note('Das Beitragslimit für diese Sitzung ist erreicht.');
-      return;
-    }
-    const key = token();
-    posts.set(key, {
-      id: key,
-      order: posts.size + 1,
-      text: value,
-      status: 'pending',
-      author: id,
-      liked: new Set(),
-      reply: '',
-      topic: '',
-      pinned: false,
-      answered: false
-    });
-    note('Eingereicht. Dein Beitrag wartet auf Freigabe.', true);
-    refreshBoard();
-    changed();
-  } else if (m.type === 'like' && valid(m.key)) {
+  const note = (message, accepted = false) =>
+    send(c, { type: 'qaStatus', message, accepted, comment: m.type === 'comment' });
+  if (m.type === 'like' && valid(m.key)) {
     const p = posts.get(m.key);
     if (
-      !p ||
-      p.status !== 'approved' ||
-      p.author === id ||
+      p?.status !== 'approved' ||
       typeof m.value !== 'boolean' ||
+      (isAuthor(p, id) && m.value) ||
       p.liked.has(id) === m.value
     )
       return;
     if (m.value) p.liked.add(id);
     else p.liked.delete(id);
-    publish(p);
+    engaged.add(id);
+    qaRefresh(p);
+    return;
   }
+  if (!['ask', 'comment'].includes(m.type)) return;
+  const value = clean(m.text, 280),
+    name = settings.names ? clean(m.name, 36) : '';
+  if (!value) return note('Bitte gib einen Beitrag mit höchstens 280 Zeichen ein.');
+  if (paused) return note('Der Eingang ist zurzeit pausiert.');
+  const comment = m.type === 'comment',
+    p = posts.get(m.key);
+  if (comment && (!settings.discussion || p?.status !== 'approved'))
+    return note('Diese Diskussion ist nicht verfügbar.');
+  const mine = [...posts.values()].filter((x) => x.author === id);
+  if (!comment && mine.some((x) => x.text === value))
+    return note('Du hast diesen Beitrag bereits eingereicht.');
+  if (
+    comment
+      ? p.comments.length >= 60 || p.comments.filter((x) => x.author === id).length >= 10
+      : mine.length >= 10 || posts.size >= 200
+  )
+    return note('Das Beitragslimit ist erreicht.');
+  const filtered = badText(value + ' ' + name),
+    status = settings.automatic && !filtered ? 'approved' : 'pending';
+  const entry = { id: token(), text: value, name, status, author: id, filtered };
+  if (comment) p.comments.push(entry);
+  else
+    posts.set(entry.id, {
+      ...entry,
+      order: posts.size + 1,
+      authors: new Set([id]),
+      liked: new Set(),
+      comments: [],
+      sources: [],
+      reply: '',
+      topic: '',
+      pinned: false,
+      answered: false
+    });
+  note(
+    status === 'approved'
+      ? 'Dein Beitrag ist veröffentlicht.'
+      : 'Eingereicht. Dein Beitrag wartet auf Freigabe.',
+    true
+  );
+  engaged.add(id);
+  qaRefresh(comment ? p : posts.get(entry.id));
 }
 function changePost(p, status) {
   p.status = status;
   if (status === 'hidden') p.pinned = false;
-  const message =
-    status === 'approved' ? 'Dein Beitrag wurde veröffentlicht.' : 'Dein Beitrag ist nicht öffentlich.';
-  send(people.get(p.author), { type: 'qaStatus', message });
-  if (status === 'hidden') p.text = p.reply = p.topic = '';
-  publish(p);
+  for (const author of p.authors)
+    send(people.get(author), {
+      type: 'qaStatus',
+      message:
+        status === 'approved'
+          ? 'Dein Beitrag wurde veröffentlicht.'
+          : 'Dein Beitrag ist nicht öffentlich.'
+    });
+  if (status === 'hidden') {
+    p.text = p.reply = p.topic = p.name = '';
+    p.comments = [];
+    p.sources = [];
+    p.liked.clear();
+  }
+  qaRefresh(p);
 }
 function postCard(parent, p) {
   const el = section(parent, 'post' + (p.pinned ? ' pinned' : ''), 'article');
   const head = section(el, 'actions');
   if (p.topic) tag(head, p.topic);
+  if (p.name) tag(head, p.name);
   if (p.pinned) tag(head, 'Hervorgehoben');
   if (p.answered) tag(head, 'Beantwortet');
   if (p.mine) tag(head, 'Von dir');
+  if (p.filtered) tag(head, 'Wortfilter');
+  if (p.combined > 1) tag(head, p.combined + ' gebündelt');
   if (p.likes != null) node(head, 'strong', '↑ ' + p.likes);
   node(el, 'h3', p.text);
   if (p.reply) {
-    const reply = section(el, 'reply');
-    node(reply, 'b', 'Moderation');
-    node(reply, 'p', p.reply);
+    const r = section(el, 'reply');
+    node(r, 'b', 'Moderation');
+    node(r, 'p', p.reply);
+  }
+  if (p.comments?.length) {
+    const box = section(el, 'conversation', 'details');
+    node(box, 'summary', p.comments.length === 1 ? '1 Kommentar' : p.comments.length + ' Kommentare');
+    for (const x of p.comments) {
+      const row = section(box, 'reply');
+      node(row, 'b', x.official ? 'Moderation' : x.name || 'Anonym');
+      node(row, 'p', x.text);
+      if (parent === $('published') && x.id)
+        button(row, 'Entfernen', () => moderateQA('commentHide', p, { comment: x.id }), 'link');
+    }
   }
   return section(el, 'actions');
 }
+function thread(id) {
+  return posts.get(id);
+}
+function commandQA(cmd, from) {
+  const respond = (message) => (from ? send(from, { type: 'modNote', message }) : qaNotice(message));
+  if (!started || sessionEnded || !allowQA) return;
+  const { op, key } = cmd,
+    p = thread(key);
+  if (op === 'top' && [0, 5, 10].includes(cmd.value)) {
+    settings.top = cmd.value;
+    qaRefresh();
+    return;
+  }
+  if (op === 'pause' || op === 'auto') {
+    if (typeof cmd.value !== 'boolean') return;
+    if (op === 'pause') {
+      paused = cmd.value;
+      for (const c of people.values()) send(c, { type: 'qaPause', paused });
+    } else {
+      settings.automatic = cmd.value;
+      for (const [id, c] of people) syncQA(id, c);
+    }
+    qaRefresh();
+    return;
+  }
+  if (!isThread(p)) return respond('Dieser Beitrag ist inzwischen nicht mehr verfügbar.');
+  if (op === 'merge') {
+    const b = thread(cmd.other),
+      preview = mergePreview(p, b);
+    if (
+      !preview ||
+      p.status !== cmd.before ||
+      b.status !== cmd.after ||
+      p.sources.length !== cmd.n1 ||
+      b.sources.length !== cmd.n2
+    )
+      return respond('Die Fragen wurden inzwischen geändert. Bitte erneut prüfen.');
+    joinThreads(p, b);
+    qaRefresh(b, p);
+    respond(
+      'Zusammengeführt · ' +
+        preview.count +
+        ' Stimmen, ' +
+        preview.overlap +
+        ' doppelte Stimmen nur einmal gezählt.'
+    );
+    return;
+  }
+  if (op === 'accept' && p.status === 'pending') {
+    changePost(p, 'approved');
+    return;
+  }
+  if ((op === 'decline' && p.status === 'pending') || (op === 'remove' && p.status === 'approved')) {
+    changePost(p, 'hidden');
+    return;
+  }
+  if (p.status !== 'approved') return;
+  if (op === 'pin' && typeof cmd.value === 'boolean') p.pinned = cmd.value;
+  else if (op === 'done' && typeof cmd.value === 'boolean') p.answered = cmd.value;
+  else if (op === 'reply') {
+    if (p.reply !== cmd.previous || p.topic !== cmd.oldTopic)
+      return respond('Die Antwort wurde inzwischen bearbeitet. Bitte erneut öffnen.');
+    p.topic = clean(cmd.topic, 24);
+    const text = clean(cmd.text, 280);
+    if (p.reply !== text) p.answered = !!text;
+    p.reply = text;
+  } else if (op === 'commentShow' || op === 'commentHide') {
+    const x = p.comments.find((x) => x.id === cmd.comment);
+    if (!x || x.status === 'hidden' || (op === 'commentShow' && x.status !== 'pending')) return;
+    x.status = op === 'commentShow' ? 'approved' : 'hidden';
+    if (x.status === 'hidden') x.name = x.text = '';
+  } else return;
+  qaRefresh(p);
+}
+function moderateQA(op, p, extra = {}) {
+  const cmd = { type: 'modCommand', op, key: p?.id, ...extra };
+  if (helper) {
+    if (!send(channel, cmd)) qaNotice('Verbindung zur Moderation fehlt.');
+  } else commandQA(cmd);
+}
+let mergeState;
+function mergeDialog(target, initial) {
+  const options = [...posts.values()]
+    .filter((x) => isThread(x) && x.id !== target.id)
+    .map((p) => ({ p, score: similarity(target.text, p.text) }))
+    .sort((a, b) => b.score - a.score);
+  if (!options.length) return qaNotice('Eine zweite Frage wird zum Zusammenführen benötigt.');
+  $('mergeTarget').textContent = target.text;
+  const select = $('mergeSelect');
+  select.replaceChildren();
+  for (const { p, score } of options) {
+    const opt = node(select, 'option', (score >= 0.43 ? 'Ähnlich · ' : '') + p.text);
+    opt.value = p.id;
+  }
+  if (initial) select.value = initial;
+  select.onchange = () => {
+    const b = thread(select.value);
+    if (!isThread(b)) return;
+    mergeState = {
+      other: b.id,
+      before: target.status,
+      after: b.status,
+      n1: target.sources.length,
+      n2: b.sources.length
+    };
+    $('mergeSource').textContent = b.text;
+    $('mergeVisibility').textContent =
+      target.status === 'pending'
+        ? 'Die Hauptfrage bleibt im Posteingang.'
+        : 'Nur der Wortlaut der Hauptfrage bleibt öffentlich.';
+    $('mergeConfirm').disabled = true;
+    if (helper) {
+      $('mergeCount').textContent = 'Stimmen werden geprüft …';
+      send(channel, { type: 'modPreview', key: target.id, other: b.id });
+    } else {
+      const preview = mergePreview(target, b);
+      if (preview) showMergeCount(preview);
+    }
+  };
+  select.onchange();
+  $('mergeConfirm').onclick = () => {
+    moderateQA('merge', target, mergeState);
+    $('mergeDialog').close();
+  };
+  $('mergeDialog').showModal();
+}
+function showMergeCount({ count, overlap }) {
+  $('mergeCount').textContent =
+    count + ' gemeinsame ' + (count === 1 ? 'Stimme' : 'Stimmen') + ' · ' + overlap + ' doppelt';
+  $('mergeConfirm').disabled = false;
+}
+const scoresByPair = new Map();
+function suggestionScore(a, b) {
+  const key = a.id < b.id ? a.id + b.id : b.id + a.id;
+  if (!scoresByPair.has(key)) scoresByPair.set(key, similarity(a.text, b.text));
+  return scoresByPair.get(key);
+}
+function mergeAction(actions, p, items) {
+  if (items.length < 2) return;
+  const similar = items.find((x) => x.id !== p.id && suggestionScore(p, x) >= 0.43);
+  button(
+    actions,
+    similar ? 'Ähnliche Frage bündeln' : 'Zusammenführen',
+    () => mergeDialog(p, similar?.id),
+    similar ? 'subtle' : 'link'
+  );
+  if (p.sources.length) {
+    const d = section(actions.parentNode, 'sources', 'details');
+    node(d, 'summary', 'Originale ansehen · nur Moderation');
+    for (const x of p.sources) node(d, 'p', x.text);
+  }
+}
+function refreshBoard() {
+  const items = [...posts.values()].filter(isThread),
+    pending = items.filter((p) => p.status === 'pending'),
+    comments = items
+      .filter((p) => p.status === 'approved')
+      .flatMap((p) => p.comments.filter((x) => x.status === 'pending').map((x) => [p, x]));
+  const list = byTopic(released(), 'hostFilter'),
+    n = pending.length + comments.length;
+  $('qaBadge').textContent = n;
+  $('qaBadge').hidden = !n;
+  if (currentTab !== 'qaTab') return;
+  $('wallSize').value = settings.top;
+  $('qaAuto').checked = settings.automatic;
+  $('qaPause').textContent = paused ? 'Eingang öffnen' : 'Eingang pausieren';
+  $('inbox').textContent = n ? '' : 'Keine offenen Beiträge.';
+  $('published').textContent = list.length ? '' : 'Noch keine veröffentlichten Beiträge.';
+  for (const p of pending) {
+    const actions = postCard($('inbox'), { ...p, comments: [] });
+    button(actions, 'Freigeben', () => moderateQA('accept', p), 'primary');
+    button(actions, 'Ablehnen', () => moderateQA('decline', p));
+    mergeAction(actions, p, items);
+  }
+  for (const [p, x] of comments) {
+    const actions = postCard($('inbox'), { ...x, topic: 'Kommentar zu „' + p.text + '“' });
+    button(actions, 'Freigeben', () => moderateQA('commentShow', p, { comment: x.id }), 'primary');
+    button(actions, 'Ablehnen', () => moderateQA('commentHide', p, { comment: x.id }));
+  }
+  for (const item of list) {
+    const p = thread(item.id),
+      actions = postCard($('published'), item);
+    button(
+      actions,
+      p.pinned ? 'Lösen' : 'Hervorheben',
+      () => moderateQA('pin', p, { value: !p.pinned }),
+      'subtle'
+    );
+    button(actions, p.reply ? 'Antwort ändern' : 'Antworten', () => {
+      $('replyTo').textContent = p.text;
+      $('replyContent').value = p.reply;
+      $('topic').value = p.topic;
+      $('knownTopics').replaceChildren();
+      for (const topic of new Set(
+        released()
+          .map((x) => x.topic)
+          .filter(Boolean)
+      ))
+        node($('knownTopics'), 'option', topic).value = topic;
+      $('replyDialog').showModal();
+      $('replyContent').focus();
+      const prev = { previous: p.reply, oldTopic: p.topic };
+      $('respond').onsubmit = (e) => {
+        e.preventDefault();
+        $('hostFilter').value = '';
+        moderateQA('reply', p, { ...prev, text: $('replyContent').value, topic: $('topic').value });
+        $('replyDialog').close();
+      };
+    });
+    button(actions, p.answered ? 'Erneut öffnen' : 'Beantwortet', () =>
+      moderateQA('done', p, { value: !p.answered })
+    );
+    mergeAction(actions, p, items);
+    button(
+      actions,
+      'Entfernen',
+      () => {
+        if (confirm('Beitrag und Antwort von der Bühne und aus der laufenden Auswertung entfernen?'))
+          moderateQA('remove', p);
+      },
+      'link'
+    );
+  }
+}
+let guestQAOptions = {};
+function showFeed() {
+  const list = byTopic([...guestFeed.values()].sort(sortedQA), 'guestFilter');
+  const opened = new Set(
+    [...$('questionsFeed').querySelectorAll('details[open]')].map(
+      (e) => e.closest('article').dataset.key
+    )
+  );
+  $('questionsFeed').textContent = list.length ? '' : 'Noch keine veröffentlichten Beiträge.';
+  for (const p of list) {
+    const actions = postCard($('questionsFeed'), p);
+    actions.parentElement.dataset.key = p.id;
+    if (opened.has(p.id) && actions.parentElement.querySelector('details'))
+      actions.parentElement.querySelector('details').open = true;
+    if (!p.mine || p.liked) {
+      const b = button(
+        actions,
+        p.liked ? 'Unterstützt ✓' : 'Unterstützen',
+        () => {
+          if (online) send(channel, { type: 'like', key: p.id, value: !p.liked });
+        },
+        'subtle'
+      );
+      b.setAttribute('aria-pressed', String(p.liked));
+      b.disabled = !online || sessionEnded;
+    }
+    if (guestQAOptions.discussion)
+      button(
+        actions,
+        'Kommentieren',
+        () => {
+          $('commentQuestion').textContent = p.text;
+          $('commentBody').value = '';
+          $('commentForm').onsubmit = (e) => {
+            e.preventDefault();
+            if (!guestFeed.has(p.id) || !online || paused) {
+              $('commentStatus').textContent = 'Frage oder Verbindung nicht mehr verfügbar.';
+              return;
+            }
+            send(channel, {
+              type: 'comment',
+              key: p.id,
+              name: $('qaName').value,
+              text: $('commentBody').value
+            });
+            $('commentDialog').close();
+          };
+          $('commentStatus').textContent = '';
+          $('commentDialog').showModal();
+        },
+        'link'
+      ).disabled = !online || paused || sessionEnded;
+  }
+  suggestExisting();
+}
+function suggestExisting() {
+  const box = $('similarGuest');
+  box.replaceChildren();
+  const text = $('postText').value.trim();
+  if (text.length < 5) return;
+  const match = [...guestFeed.values()]
+    .filter((x) => !x.mine && !x.answered)
+    .map((p) => ({ p, score: similarity(p.text, text) }))
+    .sort((a, b) => b.score - a.score)[0];
+  if (!match || match.score < 0.48) return;
+  const p = match.p;
+  node(box, 'p', 'Ähnliche Frage · ' + p.text);
+  button(
+    box,
+    p.liked ? 'Bereits unterstützt' : 'Stattdessen unterstützen',
+    () => {
+      if (send(channel, { type: 'like', key: p.id, value: true })) {
+        $('postText').value = '';
+        box.replaceChildren();
+      }
+    },
+    'link'
+  ).disabled = p.liked || !online;
+}
+
 function byTopic(list, field) {
   const topics = [...new Set(list.map((p) => p.topic).filter(Boolean))].sort((a, b) =>
     a.localeCompare(b, 'de')
@@ -7587,93 +8769,17 @@ function byTopic(list, field) {
   }
   return select.value ? list.filter((p) => p.topic === select.value) : list;
 }
-function refreshBoard() {
-  const pendingPosts = [...posts.values()].filter((p) => p.status === 'pending');
-  const list = byTopic(released(), 'hostFilter');
-  $('qaBadge').textContent = pendingPosts.length;
-  $('qaBadge').hidden = !pendingPosts.length;
-  if (currentTab !== 'qaTab') return;
-  $('inbox').textContent = pendingPosts.length ? '' : 'Keine offenen Beiträge.';
-  $('published').textContent = list.length ? '' : 'Noch keine veröffentlichten Beiträge.';
-  for (const p of pendingPosts) {
-    const actions = postCard($('inbox'), p);
-    button(actions, 'Freigeben', () => changePost(p, 'approved'), 'primary');
-    button(actions, 'Ablehnen', () => changePost(p, 'hidden'));
-  }
-  for (const item of list) {
-    const p = posts.get(item.id);
-    const actions = postCard($('published'), item);
-    button(
-      actions,
-      p.pinned ? 'Lösen' : 'Hervorheben',
-      () => {
-        p.pinned = !p.pinned;
-        publish(p);
-      },
-      'subtle'
-    );
-    button(actions, p.reply ? 'Antwort ändern' : 'Antworten', () => {
-      $('replyTo').textContent = p.text;
-      $('replyContent').value = p.reply;
-      $('topic').value = p.topic;
-      $('knownTopics').replaceChildren();
-      for (const topic of new Set(
-        released()
-          .map((x) => x.topic)
-          .filter(Boolean)
-      ))
-        node($('knownTopics'), 'option', topic).value = topic;
-      $('replyDialog').showModal();
-      $('replyContent').focus();
-      $('respond').onsubmit = (e) => {
-        e.preventDefault();
-        p.topic = clean($('topic').value, 24);
-        const previous = p.reply;
-        p.reply = clean($('replyContent').value, 280);
-        if (p.reply !== previous) p.answered = !!p.reply;
-        $('hostFilter').value = '';
-        $('replyDialog').close();
-        publish(p);
-      };
-    });
-    button(actions, p.answered ? 'Erneut öffnen' : 'Beantwortet', () => {
-      p.answered = !p.answered;
-      publish(p);
-    });
-    button(
-      actions,
-      'Entfernen',
-      () => {
-        if (confirm('Beitrag und Antwort von der Bühne und aus der laufenden Auswertung entfernen?'))
-          changePost(p, 'hidden');
-      },
-      'link'
-    );
-  }
-}
-function showFeed() {
-  const list = byTopic([...guestFeed.values()].sort(qaSort), 'guestFilter');
-  $('questionsFeed').textContent = list.length ? '' : 'Noch keine veröffentlichten Beiträge.';
-  for (const p of list) {
-    const actions = postCard($('questionsFeed'), p);
-    if (!p.mine) {
-      const b = button(
-        actions,
-        p.liked ? 'Unterstützt ✓' : 'Unterstützen',
-        () => {
-          if (!online) return;
-          send(channel, { type: 'like', key: p.id, value: !p.liked });
-        },
-        'subtle'
-      );
-      b.setAttribute('aria-pressed', String(p.liked));
-      b.disabled = !online || sessionEnded;
-    }
-  }
-}
+
 function qaMessage(m) {
   if (m.type === 'qaReset') {
     guestFeed.clear();
+    guestQAOptions = m;
+    $('nameLabel').hidden = !m.names;
+    $('qaPolicy').textContent =
+      (m.automatic
+        ? 'Beiträge erscheinen direkt. Der Wortfilter kann sie zurückhalten.'
+        : 'Die Moderation prüft deinen Beitrag vor der Veröffentlichung.') +
+      ' Bitte keine sensiblen Daten eingeben.';
     paused = m.paused;
     updateAsk();
     showFeed();
@@ -7681,7 +8787,7 @@ function qaMessage(m) {
     paused = m.paused;
     updateAsk();
   } else if (m.type === 'qaStatus') {
-    if (m.accepted) $('postText').value = '';
+    if (m.accepted && !m.comment) $('postText').value = '';
     $('postStatus').textContent = m.message;
     updateAsk();
   } else if (m.type === 'qaItem' && valid(m.item?.id)) {
@@ -7732,7 +8838,9 @@ function openReview(card) {
     const approved = c.approved.has(id);
     if (!approved) pendingCount++;
     const line = section(root, 'reviewLine', 'article');
-    node(line, 'h3', reviewText(c.q.slide, value));
+    const text = reviewText(c.q.slide, value);
+    if (badText(text)) tag(line, 'Wortfilter · bitte prüfen');
+    node(line, 'h3', text);
     if (approved && c.q.slide && board(c.q.slide)) editEntries(line, c, id);
     const actions = section(line, 'actions');
     if (!approved)
@@ -7768,17 +8876,14 @@ function openReview(card) {
     });
     if (!approved) root.prepend(line);
   }
+  if (c.q.slide && board(c.q.slide) && c.approved.size)
+    button(root, 'Themen & Stimmung', () => reviewIdeas(c), 'subtle');
   if (!pendingCount)
     root.prepend(node(document.createDocumentFragment(), 'p', 'Keine ausstehenden Beiträge.'));
   if (!$('moderate').open) $('moderate').showModal();
 }
 function setupQA() {
-  $('qaPause').onclick = () => {
-    paused = !paused;
-    $('qaPause').textContent = paused ? 'Eingang öffnen' : 'Eingang pausieren';
-    for (const c of people.values()) send(c, { type: 'qaPause', paused });
-    changed();
-  };
+  $('qaPause').onclick = () => moderateQA('pause', null, { value: !paused });
   $('toggleWall').onclick = () => {
     wall = !wall;
     $('toggleWall').textContent = wall ? 'Abstimmung zeigen' : 'Auf Bühne zeigen';
@@ -7805,7 +8910,7 @@ function setupQA() {
     if (!online || paused || sessionEnded) return;
     $('post').disabled = true;
     $('postStatus').textContent = 'Wird eingereicht …';
-    if (!send(channel, { type: 'ask', text })) recover();
+    if (!send(channel, { type: 'ask', text, name: $('qaName').value })) recover();
   };
 }
 
@@ -7854,7 +8959,7 @@ function report() {
       return r;
     });
   const data = {
-    version: 2,
+    version: 3,
     start: sessionStart,
     ende: sessionEnd || null,
     modus: qaOnly ? 'Nur Q&A' : survey ? 'Eigenes Tempo' : 'Moderiert',
@@ -7879,6 +8984,8 @@ function report() {
   if (allowQA) {
     const list = released();
     data.qa = {
+      gebuendelt: [...posts.values()].filter((p) => p.status === 'merged').length,
+      kommentare: list.reduce((n, p) => n + p.comments.length, 0),
       eingereicht: posts.size,
       freigegeben: list.length,
       beantwortet: list.filter((x) => x.answered).length,
@@ -7887,6 +8994,8 @@ function report() {
     if (keepText)
       data.qa.beitraege = list.map((p) => ({
         text: p.text,
+        anzahlOriginale: p.combined,
+        kommentare: p.comments.map((c) => c.text),
         thema: p.topic,
         unterstuetzung: p.likes,
         beantwortet: p.answered,
@@ -7894,6 +9003,8 @@ function report() {
         hervorgehoben: p.pinned
       }));
   }
+  data.raum = brand.title;
+  data.beteiligung = participation();
   return data;
 }
 function csvData(data) {
@@ -8040,6 +9151,27 @@ function csvData(data) {
         p.thema
       ]);
   }
+  for (const p of data.qa?.beitraege || [])
+    for (const text of p.kommentare || []) {
+      const row = Array(22).fill('');
+      row[0] = data.start;
+      row[2] = 'Q&A';
+      row[3] = 'Kommentar';
+      row[8] = p.text;
+      row[15] = text;
+      rows.push(row);
+    }
+  if (data.beteiligung) {
+    for (const [k, v] of Object.entries(data.beteiligung)) {
+      if (typeof v !== 'number') continue;
+      const row = Array(22).fill('');
+      row[0] = data.start;
+      row[2] = 'Beteiligung';
+      row[3] = k;
+      row[9] = v;
+      rows.push(row);
+    }
+  }
   if (data.vollstaendig != null)
     rows.push([
       data.start,
@@ -8153,13 +9285,17 @@ function reportBody(el, data, live = false) {
         '↑ ' + p.unterstuetzung + ' · ' + (p.thema ? p.thema + ' · ' : '') + p.text
       );
       node(block, 'p', p.antwort || (p.beantwortet ? 'Beantwortet' : 'Offen'));
+      for (const text of p.kommentare || []) node(block, 'p', '↳ ' + text);
     }
   }
 }
 function summaryView() {
   if (!started) return;
   const data = report();
+  $('exportMore').hidden = false;
+  $('tabExcel').hidden = !perTab;
   $('metrics').replaceChildren();
+  renderAnalytics(data);
   const metric = (n, title) => {
     const el = section($('metrics'), 'metric');
     node(el, 'b', n);
@@ -8221,6 +9357,7 @@ async function showArchive() {
     await serial;
     const list = (await query('getAll')).filter((r) => r.id !== 'draft' && (r.runden?.length || r.qa));
     root.textContent = list.length ? '' : 'Noch keine gespeicherten Sitzungen.';
+    compareArchive(root, list);
     for (const record of list.sort((a, b) => b.start.localeCompare(a.start))) {
       const block = node(root, 'article', ''),
         current = record.id === sessionId;
@@ -8346,7 +9483,7 @@ function publicView() {
       length: 0,
       kind: 'text',
       qaOnly,
-      wall: released(),
+      wall: topWall(),
       paused,
       question: 'Fragen & Ideen',
       started,
@@ -8494,6 +9631,7 @@ function drawView(v) {
             : 'Abstimmung offen';
   $('phase').textContent =
     phase + (projector && v.started && !v.ended ? ' · ' + v.connections + ' verbunden' : '');
+  $('total').parentElement.hidden = !!(v.hideCount || settings.hideCount) && !v.wall;
   $('total').textContent = v.info.total;
   $('voteUnit').textContent = v.info.total === 1 ? 'Antwort' : 'Antworten';
   $('average').hidden = !v.visible || v.kind !== 'scale';
@@ -8508,9 +9646,10 @@ function drawView(v) {
   $('resultArea').hidden = useChart;
   const root = $('resultArea');
   // Keep the loaded video attached during vote, timer and connection updates.
-  const videoKey = v.visible && !v.wall && v.slide?.kind === 'video'
-    ? JSON.stringify([v.room, v.round, v.slide.url, v.slide.desc, v.slide.title])
-    : '';
+  const videoKey =
+    v.visible && !v.wall && v.slide?.kind === 'video'
+      ? JSON.stringify([v.room, v.round, v.slide.url, v.slide.desc, v.slide.title])
+      : '';
   const playing = videoKey && root.dataset.videoKey === videoKey && root.querySelector('.player');
   root.dataset.videoKey = videoKey;
   if (!playing) root.replaceChildren();
@@ -8575,7 +9714,8 @@ function drawView(v) {
   }
   if (v.wall) {
     $('room').textContent = 'Publikum · Q&A';
-    $('question').textContent = 'Fragen & Ideen';
+    $('question').textContent =
+      v.top || settings.top ? 'Top ' + (v.top || settings.top) + ' · Fragen & Ideen' : 'Fragen & Ideen';
     $('heading').textContent = v.ended
       ? 'Endstand'
       : !v.started
@@ -8615,6 +9755,7 @@ function render() {
   $('demo').hidden = started || qaOnly;
   $('manage').hidden = !started || sessionEnded || qaOnly;
   $('project').hidden = !started || sessionEnded;
+  $('inviteTools').hidden = !started || sessionEnded;
   $('finish').hidden = !started || sessionEnded;
   $('surveyNav').hidden = !started || !survey || sessionEnded;
   $('start').hidden = sessionEnded || (started && (survey || qaOnly));
@@ -8681,7 +9822,14 @@ function project(v = publicView()) {
   if (!screenBus || !started || projector) return;
   screenBus.postMessage({
     type: 'public',
-    view: { ...v, wall: qaOnly || (wall && !sessionEnded) ? released() : null, paused }
+    view: {
+      ...v,
+      brand,
+      wall: qaOnly || (wall && !sessionEnded) ? topWall() : null,
+      paused,
+      top: settings.top,
+      hideCount: settings.hideCount
+    }
   });
 }
 function openStage() {
@@ -8726,6 +9874,7 @@ function setupProjector() {
     const v = e.data.view;
     if (room !== v.room) {
       room = v.room;
+      setBrand(v.brand);
       invite();
       $('copy').hidden = true;
     }
@@ -8771,6 +9920,7 @@ function current(id, c) {
     survey,
     qa: allowQA,
     keepText,
+    perTab,
     persist: $('persist').checked,
     remaining: state.until ? Math.max(0, state.until - Date.now()) : null
   };
@@ -8880,10 +10030,16 @@ function storeVote(c, id, value, name) {
   return true;
 }
 function accept(c) {
+  let mod = false,
+    hello,
+    nonce,
+    checking = false,
+    attempts = 0;
   let id,
     seen = 0,
     windowStart = Date.now();
   const remove = () => {
+    if (team.delete(c)) teamSync();
     if (people.get(id) === c) {
       people.delete(id);
       count();
@@ -8893,8 +10049,8 @@ function accept(c) {
   c.on('error', remove);
   const helloTimer = setTimeout(() => {
     if (!id) c.close();
-  }, 20000);
-  c.on('data', (m) => {
+  }, 120000);
+  c.on('data', async (m) => {
     if (sessionEnded || !m || typeof m !== 'object') return;
     if (Date.now() - windowStart > 1000) {
       windowStart = Date.now();
@@ -8905,20 +10061,69 @@ function accept(c) {
       remove();
       return;
     }
-    if (!id) {
-      if (m.type !== 'hello' || !valid(m.id)) return;
-      clearTimeout(helloTimer);
-      id = m.id;
-      const other = people.get(id);
-      if (!aliases.has(id)) aliases.set(id, 'Gast ' + String(aliases.size + 1).padStart(2, '0'));
-      c.step = other?.step || stepsById.get(id) || 1;
-      people.set(id, c);
-      if (other && other !== c) other.close();
-      count();
-      syncOne(id);
-      syncQA(id, c);
+    if (mod) {
+      if (!team.has(c)) return;
+      if (m.type === 'modCommand') commandQA(m, c);
+      if (m.type === 'modPreview') {
+        const result = mergePreview(thread(m.key), thread(m.other));
+        if (result)
+          send(c, { type: 'modPreview', other: m.other, count: result.count, overlap: result.overlap });
+      }
       return;
     }
+    if (!id) {
+      const admit = () => {
+        clearTimeout(helloTimer);
+        id = hello.id;
+        send(c, { type: 'brand', brand });
+        if (hello.helper) {
+          mod = true;
+          team.add(c);
+          teamSync();
+          return;
+        }
+        reached.add(id);
+        const other = people.get(id);
+        if (!aliases.has(id)) aliases.set(id, 'Gast ' + String(aliases.size + 1).padStart(2, '0'));
+        c.step = other?.step || stepsById.get(id) || 1;
+        people.set(id, c);
+        if (other && other !== c) other.close();
+        count();
+        syncOne(id);
+        syncQA(id, c);
+      };
+      const reject = () => {
+        clearTimeout(helloTimer);
+        send(c, { type: 'revoked' });
+        setTimeout(() => c.close(), 300);
+      };
+      const challenge = () => {
+        nonce = token();
+        send(c, { type: 'challenge', nonce, retry: attempts > 0 });
+      };
+      if (!hello) {
+        if (m.type !== 'hello' || !valid(m.id)) return;
+        hello = { id: m.id, helper: m.helper === true };
+        if (hello.helper && (!moderatorKey || !allowQA)) return reject();
+        if (hello.helper || accessKey) challenge();
+        else admit();
+        return;
+      }
+      if (m.type !== 'prove' || !nonce || checking) return;
+      checking = true;
+      const secret = hello.helper ? moderatorKey : accessKey;
+      const hash = secret && (await proof(secret, nonce));
+      checking = false;
+      if (!c.open || sessionEnded) return;
+      if (!hash || m.hash !== hash || (hello.helper && moderatorKey !== secret)) {
+        if (hello.helper || ++attempts >= 5) return reject();
+        challenge();
+        return;
+      }
+      admit();
+      return;
+    }
+
     if (people.get(id) !== c) return;
     if (
       m.type === 'step' &&
@@ -8943,6 +10148,7 @@ function accept(c) {
       }
       const card = cards[m.round - 1];
       const ok = storeVote(card, keyFor(card, id), m.value, m.alias);
+      if (ok) engaged.add(id);
       syncOne(id, ok ? { accepted: true } : { refused: true });
       return;
     }
@@ -9041,6 +10247,7 @@ function advance() {
   setRound(round + 1);
 }
 function begin() {
+  if (started || !loadSettings()) return;
   if (started || !plan.length || !plan.every(validQuestion) || (survey && plan.some(quizMode))) {
     tab('prepare');
     return;
@@ -9052,6 +10259,7 @@ function begin() {
   allowQA = qaOnly || $('qaOn').checked;
   keepText = $('withText').checked;
   saveForms = $('withForms').checked;
+  perTab = !qaOnly && $('perTab').checked;
   phoneResults = !qaOnly && $('phoneResults').checked;
   $('toggleWall').hidden = qaOnly;
   cards = qaOnly ? [] : plan.map((q, i) => makeCard(q, i + 1));
@@ -9075,11 +10283,18 @@ function finish() {
   if (!started || sessionEnded) return;
   const unchecked =
     cards.filter((c) => reviewable(c.q)).reduce((n, c) => n + unreviewed(c), 0) +
-    [...posts.values()].filter((p) => p.status === 'pending').length;
+    [...posts.values()].reduce(
+      (n, p) =>
+        n +
+        Number(p.status === 'pending') +
+        (p.status === 'approved' ? p.comments.filter((x) => x.status === 'pending').length : 0),
+      0
+    );
   const note = unchecked
     ? ' Noch ungeprüfte Beiträge (' + unchecked + ') können danach nicht mehr freigegeben werden.'
     : ' Nach dem Beenden kannst du die Ergebnisse exportieren.';
   if (!confirm('Sitzung für alle beenden?' + note)) return;
+  endTeam();
   sessionEnd = new Date().toISOString();
   sessionEnded = true;
   clearTimeout(retry);
@@ -10526,6 +11741,8 @@ function slideControls(c) {
 function trackEntries(c, id, value) {
   if (!board(c.q.slide)) return;
   c.entries = c.entries.filter((a) => a.owner !== id || value.includes(a.text));
+  for (const item of c.entries)
+    if (item.into && !c.entries.some((e) => e.key === item.into)) delete item.into;
   for (const text of value)
     if (!c.entries.some((a) => a.owner === id && a.text === text))
       c.entries.push({
@@ -10541,7 +11758,7 @@ function trackEntries(c, id, value) {
 }
 function boardRows(c, id) {
   const rows = c.entries
-    .filter((a) => c.approved.has(a.owner))
+    .filter((a) => c.approved.has(a.owner) && !a.into)
     .map((a) => {
       const counts = {};
       for (const emoji of a.react.values()) counts[emoji] = (counts[emoji] || 0) + 1;
@@ -10580,9 +11797,10 @@ function canReact(c) {
 }
 function reactTo(c, id, m) {
   if (!c || !canReact(c) || c.locked) return;
-  const a = c.entries.find((a) => a.key === m.key && c.approved.has(a.owner));
+  const a = c.entries.find((a) => a.key === m.key && !a.into && c.approved.has(a.owner));
   const allowed = c.q.slide.kind === 'ideas' ? ['👍', '👏', '💡', '💚', '🔥'] : ['▲'];
   if (!a || !allowed.includes(m.emoji)) return;
+  engaged.add(id);
   if (a.react.get(id) === m.emoji) a.react.delete(id);
   else a.react.set(id, m.emoji);
   syncBoard(c);
@@ -10595,6 +11813,10 @@ function editEntries(line, c, id) {
   for (const a of c.entries.filter((a) => a.owner === id)) {
     const box = el(line, 'div', 'sub');
     el(box, 'strong', '', a.text);
+    if (a.into) {
+      el(box, 'small', '', 'Bereits zusammengeführt');
+      continue;
+    }
     const buttons = el(box, 'div', 'actions');
     function act(label, fn) {
       btn(
@@ -10611,6 +11833,43 @@ function editEntries(line, c, id) {
         },
         'link'
       );
+    }
+    const candidates = c.entries
+      .filter((b) => b !== a && !b.into && c.approved.has(b.owner))
+      .sort((b, d) => similarity(a.text, d.text) - similarity(a.text, b.text));
+    if (candidates.length) {
+      const sel = selectBox(
+        box,
+        candidates.map((b) => [b.key, b.text]),
+        candidates[0].key,
+        () => {},
+        'Zweite Frage'
+      );
+      act('Zusammenführen', () => {
+        const b = candidates.find((x) => x.key === sel.value);
+        if (!b || b.into || !c.entries.includes(b) || !c.approved.has(b.owner)) return;
+        const reactions = new Map([...b.react, ...a.react]);
+        if (
+          !confirm(
+            '„' +
+              b.text +
+              '“ mit „' +
+              a.text +
+              '“ zusammenführen? ' +
+              reactions.size +
+              ' gemeinsame Stimmen. Je Tab zählt eine Reaktion.'
+          )
+        )
+          return;
+        a.react = reactions;
+        a.reply = [...new Set([a.reply, b.reply].filter(Boolean))].join(' · ');
+        a.label ||= b.label;
+        a.done &&= b.done;
+        a.focus ||= b.focus;
+        for (const x of c.entries) if (x.into === b.key) x.into = a.key;
+        b.into = a.key;
+        b.react.clear();
+      });
     }
     act(a.focus ? 'Lösen' : 'Hervorheben', () => {
       for (const t of c.entries) t.focus = t === a && !t.focus;
@@ -10661,7 +11920,16 @@ function richResult(c, includeText = true, archive = false) {
     };
   if (s.kind === 'podium')
     return { rows: archive ? [] : highScores().map((r) => ({ label: r.name, value: r.points })) };
-  if (board(s)) return { entries: includeText ? boardRows(c) : [] };
+  if (board(s)) {
+    const entries = includeText ? boardRows(c) : [];
+    if (archive && includeText) {
+      const tones = { positiv: 0, neutral: 0, negativ: 0 };
+      for (const a of c.entries)
+        if (c.approved.has(a.owner) && !a.into) tones[a.tone || toneOf(a.text)]++;
+      return { entries, stimmung: tones };
+    }
+    return { entries };
+  }
   const r = results(s, acceptedValues(c, includeText));
   if (archive && s.kind === 'written' && !includeText) r.rows = [];
   return r;
@@ -10821,6 +12089,8 @@ function slideQuestion(info, c, id) {
 
 function setupHost() {
   setupFormats();
+  setupBrand();
+  setupExtras();
   decorate();
   draw = chart();
   setupPlan();
@@ -11044,6 +12314,7 @@ function policyText(m) {
     (m.keepText
       ? 'Freigegebene Texte und Beiträge können im Archiv und in Exporten erscheinen.'
       : 'Archiv und Export enthalten nur Anzahlen deiner Textbeiträge.') +
+    (m.perTab ? ' Tabweiser Excel-Export für geschlossene Fragen aktiv.' : '') +
     ' Bitte keine personenbezogenen Daten eingeben.';
 }
 function showStats(m) {
@@ -11225,10 +12496,10 @@ function connect() {
     return;
   }
   c.on('open', () => {
-    if (channel === c) send(c, { type: 'hello', id: identity });
+    if (channel === c) send(c, { type: 'hello', id: identity, helper });
   });
   c.on('data', (m) => {
-    if (channel === c) message(m);
+    if (channel === c) authenticate(m);
   });
   const lost = () => {
     if (channel === c) recover();
@@ -11245,6 +12516,11 @@ function recover() {
     online = false;
     pending = null;
     channel = null;
+    if (helper) {
+      status('Verbindung getrennt');
+      retry = setTimeout(launch, 2500);
+      return;
+    }
     offlineView();
     updateButtons();
     updateAsk();
@@ -11260,6 +12536,9 @@ function recover() {
 function setupGuest() {
   $('tabs').hidden = $('host').hidden = true;
   $('guest').hidden = false;
+  const streamUrl = new URLSearchParams(location.hash.slice(1)).get('video');
+  if (streamUrl && safeVideo(streamUrl))
+    showContent($('streamPlayer'), { kind: 'video', url: streamUrl, title: 'Livestream' });
   $('groom').textContent = 'Teilnahme';
   $('gquestion').textContent = 'Die Frage wird geladen …';
   $('guestEnds').hidden = true;
@@ -11323,8 +12602,1280 @@ document.addEventListener('keydown', (e) => {
   )
     focusStage(false);
 });
+const brandDefault = { title: '', accent: '#613bd6', image: '', face: 'Manrope' };
+let brand = { ...brandDefault };
+function setBrand(value) {
+  const image =
+    typeof value.image === 'string' &&
+    /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(value.image)
+      ? value.image
+      : '';
+  const accent = /^#[0-9a-f]{6}$/i.test(value.accent) ? value.accent : brandDefault.accent;
+  const face = ['Manrope', 'Arial', 'Georgia', 'Verdana'].includes(value.face) ? value.face : 'Manrope';
+  brand = { title: clean(value.title, 54), image, accent, face };
+  const css = document.documentElement.style;
+  // Darken bright accents enough to keep labels legible against white.
+  const rgb = accent
+    .slice(1)
+    .match(/../g)
+    .map((a) => parseInt(a, 16));
+  while (rgb.reduce((s, n, i) => s + [0.2126, 0.7152, 0.0722][i] * Math.pow(n / 255, 2.2), 0) > 0.175)
+    rgb.forEach((v, i) => (rgb[i] = Math.floor(v * 0.93)));
+  const tone = 'rgb(' + rgb.join(',') + ')';
+  css.setProperty('--purple', tone);
+  css.setProperty('--pale', 'color-mix(in srgb,' + tone + ' 8%, white)');
+  css.setProperty('--dark', 'color-mix(in srgb,' + tone + ' 80%, black)');
+  document.body.style.fontFamily = face + ',Arial,sans-serif';
+  $('badgeImage').hidden = !image;
+  document.querySelector('.brand svg').style.display = image ? 'none' : '';
+  if (image) $('badgeImage').src = image;
+  else $('badgeImage').removeAttribute('src');
+  $('sessionLabel').textContent = brand.title;
+  $('venue').value = brand.title;
+  $('face').value = face;
+  $('accent').value = accent;
+  $('themePreview').textContent = '';
+  if (image) {
+    const pic = node($('themePreview'), 'img', '');
+    pic.src = image;
+    pic.alt = 'Logo';
+  }
+  node($('themePreview'), 'b', brand.title || 'Echo 3').style.color = tone;
+  for (const b of $('swatches').children)
+    b.setAttribute('aria-pressed', String(b.dataset.color === accent));
+}
+function setupBrand() {
+  $('qaSetup').onclick = () => $('qaConfig').showModal();
+  $('themeSetup').onclick = () => $('themeDialog').showModal();
+  for (const [name, color] of [
+    ['Violett', '#613bd6'],
+    ['Ozean', '#036978'],
+    ['Beere', '#a92359'],
+    ['Graphit', '#364051']
+  ]) {
+    const b = button($('swatches'), name, () => setBrand({ ...brand, accent: color }));
+    b.dataset.color = color;
+    b.style.setProperty('--swatch', color);
+  }
+  $('venue').oninput = () => {
+    brand.title = $('venue').value;
+    $('themePreview').querySelector('b').textContent = brand.title || 'Echo 3';
+    $('sessionLabel').textContent = brand.title;
+  };
+  $('accent').oninput = () => setBrand({ ...brand, accent: $('accent').value });
+  $('face').onchange = () => setBrand({ ...brand, face: $('face').value });
+  $('plainTheme').onclick = () => setBrand(brandDefault);
+  $('clearBadge').onclick = () => setBrand({ ...brand, image: '' });
+  $('badgeFile').onchange = async (e) => {
+    try {
+      setBrand({ ...brand, image: await picture(e.target.files[0], 320) });
+    } catch (err) {
+      alert(err.message);
+    }
+    e.target.value = '';
+  };
+  setBrand(brand);
+  $('qaConfig').onclose = () => {
+    $('e3note').textContent = [
+      $('access').value ? 'Zugangscode aktiv' : '',
+      $('automatic').checked ? 'Direkte Freigabe' : '',
+      Number($('top').value) ? 'Top ' + $('top').value : ''
+    ]
+      .filter(Boolean)
+      .join(' · ');
+  };
+}
+function loadSettings() {
+  accessKey = $('access').value;
+  if (accessKey && accessKey.trim().length < 6) {
+    $('qaConfig').showModal();
+    $('access').focus();
+    $('access').setCustomValidity('Bitte mindestens 6 Zeichen eingeben oder den Code entfernen.');
+    $('access').reportValidity();
+    $('access').oninput = () => $('access').setCustomValidity('');
+    return false;
+  }
+  for (const k of Object.keys(settings))
+    settings[k] = k === 'top' ? Number($(k).value) : k === 'blocked' ? $(k).value : $(k).checked;
+  $('access').value = '';
+  return true;
+}
+function urlWith(hash) {
+  const u = new URL(location.href);
+  u.search = '';
+  u.hash = hash;
+  return u.href;
+}
+async function clip(text, b) {
+  try {
+    await navigator.clipboard.writeText(text);
+    if (b) {
+      const old = b.textContent;
+      b.textContent = 'Kopiert ✓';
+      setTimeout(() => (b.textContent = old), 1600);
+    }
+  } catch {
+    prompt('Link kopieren', text);
+  }
+}
+function teamSnapshot() {
+  return {
+    type: 'modState',
+    paused,
+    top: settings.top,
+    automatic: settings.automatic,
+    posts: [...posts.values()]
+      .filter(isThread)
+      .map((p) => ({
+        ...publicPost(p),
+        status: p.status,
+        filtered: p.filtered,
+        sources: p.sources,
+        comments: p.comments
+          .filter((x) => x.status !== 'hidden')
+          .map(({ id, status, text, name, official, filtered }) => ({
+            id,
+            status,
+            text,
+            name,
+            official,
+            filtered
+          }))
+      }))
+  };
+}
+function teamSync() {
+  if (helper) return;
+  $('teamCount').textContent = team.size + ' verbunden';
+  if (team.size) {
+    const data = teamSnapshot();
+    for (const c of team) send(c, data);
+  }
+}
+function setupTeam() {
+  $('inviteTeam').onclick = () => {
+    moderatorKey ||= token();
+    $('teamLink').value = urlWith('moderate=' + room + '.' + moderatorKey);
+    teamSync();
+    $('teamDialog').showModal();
+  };
+  $('teamCopy').onclick = () => clip($('teamLink').value, $('teamCopy'));
+  $('revokeTeam').onclick = () => {
+    endTeam();
+    $('teamDialog').close();
+    qaNotice('Bisherige Einladungen und Verbindungen wurden widerrufen.');
+  };
+  $('qaAuto').onchange = (e) => moderateQA('auto', null, { value: e.target.checked });
+  $('wallSize').onchange = (e) => moderateQA('top', null, { value: Number(e.target.value) });
+  $('postText').oninput = suggestExisting;
+  for (const x of document.querySelectorAll('.window3 .dismiss'))
+    x.onclick = () => x.closest('dialog').close();
+}
+function endTeam() {
+  moderatorKey = '';
+  $('teamLink').value = '';
+  for (const c of team) {
+    send(c, { type: 'revoked' });
+    setTimeout(() => c.close(), 300);
+  }
+  team.clear();
+}
+function setupHelper() {
+  $('tabs').hidden =
+    $('preparation').hidden =
+    $('openWall').hidden =
+    $('toggleWall').hidden =
+    $('inviteTeam').hidden =
+    $('assistQA').hidden =
+      true;
+  $('qaHost').hidden = false;
+  currentTab = 'qaTab';
+  identity = token();
+  $('qaConsole').hidden = true;
+  if (valid(room) && valid(teamSecret)) launch();
+  else status('Ungültiger Link');
+}
+function helperMessage(m) {
+  if (m.type === 'revoked') {
+    sessionEnded = true;
+    online = false;
+    posts.clear();
+    refreshBoard();
+    $('qaHost').hidden = true;
+    status('Zugang beendet');
+    peer?.destroy();
+    return;
+  }
+  if (m.type === 'modNote') {
+    qaNotice(m.message);
+    return;
+  }
+  if (m.type === 'modPreview' && m.other === mergeState?.other) {
+    showMergeCount(m);
+    return;
+  }
+  if (m.type !== 'modState') return;
+  clearTimeout(watchdog);
+  tries = 0;
+  online = true;
+  status('Mitmoderation', true);
+  $('qaConsole').hidden = false;
+  paused = m.paused;
+  settings.top = m.top;
+  settings.automatic = m.automatic;
+  posts.clear();
+  for (const p of m.posts) posts.set(p.id, p);
+  refreshBoard();
+}
+async function proof(secret, nonce) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', enc.encode(secret), 'PBKDF2', false, ['deriveBits']);
+  const value = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(room + nonce), iterations: 150000 },
+    key,
+    256
+  );
+  return [...new Uint8Array(value)].map((v) => v.toString(16).padStart(2, '0')).join('');
+}
+async function authenticate(m) {
+  if (m.type === 'challenge') {
+    clearTimeout(watchdog);
+    const c = channel;
+    if (helper) {
+      send(c, { type: 'prove', hash: await proof(teamSecret, m.nonce) });
+      return;
+    }
+    async function attempt() {
+      const hash = await proof(passcode, m.nonce);
+      if (channel === c) send(c, { type: 'prove', hash });
+    }
+    $('gateError').textContent = m.retry ? 'Code ungültig. Bitte nochmals eingeben.' : '';
+    $('unlock').onsubmit = (e) => {
+      e.preventDefault();
+      passcode = $('code').value;
+      $('code').value = '';
+      attempt();
+    };
+    if (m.retry) passcode = '';
+    if (passcode) await attempt();
+    else if (!$('gate').open) $('gate').showModal();
+    return;
+  }
+  if (m.type === 'revoked' && !helper) {
+    sessionEnded = true;
+    online = false;
+    status('Zugang beendet');
+    $('gate').close();
+    $('guest').textContent = 'Zugang beendet. Bitte die Einladung erneut öffnen.';
+    peer?.destroy();
+    return;
+  }
+  if (helper) {
+    helperMessage(m);
+    return;
+  }
+  if (m.type === 'brand') {
+    if ($('gate').open) $('gate').close();
+    setBrand(m.brand);
+    return;
+  }
+  message(m);
+}
+
+function participation() {
+  const tone = { positiv: 0, neutral: 0, negativ: 0 };
+  for (const p of released()) tone[thread(p.id).tone || toneOf(p.text)]++;
+  return {
+    verbunden: reached.size,
+    aktiv: engaged.size,
+    quote: reached.size ? Math.round((100 * engaged.size) / reached.size) : null,
+    stimmung: tone
+  };
+}
+function renderAnalytics(data) {
+  const panel = $('extraMetrics'),
+    b = data.beteiligung;
+  panel.replaceChildren();
+  const h = section(panel, 'preview3');
+  node(
+    h,
+    'b',
+    (b.quote == null ? '–' : b.quote + ' %') +
+      ' Beteiligung · ' +
+      b.aktiv +
+      ' von ' +
+      b.verbunden +
+      ' Tabs'
+  );
+  node(
+    h,
+    'p',
+    'Mindestens eine Antwort, Frage, Reaktion oder Unterstützung per WebRTC. Tonabgaben sind nicht zuordenbar.'
+  );
+  if (data.qa?.freigegeben) {
+    const t = b.stimmung;
+    node(
+      h,
+      'p',
+      'Stimmung der Fragen (Schätzung) · ' +
+        t.positiv +
+        ' positiv · ' +
+        t.neutral +
+        ' neutral · ' +
+        t.negativ +
+        ' negativ'
+    );
+    node(h, 'p', data.qa.gebuendelt + ' zusammengeführt · ' + data.qa.kommentare + ' Kommentare');
+  }
+  const qs = data.runden
+    .filter((q) => q.art === 'quiz' && q.aufgeloest && q.stimmen)
+    .map((q) => ({ q, p: (q.richtig ?? q.optionen.find((x) => x.richtig).stimmen) / q.stimmen }))
+    .sort((a, b) => a.p - b.p);
+  if (qs.length)
+    node(
+      h,
+      'p',
+      'Schwierigste Quizfrage · ' + qs[0].q.frage + ' · ' + Math.round(qs[0].p * 100) + ' % richtig'
+    );
+  if (data.runden.length > 1) {
+    const box = section(panel, '', 'details');
+    node(box, 'summary', 'Rücklauf je Frage');
+    for (const q of data.runden) {
+      const row = section(box, 'summaryline');
+      node(row, 'span', q.nummer + ' · ' + q.frage);
+      node(row, 'b', q.stimmen);
+      const bar = node(row, 'progress', '');
+      bar.max = Math.max(b.verbunden, q.stimmen, 1);
+      bar.value = q.stimmen;
+      bar.setAttribute('aria-label', q.frage);
+    }
+  }
+}
+function download3(name, blob) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+function reportSelection() {
+  const d = report();
+  if (!$('includeQA').checked) {
+    delete d.qa;
+    delete d.beteiligung.stimmung;
+  }
+  if (!$('includePoll').checked) {
+    d.runden = [];
+    delete d.quiz;
+    delete d.vollstaendig;
+  }
+  if (!$('includeStats').checked) delete d.beteiligung;
+  return d;
+}
+function tableRows(d) {
+  // Echo CSV always quotes every cell, including empty cells and embedded line breaks.
+  return csvData(d)
+    .slice(1)
+    .trimEnd()
+    .split('\r\n')
+    .map((s) => [...s.matchAll(/"((?:""|[^"])*)"(?:;|$)/g)].map((m) => m[1].replaceAll('""', '"')));
+}
+// Uncompressed ZIP containers keep XLSX exports usable offline, without external libraries.
+function zipFiles(files) {
+  const out = [],
+    directory = [],
+    enc = new TextEncoder();
+  let offset = 0;
+  function header(size, fields) {
+    const bytes = new Uint8Array(size),
+      v = new DataView(bytes.buffer);
+    for (const [at, n, width = 2] of fields)
+      if (width === 2) v.setUint16(at, n, true);
+      else v.setUint32(at, n, true);
+    return bytes;
+  }
+  for (const [path, text] of Object.entries(files)) {
+    const name = enc.encode(path),
+      data = enc.encode(text);
+    let crc = -1;
+    for (const octet of data) {
+      crc ^= octet;
+      for (let i = 0; i < 8; i++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+    }
+    crc ^= -1;
+    const fields = [
+      [4, 20],
+      [12, 33],
+      [14, crc, 4],
+      [18, data.length, 4],
+      [22, data.length, 4],
+      [26, name.length]
+    ];
+    out.push(header(30, [[0, 0x04034b50, 4], ...fields]), name, data);
+    directory.push(
+      header(46, [
+        [0, 0x02014b50, 4],
+        [4, 20],
+        ...fields.map(([i, ...a]) => [i + 2, ...a]),
+        [42, offset, 4]
+      ]),
+      name
+    );
+    offset += 30 + name.length + data.length;
+  }
+  const n = directory.length / 2,
+    len = directory.reduce((v, b) => v + b.length, 0);
+  return [
+    ...out,
+    ...directory,
+    header(22, [
+      [0, 0x06054b50, 4],
+      [8, n],
+      [10, n],
+      [12, len, 4],
+      [16, offset, 4]
+    ])
+  ];
+}
+function excel(rows) {
+  const esc = (s) =>
+    s
+      .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, '')
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;');
+  const sheet = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main',
+    rel = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const link = (type, path) =>
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="' +
+    rel +
+    '/' +
+    type +
+    '" Target="' +
+    path +
+    '"/></Relationships>';
+  const files = {
+    '[Content_Types].xml':
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
+    '_rels/.rels': link('officeDocument', 'xl/workbook.xml'),
+    'xl/workbook.xml':
+      '<workbook xmlns="' +
+      sheet +
+      '" xmlns:r="' +
+      rel +
+      '"><sheets><sheet name="Echo" sheetId="1" r:id="rId1"/></sheets></workbook>',
+    'xl/_rels/workbook.xml.rels': link('worksheet', 'worksheets/sheet1.xml'),
+    'xl/worksheets/sheet1.xml':
+      '<worksheet xmlns="' +
+      sheet +
+      '"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultColWidth="22" defaultRowHeight="16"/><sheetData>' +
+      rows
+        .map(
+          (row, i) =>
+            '<row r="' +
+            (i + 1) +
+            '">' +
+            row
+              .map((x, j) => {
+                const ref = String.fromCharCode(65 + j) + (i + 1),
+                  n = x.replace(',', '.');
+                return [1, 5, 6, 7, 9, 10, 11, 12, 14, 17].includes(j) && /^-?\d+(\.\d+)?$/.test(n)
+                  ? '<c r="' + ref + '"><v>' + n + '</v></c>'
+                  : '<c r="' +
+                      ref +
+                      '" t="inlineStr"><is><t xml:space="preserve">' +
+                      esc(x) +
+                      '</t></is></c>';
+              })
+              .join('') +
+            '</row>'
+        )
+        .join('') +
+      '</sheetData><autoFilter ref="A1:V' +
+      rows.length +
+      '"/></worksheet>'
+  };
+  return new Blob(zipFiles(files), {
+    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+  });
+}
+function chartData(d) {
+  const charts = [];
+  if (d.beteiligung)
+    charts.push([
+      'Beteiligung',
+      [
+        ['Verbunden', d.beteiligung.verbunden],
+        ['Aktiv', d.beteiligung.aktiv]
+      ]
+    ]);
+  if (d.qa)
+    charts.push([
+      'Fragen & Ideen',
+      d.qa.beitraege?.map((p) => [p.text, p.unterstuetzung]) || [
+        ['Eingereicht', d.qa.eingereicht],
+        ['Freigegeben', d.qa.freigegeben],
+        ['Unterstützung', d.qa.unterstuetzung]
+      ]
+    ]);
+  for (const q of d.runden) {
+    const rows =
+      q.verteilung?.map((n, i) => [String(i + 1), n]) ||
+      q.optionen?.map((o) => [o.option, o.stimmen ?? o.punkte]) ||
+      q.beitraege?.map((o) => [o.text, o.anzahl]) ||
+      q.ergebnis?.rows?.map((o) => [o.label, o.value]) ||
+      q.ergebnis?.entries?.map((o) => [o.text, o.likes]) ||
+      [];
+    charts.push([
+      q.frage,
+      rows.length && rows.every(([label, n]) => label != null && Number.isFinite(n))
+        ? rows
+        : [['Abgaben', q.stimmen]]
+    ]);
+  }
+  return charts;
+}
+function paintReport(refresh = false) {
+  const charts = chartData(reportSelection()),
+    s = $('imageRound');
+  if (refresh) {
+    s.replaceChildren();
+    charts.forEach(([name], i) => s.add(new Option(name, i)));
+  }
+  const selected = charts[Number(s.value)],
+    canvas = $('previewChart'),
+    g = canvas.getContext('2d');
+  for (const id of ['xlsx', 'sheets', 'jsonSelection', 'pngFile', 'pngClipboard'])
+    $(id).disabled = !selected;
+  canvas.hidden = !selected;
+  if (!selected) return;
+  const [name, rows] = selected,
+    labels = rows.slice(0, 12),
+    max = Math.max(1, ...labels.map((a) => a[1]));
+  g.fillStyle = 'white';
+  g.fillRect(0, 0, 1200, 760);
+  function label(text, x, y, w, font, color) {
+    g.fillStyle = color;
+    g.font = font + 'px Arial';
+    let str = String(text);
+    while (str.length > 1 && g.measureText(str).width > w) str = str.slice(0, -1);
+    g.fillText(str + (str === String(text) ? '' : '…'), x, y);
+  }
+  const accent = getComputedStyle(document.documentElement).getPropertyValue('--purple');
+  label(brand.title || 'Echo 3', 55, 64, 1000, 25, accent);
+  label(name, 55, 120, 1050, 36, '#221e32');
+  labels.forEach(([text, n], i) => {
+    const y = 178 + i * 46;
+    label(text, 55, y, 460, 24, '#252231');
+    g.fillStyle = accent;
+    g.fillRect(550, y - 20, (450 * Math.max(0, n)) / max, 21);
+    label(n, 1030, y, 125, 23, '#252231');
+  });
+  label(
+    rows.length > 12
+      ? 'Erste 12 von ' + rows.length + ' Einträgen'
+      : rows.length
+        ? 'Echo 3 · ' + new Date(sessionStart).toLocaleDateString('de-DE')
+        : 'Keine freigegebenen Daten',
+    55,
+    728,
+    1024,
+    20,
+    '#666376'
+  );
+}
+function openSheets(rows) {
+  if (location.protocol === 'file:')
+    return alert('Google Sheets benötigt die HTTPS-Fassung und eine Google-Client-ID.');
+  const u = new URL('integrations/sheets.html', location.href);
+  const w = window.open(u.href, '_blank', 'popup,width=600,height=660');
+  if (!w) return alert('Bitte Pop-ups erlauben.');
+  const sendRows = (e) => {
+    if (e.source !== w || e.origin !== u.origin || e.data !== 'echo-sheet-ready') return;
+    w.postMessage({ rows }, u.origin);
+    removeEventListener('message', sendRows);
+  };
+  addEventListener('message', sendRows);
+  setTimeout(() => removeEventListener('message', sendRows), 120000);
+}
+function setupExport() {
+  $('tabExcel').onclick = () => {
+    if (perTab) download3('Echo-Tabs.xlsx', excel(privateBreakdown()));
+  };
+  $('exportMore').onclick = () => {
+    $('exportNote').textContent = '';
+    paintReport(true);
+    $('exportDialog').showModal();
+  };
+  for (const id of ['includeQA', 'includeStats', 'includePoll'])
+    $(id).onchange = () => paintReport(true);
+  $('imageRound').onchange = () => paintReport();
+  $('pngFile').onclick = () => $('previewChart').toBlob((b) => download3('Echo-Diagramm.png', b));
+  $('pngClipboard').onclick = async () => {
+    try {
+      await navigator.clipboard.write([
+        new ClipboardItem({ 'image/png': new Promise((r) => $('previewChart').toBlob(r)) })
+      ]);
+      $('exportNote').textContent = 'Bild kopiert.';
+    } catch {
+      $('exportNote').textContent = 'Kopieren nicht möglich. Nutze „PNG speichern“.';
+    }
+  };
+  $('jsonSelection').onclick = () => downloadReport(reportSelection(), 'json');
+  $('xlsx').onclick = () => download3('Echo-Bericht.xlsx', excel(tableRows(reportSelection())));
+  $('sheets').onclick = () => openSheets(tableRows(reportSelection()));
+}
+async function exportQR() {
+  const pic = new Image();
+  pic.src =
+    'data:image/svg+xml;charset=utf-8,' +
+    encodeURIComponent(
+      $('qr').querySelector('svg').outerHTML.replace('<svg ', '<svg width="800" height="800" ')
+    );
+  await pic.decode();
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 800;
+  const g = canvas.getContext('2d');
+  g.fillStyle = 'white';
+  g.fillRect(0, 0, 800, 800);
+  g.drawImage(pic, 0, 0, 800, 800);
+  canvas.toBlob((b) => download3('Echo-QR.png', b));
+}
+function setupShare() {
+  $('inviteTools').onclick = () => {
+    const link = urlWith('join=' + room);
+    $('link3').value = link;
+    $('embed3').value = '<iframe title="Echo" src="' + link + '" width="100%" height="720"></iframe>';
+    $('systemShare').hidden = !navigator.share;
+    $('share3').showModal();
+  };
+  $('qrExport').onclick = () =>
+    exportQR().catch(() => ($('streamNote').textContent = 'QR-Code konnte nicht erstellt werden.'));
+  $('systemShare').onclick = () =>
+    navigator.share({ title: brand.title || 'Echo 3', url: $('link3').value }).catch(() => {});
+  $('shareCopy').onclick = () => clip($('link3').value, $('shareCopy'));
+  $('copyStream').onclick = () => {
+    const u = safeVideo($('streamUrl').value);
+    if (!u) return ($('streamNote').textContent = 'Bitte eine gültige HTTPS-Adresse eingeben.');
+    clip(urlWith('join=' + room + '&video=' + encodeURIComponent(u.href)), $('copyStream'));
+  };
+}
+function savePlanFile() {
+  download3(
+    'Echo-Plan.json',
+    new Blob([JSON.stringify({ questions: plan, brand, survey, qa: $('qaOn').checked })], {
+      type: 'application/json'
+    })
+  );
+}
+function restorePlan(data) {
+  if (
+    started ||
+    !Array.isArray(data?.questions) ||
+    !data.questions.length ||
+    data.questions.length > 50 ||
+    !data.questions.every(validQuestion)
+  )
+    throw Error('Ungültiger Plan');
+  if (!confirm('Den aktuellen Plan ersetzen?')) return;
+  plan = data.questions;
+  survey = !!data.survey;
+  $('qaOn').checked = data.qa !== false;
+  setBrand(data.brand || brandDefault);
+  showPlan();
+}
+function setupExtras() {
+  setupExport();
+  setupShare();
+  setupWorkspace();
+  setupAnalysis();
+  $('extras').onclick = () => $('tools3').showModal();
+  $('planExport').onclick = savePlanFile;
+  $('planImport').onchange = async (e) => {
+    try {
+      restorePlan(JSON.parse(await e.target.files[0].text()));
+      $('tools3').close();
+    } catch {
+      $('toolsNote').textContent = 'Plan konnte nicht geladen werden.';
+    }
+    e.target.value = '';
+  };
+}
+let user3 = '',
+  bearer = '',
+  collection = [],
+  workspaces = [];
+async function api3(op, fields = {}) {
+  const response = await fetch('./api/echo', {
+    method: 'POST',
+    credentials: 'same-origin',
+    redirect: 'error',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Echo-Request': '3',
+      ...(bearer ? { Authorization: 'Bearer ' + bearer } : {})
+    },
+    body: JSON.stringify({ op, ...fields })
+  });
+  if (!response.ok)
+    throw Error(
+      {
+        401: 'Bitte zuerst unter „Räume & Team“ am Echo-Server anmelden.',
+        403: 'Keine Berechtigung.',
+        404: 'Echo-Server oder Umfrage nicht verfügbar.',
+        405: 'Diese Funktion benötigt den optionalen Echo-Server.',
+        503: 'Auf diesem Server ist kein lokales KI-Modell eingerichtet.'
+      }[response.status] || 'Anfrage fehlgeschlagen. Prüfe Server und Eingaben.'
+    );
+  return response.json();
+}
+function guard3(id, fn) {
+  return async (...args) => {
+    const label = $(id);
+    label.textContent = '';
+    try {
+      await fn(...args);
+    } catch (e) {
+      label.textContent = e.message || 'Fehler beim Laden.';
+    }
+  };
+}
+function setupAnalysis() {
+  $('assistQA').onclick = () => reviewIdeas();
+  $('makeQuiz').onclick = guard3('toolsNote', async () => {
+    const text = $('quizTopic').value.trim();
+    if (!text) throw Error('Bitte gib ein Thema ein.');
+    $('toolsNote').textContent = 'Erstelle Vorschläge …';
+    const { items } = await api3('ai', { mode: 'quiz', text });
+    const box = $('quizOptions');
+    box.replaceChildren();
+    for (const x of items) {
+      if (
+        !Array.isArray(x.opts) ||
+        x.opts.length !== 4 ||
+        !x.opts.every((s) => typeof s === 'string' && s.length <= 100) ||
+        !Number.isInteger(x.correct) ||
+        !x.opts[x.correct] ||
+        !clean(x.title, 200)
+      )
+        continue;
+      const q = {
+        ...make('quiz', x.title),
+        opts: x.opts,
+        pics: x.opts.map(() => ''),
+        correct: [x.correct],
+        exact: false
+      };
+      if (validate(q)) continue;
+      const part = section(box, '', 'article');
+      node(part, 'b', q.title);
+      node(part, 'p', q.opts.map((s, i) => (i === x.correct ? '✓ ' : '') + s).join(' · '));
+      const b = button(part, 'Im Editor prüfen', () => {
+        if (plan.length >= 50) return alert('Der Plan ist voll.');
+        editSlide(q, (v) => {
+          saveSlide(v, null);
+          b.disabled = true;
+          b.textContent = 'Übernommen';
+        });
+      });
+    }
+    $('toolsNote').textContent = box.childElementCount
+      ? 'Vorschläge prüfen und einzeln übernehmen.'
+      : 'Keine gültige Frage erhalten.';
+  });
+}
+function reviewIdeas(card) {
+  const list = card
+    ? card.entries
+        .filter((a) => !a.into && card.approved.has(a.owner))
+        .map((a) => ({ id: a.key, text: a.text, topic: a.label }))
+    : released();
+  const box = $('analysisList');
+  let edits = [];
+  const present = (values) => {
+    box.replaceChildren();
+    edits = [];
+    if (!list.length) {
+      node(box, 'p', 'Gib zuerst Beiträge frei.');
+      $('applyAnalysis').disabled = true;
+      return;
+    }
+    $('applyAnalysis').disabled = false;
+    list.forEach((p, i) => {
+      const row = section(box, '', 'article'),
+        hint = values[i];
+      node(row, 'b', p.text);
+      const title = input(row, 'Thema', p.topic || clean(hint?.topic, 24), () => {}, 'text', 24);
+      const mood = selectBox(
+        row,
+        ['positiv', 'neutral', 'negativ'].map((v) => [v, v]),
+        hint?.tone || 'neutral',
+        () => {},
+        'Stimmung'
+      );
+      edits.push({ p, title, mood });
+    });
+  };
+  $('analysisNote').textContent = '';
+  present(localTopics(list));
+  $('ai3').onclick = guard3('analysisNote', async () => {
+    if (
+      !list.length ||
+      !confirm('Freigegebene Texte zur Einordnung an den konfigurierten Echo-Teamserver senden?')
+    )
+      return;
+    $('analysisNote').textContent = 'Kategorisiere …';
+    const { items } = await api3('ai', { mode: 'topics', texts: list.map((p) => p.text) });
+    if (
+      items.length !== list.length ||
+      items.some((x) => !clean(x?.topic, 24) || !['positiv', 'negativ', 'neutral'].includes(x.tone))
+    )
+      throw Error('Unvollständige Vorschläge. Bleibe bei der lokalen Einordnung.');
+    present(items);
+    $('analysisNote').textContent = 'KI-Vorschläge · Bitte einzeln prüfen.';
+  });
+  $('applyAnalysis').onclick = () => {
+    if (sessionEnded) return;
+    const changedPosts = [];
+    for (const { p, title, mood } of edits) {
+      const q = card
+        ? card.entries.find((a) => a.key === p.id && !a.into && card.approved.has(a.owner))
+        : thread(p.id);
+      if (
+        !q ||
+        (!card && q.status !== 'approved') ||
+        q.text !== p.text ||
+        (card ? q.label : q.topic) !== p.topic
+      )
+        continue;
+      q.tone = mood.value;
+      if (card) q.label = clean(title.value, 24);
+      else {
+        q.topic = clean(title.value, 24);
+        changedPosts.push(q);
+      }
+    }
+    if (card) {
+      syncBoard(card);
+      changed();
+      reviewState = null;
+      openReview(card);
+    } else qaRefresh(...changedPosts);
+    $('analysis3').close();
+  };
+  $('analysis3').showModal();
+}
+function planCopy() {
+  return { questions: plan, brand, survey, qa: $('qaOn').checked };
+}
+function lobbyLink(entries) {
+  return urlWith('rooms=' + encodeURIComponent(JSON.stringify(entries)));
+}
+function setupWorkspace() {
+  const chan = window.BroadcastChannel ? new BroadcastChannel('echo3-rooms') : null;
+  if (chan)
+    chan.onmessage = (e) => {
+      if (e.data === 'list' && started && !sessionEnded)
+        chan.postMessage({ room, title: brand.title || 'Echo ' + room.slice(0, 5) });
+    };
+  $('roomsSetup').onclick = () => $('workspace').showModal();
+  $('newRoom').onclick = () => {
+    const key = token(),
+      u = urlWith('prepare=' + key);
+    if (!chan) return ($('roomMessage').textContent = 'Mehrere Räume brauchen BroadcastChannel.');
+    const handoff = new BroadcastChannel('echo3-copy-' + key);
+    handoff.onmessage = (e) => {
+      if (e.data === 'ready') {
+        handoff.postMessage(planCopy());
+        handoff.close();
+      }
+    };
+    const win = window.open(u, '_blank');
+    if (!win) $('roomMessage').textContent = 'Bitte Pop-ups erlauben.';
+    setTimeout(() => handoff.close(), 30000);
+  };
+  $('roomList').onclick = () => {
+    if (!chan) return;
+    const listener = new BroadcastChannel('echo3-rooms'),
+      box = $('activeRooms'),
+      rooms = new Map();
+    $('lobbyQr').replaceChildren();
+    box.replaceChildren();
+    $('roomMessage').textContent = 'Suche …';
+    listener.onmessage = (e) => {
+      if (valid(e.data?.room)) rooms.set(e.data.room, clean(e.data.title, 54));
+    };
+    listener.postMessage('list');
+    setTimeout(() => {
+      listener.close();
+      $('roomMessage').textContent = rooms.size
+        ? 'Diese Auswahl bleibt im Link fest. Beendete Räume sind nicht mehr erreichbar.'
+        : 'Noch keine gestarteten Räume in diesem Browserprofil.';
+      if (!rooms.size) return;
+      const entries = [...rooms].slice(0, 10);
+      for (const [id, title] of entries) node(box, 'p', title + ' · ' + id.slice(0, 5));
+      const link = lobbyLink(entries);
+      button(box, 'Gemeinsamen Raumlink kopieren', (e) => clip(link, e.target), 'primary');
+      try {
+        const qr = qrcode(0, 'M');
+        qr.addData(link);
+        qr.make();
+        $('lobbyQr').innerHTML = qr.createSvgTag({ scalable: true });
+      } catch {
+        $('roomMessage').textContent = 'Link zu lang für einen QR-Code. Kopiere den Link.';
+      }
+    }, 700);
+  };
+  if (location.hash.startsWith('#prepare=') && chan) {
+    const copy = new BroadcastChannel('echo3-copy-' + location.hash.slice(9));
+    copy.onmessage = (e) => {
+      copy.close();
+      if (started) return;
+      history.replaceState(null, '', location.pathname);
+      restorePlan(e.data);
+      $('themeSetup').click();
+    };
+    copy.postMessage('ready');
+  }
+  $('teamStart').onclick = guard3('spaceStatus', async () => {
+    const resp = await fetch('./api/status', { credentials: 'same-origin' });
+    if (
+      !resp.ok ||
+      !(resp.headers.get('content-type') || '').includes('json') ||
+      (await resp.json()).echo !== 3
+    )
+      throw Error('Kein Teamserver unter dieser Adresse. Siehe die Anleitung im Repository.');
+    $('server3').hidden = false;
+    $('teamStart').hidden = true;
+    $('workInfo').textContent = 'Echo-Teamserver verbunden. Melde dich zum Teilen an.';
+  });
+  $('login3').onclick = guard3('spaceStatus', async () => {
+    bearer = $('adminCode').value;
+    $('adminCode').value = '';
+    await reloadSpaces();
+  });
+  $('logout3').onclick = () => {
+    bearer = user3 = '';
+    $('spaceTools').hidden = true;
+    $('sharedList').replaceChildren();
+    $('memberList').replaceChildren();
+    $('spaceStatus').textContent =
+      'Lokale Anmeldung entfernt. Bei SSO zusätzlich beim Anbieter abmelden.';
+  };
+  $('teamSpace').onchange = guard3('spaceStatus', loadSpace);
+  $('newSpace').onclick = guard3('spaceStatus', async () => {
+    const title = prompt('Name des neuen Bereichs');
+    if (title) {
+      const x = await api3('create', { title });
+      await reloadSpaces(x.id);
+    }
+  });
+  $('members3').onclick = guard3('spaceStatus', async () => {
+    const name = prompt('Zugelassener Benutzername oder SSO-Kennung');
+    if (name) {
+      await api3('add', { space: $('teamSpace').value, name });
+      await loadSpace();
+    }
+  });
+  $('publish3').onclick = guard3('spaceStatus', async () => {
+    await api3('save', {
+      space: $('teamSpace').value,
+      title: $('planTitle').value || plan[0].question.slice(0, 70),
+      plan: planCopy()
+    });
+    await loadSpace();
+  });
+}
+async function reloadSpaces(selected) {
+  const r = await api3('list');
+  user3 = r.user;
+  workspaces = r.spaces;
+  $('teamSpace').replaceChildren();
+  $('spaceTools').hidden = false;
+  for (const x of r.spaces) $('teamSpace').add(new Option(x.title, x.id));
+  if (selected) $('teamSpace').value = selected;
+  await loadSpace();
+}
+async function loadSpace() {
+  const space = $('teamSpace').value,
+    box = $('sharedList'),
+    members = $('memberList');
+  box.replaceChildren();
+  members.replaceChildren();
+  $('publish3').disabled = $('members3').disabled = !space;
+  if (!space) {
+    $('spaceStatus').textContent = 'Lege deinen ersten Arbeitsbereich an.';
+    return;
+  }
+  const { owner, items, members: names } = await api3('browse', { space });
+  if (space !== $('teamSpace').value) return;
+  $('spaceStatus').textContent = 'Angemeldet als ' + user3;
+  $('members3').disabled = owner !== user3;
+  node(members, 'p', 'Verwaltung · ' + owner);
+  function action(parent, label, fn) {
+    return button(parent, label, guard3('spaceStatus', fn), 'link');
+  }
+  for (const name of names) {
+    const row = section(members, 'actions');
+    node(row, 'span', name);
+    if (owner === user3)
+      action(row, 'Entfernen', async () => {
+        if (confirm('Zugang für ' + name + ' entfernen?')) {
+          await api3('remove', { space, name });
+          await loadSpace();
+        }
+      });
+  }
+  for (const item of items) {
+    const article = section(box, '', 'article'),
+      id = item.id,
+      form = item.kind === 'survey';
+    node(article, 'b', item.title);
+    node(
+      article,
+      'p',
+      form
+        ? (item.open ? 'Offen' : 'Geschlossen') + ' · ' + item.total + ' Abgaben'
+        : 'Gemeinsamer Plan'
+    );
+    const tools = section(article, 'actions');
+    const read = () => api3('load', { space, id });
+    if (!form) {
+      action(tools, 'Laden', async () => {
+        restorePlan((await read()).data);
+        $('workspace').close();
+      });
+      action(tools, 'Als Umfrage öffnen', async () => {
+        const copy = (await read()).data,
+          slides = copy.questions.map(fromQuick);
+        if (slides.some((s) => quiz(s) || s.kind === 'podium'))
+          throw Error('Bitte Quiz und Bestenliste vor der Veröffentlichung entfernen.');
+        if (
+          !confirm(
+            'Dauerhaften Link erstellen? Alle abgegebenen Antworten einschließlich Texten und Formularfeldern werden auf dem Server für die Mitglieder dieses Bereichs gespeichert.'
+          )
+        )
+          return;
+        await api3('publish', { slides, brand: copy.brand, space, title: item.title });
+        await loadSpace();
+      });
+    } else {
+      if (item.open) action(tools, 'Link kopieren', (e) => clip(urlWith('survey=' + id), e.target));
+      action(tools, item.open ? 'Schließen' : 'Wieder öffnen', async () => {
+        await api3('toggle', { space, id });
+        await loadSpace();
+      });
+      action(tools, 'Ergebnisse', async () => {
+        const r = await read(),
+          ds = r.data.slides;
+        for (const child of article.querySelectorAll('.studyResult')) child.remove();
+        const panel = section(article, 'studyResult');
+        ds.forEach((s, i) => {
+          node(panel, 'h3', s.title);
+          const values = r.answers.map((a) => a.values[i]);
+          const summary = results(s, values);
+          if (s.kind === 'form')
+            node(panel, 'p', values.length + ' Formulare · Einzelheiten nur im Download');
+          else if (s.kind === 'survey')
+            s.parts.forEach((p, j) => {
+              node(panel, 'b', p.title);
+              paint(panel, p, summary.parts[j].result, summary.parts[j].count);
+            });
+          else paint(panel, s, summary, values.length);
+        });
+        button(panel, 'Antworten als JSON', () =>
+          download3(
+            'Echo-Umfrage.json',
+            new Blob([JSON.stringify(r, null, 2)], { type: 'application/json' })
+          )
+        );
+        const questions = [
+          ...new Set(
+            r.answers.flatMap((a) => a.values.flatMap((v, i) => (is(ds[i], 'qa open ideas') ? v : [])))
+          )
+        ];
+        if (questions.length)
+          button(panel, 'Fragen in den Posteingang übernehmen', () => {
+            let n = 0;
+            for (const text of questions) {
+              if (posts.size >= 200) break;
+              if ([...posts.values()].some((p) => p.text === text)) continue;
+              const key = token(),
+                author = token();
+              posts.set(key, {
+                id: key,
+                order: posts.size + 1,
+                text: text.slice(0, 280),
+                name: '',
+                status: 'pending',
+                author,
+                authors: new Set([author]),
+                comments: [],
+                sources: [],
+                liked: new Set(),
+                topic: '',
+                reply: '',
+                pinned: false,
+                answered: false
+              });
+              n++;
+            }
+            $('qaOn').checked = true;
+            $('spaceStatus').textContent =
+              n + ' Fragen für den nächsten Start übernommen. Texte sind auf 280 Zeichen begrenzt.';
+            refreshBoard();
+          });
+      });
+    }
+    if (owner === user3)
+      action(tools, 'Löschen', async () => {
+        if (confirm('Diesen Eintrag einschließlich aller Antworten dauerhaft löschen?')) {
+          await api3('delete', { space, id });
+          await loadSpace();
+        }
+      });
+  }
+}
+async function surveyPortal(id) {
+  const box = $('portalBody');
+  const form = await api3('read', { id });
+  setBrand(form.brand || brandDefault);
+  $('portalHeading').textContent = form.title;
+  $('portalNote').textContent =
+    'Dauerhafte Umfrage · Deine Eingaben werden nach dem Absenden auf dem Teamserver gespeichert und sind für die Mitglieder des Arbeitsbereichs einsehbar. Bitte keine sensiblen Daten eingeben.';
+  const readers = form.slides.map((s) => {
+    const panel = section(box, 'answer');
+    node(panel, 'h2', s.title);
+    return ballot(panel, { ...s, moderate: false }, null);
+  });
+  let visitor = token();
+  try {
+    const key = 'echo-form-' + id;
+    visitor = sessionStorage.getItem(key) || visitor;
+    sessionStorage.setItem(key, visitor);
+  } catch {}
+  const msg = node(box, 'p', '');
+  const submit = button(
+    box,
+    'Verbindlich absenden',
+    async () => {
+      const answers = readers.map((get) => get()),
+        bad = answers.findIndex((v, i) => !accepts(form.slides[i], v));
+      if (bad !== -1) {
+        msg.textContent = 'Bitte Frage ' + (bad + 1) + ' vollständig beantworten.';
+        return;
+      }
+      submit.disabled = true;
+      try {
+        await api3('submit', { id, visitor, answers });
+        box.replaceChildren();
+        $('portalNote').textContent = 'Vielen Dank! Deine Antworten sind eingegangen.';
+      } catch (e) {
+        msg.textContent = e.message;
+        submit.disabled = false;
+      }
+    },
+    'primary'
+  );
+}
+function externalMode() {
+  const params = new URLSearchParams(location.hash.slice(1));
+  if (!params.has('rooms') && !params.has('survey')) return false;
+  $('tabs').hidden = $('host').hidden = true;
+  $('portal3').hidden = false;
+  if (params.has('rooms')) {
+    $('portalHeading').textContent = 'Raum wählen';
+    try {
+      for (const [id, name] of JSON.parse(params.get('rooms')).slice(0, 10))
+        if (valid(id)) {
+          const b = button(
+            $('portalBody'),
+            clean(name, 54) + ' · ' + id.slice(0, 5),
+            () => {
+              location.hash = 'join=' + id;
+              location.reload();
+            },
+            'primary'
+          );
+          b.style.display = 'block';
+        }
+    } catch {
+      $('portalNote').textContent = 'Ungültige Raumliste.';
+    }
+  } else surveyPortal(params.get('survey')).catch((e) => ($('portalNote').textContent = e.message));
+  return true;
+}
+function privateBreakdown() {
+  // Tab pseudonyms are scoped to this one workbook. No names, IDs, comments, free text or forms.
+  const rows = [['Tab', 'Frage Nr.', 'Frage', 'Antwort', 'Punkte']];
+  let n = 0;
+  for (const id of reached) {
+    const label = 'Tab ' + ++n;
+    for (const c of cards) {
+      const q = c.q,
+        s = q.slide,
+        key = keyFor(c, id);
+      if (
+        !c.opened ||
+        !c.votes.has(key) ||
+        reviewable(q) ||
+        (s && is(s, 'form survey podium')) ||
+        (q.type === 'quiz' && !c.visible)
+      )
+        continue;
+      const v = c.votes.get(key);
+      const lookup = s ? s.opts : q.options;
+      let value = JSON.stringify(v);
+      if ((s && is(s, 'choice multi rank quiz')) || (!s && optionType(q.type))) {
+        value = [v]
+          .flat()
+          .map((i) => lookup[i - (s ? 0 : 1)])
+          .join(' · ');
+      }
+      rows.push([
+        label,
+        String(c.n),
+        q.question,
+        value,
+        q.type === 'quiz' ? String(s ? c.scores.get(id) || 0 : Number(v === q.correct)) : ''
+      ]);
+    }
+  }
+  return rows;
+}
+function compareArchive(root, list) {
+  const rows = list
+    .filter((x) => x.beteiligung?.verbunden)
+    .sort((a, b) => b.start.localeCompare(a.start));
+  if (rows.length < 2) return;
+  const box = section(root, 'preview3', 'details');
+  node(box, 'summary', 'Beteiligung vergleichen · ' + rows.length + ' Sitzungen');
+  for (const item of rows) {
+    const b = item.beteiligung;
+    node(
+      box,
+      'p',
+      (item.raum || item.modus) +
+        ' · ' +
+        new Date(item.start).toLocaleString('de-DE') +
+        ' · ' +
+        b.aktiv +
+        ' von ' +
+        b.verbunden
+    );
+    const bar = node(box, 'progress', '');
+    bar.max = 100;
+    bar.value = b.quote;
+    bar.setAttribute('aria-label', b.quote + ' Prozent');
+    node(box, 'span', ' ' + b.quote + ' %');
+  }
+}
+
 setupQA();
-if (projector) setupProjector();
+setupTeam();
+if (helper) setupHelper();
+else if (externalMode()) {
+} else if (projector) setupProjector();
 else if (guest) setupGuest();
 else setupHost();
 

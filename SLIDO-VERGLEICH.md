@@ -1,8 +1,8 @@
 # Echo und Slido im Vergleich
 
-**Stand 17. Dezember 2026 · Echo 2**
+**Stand 17. Dezember 2026 · Echo 3**
 
-Die Slido-Angaben und Quellen stammen aus dem [mitgelieferten Vergleich](https://github.com/GodModeAI2025/Echo/blob/40297d8/SLIDO-VERGLEICH.md). Die Echo-Spalte berücksichtigt auch die [23 Formate der erweiterten Fassung](README.md#die-23-formate). Welche Funktionen Slido in welchem Tarif anbietet, ist hier ausgeklammert. Alle beschriebenen Echo-Funktionen laufen in [einer HTML-Datei](index.html).
+Grundlage sind die [deutsche Slido-Produktseite](https://www.slido.com/de/produkt) und die verlinkten Detailseiten. Die Spalte zu Echo beschreibt den Stand im Repository. Bei den externen Integrationen sind Installation und Freigabe noch erforderlich. Der [Vergleich mit AhaSlides und Typeform](VERGLEICH.md) behandelt zusätzliche Anwendungsfälle.
 
 ## Was sich für eine Veranstaltung ändert
 
@@ -12,19 +12,19 @@ Wer die Erweiterungen schnell ausprobieren möchte, öffnet **Alle 23 Formate** 
 
 ## Welche Funktionen bietet Echo?
 
-| Funktion bei Slido | Umsetzung in Echo 2 | Wichtiger Unterschied oder Grenze |
+| Funktion bei Slido | Umsetzung in Echo 3 | Wichtiger Unterschied oder Grenze |
 | --- | --- | --- |
 | [Bewertungen](https://community.slido.com/interactive-poll-types-210/create-and-run-a-rating-poll-855) | 1–5 und 1–10 mit zwei frei beschriftbaren Endpunkten, Durchschnitt und Verteilung. 1–5 mit Three.js. | Weitere Bereiche, Sterne, Emojis und Skalenmatrix im erweiterten Editor. Audio ist für 1–5 verfügbar. |
 | [Einfach- und Mehrfachauswahl](https://community.slido.com/interactive-poll-types-210/create-and-run-a-multiple-choice-poll-854) | Im Schnelleditor zwei bis acht Optionen. Die Galerie bietet auch Bildoptionen, Auswahlgrenzen und fünf Diagrammtypen. | Bei Mehrfachauswahl kann die Summe über 100 % liegen. Audio unterstützt eine einzelne Option von höchstens fünf. |
 | [Ranking](https://community.slido.com/interactive-poll-types-210/create-and-run-a-ranking-poll-727) | Teilnehmende verschieben die Einträge mit Pfeilen. Die Anzeige sortiert nach durchschnittlichen Punkten. | Der Schnelleditor verlangt alle Plätze. In der Galerie sind auch Teilrangfolgen möglich. Bei vier Optionen zählen die Plätze vier, drei, zwei und einen Punkt. |
 | [Wortwolke](https://www.slido.com/features-word-cloud) | Freigabe durch die Moderation. Gleich geschriebene Begriffe werden unabhängig von Groß- und Kleinschreibung gezählt. Größe und Anzahl zeigen die Häufigkeit. | Im Schnelleditor ein Begriff bis 32 Zeichen pro Tab. In der Galerie bis zu 20 Beiträge. Manuelle Prüfung. |
 | [Freitext](https://community.slido.com/interactive-poll-types-210/create-and-run-an-open-text-poll-885) | Im Schnelleditor eine änderbare Antwort mit bis zu 280 Zeichen. In der Galerie mehrere Beiträge und eine Bewertungsphase. Nach jeder inhaltlichen Änderung ist eine neue Freigabe nötig. | Die Moderation kann auch ältere Runden bis zum Sitzungsende prüfen. |
-| [Live-Q&A](https://www.slido.com/features-live-qa) und [Moderation](https://community.slido.com/q-a-settings-222/use-moderation-and-manage-audience-questions-477) | Eigenständige Fragerunde oder parallel zur Umfrage. Posteingang, Freigabe, Ablehnung, Unterstützung, Hervorheben, Themenfilter, öffentliche Antwort, Beantwortet-Status, Entfernen und Pause. | Ein moderierender Browser. Beiträge erscheinen ohne Namen. Die Moderation kann im Arbeitsspeicher Antworten einem Tab zuordnen. |
-| [Ideen](https://www.slido.com/features-ideas) | Der Q&A-Bereich kann Vorschläge sammeln und durch Unterstützung priorisieren. Die Moderation vergibt ein Thema pro Beitrag. | Das Ideenboard unterstützt Emoji-Reaktionen. Die Moderation vergibt die Themen selbst. |
+| [Live-Q&A](https://www.slido.com/features-live-qa) und [Moderation](https://community.slido.com/q-a-settings-222/use-moderation-and-manage-audience-questions-477) | Eigenständige Fragerunde oder parallel zur Umfrage. Posteingang, Freigabe, Ablehnung, Unterstützung, Hervorheben, Themenfilter, öffentliche Antwort, Beantwortet-Status, Entfernen und Pause. | Mitmoderation per widerrufbarem Link, freiwillige öffentliche Namen und Kommentare. Die Moderation kann im Arbeitsspeicher Antworten einem Tab zuordnen. |
+| [Ideen](https://www.slido.com/features-ideas) | Der Q&A-Bereich kann Vorschläge sammeln und durch Unterstützung priorisieren. Die Moderation vergibt ein Thema pro Beitrag. | Das Ideenboard unterstützt Emoji-Reaktionen. Themenvorschläge lokal oder über ein optionales Modell mit manueller Prüfung. |
 | [Live-Quiz](https://www.slido.com/features-live-quizzes) und [Wertung](https://community.slido.com/interactive-poll-types-210/create-and-run-a-quiz-538) | Gemeinsamer Start, optionaler Countdown, automatische Sperre, bewusste Auflösung, persönliche Punkte, Rangliste mit Gastnamen und Gesamtquote richtiger Antworten. | Die erste gültige Antwort zählt. Ein Punkt je Treffer als Standard. In der Galerie sind auch mehrere richtige Optionen, Texteingabe und ein Zeitbonus von 500 bis 1.000 Punkten möglich. Gleiche Punktzahlen teilen sich den Rang. |
-| [Selbstständige Fragebögen](https://www.slido.com/features-survey) | Unter **Eigenes Tempo** navigieren Geräte unabhängig. Die Moderation sieht die Anzahl vollständig beantworteter Fragebögen und kann einzelne Fragen sperren. | Die Sitzung muss während der Erhebung offen sein. Quiz und Audio benötigen einen gemeinsamen Rundenstand. |
+| [Selbstständige Fragebögen](https://www.slido.com/features-survey) | Unter **Eigenes Tempo** navigieren Geräte unabhängig. Die Moderation sieht die Anzahl vollständig beantworteter Fragebögen und kann einzelne Fragen sperren. | Für Live-Runden bleibt der Host offen. Eine separate Serverumfrage läuft auch ohne Moderationstab. Quiz und Audio benötigen einen gemeinsamen Rundenstand. |
 | [Live-Anzeige und Vorlagen](https://www.slido.com/features-live-polling) | Vier editierbare Vorlagen, eigener Entwurf, Vorschau, verdeckte Ergebnisse, separates Bühnenfenster. Optional sehen Teilnehmende nach eigener Abgabe den freigegebenen Stand auf ihrem Handy. | Der öffentliche Bildschirm läuft im selben Browserprofil wie die Moderation. Auf dem Handy ist die Länge der Textübersicht begrenzt. |
-| [Auswertung](https://www.slido.com/features-analytics) und [Export](https://community.slido.com/analytics-data-exports-230/export-your-poll-results-and-q-a-questions-532) | Live-Berichte, lokale Archivierung, CSV, JSON und Druckansicht für PDF. Auswertung je Runde, vollständige Fragebögen, Quiz-Trefferquote und Q&A-Kennzahlen. | Einzelangaben aus Kurzformularen und freigegebene Texte lassen sich vor dem Start getrennt einschließen. Keine synchronisierte Cloud-Historie. |
+| [Auswertung](https://www.slido.com/features-analytics) und [Export](https://community.slido.com/analytics-data-exports-230/export-your-poll-results-and-q-a-questions-532) | Live-Berichte, lokale Archivierung, CSV, Excel, PNG, JSON und Druckansicht für PDF. Auswertung je Runde, vollständige Fragebögen, Quiz-Trefferquote und Q&A-Kennzahlen. | Einzelangaben aus Kurzformularen und freigegebene Texte lassen sich vor dem Start getrennt einschließen. Keine synchronisierte Cloud-Historie. |
 
 ## Was die Architektur ermöglicht
 
@@ -38,17 +38,19 @@ Wer die Erweiterungen schnell ausprobieren möchte, öffnet **Alle 23 Formate** 
 
 Echo bietet auch 100-Punkte-Verteilung, zweidimensionale Matrizen, Schätzfragen, Bildmarkierungen mit Dichtekarte, Formulare und Inhaltsfolien. Bilder werden lokal verkleinert und pro Gast direkt übertragen. Die [Formatübersicht](README.md#die-23-formate) führt die Eingaben und Ergebnisansichten einzeln auf und verlinkt weitere Orientierungshilfen zu Mentimeter.
 
-## Was offen bleibt
+## Wo die Umsetzung abweicht
 
-| Möglichkeit | Aufwand und Entscheidung |
-| --- | --- |
-| Automatischer Wortfilter | Im Browser möglich. Ein lokaler Sprachfilter kann hilfreiche Begriffe falsch sperren und beleidigende Varianten übersehen. Echo verwendet eine explizite Freigabe. |
-| Zusätzliche Moderatoren | Eine eigene WebRTC-Rolle mit getrennten Schlüsseln, Rechteprüfung und Konfliktbehandlung wäre machbar. Das Bühnenfenster hat ausschließlich Anzeigefunktionen. |
-| Zugangscode und verifizierte Identität | Ein lokaler Code könnte spontane Beitritte erschweren. Er belegt weder die Identität noch die Einmaligkeit einer Teilnahme. Für Unternehmens-SSO braucht es eine vertrauenswürdige Identitätsquelle. |
-| Dauerhafte Links vor und nach dem Termin | Weiterlaufende Erhebungen bei geschlossenem Gastgeber und Wiederherstellung auf einem anderen Gerät benötigen einen dauerhaft erreichbaren Empfänger und gegebenenfalls gemeinsamen Speicher. IndexedDB bewahrt nur den lokalen Bericht. |
-| Große oder abgeschottete Netze | Pro Person entsteht ein direkter Kanal zur Moderation. Ein TURN-Relay könnte bei gesperrten Routen helfen, bräuchte aber Infrastruktur und würde Datenverkehr weiterleiten. Echo enthält keine TURN-Konfiguration und keine Zusage für eine bestimmte Gruppengröße. |
-| [Präsentations- und Konferenzintegrationen](https://www.slido.com/features-integrations) | Die Bühne lässt sich als Fenster teilen. Native Add-ins für PowerPoint, Webex, Teams, Zoom und Google Slides würden eigene Freigaben, Pakete oder APIs erfordern. |
-| [KI-Assistenz](https://www.slido.com/ai), automatische Themen und Stimmungsanalyse | Ein externer Dienst würde neue Empfänger für Publikumsdaten einführen. Lokale Modelle vergrößern die Datei und erhöhen die Geräteanforderungen. Echo belässt die Einordnung bei der Moderation. |
+| Bereich | Echo 3 | Verbleibende Grenze |
+| --- | --- | --- |
+| [Q&A](https://www.slido.com/features-live-qa) | Ähnliche Beiträge beim Tippen vorschlagen, Fragen mit eindeutigen Unterstützungen bündeln, Kommentare moderieren, Top 5/10, Wortfilter, geheime Einladung zur Mitmoderation. | Texte werden anhand ihrer Wörter verglichen. Menschliche Prüfung und Bestätigung sind erforderlich. Die Zusammenführung kann nicht rückgängig gemacht werden. |
+| [Analytik](https://www.slido.com/features-analytics) | Beteiligung je Sitzung, lokale Verlaufsübersicht, Rücklauf, schwierigste Quizfrage, geschätzte Stimmung, wählbare Berichte, Diagrammbilder. | Basis sind Tabs und Sitzungen. Kein organisationsweites Dashboard mit verifizierten Personen. |
+| [Spezielle Exporte](https://community.slido.com/analytics-and-exports-44/export-your-questions-poll-results-quiz-leaderboard-and-ideas-532) | Excel-Datei, optional geschlossene Antworten je Tab. Google Sheets über eigene Client-ID. | Keine namentliche Zuordnung von Abstimmungen. Die Teamumfrage hat einen gesonderten Einzelantwort-Export. |
+| [Ideen und KI](https://www.slido.com/ai) | Themen und Stimmungen lokal regelbasiert oder per Modell auf dem eigenen Teamserver. Quiz aus Text. | Lokales Modell und Server erforderlich für generative KI. Modellvorschläge brauchen Prüfung. |
+| Zugang, Branding und Räume | Zugangscode, Schrift, Akzent, Logo, getrennte Räume mit gemeinsamer Raumauswahl. Teammitglieder und SSO-Proxy für das optionale Backend. | Das WebRTC-Voting kennt keine verifizierte Identität. Keine automatische Provisionierung von Benutzerkonten. |
+| Langfristige Umfragen | Separat betriebener Server mit SQLite, teilbaren Plänen, öffentlichem Fragebogen und Import von Vorabfragen. | GitHub Pages allein hostet den Live-Client. Eine geschlossene WebRTC-Sitzung wird nicht automatisch fortgesetzt. |
+| [Einbindungen](https://www.slido.com/features-integrations) | PowerPoint und Slides fügen Ergebnis- oder QR-Bilder ein. Teams-Tab, Zoom- und Webex-Einstieg, Teilnahme neben einem [Video](https://www.slido.com/features-live-video-integration). | Integrationsquellen und Testpakete im Repository. Keine Store-Veröffentlichung, keine automatische Steuerung der Folienfolge. |
+| Bildquellen | Lokale Bilder, Bildauswahl, eigene Diagramme. | Keine integrierte Pexels- oder Giphy-Suche. |
+| Betrieb und Support | Direkte Verbindungen und optionaler selbst betriebener Teamserver. | Kein TURN-Dienst, keine zugesicherte Reichweite oder Zertifizierung, kein kommerzielles Servicepaket. |
 
 ## Nachweise
 

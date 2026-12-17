@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Echo 3 · Google Sheets</title>
+    <style>
+      body {
+        max-width: 540px;
+        margin: 6vw auto;
+        padding: 18px;
+        font: 16px/1.6 system-ui;
+        color: #221e32;
+      }
+      input,
+      button {
+        box-sizing: border-box;
+        display: block;
+        width: 100%;
+        padding: 12px;
+        font: inherit;
+        border: 1px solid #dcd7e4;
+        border-radius: 10px;
+        margin: 12px 0;
+      }
+      button {
+        background: #613bd6;
+        color: white;
+      }
+      button:disabled {
+        opacity: 0.55;
+      }
+      a {
+        color: #4627b8;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Google Sheets</h1>
+    <p id="state" role="status">Öffne diese Seite aus der Echo-Auswertung.</p>
+    <label
+      >OAuth-Client-ID deiner Google-Webanwendung<input
+        id="client"
+        placeholder="…apps.googleusercontent.com"
+        autocomplete="off"
+    /></label>
+    <p>
+      Mit dem nächsten Klick lädst du die Google-Anmeldung. Nach Zustimmung wird der ausgewählte Bericht
+      als neue Tabelle in deinem Google Drive gespeichert. Prüfe vorher, ob Texte oder Formularangaben
+      enthalten sind.
+    </p>
+    <button id="send" disabled>Bei Google anmelden und exportieren</button>
+    <script>
+      const status3 = document.getElementById('state'),
+        start = document.getElementById('send');
+      let rows;
+      window.addEventListener('message', (e) => {
+        if (
+          !opener ||
+          e.origin !== location.origin ||
+          e.source !== opener ||
+          !Array.isArray(e.data?.rows)
+        )
+          return;
+        rows = e.data.rows;
+        window.opener = null;
+        status3.textContent = rows.length + ' Zeilen sind bereit.';
+        start.disabled = false;
+      });
+      opener?.postMessage('echo-sheet-ready', location.origin);
+      function error3() {
+        status3.textContent =
+          'Export fehlgeschlagen. Prüfe Client-ID, HTTPS-Domain und Google-Sheets-API.';
+        start.disabled = false;
+      }
+      async function publish(res) {
+        if (!res.access_token) return error3();
+        try {
+          const values = rows.map((row) => ({
+            values: row.map((str) => ({ userEnteredValue: { stringValue: String(str) } }))
+          }));
+          const response = await fetch('https://sheets.googleapis.com/v4/spreadsheets', {
+            method: 'POST',
+            headers: {
+              Authorization: 'Bearer ' + res.access_token,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              properties: { title: 'Echo 3 · Bericht' },
+              sheets: [
+                {
+                  properties: {
+                    title: 'Echo',
+                    gridProperties: {
+                      rowCount: Math.max(values.length, 2),
+                      columnCount: 22,
+                      frozenRowCount: 1
+                    }
+                  },
+                  data: [{ rowData: values }]
+                }
+              ]
+            })
+          });
+          if (!response.ok) throw Error();
+          const result = await response.json();
+          const a = document.createElement('a');
+          a.textContent = 'Tabelle öffnen';
+          a.href = 'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(result.spreadsheetId);
+          a.rel = 'noopener';
+          status3.replaceChildren(a);
+          rows = null;
+        } catch {
+          error3();
+        }
+      }
+      start.onclick = () => {
+        const id = document.getElementById('client').value.trim();
+        if (!/^[\w.-]+\.apps\.googleusercontent\.com$/.test(id)) return error3();
+        const login = () => {
+          start.disabled = true;
+          google.accounts.oauth2
+            .initTokenClient({
+              client_id: id,
+              scope: 'https://www.googleapis.com/auth/drive.file',
+              callback: publish,
+              error_callback: error3
+            })
+            .requestAccessToken();
+        };
+        if (window.google) return login();
+        const script = document.createElement('script');
+        script.src = 'https://accounts.google.com/gsi/client';
+        script.onerror = error3;
+        script.onload = () => {
+          start.textContent = 'Export bei Google bestätigen';
+          start.disabled = false;
+        };
+        start.disabled = true;
+        document.head.append(script);
+      };
+    </script>
+  </body>
+</html>

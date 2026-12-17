@@ -1,7 +1,17 @@
-ECHO 2
+ECHO 3
 Live-Abstimmung, Quiz und Fragen aus dem Publikum
 
-Für den Betrieb brauchst du nur die Datei index.html.
+Für den Live-Betrieb brauchst du nur die Datei index.html.
+Vor dem Start findest du unter Fragerunde den Zugangscode, die Moderation,
+Kommentare und den Wortfilter. Design passt Titel, Farbe, Logo und Schrift an.
+
+Fragen bündeln
+1. Wähle Nur Q&A und starte die Sitzung.
+2. Öffne Q&A und gib Fragen aus dem Posteingang frei.
+3. Wähle Zusammenführen an der Hauptfrage und prüfe die zweite Frage.
+4. Bestätige die Vorschau. Doppelte Unterstützungen zählen einmal je Tab.
+5. Wähle Alle Fragen, Top 5 oder Top 10. Teile nur die Bühne.
+6. Gib den geheimen Link zur Mitmoderation nur an dein Team weiter.
 
 Schnell ausprobieren
 1. Öffne https://godmodeai2025.github.io/Echo/ oder die lokale index.html.
@@ -29,6 +39,9 @@ direkt zwischen den Browsern. Hörbare Töne sind ein optionaler Zusatzweg
 für moderierte 5er-Skalen oder Einfachauswahl mit bis zu fünf Optionen.
 
 Im Paket
+  VERGLEICH.md          AhaSlides, Typeform und nächste Schritte
+  server/               Optionaler Teamserver, SSO und Dauerumfragen
+  integrations/         Einbindung in Meeting- und Präsentationssoftware
   README.md             Bedienung und Bereitstellung
   SLIDO-VERGLEICH.md    Funktionsvergleich mit Quellen und Grenzen
   ARCHITEKTUR.md        Komponenten, Datenflüsse und Protokollbeispiele
