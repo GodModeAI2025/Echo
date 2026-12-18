@@ -27,7 +27,10 @@ const path = require('node:path');
     await c.route('**/*', (r) => {
       const u = new URL(r.request().url()),
         leaf = u.pathname.split('/').pop();
-      if (u.hostname === 'echo.test' && ['bridge.html', 'bridge.js', 'sheets.html'].includes(leaf))
+      if (
+        u.hostname === 'echo.test' &&
+        ['index.html', 'bridge.html', 'bridge.js', 'sheets.html', 'Echo.html'].includes(leaf)
+      )
         return r.fulfill({
           path: path.join(__dirname, '..', 'integrations', leaf),
           contentType: leaf.endsWith('.html') ? 'text/html' : 'text/javascript'
@@ -49,13 +52,86 @@ const path = require('node:path');
           headers: { 'access-control-allow-origin': '*' }
         });
       }
-      if (r.request().url() === base)
+      if (r.request().url() === base || r.request().url() === 'https://godmodeai2025.github.io/Echo/')
         return r.fulfill({
-          body: '<!doctype html><title>Test</title><script>window.onmessage=e=>document.title=e.data.type;window.parent.postMessage({type:"echo-ready5",round:1,advance:true},location.origin)</script>'
+          body: `<!doctype html><title>Test</title><input id="draft"><script>
+            window.onmessage=e=>{
+              if(e.data.type==="echo-ui-lang") document.documentElement.lang=e.data.lang;
+              else document.title=e.data.type;
+            };
+            window.parent.postMessage({type:"echo-ready5",round:1,advance:true},location.origin)
+          </script>`
         });
       return r.abort();
     });
     c.on('page', (p) => p.on('pageerror', (e) => errors.push(e.message)));
+    async function changeLanguage(page, lang) {
+      await page.selectOption('#language', lang);
+      assert.equal(await page.getAttribute('html', 'lang'), lang);
+      const links = page.locator('footer a');
+      assert.deepEqual(
+        await links.allTextContents(),
+        lang === 'en'
+          ? ['Licenses', 'Privacy', 'Legal notice']
+          : ['Lizenzen', 'Datenschutz', 'Impressum']
+      );
+      assert.equal(
+        await links.nth(0).getAttribute('href'),
+        page.url().endsWith('/Echo.html')
+          ? 'https://godmodeai2025.github.io/Echo/#lizenzen'
+          : '../#lizenzen'
+      );
+      assert.equal(
+        await links.nth(1).getAttribute('href'),
+        page.url().endsWith('/Echo.html')
+          ? 'https://godmodeai2025.github.io/Echo/#datenschutz'
+          : '../#datenschutz'
+      );
+      assert.equal(
+        await links.nth(2).getAttribute('href'),
+        'https://godmodeai2025.github.io/MarkZimmermann/'
+      );
+    }
+    async function checkActiveFrame(page, selector) {
+      const frame = page.frameLocator(selector);
+      await frame.locator('#draft').fill('Antwort bleibt erhalten');
+      for (const lang of ['en', 'de']) {
+        await changeLanguage(page, lang);
+        await frame.locator('html[lang="' + lang + '"]').waitFor({ state: 'attached' });
+        assert.equal(await frame.locator('#draft').inputValue(), 'Antwort bleibt erhalten');
+      }
+    }
+    const overview = await c.newPage();
+    await overview.goto(base + 'integrations/index.html');
+    assert.equal(await overview.getAttribute('html', 'lang'), 'de');
+    await changeLanguage(overview, 'en');
+    await overview.reload();
+    assert.equal(await overview.title(), 'Echo 5 · Integrations');
+    await overview.click('a[href="bridge.html"]');
+    await overview.waitForSelector('#enter');
+    assert.equal(await overview.textContent('#enter'), 'Join');
+    await overview.close();
+    const slides = await c.newPage();
+    await slides.addInitScript(() =>
+      Object.defineProperty(window, 'sessionStorage', {
+        get() {
+          throw new Error('Storage disabled');
+        }
+      })
+    );
+    await slides.goto(base + 'integrations/Echo.html');
+    const remote = 'https://godmodeai2025.github.io/Echo/#remote=' + 'd'.repeat(32) + '.' + 'e'.repeat(32);
+    await slides.fill('#control', remote);
+    await changeLanguage(slides, 'en');
+    assert.equal(await slides.inputValue('#control'), remote);
+    await slides.click('#pair');
+    assert.match(await slides.textContent('#pairStatus'), /connection status/);
+    const draft = slides.frameLocator('#remote').locator('#draft');
+    await draft.fill('Still paired');
+    await changeLanguage(slides, 'de');
+    assert.equal(await draft.inputValue(), 'Still paired');
+    assert.match(await slides.textContent('#pairStatus'), /Verbindungsstatus/);
+    await slides.close();
     for (const app of ['teams', 'powerpoint', 'webex', 'zoom']) {
       const page = await c.newPage();
       await page.goto(base + 'integrations/bridge.html?app=' + app);
@@ -69,6 +145,8 @@ const path = require('node:path');
         await page.evaluate(() => (window.fakeSlide = 3));
         await page.click('#map5');
         await page.check('#watch5');
+        await checkActiveFrame(page, '#controller5');
+        assert(await page.isChecked('#watch5'));
         await page.evaluate(() => (window.fakeSlide = 2));
         await page.waitForFunction(() => window.observed === 2, undefined, { timeout: 3500 });
         await page.evaluate(() => (window.fakeSlide = 3));
@@ -97,14 +175,21 @@ const path = require('node:path');
         await page.click('#disconnect5');
         assert(await page.isHidden('#controller5'));
         await page.setInputFiles('#image', path.join(__dirname, '..', 'integrations', 'logo.png'));
+        await changeLanguage(page, 'en');
         await page.click('#insert');
         await page.waitForFunction(() => window.inserted?.[1] === 'image');
+        assert.equal(await page.textContent('#state'), 'Image inserted.');
+        await changeLanguage(page, 'de');
+        assert.equal(await page.textContent('#state'), 'Bild eingefügt.');
       } else {
         await page.waitForSelector('#url');
         if (app === 'teams') assert(await page.evaluate(() => window.initialized));
         await page.fill('#url', base + '#moderate=' + 'a'.repeat(32));
         await page.click('#enter');
         assert(await page.isHidden('#view'));
+        await changeLanguage(page, 'en');
+        assert.match(await page.textContent('#state'), /public link/);
+        await changeLanguage(page, 'de');
         if (app === 'zoom' || app === 'webex') {
           await page.click('#share');
           assert(!(await page.evaluate(() => window.shared)));
@@ -119,6 +204,7 @@ const path = require('node:path');
         }
         await page.click('#enter');
         assert.equal(await page.getAttribute('#view', 'src'), link);
+        await checkActiveFrame(page, '#view');
       }
       await page.close();
     }
@@ -135,13 +221,25 @@ const path = require('node:path');
       }, base + 'integrations/sheets.html')
     ]);
     await p.fill('#client', 'demo-test.apps.googleusercontent.com');
+    await p.waitForSelector('#send:enabled');
+    await changeLanguage(p, 'en');
+    assert.equal(await p.textContent('#stateMessage'), '1 row ready.');
+    assert.equal(await p.inputValue('#client'), 'demo-test.apps.googleusercontent.com');
+    await changeLanguage(p, 'de');
     await p.click('#send');
     await p.click('#send');
-    await p.waitForSelector('a');
+    await p.waitForSelector('#sheetLink');
+    await changeLanguage(p, 'en');
+    assert.equal(await p.textContent('#sheetLink'), 'Open spreadsheet');
+    assert.equal(
+      await p.getAttribute('#sheetLink', 'href'),
+      'https://docs.google.com/spreadsheets/d/test-only'
+    );
+    assert.equal(sheet.properties.title, 'Echo 5 · Bericht');
     assert.equal(sheet.sheets[0].data[0].rowData[0].values[1].userEnteredValue.stringValue, '=1+1');
     assert.deepEqual(errors, []);
     console.log(
-      'PASS simulated Teams, PowerPoint, Webex, Zoom & Sheets interfaces. External traffic blocked.'
+      'PASS DE/EN with simulated Teams, PowerPoint, Webex, Zoom, Slides & Sheets. External traffic blocked.'
     );
   } finally {
     await browser.close();

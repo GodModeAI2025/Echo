@@ -34,44 +34,80 @@
       a {
         color: #4627b8;
       }
+      select {
+        float: right;
+        font: inherit;
+        padding: 6px;
+        border-radius: 8px;
+      }
+      footer {
+        margin-top: 1.5em;
+        font-size: 0.9em;
+      }
     </style>
   </head>
   <body>
+    <select id="language" aria-label="Sprache" data-attr="aria-label" data-en="Language">
+      <option lang="de" value="de">DE</option>
+      <option lang="en" value="en">EN</option>
+    </select>
     <h1>Google Sheets</h1>
-    <p id="state" role="status">Öffne diese Seite aus der Echo-Auswertung.</p>
-    <label
-      >OAuth-Client-ID deiner Google-Webanwendung<input
-        id="client"
-        placeholder="…apps.googleusercontent.com"
-        autocomplete="off"
-    /></label>
-    <p>
-      Mit dem nächsten Klick lädst du die Google-Anmeldung. Nach Zustimmung wird der ausgewählte Bericht
-      als neue Tabelle in deinem Google Drive gespeichert. Prüfe vorher, ob Texte oder Formularangaben
-      enthalten sind.
+    <p id="state" role="status">
+      <span id="stateMessage" data-en="Open this page from Results in Echo."
+        >Öffne diese Seite aus der Echo-Auswertung.</span
+      >
+      <a id="sheetLink" hidden rel="noopener" data-en="Open spreadsheet">Tabelle öffnen</a>
     </p>
-    <button id="send" disabled>Bei Google anmelden und exportieren</button>
+    <label
+      ><span data-en="OAuth client ID for your Google web app"
+        >OAuth-Client-ID deiner Google-Webanwendung</span
+      ><input id="client" placeholder="…apps.googleusercontent.com" autocomplete="off"
+    /></label>
+    <p
+      data-en="The next click loads Google sign-in. Once you approve, the selected report will be saved as a new spreadsheet in your Google Drive. First check whether the report includes text or form responses."
+    >
+      Mit dem nächsten Klick lädst du die Google-Anmeldung. Nach Zustimmung wird der ausgewählte Bericht als
+      neue Tabelle in deinem Google Drive gespeichert. Prüfe vorher, ob Texte oder Formularangaben enthalten
+      sind.
+    </p>
+    <button id="send" disabled data-en="Sign in to Google and export">
+      Bei Google anmelden und exportieren
+    </button>
+    <footer>
+      <a href="../#lizenzen" target="_blank" rel="noopener noreferrer" data-en="Licenses">Lizenzen</a> ·
+      <a href="../#datenschutz" target="_blank" rel="noopener noreferrer" data-en="Privacy">Datenschutz</a> ·
+      <a
+        href="https://godmodeai2025.github.io/MarkZimmermann/"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-en="Legal notice"
+        >Impressum</a
+      >
+    </footer>
+    <script src="bridge.js"></script>
     <script>
-      const status3 = document.getElementById('state'),
+      const status3 = document.getElementById('stateMessage'),
         start = document.getElementById('send');
       let rows;
       window.addEventListener('message', (e) => {
-        if (
-          !opener ||
-          e.origin !== location.origin ||
-          e.source !== opener ||
-          !Array.isArray(e.data?.rows)
-        )
+        if (!opener || e.origin !== location.origin || e.source !== opener || !Array.isArray(e.data?.rows))
           return;
         rows = e.data.rows;
         window.opener = null;
-        status3.textContent = rows.length + ' Zeilen sind bereit.';
+        echoUI.show(
+          status3,
+          rows.length + ' Zeilen sind bereit.',
+          rows.length === 1 ? '1 row ready.' : rows.length + ' rows ready.'
+        );
         start.disabled = false;
       });
       opener?.postMessage('echo-sheet-ready', location.origin);
       function error3() {
-        status3.textContent =
-          'Export fehlgeschlagen. Prüfe Client-ID, HTTPS-Domain und Google-Sheets-API.';
+        echoUI.show(
+          status3,
+          'Export fehlgeschlagen. Prüfe Client-ID, HTTPS-Domain und Google-Sheets-API.',
+          'Export failed. Check your client ID, HTTPS domain and Google Sheets API settings.'
+        );
         start.disabled = false;
       }
       async function publish(res) {
@@ -87,7 +123,7 @@
               'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-              properties: { title: 'Echo 5 · Bericht' },
+              properties: { title: echoUI.english() ? 'Echo 5 · Report' : 'Echo 5 · Bericht' },
               sheets: [
                 {
                   properties: {
@@ -105,11 +141,10 @@
           });
           if (!response.ok) throw Error();
           const result = await response.json();
-          const a = document.createElement('a');
-          a.textContent = 'Tabelle öffnen';
+          const a = document.getElementById('sheetLink');
           a.href = 'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(result.spreadsheetId);
-          a.rel = 'noopener';
-          status3.replaceChildren(a);
+          status3.hidden = true;
+          a.hidden = false;
           rows = null;
         } catch {
           error3();
@@ -134,7 +169,7 @@
         script.src = 'https://accounts.google.com/gsi/client';
         script.onerror = error3;
         script.onload = () => {
-          start.textContent = 'Export bei Google bestätigen';
+          echoUI.show(start, 'Export bei Google bestätigen', 'Confirm export with Google');
           start.disabled = false;
         };
         start.disabled = true;

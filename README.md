@@ -4,6 +4,8 @@
 
 **Ein QR-Code für die ganze Veranstaltung.** Kombiniere 34 Frage- und Folienformate, sammle Ideen und moderiere ein Live-Quiz. Echo läuft als [einzelne HTML-Datei](index.html). Der Browser der Moderation zählt die Antworten. Alle anderen öffnen dieselbe Datei über einen gemeinsamen Link.
 
+**Deutsch / English** · Mit **DE / EN** wechselst du auch während einer Sitzung die Sprache. Jeder Tab merkt sich die Auswahl für die laufende Browsersitzung. Leitung, Bühne und Publikum können unterschiedliche Sprachen verwenden. Die Inhalte einer Veranstaltung bleiben in der eingegebenen Sprache. Für zweisprachige [Befragungen](SURVEYS.md) kannst du eigene Übersetzungen hinterlegen.
+
 **Wo gebe ich Textbeiträge frei?** Wähle im Leitungsfenster oben **Freigaben (Anzahl)**. Dort kannst du auch im Fokusmodus Fragen, Kommentare und Folienantworten freigeben oder ablehnen. Auf der öffentlichen Bühne bleiben ungeprüfte Inhalte verborgen. [Anleitung mit Bildschirmfoto](ECHO-5.md)
 
 [Neu in Echo 5](ECHO-5.md) · [Quiz und Zeichnen](PLAY.md) · [Befragungen](SURVEYS.md) · [Dauerhafte Veranstaltungen](server/EVENTS.md)
@@ -191,6 +193,8 @@ Als Orientierung dienen die dokumentierten [Frage- und Quizformate von Mentimete
 
 Für den Live-Betrieb genügt `index.html` auf einer statischen HTTPS-Website. Bei GitHub Pages wählst du **Settings → Pages → Deploy from a branch → main → / (root)**, sobald die Datei im Hauptverzeichnis des Repositorys liegt. Ein eigener Anwendungsserver, Paketmanager oder Build-Schritt entfällt. Lade nach einem Update die Seite vor der nächsten Sitzung auf allen Geräten neu. Der [Testbericht](TESTS.md) enthält die Befehle für die Modell- und Browsertests.
 
-[Three.js](https://threejs.org/), [PeerJS](https://peerjs.com/), [QR Code Generator](https://github.com/kazuhikoarase/qrcode-generator) und die Schrift [Manrope](https://github.com/sharanda/manrope) sind mit Lizenzhinweisen in der HTML-Datei enthalten. Ohne WebGL zeigt Echo ein CSS-Balkendiagramm.
+[Three.js](https://threejs.org/), [PeerJS](https://peerjs.com/), [QR Code Generator](https://github.com/kazuhikoarase/qrcode-generator) und die Schrift [Manrope](https://github.com/googlefonts/manrope) sind mit Lizenzhinweisen in der HTML-Datei enthalten. Ohne WebGL zeigt Echo ein CSS-Balkendiagramm.
+
+Die öffentliche Website ist ein nicht kommerzielles Projekt. [Datenschutz](https://godmodeai2025.github.io/Echo/#datenschutz) · [Impressum](https://godmodeai2025.github.io/MarkZimmermann/) · [Lizenzen und verwendete GitHub-Projekte](LIZENZEN.md)
 
 Für den eigenen Code gilt die [MIT-Lizenz](LICENSE). Die [Importbibliotheken](vendor/README.md) haben eigene Lizenztexte. [Teamserver und Webhooks](server/README.md) sind optional.

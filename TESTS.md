@@ -1,10 +1,10 @@
 # Echo 5 – Prüfprotokoll
 
-Stand 18. Dezember 2026 · SHA-256 der geprüften `index.html` ist `8ba896a97cef2b186ae15a5118014ccfc9462d831e51aead0ad89fbd7ce23f70`.
+Stand 18. Dezember 2026 · SHA-256 der geprüften `index.html` ist `6f2400e72e3d2739f93e7255e4284b91ded094acb08ea95426030600533ba3ba`.
 
 ## Ergebnisse
 
-53 Node-Tests, elf Chromium-Skripte, vier zusätzliche Chromium-Szenarien in Python und ein Firefox-Durchlauf der Bedienoberfläche für die Leitung bestanden. Die Prüfung umfasst die folgenden Abläufe. Der Menütest sucht sichtbare Schaltflächen ohne zugeordnete Aktion und öffnet die Hauptdialoge. Er kann die fachliche Wirkung jedes möglichen Klickpfads nicht belegen.
+Bestanden sind 53 Node-Tests, 14 Chromium-Skripte, vier zusätzliche Chromium-Szenarien in Python, acht gemischte Firefox/Chromium-Läufe und die Firefox-Bedienprüfung. Dazu kommen vier Live-Durchläufe zwischen installiertem Safari und Firefox sowie zwei zwischen getrennten Firefox-Profilen. Die Prüfung umfasst die folgenden Abläufe. Der Menütest sucht sichtbare Schaltflächen ohne zugeordnete Aktion und öffnet die Hauptdialoge. Er kann die fachliche Wirkung jedes möglichen Klickpfads nicht belegen.
 
 | Prüflauf | Ergebnis |
 | --- | --- |
@@ -19,6 +19,10 @@ Stand 18. Dezember 2026 · SHA-256 der geprüften `index.html` ist `8ba896a97cef
 | [Freigaben](tests/moderation5.cjs) | Leitung, Mitmoderation, zwei Gäste und Bühne. Freigabe im Fokus, Ablehnung, Rücknahme, Sperren nach Ablehnung, erneutes Einsenden, Kommentar nach Entfernung, verschiedene Quellen, 320/375/780 Pixel und Export ohne Q&A-Text. |
 | [Rollenwechsel und gleichzeitige Eingaben](tests/roles5.cjs) | Leitung, Mitmoderation, zwei Gäste und Bühne. Codeeingabe erneut öffnen, Rückmeldungen nach Wiederverbindung, ungültige Kommentare, Warteschlange, Pause, Stimmenänderung beim Zusammenführen, offene Originaltexte, Status, Rechteentzug und Sitzungsende. Entfernte Fragen in geöffneten Dialogen vor Übernahme, Excel-Export und simulierter Modellanfrage prüfen. |
 | [Menüs](tests/menus5.cjs) und [Live](tests/live5.cjs) | Hauptdialoge bei 320, 375, 768 und 1.280 Pixeln, Verbindungstest mit zwei Browserseiten, Q&A, Export, Fernbedienung und Entzug, Gegenpositionen und Gruppenuntergrenzen. Bei geöffnetem Live-Vergleich eine Stimme abgeben und in Anzeige, Excel-Datei und Bühne nachweisen. |
+| [Sprachwechsel und Hinweise](tests/language5.cjs) | 320 und 1.280 Pixel. Wechsel in Dialogen und im laufenden Raum, getrennte Sprachen, Entwurf, Stimmen, Originaltexte bei Wortwolke, Rangliste, Matrix, Urkunde und Q&A. Lokale Manrope erfolgreich geladen, keine externen Schriftanfragen. Lizenztexte und sechs Quellprojekte geprüft. |
+| [Wiederverbindung](tests/reconnect5.cjs) | Einzelne WebRTC-Warnung während der Codeeingabe, duplizierter Tab, gezielte Übernahme, falsche Prüfantwort, Wiederverbindung mit gleicher Kennung und Stimme. |
+| [Ähnliche Fragen](tests/support5.cjs) | Bestätigung einer Unterstützung, geänderter Entwurf, Zeitüberschreitung und Wiederverbindung. |
+| [Browserwechsel](tests/echo_e2e.py) | Playwright mit Firefox 162 und Chromium 159, jeweils als Leitung und Gast. Formate, reine Fragerunde, Befragung und Quiz-Timer in beiden Richtungen. |
 | [Firefox](tests/echo_e2e.py) | Neun Hauptdialoge bei vier Breiten, Einladungs-QR, Mitmoderationslink, Auswertung und Beenden der Sitzung ohne verbundenen Gast. |
 | [Spiele](tests/play5.browser.cjs) | Teams, Gleichstände, Bildziel, Bilderrätsel, Zeichnungen, Audio- und Videopausen, zwei Aufgabenfolgen, Teilpunkte und private Mediendaten. |
 | [Befragungen](tests/survey5.browser.cjs) | Kombinierte Regeln, freiwillige Rückfrage, zweisprachige Feldverweise, mobile Entwürfe, Zwischenstand, Versuchslimits in parallelen Tabs und bewertete Übung mit Einladung. |
@@ -27,9 +31,15 @@ Stand 18. Dezember 2026 · SHA-256 der geprüften `index.html` ist `8ba896a97cef
 
 **Beispiel für das Trennen.** Zwölf Tabs haben A unterstützt, neun B, davon fünf beide. Der Modelltest prüft 16 gemeinsame Stimmen und anschließend wieder 12 und 9. Danach prüft er neue Gruppenstimmen, eine Rücknahme mit mehreren Ebenen und einen zurückgehaltenen Kommentar. Der Browsertest verwendet drei Unterstützungen von zwei Tabs. Nach dem Bündeln sind zwei Stimmen sichtbar, beim Trennen wieder eine und zwei. Nach erneutem Zusammenführen und Zurückziehen einer Stimme bleibt eine übrig.
 
+## Zusätzliche Live-Prüfung unter macOS
+
+Safari 27.2 im privaten Fenster und der installierte Firefox 162 mit eigenem Testprofil öffneten die lokale Echo-Datei über einen Loopback-Server. Beide übernahmen abwechselnd Leitung und Teilnahme. Je ein Lauf pro Richtung nutzte die normale Vermittlung über PeerJS Cloud und die Google-STUN-Konfiguration. Zwei weitere verwendeten eine lokale Vermittlung ohne externen STUN-Server. In allen vier Durchläufen öffneten beide die Lizenzansicht auf Englisch, stimmten mit dem Wert 3 ab und wechselten im laufenden Raum zurück auf Deutsch. Die Leitung zählte die Stimme, der Gast erhielt die Bestätigung. Anschließend reichte der Gast eine Testfrage ein und sah die Freigabe der Leitung.
+
+Zwei getrennte Profile des installierten Firefox bestanden den Ablauf mit Abstimmung, Bestätigung und freigegebener Frage ebenfalls, einmal mit öffentlicher und einmal mit lokaler Vermittlung. Die nativen Prüfungen liefen mit einer temporären Teststeuerung außerhalb des Repositorys. Die folgenden Befehle decken die automatisierten Tests ab.
+
 ## Wiederholen
 
-Im Repository-Stamm mit Node.js 24 und Python 3 ausführen. Die lokalen Servertests benötigen freie Loopback-Ports. Die Browser nutzen eigene Testprofile. [local-live.cjs](tests/local-live.cjs) stellt eine gemeinsame Testumgebung für fünf der Chromium-Skripte bereit. Die Entwicklungsabhängigkeiten sind für den Live-Betrieb entbehrlich.
+Im Repository-Stamm mit Node.js 24 und Python 3 ausführen. Die lokalen Servertests benötigen freie Loopback-Ports. Die Browser nutzen eigene Testprofile. [local-live.cjs](tests/local-live.cjs) stellt eine gemeinsame Testumgebung für acht der Chromium-Skripte bereit. Die Entwicklungsabhängigkeiten sind für den Live-Betrieb entbehrlich.
 
 ```sh
 node --test tests/*.test.cjs tests/*.test.mjs
@@ -43,6 +53,9 @@ node tests/moderation5.cjs
 node tests/roles5.cjs
 node tests/menus5.cjs
 node tests/live5.cjs
+node tests/language5.cjs
+node tests/reconnect5.cjs
+node tests/support5.cjs
 node tests/play5.browser.cjs
 node tests/survey5.browser.cjs
 node tests/events5.browser.cjs
@@ -51,12 +64,15 @@ python3 -m venv .venv
 .venv/bin/python -m playwright install chromium firefox
 ECHO_BROWSER=chromium .venv/bin/python tests/echo_e2e.py
 ECHO_BROWSER=firefox .venv/bin/python tests/echo_e2e.py --ui-only
+.venv/bin/python tests/echo_e2e.py --mixed
 ```
 
 Die Chromium-Skripte berücksichtigen optional `CHROMIUM_PATH`. Das Python-Skript verwendet ohne `ECHO_BROWSER` Firefox. Den [Stand der Prüfungen für Echo 3](https://github.com/GodModeAI2025/Echo/blob/b6216e4/TESTS.md) findest du im früheren Commit.
 
 ## Grenzen
 
-Die WebRTC-Tests verbinden lokale Browserseiten mit echten Datenkanälen bei simuliertem Signalisierungsdienst und abgeschalteten externen STUN-Abfragen. In Firefox kam im lokalen Test kein WebRTC-Datenkanal zustande. Das trat auch auf einer separaten Testseite ohne Echo auf. Damit bleibt die Live-Verbindung in Firefox ungeprüft. Öffentliche Vermittlungsdienste, physische Handys, Raumton, Beamer, Safari, Lastspitzen, Screenreader und reale Netzwerkwechsel wurden in diesem Durchlauf nicht abgenommen. Einfache Importbeispiele belegen keine vollständige Unterstützung aller Office- oder PDF-Varianten.
+Die automatisierten WebRTC-Tests verbinden Browserseiten mit echten Datenkanälen bei simulierter Vermittlung ohne externe STUN-Abfragen. Bei zwei Instanzen des von Playwright mitgelieferten Firefox blieb die Verbindung in allen vier Szenarien während der ICE-Prüfung hängen. Der Fehler war auch auf einer separaten Testseite ohne Echo reproduzierbar. Diese spezielle Kombination bleibt offen. Die gemischten Tests und die separaten Prüfungen mit installiertem Firefox gelangen.
+
+Die Browser liefen auf einem Mac. Physische Handys, Raumton, Beamer, Lastspitzen, Screenreader und reale Netzwerkwechsel wurden in diesem Durchlauf nicht abgenommen. Einfache Importbeispiele belegen keine vollständige Unterstützung aller Office- oder PDF-Varianten.
 
 Die Serverprüfungen decken lokale Abläufe ab. Kein realer Webhook-Empfänger, Modellserver, Identitätsanbieter oder App-Store wurde angebunden. Ein Sicherheitsreview und eine betriebliche Freigabe für vertrauliche Daten stehen aus. Vor einem Termin empfehlen sich zwei Handys im Veranstaltungsnetz, eine Mitmoderation und eine Proberunde mit anschließendem Export.

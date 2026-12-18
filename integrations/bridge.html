@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
-    <title>Echo 5 · Präsentation</title>
+    <title data-en="Echo 5 · Presentation">Echo 5 · Präsentation</title>
     <style>
       body {
         font: 16px/1.5 system-ui;
@@ -50,37 +50,95 @@
       [hidden] {
         display: none;
       }
+      select {
+        float: right;
+        font: inherit;
+        padding: 6px;
+        border-radius: 8px;
+      }
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1em;
+        font-size: 0.9em;
+      }
     </style>
     <script defer src="bridge.js"></script>
   </head>
   <body>
+    <select id="language" aria-label="Sprache" data-attr="aria-label" data-en="Language">
+      <option lang="de" value="de">DE</option>
+      <option lang="en" value="en">EN</option>
+    </select>
     <h1>Echo 5</h1>
-    <p id="state" role="status">Verbindung wird vorbereitet …</p>
+    <p id="state" role="status" data-en="Preparing connection …">Verbindung wird vorbereitet …</p>
     <div id="join" hidden>
-      <label
-        >Öffentlicher Echo-Teilnahmelink<input type="url" id="url" placeholder="https://…/#join=…"
-      /></label>
-      <button id="enter">Teilnehmen</button>
-      <button id="share" hidden>Im Meeting teilen</button>
+      <label>
+        <span data-en="Public Echo participant link">Öffentlicher Echo-Teilnahmelink</span>
+        <input type="url" id="url" placeholder="https://…/#join=…" />
+      </label>
+      <button id="enter" data-en="Join">Teilnehmen</button>
+      <button id="share" hidden data-en="Share in meeting">Im Meeting teilen</button>
     </div>
     <div id="office" hidden>
-      <h2>Live-Steuerung</h2>
-      <p>In der laufenden Sitzung „Fernbedienung“ öffnen. Den geheimen Steuerlink nur hier einsetzen, niemals auf einer Folie.</p>
-      <input type="password" id="control5" aria-label="Steuerlink" autocomplete="off">
-      <button id="pair5">Verbinden</button>
-      <button hidden id="disconnect5">Steuerung lösen</button>
+      <h2 data-en="Live controls">Live-Steuerung</h2>
+      <p
+        data-en="Open “Remote control” in the live session. Paste the private control link here only. Never put it on a slide."
+      >
+        In der laufenden Sitzung „Fernbedienung“ öffnen. Den geheimen Steuerlink nur hier einsetzen, niemals
+        auf einer Folie.
+      </p>
+      <input
+        type="password"
+        id="control5"
+        aria-label="Steuerlink"
+        data-attr="aria-label"
+        data-en="Control link"
+        autocomplete="off"
+      />
+      <button id="pair5" data-en="Connect">Verbinden</button>
+      <button hidden id="disconnect5" data-en="Disconnect">Steuerung lösen</button>
       <div id="automation5" hidden>
-      <button id="map5">Ausgewählte Folie mit der nächsten Frage verknüpfen</button>
-      <button id="clear5" hidden>Verknüpfungen entfernen</button>
-      <label><input id="watch5" type="checkbox" style="width:auto;display:inline"> Folienauswahl beobachten</label>
-      <p id="slide5" role="status"></p></div>
-      <iframe id="controller5" title="Echo-Fernbedienung" hidden referrerpolicy="no-referrer"></iframe>
-      <h2>Feste Bilder</h2>
-      <p>Wähle die PNG-Datei aus „Teilen“ oder „Bericht &amp; Export“.</p>
-      <label>QR-Code oder Diagramm<input id="image" type="file" accept="image/png" /></label
-      ><button id="insert">In Folie einfügen</button>
+        <button id="map5">Ausgewählte Folie mit der nächsten Frage verknüpfen</button>
+        <button id="clear5" hidden data-en="Remove slide links">Verknüpfungen entfernen</button>
+        <label
+          ><input id="watch5" type="checkbox" style="width: auto; display: inline" />
+          <span data-en="Watch slide selection">Folienauswahl beobachten</span>
+        </label>
+        <p id="slide5" role="status"></p>
+      </div>
+      <iframe
+        id="controller5"
+        title="Echo-Fernbedienung"
+        data-attr="title"
+        data-en="Echo remote control"
+        hidden
+        referrerpolicy="no-referrer"
+      ></iframe>
+      <h2 data-en="Static images">Feste Bilder</h2>
+      <p data-en="Choose the PNG file from “Share” or “Report &amp; export”.">
+        Wähle die PNG-Datei aus „Teilen“ oder „Bericht &amp; Export“.
+      </p>
+      <label
+        ><span data-en="QR code or chart">QR-Code oder Diagramm</span>
+        <input id="image" type="file" accept="image/png" />
+      </label>
+      <button id="insert" data-en="Insert into slide">In Folie einfügen</button>
     </div>
-    <a id="launch" href="../" target="_blank" rel="noopener">Echo in einem neuen Fenster öffnen</a>
-    <iframe hidden title="Teilnahme" id="view"></iframe>
+    <a id="launch" href="../" target="_blank" rel="noopener" data-en="Open Echo in a new window"
+      >Echo in einem neuen Fenster öffnen</a
+    >
+    <iframe hidden title="Teilnahme" data-attr="title" data-en="Participant view" id="view"></iframe>
+    <footer>
+      <a href="../#lizenzen" target="_blank" rel="noopener noreferrer" data-en="Licenses">Lizenzen</a> ·
+      <a href="../#datenschutz" target="_blank" rel="noopener noreferrer" data-en="Privacy">Datenschutz</a>
+      <a
+        href="https://godmodeai2025.github.io/MarkZimmermann/"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-en="Legal notice"
+        >Impressum</a
+      >
+    </footer>
   </body>
 </html>

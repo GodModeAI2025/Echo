@@ -1,21 +1,142 @@
 'use strict';
 const $ = (id) => document.getElementById(id);
+
+// Only labels marked by the application are bilingual. Questions, names and poll
+// options stay plain strings, even if a participant enters an exact UI label.
+const languageKey = 'echo-ui-lang';
+let language = 'de';
+try {
+  if (sessionStorage.getItem(languageKey) === 'en') language = 'en';
+} catch {
+  // The switch works in memory when storage is disabled.
+}
+
+const t =
+  (de, en) =>
+  (lang = language) =>
+    lang === 'en' ? en : de;
+const localized = (value, lang) => (typeof value === 'function' ? value(lang) : value);
+const combine =
+  (...parts) =>
+  (lang = language) =>
+    parts.map((p) => localized(p, lang)).join('');
+
+// Bind the label's text node, never the surrounding form control. A WeakMap lets
+// polling discard old results without retaining their content or listeners.
+const updates = new WeakMap();
+function bind(node, key, value) {
+  if (typeof value === 'function')
+    updates.set(node, () => {
+      node[key] = value();
+    });
+  node[key] = localized(value);
+}
+function write(node, value) {
+  const text = document.createTextNode('');
+  bind(text, 'data', value);
+  node.replaceChildren(text);
+}
+function applyLanguage() {
+  document.documentElement.lang = language;
+  const nodes = document.createTreeWalker(document, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+  while (nodes.nextNode()) updates.get(nodes.currentNode)?.();
+  for (const button of document.querySelectorAll('button.language')) {
+    button.lang = language === 'de' ? 'en' : 'de';
+    button.textContent = language === 'de' ? 'English' : 'Deutsch';
+  }
+}
+for (const node of document.querySelectorAll('[data-en]'))
+  bind(node.firstChild, 'data', t(node.firstChild.data.trim(), node.dataset.en));
+for (const node of document.querySelectorAll('[data-placeholder-en]'))
+  bind(node, 'placeholder', t(node.placeholder, node.dataset.placeholderEn));
+for (const button of document.querySelectorAll('button.language'))
+  button.onclick = () => {
+    language = button.lang;
+    try {
+      sessionStorage.setItem(languageKey, language);
+    } catch {
+      // Keep the choice for the current page.
+    }
+    applyLanguage();
+  };
+applyLanguage();
+
+function roomLabel(room) {
+  return room.id === 'main' && room.title === 'Hauptraum' ? t('Hauptraum', 'Main room') : room.title;
+}
+
+const messages = new Map([
+  ['Anfrage abgelehnt', 'Request rejected.'],
+  ['Eingaben prüfen.', 'Check your entries.'],
+  [
+    'Zugriff fehlt oder wurde entzogen. Bitte die Einladung prüfen.',
+    'Access is missing or has been revoked. Check your invitation.'
+  ],
+  [
+    'Inzwischen hat sich etwas geändert. Bitte aktualisieren und die Auswahl erneut prüfen.',
+    'Something has changed. Refresh and check your selection again.'
+  ],
+  ['Bitte gültige Zeiten angeben.', 'Enter valid times.'],
+  ['Das Ende muss nach dem Beginn liegen.', 'The end must be after the start.'],
+  ['Mit Teamschlüssel oder über SSO anmelden.', 'Sign in with a team key or SSO.'],
+  ['Veranstaltung nicht gefunden oder abgelaufen.', 'Event not found or expired.'],
+  ['Raum nicht gefunden.', 'Room not found.'],
+  ['Bitte erneut anmelden.', 'Sign in again.'],
+  ['Diese Veranstaltung ist bereits im Archiv.', 'This event is already archived.'],
+  ['Die Fragensammlung ist pausiert.', 'Question submissions are paused.'],
+  ['Das Beitragslimit für diesen Raum ist erreicht.', 'This room has reached its submission limit.'],
+  ['Das Abstimmen ist pausiert.', 'Voting is paused.'],
+  ['Maximal 30 Räume pro Veranstaltung.', 'An event can have up to 30 rooms.'],
+  ['Der Raumname wird bereits verwendet.', 'That room name is already in use.'],
+  ['Bitte ein bestehendes Teamkonto angeben.', 'Enter an existing team account.'],
+  ['Bitte zuerst die laufende Nachfrage schließen.', 'Close the active follow-up poll first.'],
+  ['Vor dem Bündeln die thematischen Verbindungen lösen.', 'Remove topic links before merging.'],
+  [
+    'Andere Begriffe oder Orte. Bitte einzeln prüfen.',
+    'The terms or places differ. Review each question separately.'
+  ],
+  ['Ort oder Zeitpunkt prüfen.', 'Check the place or time.'],
+  ...Object.entries({
+    Verneinung: 'Negation',
+    Richtung: 'Direction',
+    'Zahl oder Zeitpunkt': 'Number or time',
+    Frageziel: 'Question intent'
+  }).map(([de, en]) => [
+    de + ' unterscheidet sich. Wortlaut einzeln prüfen.',
+    en + ' differs. Check each question’s wording.'
+  ]),
+  [
+    'Keine Bestätigung vom Server. Verbindung prüfen und erneut versuchen.',
+    'No confirmation from the server. Check your connection and try again.'
+  ],
+  ['Keine gültige Antwort vom Echo-Teamserver.', 'Invalid response from the Echo team server.'],
+  ['Die Eingabe ist zu groß.', 'The input is too large.'],
+  ['Viele Zugriffe. Bitte in einer Minute erneut versuchen.', 'Too many requests. Try again in a minute.'],
+  ['Die Anfrage ist fehlgeschlagen.', 'The request failed.']
+]);
+const message = (text) => t(text, messages.get(text) || text);
+
+function voteCount(n) {
+  return combine(n, n === 1 ? t(' Stimme', ' vote') : t(' Stimmen', ' votes'));
+}
+
 function el(root, tag, text, cls) {
   const x = document.createElement(tag);
-  if (text != null) x.textContent = text;
+  if (text != null) write(x, text);
   if (cls) x.className = cls;
   root.appendChild(x);
   return x;
 }
 function status(text, bad = false, retry) {
-  $('status').textContent = text;
+  write($('status'), text);
   $('network').classList.toggle('bad', bad);
   $('retry').hidden = !retry;
   $('retry').onclick = retry || null;
 }
 function failure(e, retry) {
-  status(e.message, true, retry);
-  if ($('dialog').open) $('error').textContent = e.message;
+  const notice = message(e.message);
+  status(notice, true, retry);
+  if ($('dialog').open) write($('error'), notice);
 }
 function button(root, label, action, cls) {
   const x = el(root, 'button', label, cls);
@@ -49,7 +170,7 @@ function options(x, map, value) {
 }
 function select(root, label, map, value) {
   const x = el(el(root, 'label', label), 'select');
-  x.setAttribute('aria-label', label);
+  bind(x, 'ariaLabel', label);
   return options(x, map, value);
 }
 function inputNumber(root, label, n, min, max) {
@@ -60,7 +181,11 @@ function inputNumber(root, label, n, min, max) {
   return x;
 }
 function format(time) {
-  return new Date(time).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' });
+  return (lang = language) =>
+    new Date(time).toLocaleString(lang === 'en' ? 'en-GB' : 'de-DE', {
+      dateStyle: 'medium',
+      timeStyle: 'short'
+    });
 }
 function row(root) {
   return el(root, 'div', null, 'line');
@@ -71,14 +196,14 @@ function hint(root, text) {
 function dialog(title) {
   if (!$('dialog').open) seq++; // Reject a parallel refresh of the version being edited.
   $('dialog').dataset.report = '';
-  $('dialogTitle').textContent = title;
+  write($('dialogTitle'), title);
   $('content').replaceChildren();
   $('error').textContent = '';
   if (!$('dialog').open) $('dialog').showModal();
   $('dialog').scrollTop = 0;
   return $('content');
 }
-function modal(title, action, label = 'Speichern') {
+function modal(title, action, label = t('Speichern', 'Save')) {
   const form = el(dialog(title), 'form');
   form.onsubmit = (event) => {
     event.preventDefault();
@@ -92,19 +217,28 @@ $('close').onclick = () => $('dialog').close();
 function only(id) {
   for (const k of ['login', 'dashboard', 'event']) $(k).hidden = k !== id;
 }
-const phases = { before: 'Vor dem Termin', live: 'Live', archive: 'Antwortarchiv' };
-const states = { open: 'Offen', clarify: 'In Klärung', answered: 'Beantwortet', done: 'Umgesetzt' };
+const phases = {
+  before: t('Vor dem Termin', 'Before the event'),
+  live: 'Live',
+  archive: t('Antwortarchiv', 'Answer archive')
+};
+const states = {
+  open: t('Offen', 'Open'),
+  clarify: t('In Klärung', 'Under review'),
+  answered: t('Beantwortet', 'Answered'),
+  done: t('Umgesetzt', 'Implemented')
+};
 const visibility = {
-  public: 'Freigegeben',
-  pending: 'In Prüfung',
-  hidden: 'Zurückgehalten',
-  merged: 'Gebündelt'
+  public: t('Freigegeben', 'Approved'),
+  pending: t('In Prüfung', 'Pending approval'),
+  hidden: t('Zurückgehalten', 'Withheld'),
+  merged: t('Gebündelt', 'Merged')
 };
 const roles = {
-  owner: 'Verwaltung',
-  presenter: 'Vertretung',
-  moderator: 'Moderation',
-  answerer: 'Antwortredaktion'
+  owner: t('Verwaltung', 'Administrator'),
+  presenter: t('Vertretung', 'Deputy host'),
+  moderator: t('Moderation', 'Moderator'),
+  answerer: t('Antwortredaktion', 'Answer editor')
 };
 const isFinal = (q) => ['answered', 'done'].includes(q.state);
 const random = () =>
@@ -207,7 +341,7 @@ function clearEvent() {
 function adminNav() {
   $('nav').replaceChildren();
   if (id)
-    button($('nav'), 'Übersicht', () => {
+    button($('nav'), t('Übersicht', 'Overview'), () => {
       clearEvent();
       id = null;
       room = 'main';
@@ -215,7 +349,7 @@ function adminNav() {
       history.replaceState(null, '', '/events');
       return dashboard();
     });
-  button($('nav'), 'Abmelden', () => {
+  button($('nav'), t('Abmelden', 'Sign out'), () => {
     secret = '';
     location.replace('/events?logout=1');
   });
@@ -231,34 +365,44 @@ async function dashboard() {
   only('dashboard');
   adminNav();
   $('events').replaceChildren();
-  status(events.length + ' Veranstaltungen · ' + user);
+  status(
+    combine(
+      events.length,
+      events.length === 1 ? t(' Veranstaltung · ', ' event · ') : t(' Veranstaltungen · ', ' events · '),
+      user
+    )
+  );
   if (!events.length)
     hint(
       $('events'),
-      'Lege deine erste Veranstaltung an. Für einen eingeladenen Zugang muss die Verwaltung dein Teamkonto freischalten.'
+      t(
+        'Lege deine erste Veranstaltung an. Für einen eingeladenen Zugang muss die Verwaltung dein Teamkonto freischalten.',
+        'Create your first event. For guest access to the team, ask an administrator to enable your team account.'
+      )
     );
   for (const e of events) {
     const x = el($('events'), 'div', null, 'card');
     el(x, 'small', phases[e.phase]);
     el(x, 'h3', e.title);
-    hint(x, 'Erstellt am ' + format(e.created) + ' · ' + e.owner);
+    hint(x, combine(t('Erstellt am ', 'Created on '), format(e.created), ' · ', e.owner));
     const m = metrics.find((x) => x.id === e.id);
     if (m)
       el(
         x,
         'p',
-        m.total +
-          ' öffentlich · ' +
-          m.open +
-          ' offen · ' +
-          m.answered +
-          ' beantwortet · ' +
-          m.done +
-          ' umgesetzt · ' +
-          m.votes +
-          ' Stimmen'
+        combine(
+          m.total,
+          t(' öffentlich · ', ' public · '),
+          m.open,
+          t(' offen · ', ' open · '),
+          m.answered,
+          t(' beantwortet · ', ' answered · '),
+          m.done,
+          t(' umgesetzt · ', ' implemented · '),
+          voteCount(m.votes)
+        )
       );
-    button(x, 'Öffnen', () => {
+    button(x, t('Öffnen', 'Open'), () => {
       id = e.id;
       room = 'main';
       return enter();
@@ -271,7 +415,7 @@ async function authenticate(silent = false) {
   } catch (e) {
     only('login');
     secret = '';
-    if (silent && e.status === 401) status('Bereit zur Anmeldung.');
+    if (silent && e.status === 401) status(t('Bereit zur Anmeldung.', 'Ready to sign in.'));
     else failure(e);
   }
 }
@@ -304,16 +448,16 @@ $('newEvent').onsubmit = async (e) => {
 };
 function filterOptions() {
   const choices = {
-    active: 'Offene Fragen',
-    all: 'Alle öffentlichen',
-    answered: 'Beantwortet und umgesetzt'
+    active: t('Offene Fragen', 'Open questions'),
+    all: t('Alle öffentlichen', 'All public questions'),
+    answered: t('Beantwortet und umgesetzt', 'Answered and implemented')
   };
   if (mode === 'manage')
     Object.assign(choices, {
-      pending: 'In Prüfung',
-      hidden: 'Zurückgehalten',
-      everything: 'Alle inkl. Prüfung',
-      late: 'Termin überschritten'
+      pending: t('In Prüfung', 'Pending approval'),
+      hidden: t('Zurückgehalten', 'Withheld'),
+      everything: t('Alle inkl. Prüfung', 'All, including pending'),
+      late: t('Termin überschritten', 'Overdue')
     });
   options(
     $('filter'),
@@ -334,7 +478,7 @@ async function enter() {
   if (mode === 'view')
     history.replaceState(null, '', url('event', initial.has('ticket') ? { ticket: visitor } : {}));
   only(null);
-  status('Sitzung wird geladen …');
+  status(t('Sitzung wird geladen …', 'Loading session …'));
   await refresh(true);
 }
 async function refresh(force = false, notice = '') {
@@ -369,7 +513,10 @@ async function refresh(force = false, notice = '') {
     if (before.role !== after.role || before.lead !== after.lead) {
       $('dialog').close();
       $('content').replaceChildren();
-      notice = 'Deine Rolle oder die Leitung hat sich geändert. Bitte die neue Ansicht prüfen.';
+      notice = t(
+        'Deine Rolle oder die Leitung hat sich geändert. Bitte die neue Ansicht prüfen.',
+        'Your role or the host has changed. Check the updated view.'
+      );
     } else if ($('dialog').dataset.report) {
       redrawReport = true;
     } else {
@@ -391,10 +538,15 @@ async function refresh(force = false, notice = '') {
     }
   }
   if (notice || force || $('network').classList.contains('bad')) {
-    status(notice || 'Verbunden · Der Stand wird automatisch aktualisiert.');
+    status(
+      notice ||
+        t('Verbunden · Der Stand wird automatisch aktualisiert.', 'Connected · Updates appear automatically.')
+    );
   }
   if (stage && !stage.closed)
-    await publishStage().catch(() => status('Die Bühne konnte nicht aktualisiert werden.', true));
+    await publishStage().catch(() =>
+      status(t('Die Bühne konnte nicht aktualisiert werden.', 'Couldn’t update the stage.'), true)
+    );
 }
 async function change(data, success, after) {
   const cmd = { id, room, visitor, ...data };
@@ -408,7 +560,7 @@ async function change(data, success, after) {
     pendingGuest = false;
     blockWhileWaiting(true);
     $('error').textContent = '';
-    status('Bestätigung ausstehend …');
+    status(t('Bestätigung ausstehend …', 'Awaiting confirmation …'));
     try {
       const out = await request(cmd);
       $('dialog').close();
@@ -424,7 +576,16 @@ async function change(data, success, after) {
       if (out.room) {
         room = out.room;
         await enter();
-      } else await refresh(true, success || 'Änderung bestätigt · ' + new Date().toLocaleTimeString('de-DE'));
+      } else {
+        const now = new Date();
+        await refresh(
+          true,
+          success ||
+            combine(t('Änderung bestätigt · ', 'Change confirmed · '), (lang) =>
+              now.toLocaleTimeString(lang === 'en' ? 'en-GB' : 'de-DE')
+            )
+        );
+      }
       if (after && snapshot) after(out);
     } catch (e) {
       if ([401, 403, 404, 409].includes(e.status)) {
@@ -446,12 +607,19 @@ $('room').onchange = () => {
 };
 $('ask').onsubmit = (e) => {
   e.preventDefault();
-  if (!$('question').value.trim()) return status('Bitte eine Frage eingeben.', true);
+  if (!$('question').value.trim()) return status(t('Bitte eine Frage eingeben.', 'Enter a question.'), true);
   const text = $('question').value;
-  change({ op: 'ask', text }, 'Frage empfangen. Den Status findest du unter „Meine Fragen“.', () => {
-    if ($('question').value === text) $('question').value = '';
-    suggest();
-  });
+  change(
+    { op: 'ask', text },
+    t(
+      'Frage empfangen. Den Status findest du unter „Meine Fragen“.',
+      'Question received. Check its status under “My questions”.'
+    ),
+    () => {
+      if ($('question').value === text) $('question').value = '';
+      suggest();
+    }
+  );
 };
 $('question').oninput = suggest;
 function suggest() {
@@ -470,33 +638,51 @@ function suggest() {
     .sort((a, b) => b[1] - a[1]);
   if (matches.length) {
     const q = matches[0][0];
-    hint($('suggest'), 'Ähnliches Thema · ' + q.text);
+    hint($('suggest'), combine(t('Ähnliches Thema · ', 'Similar topic · '), q.text));
     if (!q.supported && snapshot.voteOpen)
-      button($('suggest'), 'Diese Frage unterstützen', () =>
-        change({ op: 'support', key: q.id, value: true }, 'Stimme bestätigt.')
+      button($('suggest'), t('Diese Frage unterstützen', 'Upvote this question'), () =>
+        change({ op: 'support', key: q.id, value: true }, t('Stimme bestätigt.', 'Vote confirmed.'))
       );
   }
 }
 function draw() {
   const s = snapshot,
     m = s.manage;
-  $('who').textContent = m ? user + ' · ' + roles[m.role] : mode === 'stage' ? 'Bühne' : 'Teilnahme';
-  $('phase').textContent = phases[s.phase] + ' · ' + s.rooms.find((r) => r.id === s.room).title;
+  write(
+    $('who'),
+    m
+      ? combine(user, ' · ', roles[m.role])
+      : mode === 'stage'
+        ? t('Bühne', 'Stage')
+        : t('Teilnahme', 'Participant')
+  );
+  write($('phase'), combine(phases[s.phase], ' · ', roomLabel(s.rooms.find((r) => r.id === s.room))));
   $('title').textContent = s.title;
-  $('accessInfo').textContent = s.restricted ? 'Eine Stimme je Einladung' : 'Eine Stimme je Browserkennung';
+  write(
+    $('accessInfo'),
+    s.restricted
+      ? t('Eine Stimme je Einladung', 'One vote per invitation')
+      : t('Eine Stimme je Browserkennung', 'One vote per browser ID')
+  );
   $('roomLine').hidden = s.rooms.length < 2 && !m;
-  options($('room'), Object.fromEntries(s.rooms.map((r) => [r.id, r.title])), s.room);
+  options($('room'), Object.fromEntries(s.rooms.map((r) => [r.id, roomLabel(r)])), s.room);
   const timeline = [];
   for (const [kind, label] of [
-    ['ask', 'Fragen'],
-    ['vote', 'Abstimmung']
+    ['ask', t('Fragen', 'Questions')],
+    ['vote', t('Abstimmung', 'Voting')]
   ]) {
     const from = s.schedule?.[kind + 'Start'],
       to = s.schedule?.[kind + 'End'];
     if (from || to)
-      timeline.push(label + (from ? ' ab ' + format(from) : '') + (to ? ' bis ' + format(to) : ''));
+      timeline.push(
+        combine(
+          label,
+          from ? combine(t(' ab ', ' from '), format(from)) : '',
+          to ? combine(t(' bis ', ' until '), format(to)) : ''
+        )
+      );
   }
-  $('times').textContent = timeline.join(' · ');
+  write($('times'), (lang) => timeline.map((part) => part(lang)).join(' · '));
   $('times').hidden = !timeline.length || s.phase === 'archive';
   $('tools').replaceChildren();
   $('editor').replaceChildren();
@@ -504,30 +690,57 @@ function draw() {
   if (m) manageTools(m);
   if (mode === 'view') {
     $('ask').hidden = !s.askOpen;
-    $('review').textContent = s.automatic
-      ? 'Beiträge erscheinen sofort öffentlich.'
-      : 'Vor Veröffentlichung prüft die Moderation deinen Beitrag.';
+    write(
+      $('review'),
+      s.automatic
+        ? t('Beiträge erscheinen sofort öffentlich.', 'Submissions are public immediately.')
+        : t(
+            'Vor Veröffentlichung prüft die Moderation deinen Beitrag.',
+            'A moderator reviews your submission before it appears.'
+          )
+    );
     const note =
       s.phase === 'archive'
-        ? 'Lesemodus. '
-        : (!s.askOpen ? 'Einreichung pausiert. ' : '') + (!s.voteOpen ? 'Abstimmung pausiert. ' : '');
-    $('privacy').textContent =
-      note +
-      (s.restricted
-        ? 'Wer den persönlichen Link besitzt, kann auch private Antworten lesen. Bitte vertraulich behandeln.'
-        : remembered
-          ? 'Echo merkt sich die Teilnahme auf diesem Gerät. Hier sind deine privaten Antworten sichtbar. Keine vertraulichen Angaben auf gemeinsam genutzten Geräten.'
-          : 'Deine Teilnahme gilt nur für diese Seite. Nach dem Neuladen ist das private Postfach nicht mehr erreichbar.');
+        ? t('Lesemodus. ', 'Read-only. ')
+        : combine(
+            !s.askOpen ? t('Einreichung pausiert. ', 'Submissions paused. ') : '',
+            !s.voteOpen ? t('Abstimmung pausiert. ', 'Voting paused. ') : ''
+          );
+    write(
+      $('privacy'),
+      combine(
+        note,
+        s.restricted
+          ? t(
+              'Wer den persönlichen Link besitzt, kann auch private Antworten lesen. Bitte vertraulich behandeln.',
+              'Anyone with the personal link can also read private replies. Keep the link confidential.'
+            )
+          : remembered
+            ? t(
+                'Echo merkt sich die Teilnahme auf diesem Gerät. Hier sind deine privaten Antworten sichtbar. Keine vertraulichen Angaben auf gemeinsam genutzten Geräten.',
+                'Echo remembers your participation on this device. Your private replies are visible here. Avoid sharing confidential information on shared devices.'
+              )
+            : t(
+                'Deine Teilnahme gilt nur für diese Seite. Nach dem Neuladen ist das private Postfach nicht mehr erreichbar.',
+                'Your access lasts only while this page stays open. Reloading will disconnect you from your private inbox.'
+              )
+      )
+    );
     $('mine').hidden = !s.inbox.length;
     const replies = s.inbox.filter((q) => q.private).length;
-    $('mine').querySelector('summary').textContent =
-      'Meine Fragen und privaten Antworten' + (replies ? ' · ' + replies + ' privat' : '');
+    write(
+      $('mine').querySelector('summary'),
+      combine(
+        t('Meine Fragen und privaten Antworten', 'My questions and private replies'),
+        replies ? combine(' · ', replies, t(' privat', ' private')) : ''
+      )
+    );
     $('inbox').replaceChildren();
     for (const q of s.inbox) {
       const x = el($('inbox'), 'div', null, 'border');
       el(x, 'small', visibility[q.visibility]);
       el(x, 'p', q.text);
-      if (q.private) el(x, 'p', 'Private Antwort · ' + q.private, 'private');
+      if (q.private) el(x, 'p', combine(t('Private Antwort · ', 'Private reply · '), q.private), 'private');
     }
     suggest();
   }
@@ -535,7 +748,7 @@ function draw() {
   const pin = s.items.find((q) => q.pinned && (!m || q.visibility === 'public'));
   if (pin) {
     const x = el($('spot'), 'div', null, 'card featured');
-    el(x, 'small', 'Im Fokus der Leitung · ' + pin.votes + (pin.votes === 1 ? ' Stimme' : ' Stimmen'));
+    el(x, 'small', combine(t('Im Fokus der Leitung · ', 'Pinned by the host · '), voteCount(pin.votes)));
     el(x, 'p', pin.text);
     if (pin.reply) el(x, 'p', pin.reply, 'answer');
   }
@@ -576,12 +789,22 @@ function render() {
     s = snapshot,
     m = s.manage;
   const publicItems = s.items.filter((q) => !m || q.visibility === 'public');
-  $('stats').textContent =
-    publicItems.length +
-    ' öffentlich · ' +
-    publicItems.filter((q) => !isFinal(q)).length +
-    ' offen' +
-    (m ? ' · ' + s.items.filter((q) => q.visibility === 'pending').length + ' in Prüfung' : '');
+  write(
+    $('stats'),
+    combine(
+      publicItems.length,
+      t(' öffentlich · ', ' public · '),
+      publicItems.filter((q) => !isFinal(q)).length,
+      t(' offen', ' open'),
+      m
+        ? combine(
+            ' · ',
+            s.items.filter((q) => q.visibility === 'pending').length,
+            t(' in Prüfung', ' pending approval')
+          )
+        : ''
+    )
+  );
   if (mode === 'stage' && !items.length && publicItems.length) {
     // Fallback for an all-answered room must not change the filter for the next new question.
     items.push(...publicItems.slice().sort(sorters.popular));
@@ -600,19 +823,22 @@ function render() {
     hint(
       $('posts'),
       s.items.length
-        ? 'Keine Frage für diese Auswahl. Die Anzeige oder Suche ändern.'
-        : 'Hier erscheinen die freigegebenen Fragen.'
+        ? t(
+            'Keine Frage für diese Auswahl. Die Anzeige oder Suche ändern.',
+            'No matching questions. Change the filter or search.'
+          )
+        : t('Hier erscheinen die freigegebenen Fragen.', 'Approved questions will appear here.')
     );
   if (pages > 1 && mode !== 'stage') {
     if (page > 0)
-      button($('pages'), 'Zurück', () => {
+      button($('pages'), t('Zurück', 'Back'), () => {
         page--;
         render();
         $('heading').scrollIntoView();
       });
-    el($('pages'), 'span', 'Seite ' + (page + 1) + ' von ' + pages);
+    el($('pages'), 'span', combine(t('Seite ', 'Page '), page + 1, t(' von ', ' of '), pages));
     if (page + 1 < pages)
-      button($('pages'), 'Weiter', () => {
+      button($('pages'), t('Weiter', 'Next'), () => {
         page++;
         render();
         $('heading').scrollIntoView();
@@ -627,7 +853,7 @@ function post(q, m) {
   x.id = 'q-' + q.id;
   const line = row(x);
   if (m?.moderate) {
-    const cb = field(line, 'Auswählen', selected.has(q.id), 0, 'checkbox');
+    const cb = field(line, t('Auswählen', 'Select'), selected.has(q.id), 0, 'checkbox');
     cb.onchange = () => {
       if (cb.checked) selected.add(q.id);
       else selected.delete(q.id);
@@ -637,17 +863,23 @@ function post(q, m) {
   if (m) el(line, 'span', visibility[q.visibility], 'tag' + (q.visibility === 'public' ? '' : ' warning'));
   el(line, 'span', states[q.state], 'tag');
   if (q.topic) el(line, 'span', q.topic, 'tag');
-  if (m && q.sources.length > 1) el(line, 'span', q.sources.length + ' Originale', 'tag');
-  if (q.mine) el(line, 'span', 'Eigene Frage', 'tag');
+  if (m && q.sources.length > 1)
+    el(line, 'span', combine(q.sources.length, t(' Originale', ' originals')), 'tag');
+  if (q.mine) el(line, 'span', t('Eigene Frage', 'Your question'), 'tag');
   el(x, 'h3', q.text);
   const votes = row(x);
-  el(votes, 'span', q.votes + (q.votes === 1 ? ' Stimme' : ' Stimmen'), 'votes');
+  el(votes, 'span', voteCount(q.votes), 'votes');
   if (voteAllowed()) {
-    const btn = button(votes, q.supported ? 'Stimme zurücknehmen' : 'Unterstützen', () =>
-      change(
-        { op: 'support', key: q.id, value: !q.supported },
-        q.supported ? 'Stimme zurückgenommen.' : 'Stimme bestätigt.'
-      )
+    const btn = button(
+      votes,
+      q.supported ? t('Stimme zurücknehmen', 'Remove vote') : t('Unterstützen', 'Upvote'),
+      () =>
+        change(
+          { op: 'support', key: q.id, value: !q.supported },
+          q.supported
+            ? t('Stimme zurückgenommen.', 'Vote removed.')
+            : t('Stimme bestätigt.', 'Vote confirmed.')
+        )
     );
     btn.setAttribute('aria-pressed', String(q.supported));
   }
@@ -658,16 +890,17 @@ function post(q, m) {
     if (other) {
       hint(
         x,
-        (link.kind === 'related' ? 'Verwandt' : 'Gegenposition') +
-          ' · ' +
-          other.text +
-          ' · ' +
-          other.votes +
-          (other.votes === 1 ? ' Stimme' : ' Stimmen') +
-          (m ? ' · ' + visibility[other.visibility] : '')
+        combine(
+          link.kind === 'related' ? t('Verwandt', 'Related') : t('Gegenposition', 'Opposing view'),
+          ' · ',
+          other.text,
+          ' · ',
+          voteCount(other.votes),
+          m ? combine(' · ', visibility[other.visibility]) : ''
+        )
       );
       if (m?.moderate && (other.visibility !== 'public' || q.visibility !== 'public'))
-        button(x, 'Verbindung lösen', () =>
+        button(x, t('Verbindung lösen', 'Unlink'), () =>
           change({ op: 'link', key: q.id, other: other.id, kind: 'unlink' })
         );
     }
@@ -675,8 +908,13 @@ function post(q, m) {
   if (q.poll) poll(x, q);
   if (m) {
     if (q.assignee || q.due || q.note)
-      el(x, 'p', 'Intern · ' + [q.assignee, q.due, q.note].filter(Boolean).join(' · '), 'private');
-    if (q.sources.some((x) => x.private)) hint(x, 'Private Antwort hinterlegt');
+      el(
+        x,
+        'p',
+        combine(t('Intern · ', 'Internal · '), [q.assignee, q.due, q.note].filter(Boolean).join(' · ')),
+        'private'
+      );
+    if (q.sources.some((x) => x.private)) hint(x, t('Private Antwort hinterlegt', 'Private reply saved'));
     actions(x, q, m);
   }
 }
@@ -685,14 +923,26 @@ function poll(x, q) {
     total = p.counts.reduce((a, b) => a + b, 0);
   const box = el(x, 'div', null, 'border');
   const paused = !snapshot.voteOpen || (q.visibility && q.visibility !== 'public');
-  const state = !p.open ? 'beendet' : paused ? 'pausiert' : 'offen';
-  el(box, 'small', 'Nachfrage · ' + total + (total === 1 ? ' Antwort · ' : ' Antworten · ') + state);
+  const state = !p.open ? t('beendet', 'closed') : paused ? t('pausiert', 'paused') : t('offen', 'open');
+  el(
+    box,
+    'small',
+    combine(
+      t('Nachfrage · ', 'Follow-up poll · '),
+      total,
+      total === 1 ? t(' Antwort · ', ' response · ') : t(' Antworten · ', ' responses · '),
+      state
+    )
+  );
   el(box, 'p', p.title);
   p.options.forEach((v, i) => {
     const line = row(box);
     if (voteAllowed() && p.open) {
       const b = button(line, v, () =>
-        change({ op: 'respond', key: q.id, poll: p.id, choice: i }, 'Antwort bestätigt.')
+        change(
+          { op: 'respond', key: q.id, poll: p.id, choice: i },
+          t('Antwort bestätigt.', 'Response confirmed.')
+        )
       );
       b.setAttribute('aria-pressed', String(p.choice === i));
     } else el(line, 'span', v);
@@ -707,39 +957,58 @@ function poll(x, q) {
 function manageTools(m) {
   const box = el($('editor'), 'div', null, 'card');
   const controls = row(box);
-  el(controls, 'strong', 'Leitung · ' + m.leader);
+  el(controls, 'strong', combine(t('Leitung · ', 'Host · '), m.leader));
   if (!m.lead && m.present)
-    button(controls, 'Leitung übernehmen', () => {
-      if (confirm('Die bisherige Leitung verliert die Steuerung. Jetzt übernehmen?'))
+    button(controls, t('Leitung übernehmen', 'Take over as host'), () => {
+      if (
+        confirm(
+          t(
+            'Die bisherige Leitung verliert die Steuerung. Jetzt übernehmen?',
+            'The current host will lose control. Take over now?'
+          )()
+        )
+      )
         return change({ op: 'take' });
     });
   const stat =
     snapshot.phase === 'archive'
-      ? 'Archiv · keine Einreichungen'
-      : [
-          snapshot.askOpen ? 'Einreichung offen' : 'Einreichung pausiert',
-          snapshot.voteOpen ? 'Abstimmung offen' : 'Abstimmung pausiert',
-          snapshot.automatic ? 'Direkte Veröffentlichung' : 'Mit Freigabe'
-        ].join(' · ');
+      ? t('Archiv · keine Einreichungen', 'Archive · no submissions')
+      : combine(
+          snapshot.askOpen
+            ? t('Einreichung offen', 'Submissions open')
+            : t('Einreichung pausiert', 'Submissions paused'),
+          ' · ',
+          snapshot.voteOpen
+            ? t('Abstimmung offen', 'Voting open')
+            : t('Abstimmung pausiert', 'Voting paused'),
+          ' · ',
+          snapshot.automatic
+            ? t('Direkte Veröffentlichung', 'Publish immediately')
+            : t('Mit Freigabe', 'Approval required')
+        );
   hint(box, stat);
-  if (m.expires) hint(box, 'Automatische Löschung am ' + format(m.expires));
-  if (m.lead) button(controls, 'Ablauf & Räume', settingsDialog, 'primary');
+  if (m.expires)
+    hint(box, combine(t('Automatische Löschung am ', 'Automatic deletion on '), format(m.expires)));
+  if (m.lead) button(controls, t('Ablauf & Räume', 'Schedule & rooms'), settingsDialog, 'primary');
   if (m.lead && !m.owner)
-    button(controls, 'Leitung zurückgeben', () => {
-      if (confirm('Leitung an ' + m.ownerName + ' zurückgeben?'))
+    button(controls, t('Leitung zurückgeben', 'Return host controls'), () => {
+      if (
+        confirm(combine(t('Leitung an ', 'Return host controls to '), m.ownerName, t(' zurückgeben?', '?'))())
+      )
         return change({ op: 'pass', name: m.ownerName });
     });
-  if (m.owner) button(controls, 'Team & Aufbewahrung', accessDialog);
-  if (!snapshot.restricted) button($('tools'), 'Link & QR-Code', () => share(url('event')));
-  else if (m.owner) button($('tools'), 'Einladungen', inviteDialog);
-  button($('tools'), 'Bühne öffnen', openStage);
-  button($('tools'), 'Bericht', report);
+  if (m.owner) button(controls, t('Team & Aufbewahrung', 'Team & retention'), accessDialog);
+  if (!snapshot.restricted)
+    button($('tools'), t('Link & QR-Code', 'Link & QR code'), () => share(url('event')));
+  else if (m.owner) button($('tools'), t('Einladungen', 'Invitations'), inviteDialog);
+  button($('tools'), t('Bühne öffnen', 'Open stage'), openStage);
+  button($('tools'), t('Bericht', 'Report'), report);
 }
 function bulkTools(visible) {
   const parent = $('bulk');
   parent.replaceChildren();
   const all = visible.every((q) => selected.has(q.id));
-  button(parent, all ? 'Auswahl aufheben' : 'Seite auswählen', () => {
+  button(parent, all ? t('Auswahl aufheben', 'Clear selection') : t('Seite auswählen', 'Select page'), () => {
     selected.clear();
     if (!all) for (const q of visible) selected.add(q.id);
     render();
@@ -747,27 +1016,30 @@ function bulkTools(visible) {
   if (!selected.size) return;
   button(
     parent,
-    selected.size + ' gemeinsam bearbeiten',
+    combine(selected.size, t(' gemeinsam bearbeiten', ' selected · edit together')),
     () => {
       const keys = [...selected];
       const { form, submit } = modal(
-        'Auswahl bearbeiten',
+        t('Auswahl bearbeiten', 'Edit selection'),
         () => change({ op: 'bulk', keys, action: action.value, topic: topic.value }),
-        'Auswahl bestätigen'
+        t('Auswahl bestätigen', 'Confirm selection')
       );
-      const action = select(form, 'Aktion', {
-        public: 'Freigeben',
-        pending: 'Erneut prüfen',
-        hidden: 'Zurückhalten',
-        topic: 'Thema setzen',
-        answered: 'Als beantwortet markieren'
+      const action = select(form, t('Aktion', 'Action'), {
+        public: t('Freigeben', 'Approve'),
+        pending: t('Erneut prüfen', 'Review again'),
+        hidden: t('Zurückhalten', 'Withhold'),
+        topic: t('Thema setzen', 'Set topic'),
+        answered: t('Als beantwortet markieren', 'Mark as answered')
       });
-      const topic = field(form, 'Thema · leer zum Entfernen', '', 50);
+      const topic = field(form, t('Thema · leer zum Entfernen', 'Topic · leave blank to remove'), '', 50);
       topic.parentElement.hidden = true;
       action.onchange = () => (topic.parentElement.hidden = action.value !== 'topic');
       hint(
         form,
-        'Die Aktion betrifft auch Beiträge mit anderem Freigabestatus. Beim Freigeben werden vorhandene öffentliche Antworten sichtbar.'
+        t(
+          'Die Aktion betrifft auch Beiträge mit anderem Freigabestatus. Beim Freigeben werden vorhandene öffentliche Antworten sichtbar.',
+          'This also affects submissions with a different approval status. Approving a question makes existing public answers visible.'
+        )
       );
       for (const k of keys) el(form, 'p', snapshot.items.find((q) => q.id === k).text, 'border');
       submit();
@@ -780,37 +1052,55 @@ function actions(x, q, m) {
   if (m.moderate) {
     const show = q.visibility === 'public';
     if (!show)
-      button(l, 'Freigeben', () => change({ op: 'bulk', keys: [q.id], action: 'public' }), 'primary');
+      button(
+        l,
+        t('Freigeben', 'Approve'),
+        () => change({ op: 'bulk', keys: [q.id], action: 'public' }),
+        'primary'
+      );
     if (q.visibility !== 'hidden')
-      button(l, 'Zurückhalten', () => change({ op: 'bulk', keys: [q.id], action: 'hidden' }));
+      button(l, t('Zurückhalten', 'Withhold'), () => change({ op: 'bulk', keys: [q.id], action: 'hidden' }));
     if (q.visibility === 'hidden')
-      button(l, 'Erneut prüfen', () => change({ op: 'bulk', keys: [q.id], action: 'pending' }));
+      button(l, t('Erneut prüfen', 'Review again'), () =>
+        change({ op: 'bulk', keys: [q.id], action: 'pending' })
+      );
     if (q.visibility !== 'hidden' && snapshot.items.some((o) => o.id !== q.id && o.visibility !== 'hidden'))
-      button(l, 'Vergleichen', () => compare(q));
+      button(l, t('Vergleichen', 'Compare'), () => compare(q));
     if (q.undo)
-      button(l, 'Trennen', () => {
+      button(l, t('Trennen', 'Separate'), () => {
         if (
           confirm(
-            'Letzte Zusammenführung lösen? Frühere Stimmen kehren zu den Originalen zurück. Neue Gruppenstimmen bleiben an der Hauptfrage.'
+            t(
+              'Letzte Zusammenführung lösen? Frühere Stimmen kehren zu den Originalen zurück. Neue Gruppenstimmen bleiben an der Hauptfrage.',
+              'Undo the last merge? Earlier votes will return to the original questions. New group votes stay with the main question.'
+            )()
           )
         )
           return change({ op: 'split', key: q.id, other: q.undo });
       });
     if (m.lead && show) {
-      button(l, q.pinned ? 'Fokus lösen' : 'Hervorheben', () => change({ op: 'pin', key: q.id }));
-      if (!q.poll && snapshot.phase !== 'archive') button(l, 'Nachfrage starten', () => startPoll(q));
+      button(l, q.pinned ? t('Fokus lösen', 'Unpin') : t('Hervorheben', 'Pin'), () =>
+        change({ op: 'pin', key: q.id })
+      );
+      if (!q.poll && snapshot.phase !== 'archive')
+        button(l, t('Nachfrage starten', 'Start follow-up poll'), () => startPoll(q));
     }
-    if (m.lead && q.poll?.open) button(l, 'Nachfrage beenden', () => change({ op: 'pollClose', key: q.id }));
+    if (m.lead && q.poll?.open)
+      button(l, t('Nachfrage beenden', 'End follow-up poll'), () => change({ op: 'pollClose', key: q.id }));
   }
   if (m.answer) {
-    button(l, 'Antwort & Status', () => answer(q));
-    button(l, q.sources.length > 1 ? 'Originale & privat antworten' : 'Privat antworten', () =>
-      privateReply(q)
+    button(l, t('Antwort & Status', 'Answer & status'), () => answer(q));
+    button(
+      l,
+      q.sources.length > 1
+        ? t('Originale & privat antworten', 'Originals & private replies')
+        : t('Privat antworten', 'Reply privately'),
+      () => privateReply(q)
     );
   }
 }
 function settingsDialog() {
-  const { form, submit } = modal('Ablauf der Veranstaltung', () =>
+  const { form, submit } = modal(t('Ablauf der Veranstaltung', 'Event schedule'), () =>
     change({
       op: 'settings',
       phase: phase.value,
@@ -824,35 +1114,49 @@ function settingsDialog() {
   );
   const phase = select(form, 'Phase', phases, snapshot.phase);
   const gates = el(form, 'div');
-  const questions = field(gates, 'Neue Fragen erlauben', snapshot.questions, 0, 'checkbox');
+  const questions = field(
+    gates,
+    t('Neue Fragen erlauben', 'Allow new questions'),
+    snapshot.questions,
+    0,
+    'checkbox'
+  );
   const voting = field(
     gates,
-    'Unterstützung und Antworten auf Nachfragen erlauben',
+    t(
+      'Unterstützung und Antworten auf Nachfragen erlauben',
+      'Allow upvotes and responses to follow-up polls'
+    ),
     snapshot.voting,
     0,
     'checkbox'
   );
   const automatic = field(
     gates,
-    'Neue Fragen ohne Prüfung veröffentlichen',
+    t('Neue Fragen ohne Prüfung veröffentlichen', 'Publish new questions without review'),
     snapshot.automatic,
     0,
     'checkbox'
   );
   const schedule = el(gates, 'details');
-  el(schedule, 'summary', 'Zeitfenster für Fragen und Abstimmung');
+  el(schedule, 'summary', t('Zeitfenster für Fragen und Abstimmung', 'Question and voting periods'));
   hint(
     schedule,
-    'Alle Zeiten in ' +
-      Intl.DateTimeFormat().resolvedOptions().timeZone +
-      '. Leere Felder lassen die jeweilige Grenze offen. Manuelles Pausieren und das Archiv sperren auch innerhalb eines Zeitfensters.'
+    combine(
+      t('Alle Zeiten in ', 'All times are in '),
+      Intl.DateTimeFormat().resolvedOptions().timeZone,
+      t(
+        '. Leere Felder lassen die jeweilige Grenze offen. Manuelles Pausieren und das Archiv sperren auch innerhalb eines Zeitfensters.',
+        '. Leave a field blank for no time limit at that end. Pausing or archiving the event overrides these times.'
+      )
+    )
   );
   const inputs = {};
   for (const [k, label] of Object.entries({
-    askStart: 'Fragen ab',
-    askEnd: 'Fragen bis',
-    voteStart: 'Abstimmung ab',
-    voteEnd: 'Abstimmung bis'
+    askStart: t('Fragen ab', 'Questions from'),
+    askEnd: t('Fragen bis', 'Questions until'),
+    voteStart: t('Abstimmung ab', 'Voting from'),
+    voteEnd: t('Abstimmung bis', 'Voting until')
   })) {
     const timestamp = snapshot.schedule?.[k];
     const value = timestamp
@@ -867,17 +1171,23 @@ function settingsDialog() {
   phase.onchange();
   hint(
     form,
-    'Gilt für alle Räume. Vor dem Termin und live gelten dieselben Stimmen. Das Archiv ist für Gäste schreibgeschützt. Die Redaktion kann weiter antworten.'
+    t(
+      'Gilt für alle Räume. Vor dem Termin und live gelten dieselben Stimmen. Das Archiv ist für Gäste schreibgeschützt. Die Redaktion kann weiter antworten.',
+      'Applies to all rooms. Votes carry over when the event goes live. Guests can only read the archive. Editors can still answer questions.'
+    )
   );
   submit();
   const create = el($('content'), 'form', null, 'border');
-  const title = field(create, 'Neuer Raum', '', 70);
+  const title = field(create, t('Neuer Raum', 'New room'), '', 70);
   title.required = true;
   hint(
     create,
-    'Alle Räume einer Veranstaltung sind für alle ihre Teilnehmenden erreichbar. Beim Anlegen werden ungespeicherte Ablaufänderungen verworfen.'
+    t(
+      'Alle Räume einer Veranstaltung sind für alle ihre Teilnehmenden erreichbar. Beim Anlegen werden ungespeicherte Ablaufänderungen verworfen.',
+      'Participants can access every room in this event. Creating a room discards unsaved schedule changes.'
+    )
   );
-  el(create, 'button', 'Raum anlegen');
+  el(create, 'button', t('Raum anlegen', 'Create room'));
   create.onsubmit = (e) => {
     e.preventDefault();
     change({ op: 'room', title: title.value });
@@ -886,54 +1196,87 @@ function settingsDialog() {
 function accessDialog() {
   const m = snapshot.manage;
   const { form, submit } = modal(
-    'Team & Aufbewahrung',
+    t('Team & Aufbewahrung', 'Team & retention'),
     () => change({ op: 'grant', name: name.value.trim(), role: role.value, days: +days.value }),
-    'Zugriff erteilen oder aktualisieren'
+    t('Zugriff erteilen oder aktualisieren', 'Grant or update access')
   );
-  const name = field(form, 'Teamkonto', '', 120);
+  const name = field(form, t('Teamkonto', 'Team account'), '', 120);
   name.required = true;
-  const role = select(form, 'Rolle', {
-    moderator: 'Moderation',
-    answerer: 'Antwortredaktion',
-    presenter: 'Vertretung'
+  const role = select(form, t('Rolle', 'Role'), {
+    moderator: t('Moderation', 'Moderator'),
+    answerer: t('Antwortredaktion', 'Answer editor'),
+    presenter: t('Vertretung', 'Deputy host')
   });
-  const days = inputNumber(form, 'Zugang für Tage', 7, 1, 365);
+  const days = inputNumber(form, t('Zugang für Tage', 'Days of access'), 7, 1, 365);
   hint(
     form,
-    'Alle Rollen lesen auch interne Angaben und private Antworten. Die Redaktion beantwortet Fragen, die Moderation prüft und gruppiert zusätzlich. Die Vertretung kann auch die Leitung übernehmen.'
+    t(
+      'Alle Rollen lesen auch interne Angaben und private Antworten. Die Redaktion beantwortet Fragen, die Moderation prüft und gruppiert zusätzlich. Die Vertretung kann auch die Leitung übernehmen.',
+      'All roles can read internal details and private replies. Editors answer questions. Moderators also review and group them. Deputy hosts can also take over as host.'
+    )
   );
   submit();
   for (const a of m.roles) {
     const item = el($('content'), 'div', null, 'border');
-    el(item, 'strong', a.name + ' · ' + roles[a.role]);
-    hint(item, 'Bis ' + format(a.untilTime));
+    el(item, 'strong', combine(a.name, ' · ', roles[a.role]));
+    hint(item, combine(t('Bis ', 'Until '), format(a.untilTime)));
     const actions = row(item);
-    button(actions, 'Ändern', () => {
+    button(actions, t('Ändern', 'Edit'), () => {
       name.value = a.name;
       role.value = a.role;
       name.focus();
     });
     if (m.lead && a.role === 'presenter')
-      button(actions, 'Leitung übergeben', () => change({ op: 'pass', name: a.name }));
-    button(actions, 'Zugang entziehen', () => change({ op: 'revoke', name: a.name }), 'danger');
+      button(actions, t('Leitung übergeben', 'Transfer host controls'), () =>
+        change({ op: 'pass', name: a.name })
+      );
+    button(
+      actions,
+      t('Zugang entziehen', 'Revoke access'),
+      () => change({ op: 'revoke', name: a.name }),
+      'danger'
+    );
   }
   const life = el($('content'), 'form', null, 'border');
-  el(life, 'h3', 'Löschung');
-  hint(life, m.expires ? 'Löschung am ' + format(m.expires) : 'Bis zur manuellen Löschung gespeichert.');
-  const until = inputNumber(life, 'Tage ab jetzt · 0 hebt die Frist auf', 30, 0, 3650);
-  el(life, 'button', 'Frist setzen');
+  el(life, 'h3', t('Löschung', 'Deletion'));
+  hint(
+    life,
+    m.expires
+      ? combine(t('Löschung am ', 'Deletion on '), format(m.expires))
+      : t('Bis zur manuellen Löschung gespeichert.', 'Stored until manually deleted.')
+  );
+  const until = inputNumber(
+    life,
+    t('Tage ab jetzt · 0 hebt die Frist auf', 'Days from now · 0 cancels the deadline'),
+    30,
+    0,
+    3650
+  );
+  el(life, 'button', t('Frist setzen', 'Set deadline'));
   life.onsubmit = (e) => {
     e.preventDefault();
-    if (confirm('Die Löschung betrifft alle Räume, Stimmen und Antworten. Frist übernehmen?'))
+    if (
+      confirm(
+        t(
+          'Die Löschung betrifft alle Räume, Stimmen und Antworten. Frist übernehmen?',
+          'Deletion affects all rooms, votes and answers. Apply this deadline?'
+        )()
+      )
+    )
       change({ op: 'expire', days: +until.value });
   };
   const danger = el($('content'), 'div', null, 'border');
   button(
     danger,
-    'Veranstaltung löschen',
+    t('Veranstaltung löschen', 'Delete event'),
     () => {
       if (
-        confirm('Diese Veranstaltung mit allen Räumen, Stimmen, Antworten und Einladungen endgültig löschen?')
+        confirm(
+          t(
+            'Diese Veranstaltung mit allen Räumen, Stimmen, Antworten und Einladungen endgültig löschen?',
+            'Permanently delete this event and all its rooms, votes, answers and invitations?'
+          )()
+        )
       )
         return change({ op: 'erase' });
     },
@@ -942,7 +1285,7 @@ function accessDialog() {
 }
 function startPoll(q) {
   const { form, submit } = modal(
-    'Nachfrage an alle',
+    t('Nachfrage an alle', 'Follow-up poll for everyone'),
     () =>
       change({
         op: 'poll',
@@ -953,26 +1296,29 @@ function startPoll(q) {
           .map((s) => s.trim())
           .filter(Boolean)
       }),
-    'Nachfrage veröffentlichen'
+    t('Nachfrage veröffentlichen', 'Publish follow-up poll')
   );
-  const title = field(form, 'Frage', q.text.slice(0, 200), 200, 'area');
+  const title = field(form, t('Frage', 'Question'), q.text.slice(0, 200), 200, 'area');
   title.required = true;
   const answers = field(
     form,
-    'Zwei bis zehn Möglichkeiten · eine pro Zeile',
-    'Ja\nNein\nUnsicher',
+    t('Zwei bis zehn Möglichkeiten · eine pro Zeile', 'Two to ten options · one per line'),
+    t('Ja\nNein\nUnsicher', 'Yes\nNo\nUnsure')(),
     810,
     'area'
   );
   answers.required = true;
   hint(
     form,
-    'Eine Nachfrage pro Frage. Der Stand ist sofort für alle sichtbar. Bei pausierter Abstimmung werden Antworten erst nach Freigabe angenommen.'
+    t(
+      'Eine Nachfrage pro Frage. Der Stand ist sofort für alle sichtbar. Bei pausierter Abstimmung werden Antworten erst nach Freigabe angenommen.',
+      'One follow-up poll per question. Everyone sees results immediately. While voting is paused, responses must wait until voting reopens.'
+    )
   );
   submit();
 }
 function answer(q) {
-  const { form, submit } = modal('Antwort & Status', () =>
+  const { form, submit } = modal(t('Antwort & Status', 'Answer & status'), () =>
     change({
       op: 'answer',
       key: q.id,
@@ -984,27 +1330,39 @@ function answer(q) {
     })
   );
   el(form, 'p', q.text);
-  const state = select(form, 'Öffentlicher Status', states, q.state);
-  const reply = field(form, 'Öffentliche Antwort', q.reply, 1500, 'area');
-  hint(form, 'Status und Antwort werden mit Freigabe der Frage öffentlich sichtbar.');
-  const who = field(form, 'Intern · zuständige Stelle', q.assignee, 80);
-  const due = field(form, 'Intern · Termin', q.due, 0, 'date');
-  const note = field(form, 'Interne Notiz', q.note, 500, 'area');
+  const state = select(form, t('Öffentlicher Status', 'Public status'), states, q.state);
+  const reply = field(form, t('Öffentliche Antwort', 'Public answer'), q.reply, 1500, 'area');
+  hint(
+    form,
+    t(
+      'Status und Antwort werden mit Freigabe der Frage öffentlich sichtbar.',
+      'The status and answer become public when the question is approved.'
+    )
+  );
+  const who = field(form, t('Intern · zuständige Stelle', 'Internal · assigned to'), q.assignee, 80);
+  const due = field(form, t('Intern · Termin', 'Internal · due date'), q.due, 0, 'date');
+  const note = field(form, t('Interne Notiz', 'Internal note'), q.note, 500, 'area');
   submit();
 }
 function privateReply(q) {
   const { form, submit } = modal(
-    'Privat antworten',
+    t('Privat antworten', 'Reply privately'),
     () => change({ op: 'private', key: q.id, source: source.value, reply: reply.value }),
-    'Private Antwort speichern'
+    t('Private Antwort speichern', 'Save private reply')
   );
   const source = select(
     form,
-    'Originalfrage und Empfänger',
+    t('Originalfrage und Empfänger', 'Original question and recipient'),
     Object.fromEntries(q.sources.map((s, i) => [s.id, i + 1 + ' · ' + s.text]))
   );
   const text = el(form, 'p');
-  const reply = field(form, 'Private Antwort · leer zum Entfernen', '', 1000, 'area');
+  const reply = field(
+    form,
+    t('Private Antwort · leer zum Entfernen', 'Private reply · leave blank to remove'),
+    '',
+    1000,
+    'area'
+  );
   source.onchange = () => {
     const original = q.sources.find((x) => x.id === source.value);
     text.textContent = original.text;
@@ -1013,17 +1371,26 @@ function privateReply(q) {
   source.onchange();
   hint(
     form,
-    'Sichtbar nur für das Team und die ursprüngliche Browserkennung bzw. Einladung. Bei Wechsel des Empfängers gehen ungespeicherte Änderungen verloren.'
+    t(
+      'Sichtbar nur für das Team und die ursprüngliche Browserkennung bzw. Einladung. Bei Wechsel des Empfängers gehen ungespeicherte Änderungen verloren.',
+      'Only the team and the original browser ID or invitation holder can see this reply. Changing recipients discards unsaved changes.'
+    )
   );
   submit();
 }
 async function compare(q) {
-  const box = dialog('Fragen vergleichen');
-  el(box, 'small', 'Hauptfrage · ' + q.votes + ' Stimmen');
+  const box = dialog(t('Fragen vergleichen', 'Compare questions'));
+  el(box, 'small', combine(t('Hauptfrage · ', 'Main question · '), voteCount(q.votes)));
   el(box, 'p', q.text);
   const choices = snapshot.items.filter((x) => x.id !== q.id && x.visibility !== 'hidden');
   if (!choices.length) {
-    hint(box, 'Keine weitere aktive Frage. Bitte einen zurückgehaltenen Beitrag zuerst erneut prüfen.');
+    hint(
+      box,
+      t(
+        'Keine weitere aktive Frage. Bitte einen zurückgehaltenen Beitrag zuerst erneut prüfen.',
+        'No other active questions. Review a withheld submission first.'
+      )
+    );
     return;
   }
   const words = (t) => new Set(t.toLocaleLowerCase('de').match(/[\p{L}\d]+/gu) || []);
@@ -1032,7 +1399,7 @@ async function compare(q) {
   choices.sort((x, y) => score(y) - score(x));
   const other = select(
     box,
-    'Zweite Frage · nach gemeinsamen Wörtern',
+    t('Zweite Frage · nach gemeinsamen Wörtern', 'Second question · sorted by words in common'),
     Object.fromEntries(choices.map((x) => [x.id, x.text]))
   );
   const result = el(box, 'div');
@@ -1044,23 +1411,29 @@ async function compare(q) {
     el(result, 'p', b.text);
     const buttons = row(result);
     for (const [kind, label] of [
-      ['related', 'Verwandtes Thema'],
-      ['opposite', 'Gegenposition']
+      ['related', t('Verwandtes Thema', 'Related topic')],
+      ['opposite', t('Gegenposition', 'Opposing view')]
     ]) {
       button(buttons, label, () => change({ op: 'link', key: q.id, other: b.id, kind }));
     }
     if (q.links.some((x) => x.id === b.id))
-      button(buttons, 'Verbindung lösen', () =>
+      button(buttons, t('Verbindung lösen', 'Unlink'), () =>
         change({ op: 'link', key: q.id, other: b.id, kind: 'unlink' })
       );
     hint(
       result,
-      'Verknüpfungen behalten getrennte Stimmen. Sie erscheinen erst, wenn beide Fragen freigegeben sind.'
+      t(
+        'Verknüpfungen behalten getrennte Stimmen. Sie erscheinen erst, wenn beide Fragen freigegeben sind.',
+        'Linked questions keep separate votes. Links appear only when both questions are approved.'
+      )
     );
     if (q.links.length || b.links.length || q.poll?.open || b.poll?.open) {
       hint(
         result,
-        'Vor dem Zusammenführen bitte alle Verbindungen an beiden Fragen lösen und aktive Nachfragen beenden.'
+        t(
+          'Vor dem Zusammenführen bitte alle Verbindungen an beiden Fragen lösen und aktive Nachfragen beenden.',
+          'Before merging, remove all links from both questions and close any active follow-up polls.'
+        )
       );
       return;
     }
@@ -1068,24 +1441,55 @@ async function compare(q) {
       const data = await request({ op: 'preview', id, room, key: q.id, other: b.id });
       if (preview !== requestId || !result.isConnected) return;
       const details = el(result, 'div', null, 'border');
-      el(details, 'strong', 'Gemeinsam ' + data.count + ' Stimmen · ' + data.overlap + ' Überschneidungen');
-      if (data.caution) el(details, 'strong', data.caution, 'private');
+      el(
+        details,
+        'strong',
+        combine(
+          t('Gemeinsam ', 'Combined '),
+          voteCount(data.count),
+          ' · ',
+          data.overlap,
+          data.overlap === 1 ? t(' Überschneidung', ' overlap') : t(' Überschneidungen', ' overlaps')
+        )
+      );
+      if (data.caution) el(details, 'strong', message(data.caution), 'private');
       const tokensA = words(q.text),
         tokensB = words(b.text);
       const diff = [
         ...[...tokensA].filter((w) => !tokensB.has(w)),
         ...[...tokensB].filter((w) => !tokensA.has(w))
       ];
-      if (diff.length) el(details, 'p', 'Unterschiedliche Wörter und Zahlen · ' + diff.join(', '), 'private');
+      if (diff.length)
+        el(
+          details,
+          'p',
+          combine(
+            t('Unterschiedliche Wörter und Zahlen · ', 'Different words and numbers · '),
+            diff.join(', ')
+          ),
+          'private'
+        );
       hint(
         details,
-        'Nur bei identischer Bedeutung bündeln. Orte, Fristen, Zahlen und Verneinungen prüfen. Hauptfrage und deren Freigabe gelten fort. Zweiter Wortlaut und Antwort bleiben bei der Redaktion.'
+        t(
+          'Nur bei identischer Bedeutung bündeln. Orte, Fristen, Zahlen und Verneinungen prüfen. Hauptfrage und deren Freigabe gelten fort. Zweiter Wortlaut und Antwort bleiben bei der Redaktion.',
+          'Only merge questions that mean the same thing. Check locations, deadlines, numbers and negations. The main question keeps its approval status. Only the editorial team can see the second question and its answer.'
+        )
       );
       button(
         details,
-        'Gleiche Frage · zusammenführen',
+        t('Gleiche Frage · zusammenführen', 'Same question · merge'),
         () => {
-          if (data.caution && !confirm(data.caution + ' Wirklich Stimmen zusammenführen?')) return;
+          if (
+            data.caution &&
+            !confirm(
+              combine(
+                message(data.caution),
+                t(' Wirklich Stimmen zusammenführen?', ' Merge the votes anyway?')
+              )()
+            )
+          )
+            return;
           return change({ op: 'join', key: q.id, other: b.id, count: data.count, overlap: data.overlap });
         },
         'primary'
@@ -1105,48 +1509,90 @@ function download(name, content, type = 'application/json') {
   setTimeout(() => URL.revokeObjectURL(href), 30000);
 }
 function report() {
-  const box = dialog('Öffentlicher Bericht');
+  const box = dialog(t('Öffentlicher Bericht', 'Public report'));
   $('dialog').dataset.report = 'yes';
   const qs = snapshot.items.filter((q) => q.visibility === 'public').sort(sorters.popular);
-  const rows = qs.map(({ text, votes, state, topic, reply, poll }) => ({
-    Frage: text,
-    Stimmen: votes,
-    Status: states[state],
-    Thema: topic,
-    Antwort: reply,
-    Nachfrage: poll ? { Frage: poll.title, Optionen: poll.options, Stimmen: poll.counts } : undefined
-  }));
+  const exportRows = () =>
+    qs.map(({ text, votes, state, topic, reply, poll }) =>
+      language === 'en'
+        ? {
+            Question: text,
+            Votes: votes,
+            Status: states[state](),
+            Topic: topic,
+            Answer: reply,
+            FollowUp: poll ? { Question: poll.title, Options: poll.options, Votes: poll.counts } : undefined
+          }
+        : {
+            Frage: text,
+            Stimmen: votes,
+            Status: states[state](),
+            Thema: topic,
+            Antwort: reply,
+            Nachfrage: poll ? { Frage: poll.title, Optionen: poll.options, Stimmen: poll.counts } : undefined
+          }
+    );
+  const summary = (q) => combine(q.votes, ' · ', q.text, '\n', states[q.state], ' · ', q.reply);
   const top = qs.slice(0, 10),
     answered = top.filter(isFinal);
-  el(box, 'h3', answered.length + ' von ' + top.length + ' Topfragen beantwortet oder umgesetzt');
-  for (const [k, v] of Object.entries(states)) hint(box, v + ' · ' + qs.filter((x) => x.state === k).length);
-  hint(box, 'Nur öffentliche Beiträge dieses Raums. Prüfe Inhalte vor dem Weitergeben.');
-  if (rows.length) {
+  el(
+    box,
+    'h3',
+    combine(
+      answered.length,
+      t(' von ', ' of '),
+      top.length,
+      t(' Topfragen beantwortet oder umgesetzt', ' top questions answered or implemented')
+    )
+  );
+  for (const [k, v] of Object.entries(states))
+    hint(box, combine(v, ' · ', qs.filter((x) => x.state === k).length));
+  hint(
+    box,
+    t(
+      'Nur öffentliche Beiträge dieses Raums. Prüfe Inhalte vor dem Weitergeben.',
+      'Only public submissions from this room are included. Review the content before sharing.'
+    )
+  );
+  if (qs.length) {
     const actions = row(box);
-    button(actions, 'Als JSON', () => download('Echo-Antworten.json', JSON.stringify(rows, null, 2)));
-    button(actions, 'Als Text', () =>
+    button(actions, t('Als JSON', 'As JSON'), () =>
+      download(t('Echo-Antworten.json', 'Echo-Answers.json')(), JSON.stringify(exportRows(), null, 2))
+    );
+    button(actions, t('Als Text', 'As text'), () =>
       download(
-        'Echo-Antworten.txt',
-        rows.map((x) => x.Stimmen + ' · ' + x.Frage + '\n' + x.Status + ' · ' + x.Antwort).join('\n\n'),
+        t('Echo-Antworten.txt', 'Echo-Answers.txt')(),
+        qs.map((q) => summary(q)()).join('\n\n'),
         'text/plain'
       )
     );
   }
-  for (const q of rows)
-    el(box, 'p', q.Stimmen + ' · ' + q.Frage + '\n' + q.Status + ' · ' + q.Antwort, 'border');
+  for (const q of qs) el(box, 'p', summary(q), 'border');
 }
 function share(link) {
-  const box = dialog('Link für Teilnehmende');
-  const input = field(box, 'Teilnahmelink', link, 2000);
+  const box = dialog(t('Link für Teilnehmende', 'Participant link'));
+  const input = field(box, t('Teilnahmelink', 'Join link'), link, 2000);
   input.readOnly = true;
-  const note = hint(box, 'Derselbe Link gilt vor, während und nach dem Termin.');
-  button(box, 'Link kopieren', async () => {
+  const note = hint(
+    box,
+    t(
+      'Derselbe Link gilt vor, während und nach dem Termin.',
+      'The same link works before, during and after the event.'
+    )
+  );
+  button(box, t('Link kopieren', 'Copy link'), async () => {
     try {
       await navigator.clipboard.writeText(link);
-      note.textContent = 'Link kopiert.';
+      write(note, t('Link kopiert.', 'Link copied.'));
     } catch {
       input.select();
-      note.textContent = 'Link markiert. Bitte über das Gerätemenü kopieren.';
+      write(
+        note,
+        t(
+          'Link markiert. Bitte über das Gerätemenü kopieren.',
+          'Link selected. Copy it using your device’s menu.'
+        )
+      );
     }
   });
   const qr = qrcode(0, 'M');
@@ -1155,44 +1601,62 @@ function share(link) {
   const url = qr.createDataURL(7, 28);
   const image = el(box, 'img');
   image.src = url;
-  image.alt = 'QR-Code für den Teilnahmelink';
-  const a = el(box, 'a', 'QR-Code speichern');
+  bind(image, 'alt', t('QR-Code für den Teilnahmelink', 'QR code for the join link'));
+  const a = el(box, 'a', t('QR-Code speichern', 'Save QR code'));
   a.href = url;
-  a.download = 'Echo-Teilnahme.gif';
+  bind(a, 'download', t('Echo-Teilnahme.gif', 'Echo-Join.gif'));
 }
 function inviteDialog() {
   const { form, submit } = modal(
-    'Persönliche Einladungen',
-    () => change({ op: 'invite', n: +n.value }, 'Einladungen angelegt.', showTickets),
-    'Einladungen erzeugen'
+    t('Persönliche Einladungen', 'Personal invitations'),
+    () =>
+      change({ op: 'invite', n: +n.value }, t('Einladungen angelegt.', 'Invitations created.'), showTickets),
+    t('Einladungen erzeugen', 'Generate invitations')
   );
-  const n = inputNumber(form, 'Anzahl', 1, 1, 100);
+  const n = inputNumber(form, t('Anzahl', 'Quantity'), 1, 1, 100);
   hint(
     form,
-    'Eine Stimme je Link und Frage. Bei Weitergabe ist auch das private Postfach für weitere Personen sichtbar. Kopiere oder sichere die Links direkt nach dem Erzeugen.'
+    t(
+      'Eine Stimme je Link und Frage. Bei Weitergabe ist auch das private Postfach für weitere Personen sichtbar. Kopiere oder sichere die Links direkt nach dem Erzeugen.',
+      'One vote per link per question. Forwarding a link gives others access to the private inbox too. Copy or save links as soon as you generate them.'
+    )
   );
   submit();
   for (const a of snapshot.manage.invites) {
     const line = row($('content'));
-    el(line, 'span', 'Einladung ' + a.receipt.slice(0, 10));
-    button(line, 'Widerrufen', () => {
-      if (confirm('Zugang sofort sperren? Bereits abgegebene Stimmen bleiben erhalten.'))
+    el(line, 'span', combine(t('Einladung ', 'Invitation '), a.receipt.slice(0, 10)));
+    button(line, t('Widerrufen', 'Revoke'), () => {
+      if (
+        confirm(
+          t(
+            'Zugang sofort sperren? Bereits abgegebene Stimmen bleiben erhalten.',
+            'Revoke access now? Existing votes will be kept.'
+          )()
+        )
+      )
         return change({ op: 'uninvite', receipt: a.receipt });
     });
   }
 }
 function showTickets(out) {
-  const box = dialog('Einladungen jetzt sichern');
+  const box = dialog(t('Einladungen jetzt sichern', 'Save invitations now'));
   const links = out.passes.map((x) => [x.receipt.slice(0, 10), url('event', { ticket: x.ticket })]);
   hint(
     box,
-    'Nach Schließen des Fensters sind die Links nicht wieder abrufbar. Je Link eine Person einladen.'
+    t(
+      'Nach Schließen des Fensters sind die Links nicht wieder abrufbar. Je Link eine Person einladen.',
+      'You can’t retrieve these links after closing this window. Invite one person per link.'
+    )
   );
-  button(box, 'Links speichern', () =>
-    download('Echo-Einladungen.txt', links.map((x) => x.join(' ')).join('\n'), 'text/plain')
+  button(box, t('Links speichern', 'Save links'), () =>
+    download(
+      t('Echo-Einladungen.txt', 'Echo-Invitations.txt')(),
+      links.map((x) => x.join(' ')).join('\n'),
+      'text/plain'
+    )
   );
   for (const [name, href] of links) {
-    const input = field(box, 'Einladung ' + name, href, 2000);
+    const input = field(box, combine(t('Einladung ', 'Invitation '), name), href, 2000);
     input.readOnly = true;
     input.onfocus = () => input.select();
   }
@@ -1205,7 +1669,8 @@ function openStage() {
     return publishStage();
   }
   stage = window.open(url('stage'), '_blank');
-  if (!stage) status('Bitte das Öffnen des Bühnenfensters erlauben.', true);
+  if (!stage)
+    status(t('Bitte das Öffnen des Bühnenfensters erlauben.', 'Allow the stage window to open.'), true);
 }
 async function publishStage() {
   if (!stage || stage.closed || !id || mode !== 'manage' || !snapshot) return;
@@ -1227,7 +1692,7 @@ window.addEventListener('message', (e) => {
   if (mode !== 'stage' || e.source !== window.opener) return;
   if (e.data?.type === 'echo5-stop') {
     clearEvent();
-    status('Bühne beendet.');
+    status(t('Bühne beendet.', 'Stage closed.'));
     return;
   }
   if (e.data?.type !== 'echo5-stage') return;
@@ -1238,27 +1703,48 @@ window.addEventListener('message', (e) => {
   if (first) filterOptions();
   only('event');
   draw();
-  status('Bühne · Top 5 nach Stimmen');
+  status(t('Bühne · Top 5 nach Stimmen', 'Stage · Top 5 by votes'));
 });
 function launch() {
   if (location.pathname !== '/events') {
-    status('Für dauerhafte Veranstaltungen bitte den Echo-Teamserver starten und /events öffnen.', true);
+    status(
+      t(
+        'Für dauerhafte Veranstaltungen bitte den Echo-Teamserver starten und /events öffnen.',
+        'For persistent events, start the Echo team server and open /events.'
+      ),
+      true
+    );
     return;
   }
   if (mode !== 'manage' && !/^[a-f0-9]{32}$/.test(id || '')) {
-    status('Unvollständiger Link. Bitte die Einladung erneut öffnen.', true);
+    status(
+      t(
+        'Unvollständiger Link. Bitte die Einladung erneut öffnen.',
+        'Incomplete link. Open the invitation again.'
+      ),
+      true
+    );
     return;
   }
   if (mode === 'stage') {
     document.body.classList.add('stage');
     if (!window.opener) {
-      status('Die Bühne über die Veranstaltungsverwaltung öffnen.', true);
+      status(
+        t('Die Bühne über die Veranstaltungsverwaltung öffnen.', 'Open the stage from the event dashboard.'),
+        true
+      );
       return;
     }
     window.opener.postMessage({ type: 'echo5-ready' }, location.origin);
     setInterval(() => {
       if (snapshot && Date.now() - lastStage > 15000)
-        status('Verbindung zur Leitung unterbrochen. Letzten Stand prüfen.', true);
+        status(
+          t(
+            'Verbindung zur Leitung unterbrochen. Letzten Stand prüfen.',
+            'Lost connection to the host. Check the latest update.'
+          ),
+          true
+        );
     }, 5000);
     return;
   }
@@ -1269,7 +1755,12 @@ function launch() {
     if (new URLSearchParams(location.search).has('logout')) {
       history.replaceState(null, '', '/events');
       only('login');
-      status('Teamschlüssel entfernt. Eine vorgeschaltete SSO-Sitzung bleibt bestehen.');
+      status(
+        t(
+          'Teamschlüssel entfernt. Eine vorgeschaltete SSO-Sitzung bleibt bestehen.',
+          'Team key removed. Any existing SSO session stays active.'
+        )
+      );
     } else authenticate(true);
   }
   window.addEventListener('pagehide', stopStage);

@@ -51,8 +51,16 @@ Mehr zu [34 Formaten und ihren Ansichten](README.md#die-34-formate), [Teamquiz u
 
 Für eine dauerhafte Runde öffnest du die Adresse des eigenen [Teamservers](server/README.md) und wählst **Räume & Team → Server prüfen & verbinden → Veranstaltungen öffnen**. Auf GitHub Pages steht die Direktversion bereit.
 
+## Sprache und Verbindung
+
+Mit **DE / EN** kannst du die Oberfläche auch in einem geöffneten Dialog oder während der Abstimmung wechseln. Die Einstellung gilt für deinen Tab und übersteht das Neuladen, sofern der Browser Sitzungsspeicher zulässt. Ein Wechsel lässt die Verbindung, den Entwurf und abgegebene Stimmen bestehen. Eigene Fragetexte, Namen, Antworten und Dateien werden nicht automatisch übersetzt. Für schrittweise Befragungen lassen sich [eigene englische Inhalte](SURVEYS.md) hinterlegen.
+
+Nach einer Unterbrechung prüft Echo die Verbindung und kann sie wiederherstellen. Öffnest du eine Kopie des Teilnahme-Tabs mit derselben Kennung, kannst du entscheiden, in welchem Tab du weiter teilnimmst. Bei einem Vorschlag zu einer ähnlichen Publikumsfrage wartet Echo auf die Bestätigung der Leitung, bevor es einen unveränderten Entwurf verwirft.
+
+[Datenschutz](https://godmodeai2025.github.io/Echo/#datenschutz) · [Impressum](https://godmodeai2025.github.io/MarkZimmermann/) · [Lizenzen und Quellen](LIZENZEN.md)
+
 ## Grenzen
 
-Die englischen Texte betreffen schrittweise Befragungen. Die allgemeine Bedienoberfläche ist deutsch. Die Präsentationseinbindungen benötigen eine passende Installation. Lernplattformen mit Kurskonten und Notenrückgabe, allgemeine Datei- und Sprachabgaben sowie eine eigene Zahlungs-, Signatur- oder Terminabwicklung gehören nicht zum Lieferumfang. Eine Abschlussseite kann auf einen bestehenden HTTPS-Dienst verweisen.
+Die Präsentationseinbindungen benötigen eine passende Installation. Lernplattformen mit Kurskonten und Notenrückgabe, allgemeine Datei- und Sprachabgaben sowie eine eigene Zahlungs-, Signatur- oder Terminabwicklung gehören nicht zum Lieferumfang. Eine Abschlussseite kann auf einen bestehenden HTTPS-Dienst verweisen.
 
-Die Tests verwenden simulierte Teilnehmer und lokale Server. Die tatsächliche Kapazität hängt von Netz, Browser und Hardware ab. Probiere den Ablauf im Veranstaltungsnetz vor Ort aus.
+Der [Testbericht](TESTS.md) unterscheidet automatisierte Tests mit lokaler Vermittlung von Live-Prüfungen mit installiertem Safari und Firefox. Die tatsächliche Kapazität hängt von Netz, Browser und Hardware ab. Probiere den Ablauf im Veranstaltungsnetz vor Ort aus.

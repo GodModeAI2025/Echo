@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Echo 5 · Integrationen</title>
+    <title data-en="Echo 5 · Integrations">Echo 5 · Integrationen</title>
     <style>
       body {
         font: 17px/1.65 system-ui;
@@ -22,43 +22,81 @@
       code {
         overflow-wrap: anywhere;
       }
+      select {
+        float: right;
+        font: inherit;
+        padding: 6px;
+        border-radius: 8px;
+      }
+      footer {
+        margin-top: 1.5em;
+        font-size: 0.9em;
+      }
     </style>
+    <script defer src="bridge.js"></script>
   </head>
   <body>
+    <select id="language" aria-label="Sprache" data-attr="aria-label" data-en="Language">
+      <option lang="de" value="de">DE</option>
+      <option lang="en" value="en">EN</option>
+    </select>
     <a href="../">← Echo 5</a>
-    <h1>Echo im Meeting</h1>
-    <p>
-      Starte die Sitzung im Browser. Teile das separate Bühnenfenster. Unter „Teilen“ findest du Link,
-      QR-Code und Einbettung. Der Moderationstab muss geöffnet bleiben. Teile nur den öffentlichen
-      Teilnahmelink.
+    <h1 data-en="Echo in meetings">Echo im Meeting</h1>
+    <p
+      data-en="Start the session in your browser and share the separate stage window. Under “Share” you’ll find a link, a QR code and an embed code. Keep the host tab open. Share only the public participant link."
+    >
+      Starte die Sitzung im Browser. Teile das separate Bühnenfenster. Unter „Teilen“ findest du Link, QR-Code
+      und Einbettung. Der Moderationstab muss geöffnet bleiben. Teile nur den öffentlichen Teilnahmelink.
     </p>
-    <h2>PowerPoint und Google Slides</h2>
-    <p>
-      Öffne „Fernbedienung“ in Echo Direkt, kopple die private Steuerung im Aufgabenbereich und öffne die Bühne separat. PowerPoint kann beim Wechsel zu einer verknüpften Folie die nächste Runde starten. Die Auswahl muss im Aufgabenbereich verfügbar sein. Alternativ kannst du ein PNG herunterladen. Im PowerPoint-Aufgabenbereich oder in der
-      Google-Slides-Seitenleiste fügst du das Bild ein. Es zeigt einen festen Stand. Für die laufenden
-      Ergebnisse nutze die Bühne.
+    <h2 data-en="PowerPoint and Google Slides">PowerPoint und Google Slides</h2>
+    <p
+      data-en="Open “Remote control” in Echo direct mode, pair the private control link in the task pane and open the stage separately. PowerPoint can start the next round when you switch to a linked slide. The task pane needs access to the selected slide. You can also download a PNG and insert it from the PowerPoint task pane or the Google Slides sidebar. This image is a snapshot. Use the stage for live results."
+    >
+      Öffne „Fernbedienung“ in Echo Direkt, kopple die private Steuerung im Aufgabenbereich und öffne die
+      Bühne separat. PowerPoint kann beim Wechsel zu einer verknüpften Folie die nächste Runde starten. Die
+      Auswahl muss im Aufgabenbereich verfügbar sein. Alternativ kannst du ein PNG herunterladen. Im
+      PowerPoint-Aufgabenbereich oder in der Google-Slides-Seitenleiste fügst du das Bild ein. Es zeigt einen
+      festen Stand. Für die laufenden Ergebnisse nutze die Bühne.
     </p>
     <p>
-      <a href="powerpoint.xml" download>PowerPoint-Manifest</a> ·
-      <a href="Code.gs" download>Google Apps Script</a> · <a href="Echo.html" download>Seitenleiste</a>
+      <a href="powerpoint.xml" download data-en="PowerPoint manifest">PowerPoint-Manifest</a> ·
+      <a href="Code.gs" download>Google Apps Script</a> ·
+      <a href="Echo.html" download data-en="Sidebar">Seitenleiste</a>
     </p>
-    <h2>Teams, Webex und Zoom</h2>
-    <p>
+    <h2 data-en="Teams, Webex and Zoom">Teams, Webex und Zoom</h2>
+    <p
+      data-en="The Teams app opens a personal tab for participants. In Webex, you can share a link with the meeting. Zoom can share the app view. Each platform requires installation or registration by its operator."
+    >
       Die Teams-App öffnet einen persönlichen Tab für die Teilnahme. In Webex kannst du den Link für das
-      Meeting bereitstellen. Zoom kann die App-Ansicht teilen. Die Anwendungen benötigen Installation
-      oder Registrierung durch den jeweiligen Betreiber.
+      Meeting bereitstellen. Zoom kann die App-Ansicht teilen. Die Anwendungen benötigen Installation oder
+      Registrierung durch den jeweiligen Betreiber.
     </p>
     <p>
-      <a href="Echo-Teams.zip" download>Teams-Paket</a> ·
-      <a href="bridge.html">Teilnahmefenster testen</a>
+      <a href="Echo-Teams.zip" download data-en="Teams package">Teams-Paket</a> ·
+      <a href="bridge.html" data-en="Test the participant view">Teilnahmefenster testen</a>
     </p>
     <h2>Google Sheets</h2>
-    <p>
-      In der Auswertung unter „Bericht &amp; Export“ wählst du die gewünschten Inhalte. Für die Freigabe
-      an Google benötigst du eine eigene Google-OAuth-Client-ID.
+    <p
+      data-en="Go to “Report &amp; export” in Results to choose what to include. To share the report with Google, you’ll need your own Google OAuth client ID."
+    >
+      In der Auswertung unter „Bericht &amp; Export“ wählst du die gewünschten Inhalte. Für die Freigabe an
+      Google benötigst du eine eigene Google-OAuth-Client-ID.
     </p>
-    <a href="https://github.com/GodModeAI2025/Echo/blob/main/integrations/README.md"
+    <a
+      data-en="Setup and limitations"
+      href="https://github.com/GodModeAI2025/Echo/blob/main/integrations/README.md"
       >Einrichtung und Grenzen</a
     >
+    <footer>
+      <a href="../#lizenzen" target="_blank" rel="noopener noreferrer" data-en="Licenses">Lizenzen</a> ·
+      <a href="../#datenschutz" target="_blank" rel="noopener noreferrer" data-en="Privacy">Datenschutz</a> ·
+      <a
+        href="https://godmodeai2025.github.io/MarkZimmermann/"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-en="Legal notice"
+        >Impressum</a
+      >
+    </footer>
   </body>
 </html>

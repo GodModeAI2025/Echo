@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Echo 5 · Veranstaltungen</title>
+    <title data-en="Echo 5 · Events">Echo 5 · Veranstaltungen</title>
     <link rel="stylesheet" href="/events.css" />
     <script defer src="/events-qr.js"></script>
     <script defer src="/events-qa.js"></script>
@@ -14,64 +14,83 @@
     <header>
       <div class="bar">
         <a id="home" href="/">Echo <span>5</span></a
-        ><span id="who">Veranstaltungen</span>
+        ><span id="who" data-en="Events">Veranstaltungen</span>
+        <button type="button" class="language" lang="en">English</button>
         <div id="nav" class="line"></div>
       </div>
     </header>
     <main>
       <div class="line" id="network" role="status">
-        <span id="status">Verbindung wird aufgebaut …</span
-        ><button hidden id="retry">Erneut versuchen</button>
+        <span id="status" data-en="Connecting …">Verbindung wird aufgebaut …</span
+        ><button hidden id="retry" data-en="Try again">Erneut versuchen</button>
       </div>
       <section id="login" hidden class="card narrow">
-        <small>Organisation</small>
-        <h1>Veranstaltungen</h1>
-        <p>
+        <small data-en="Organization">Organisation</small>
+        <h1 data-en="Events">Veranstaltungen</h1>
+        <p
+          data-en="Collect questions ahead of time, moderate the live discussion and publish answers later at the same link."
+        >
           Fragen im Vorfeld sammeln, die Diskussion live begleiten und später am selben Link Antworten
           veröffentlichen.
         </p>
         <form id="auth">
-          <label
+          <label data-en="Personal team key"
             >Persönlicher Teamschlüssel<input
               type="password"
               id="key"
               autocomplete="off"
+              data-placeholder-en="Leave blank for SSO"
               placeholder="Bei SSO leer lassen"
           /></label>
-          <button class="primary">Anmelden</button>
+          <button class="primary" data-en="Sign in">Anmelden</button>
         </form>
-        <p class="hint">
+        <p
+          class="hint"
+          data-en="The key stays in memory only until you close or reload this page. Guests use their event link."
+        >
           Der Schlüssel bleibt nur bis zum Schließen oder Neuladen dieser Seite im Arbeitsspeicher. Gäste
           öffnen den Link ihrer Veranstaltung.
         </p>
       </section>
       <section id="dashboard" hidden>
-        <small>Organisation</small>
-        <h1>Veranstaltungen</h1>
+        <small data-en="Organization">Organisation</small>
+        <h1 data-en="Events">Veranstaltungen</h1>
         <div class="grid">
           <div>
             <div class="line">
-              <h2>Meine Fragerunden</h2>
-              <button id="refreshList">Aktualisieren</button>
+              <h2 data-en="My Q&amp;A sessions">Meine Fragerunden</h2>
+              <button id="refreshList" data-en="Refresh">Aktualisieren</button>
             </div>
             <div id="events"></div>
           </div>
           <form class="card" id="newEvent">
-            <h2>Veranstaltung anlegen</h2>
+            <h2 data-en="Create event">Veranstaltung anlegen</h2>
             <label
-              >Name<input id="name" maxlength="100" placeholder="z. B. Austausch zur Strategie" required
+              >Name<input
+                id="name"
+                maxlength="100"
+                placeholder="z. B. Austausch zur Strategie"
+                data-placeholder-en="e.g. Strategy discussion"
+                required
             /></label>
-            <label
+            <label data-en="Access"
               >Teilnahme<select id="access">
-                <option value="open">Offen · eine Stimme je Browserkennung</option>
-                <option value="restricted">Geschlossen · eine Stimme je Einladung</option>
+                <option value="open" data-en="Open · one vote per browser ID">
+                  Offen · eine Stimme je Browserkennung
+                </option>
+                <option value="restricted" data-en="Restricted · one vote per invitation">
+                  Geschlossen · eine Stimme je Einladung
+                </option>
               </select></label
             >
-            <p class="hint">
+            <p
+              class="hint"
+              data-en="The access type can’t be changed later. Submissions require approval by default. People can forward links even for restricted events."
+            >
               Die Zugangsart bleibt fest. Beiträge sind zunächst moderiert. Auch bei einer geschlossenen Runde
               kann ein Link weitergegeben werden.
             </p>
-            <button class="primary">Anlegen</button>
+            <button class="primary" data-en="Create">Anlegen</button>
           </form>
         </div>
       </section>
@@ -79,49 +98,57 @@
         <div class="line"><small id="phase"></small><span id="accessInfo" class="hint"></span></div>
         <h1 id="title"></h1>
         <div id="roomLine" class="line">
-          <label>Raum<select id="room"></select></label>
+          <label data-en="Room">Raum<select id="room"></select></label>
           <div id="tools" class="line"></div>
         </div>
         <p id="times" class="hint" hidden></p>
         <div id="editor"></div>
         <div id="guest">
           <form id="ask" class="card">
-            <label
+            <label data-en="Your question"
               >Deine Frage<textarea
                 id="question"
                 maxlength="500"
                 rows="2"
                 placeholder="Was möchtest du wissen?"
+                data-placeholder-en="What would you like to know?"
                 required
               ></textarea>
             </label>
             <div id="suggest"></div>
             <div class="line">
-              <button class="primary">Frage senden</button><span id="review" class="hint"></span>
+              <button class="primary" data-en="Send question">Frage senden</button
+              ><span id="review" class="hint"></span>
             </div>
           </form>
           <p id="privacy" class="hint"></p>
           <details id="mine">
-            <summary>Meine Fragen und privaten Antworten</summary>
+            <summary data-en="My questions and private replies">Meine Fragen und privaten Antworten</summary>
             <div id="inbox"></div>
           </details>
         </div>
         <div id="spot"></div>
         <div class="line split">
-          <h2 id="heading">Publikumsfragen</h2>
+          <h2 id="heading" data-en="Audience questions">Publikumsfragen</h2>
           <span id="stats" class="hint"></span>
         </div>
         <div id="filters" class="line">
-          <label>Anzeige<select id="filter"></select></label>
-          <label
+          <label data-en="Show">Anzeige<select id="filter"></select></label>
+          <label data-en="Sort by"
             >Reihenfolge<select id="sort">
-              <option value="popular">Meiste Stimmen</option>
-              <option value="recent">Neueste zuerst</option>
-              <option value="first">Älteste zuerst</option>
-              <option value="few">Wenigste Stimmen</option>
+              <option value="popular" data-en="Most votes">Meiste Stimmen</option>
+              <option value="recent" data-en="Newest first">Neueste zuerst</option>
+              <option value="first" data-en="Oldest first">Älteste zuerst</option>
+              <option value="few" data-en="Fewest votes">Wenigste Stimmen</option>
             </select></label
           >
-          <label>Suche<input id="search" type="search" placeholder="Thema oder Text" /></label>
+          <label data-en="Search"
+            >Suche<input
+              id="search"
+              type="search"
+              placeholder="Thema oder Text"
+              data-placeholder-en="Topic or text"
+          /></label>
         </div>
         <div id="bulk" class="line"></div>
         <div id="posts"></div>
@@ -129,10 +156,31 @@
       </section>
       <noscript>Diese Seite benötigt JavaScript.</noscript>
     </main>
+    <footer class="bar">
+      <a href="../#lizenzen" target="_blank" rel="noopener noreferrer" data-en="Licenses">Lizenzen</a> ·
+      <a href="../#datenschutz" target="_blank" rel="noopener noreferrer" data-en="Echo privacy notice"
+        >Datenschutzhinweise von Echo</a
+      >
+      <a
+        href="https://godmodeai2025.github.io/MarkZimmermann/"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-en="Project legal notice"
+        >Impressum des Projekts</a
+      >
+      <p
+        class="hint"
+        data-en="If you run your own server, provide your own legal notice and privacy information for your guests."
+      >
+        Wer einen eigenen Server betreibt, stellt seinen Gästen ein eigenes Impressum und eigene
+        Datenschutzhinweise bereit.
+      </p>
+    </footer>
     <dialog id="dialog" aria-labelledby="dialogTitle">
       <div class="line split">
         <h2 id="dialogTitle"></h2>
-        <button id="close" type="button">Schließen</button>
+        <button type="button" class="language" lang="en">English</button>
+        <button id="close" type="button" data-en="Close">Schließen</button>
       </div>
       <div id="content"></div>
       <p id="error" role="alert"></p>

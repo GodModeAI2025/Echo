@@ -2,16 +2,19 @@
 
 Aufruf und Laufzeitabhängigkeiten stehen in TESTS.md. Die App selbst bleibt
 unverändert. Playwright liefert die lokale HTML-Datei aus und vermittelt
-PeerJS-Nachrichten. Die eigentlichen WebRTC-Kanäle laufen zwischen Browserseiten.
+PeerJS-Nachrichten. Die WebRTC-Datenkanäle laufen direkt zwischen den
+Browserseiten, ohne STUN- oder TURN-Server. Mit --mixed laufen die Szenarien
+einmal mit Firefox als Leitung und Chromium als Publikum und einmal umgekehrt.
 """
 
 import argparse
-from contextlib import contextmanager
+from contextlib import contextmanager, ExitStack
 import csv
 import os
 import io
 import json
 from pathlib import Path
+import traceback
 from urllib.parse import parse_qs, urlparse
 
 from PIL import Image
@@ -23,9 +26,8 @@ APP = Path(__file__).resolve().parents[1] / "index.html"
 URL = "https://echo.test/"
 
 
-def connect_signalling(context):
+def connect_signalling(context, sockets):
     """Minimaler PeerJS-Vermittler für die Tests. Keine Stimmenverarbeitung."""
-    sockets = {}
 
     def register(socket):
         peer = parse_qs(urlparse(socket.url).query)["id"][0]
@@ -44,11 +46,9 @@ def connect_signalling(context):
     context.route_web_socket("**/*", register)
 
 
-@contextmanager
-def room(browser):
-    context = browser.new_context(viewport={"width": 1366, "height": 865})
+def configure(context, sockets, errors):
     context.set_default_timeout(15000)
-    connect_signalling(context)
+    connect_signalling(context, sockets)
     context.add_init_script("""
         const PeerConnection = window.RTCPeerConnection;
         window.RTCPeerConnection = class extends PeerConnection {
@@ -58,16 +58,24 @@ def room(browser):
     context.route(URL + "**", lambda route: route.fulfill(
         body=APP.read_bytes(), content_type="text/html; charset=utf-8"
     ))
-    errors = []
     context.on("page", lambda page: page.on("pageerror", lambda exc: errors.append(str(exc))))
-    host = context.new_page()
-    host.on("dialog", lambda dialog: dialog.accept())
-    try:
+
+
+@contextmanager
+def room(browser, guest_browser):
+    sockets, errors = {}, []
+    with ExitStack() as stack:
+        context = stack.enter_context(browser.new_context(viewport={"width": 1366, "height": 865}))
+        configure(context, sockets, errors)
+        guests = context
+        if guest_browser is not browser:
+            guests = stack.enter_context(guest_browser.new_context())
+            configure(guests, sockets, errors)
+        host = context.new_page()
+        host.on("dialog", lambda dialog: dialog.accept())
         assert host.goto(URL).body() == APP.read_bytes()
-        yield host
+        yield host, guests
         assert not errors, errors
-    finally:
-        context.close()
 
 
 def invitation(page):
@@ -77,14 +85,14 @@ def invitation(page):
     return code.text
 
 
-def start(host):
+def start(host, guests):
     host.click("#go")
     host.wait_for_function("peer?.open")
     link = invitation(host)
     assert link == URL + "#join=" + host.evaluate("room")
     clients = []
     for _ in range(2):
-        client = host.context.new_page()
+        client = guests.new_page()
         client.set_viewport_size({"width": 390, "height": 844})
         client.goto(link)
         client.wait_for_function("online && channel.open", timeout=25000)
@@ -111,14 +119,14 @@ def exported(page, button):
     return download.value.path().read_text(encoding="utf-8-sig")
 
 
-def all_formats(host):
+def all_formats(host, guests):
     host.click("#templates")
     host.click(".useTemplate:last-child")
     host.check("#preSave")
     host.click(".more summary")
     host.check("#phoneResults")
     host.check("#withText")
-    a, b = start(host)
+    a, b = start(host, guests)
     with host.context.expect_page() as popup:
         host.click("#project")
     screen = popup.value
@@ -221,9 +229,9 @@ def all_formats(host):
     host.wait_for_function("$('historyList').innerText.includes('Noch keine')")
 
 
-def questions_only(host):
+def questions_only(host, guests):
     host.click("#only")
-    a, b = start(host)
+    a, b = start(host, guests)
     assert a.is_hidden("#guestPoll") and a.is_visible("#guestQA")
     a.fill("#postText", "Eine Idee <img src=x>")
     a.click("#post")
@@ -251,11 +259,11 @@ def questions_only(host):
     assert json.loads(data)["runden"] == []
 
 
-def survey(host):
+def survey(host, guests):
     host.click("#templates")
     host.click(".useTemplate:nth-child(2)")
     host.uncheck("#qaOn")
-    a, b = start(host)
+    a, b = start(host, guests)
     assert a.is_hidden("#guestNav") and a.is_hidden("#tonePanel")
     answer(a, 10)
     a.click("#nextStep")
@@ -270,7 +278,7 @@ def survey(host):
     assert host.evaluate("completeCount()") == 0
 
 
-def quiz_timer(host):
+def quiz_timer(host, guests):
     host.click("#templates")
     host.click(".useTemplate:nth-child(3)")
     host.click("#self")
@@ -279,7 +287,7 @@ def quiz_timer(host):
     host.locator(".editQ").first.click()
     host.select_option("#seconds", "10")
     host.click("#submit")
-    a, b = start(host)
+    a, b = start(host, guests)
     host.click("#lock")
     a.wait_for_function("guestInfo.remaining > 0")
     answer(a, 2)
@@ -291,7 +299,7 @@ def quiz_timer(host):
     b.wait_for_function("guestInfo.points === 0")
 
 
-def host_controls(host):
+def host_controls(host, _guests):
     """Leitungsoberfläche auch ohne WebRTC-Datenkanal prüfen."""
     for trigger, panel in [
         ("qaSetup", "qaConfig"), ("themeSetup", "themeDialog"),
@@ -323,25 +331,45 @@ def host_controls(host):
     host.wait_for_function("sessionEnded")
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--ui-only", action="store_true", help=host_controls.__doc__)
-    scenarios = [host_controls] if parser.parse_args().ui_only else [
-        all_formats, questions_only, survey, quiz_timer
-    ]
-    with sync_playwright() as playwright:
-        engine = os.environ.get("ECHO_BROWSER", "firefox")
-        browser = (playwright.chromium.launch(
+def launch(playwright, engine):
+    if engine == "firefox":
+        return playwright.firefox.launch()
+    if engine == "chromium":
+        return playwright.chromium.launch(
             executable_path=os.environ.get("CHROMIUM_PATH"),
             args=["--disable-webgl", "--mute-audio", "--disable-background-networking"],
-        ) if engine == "chromium" else playwright.firefox.launch(firefox_user_prefs={
-            "media.peerconnection.ice.loopback": True,
-            "media.peerconnection.ice.obfuscate_host_addresses": False,
-        }))
-        try:
+        )
+    raise ValueError(f"Unbekannter Browser {engine!r}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--ui-only", action="store_true", help=host_controls.__doc__)
+    mode.add_argument("--mixed", action="store_true", help="Firefox und Chromium mit Rollenwechsel.")
+    args = parser.parse_args()
+    engine = os.environ.get("ECHO_BROWSER", "firefox")
+    if engine not in ("chromium", "firefox"):
+        parser.error(f"ECHO_BROWSER={engine!r} wird nicht unterstützt. Erlaubt sind chromium und firefox.")
+    scenarios = [host_controls] if args.ui_only else [all_formats, questions_only, survey, quiz_timer]
+    pairs = [("firefox", "chromium"), ("chromium", "firefox")] if args.mixed else [(engine, engine)]
+    failed = []
+    with sync_playwright() as playwright, ExitStack() as stack:
+        browsers = {}
+        for host, guest in pairs:
+            for name in (host, guest):
+                if name not in browsers:
+                    browsers[name] = stack.enter_context(launch(playwright, name))
+                    print(name, browsers[name].version, flush=True)
+            print(f"Leitung {host}, Publikum {guest}", flush=True)
             for scenario in scenarios:
-                with room(browser) as page:
-                    scenario(page)
+                try:
+                    with room(browsers[host], browsers[guest]) as pages:
+                        scenario(*pages)
+                except Exception:
+                    traceback.print_exc()
+                    failed.append(f"{host}/{guest} {scenario.__name__}")
+                    continue
                 print("OK", scenario.__name__, flush=True)
-        finally:
-            browser.close()
+    if failed:
+        raise SystemExit("Fehlgeschlagen: " + ", ".join(failed))

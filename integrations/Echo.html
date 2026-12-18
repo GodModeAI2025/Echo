@@ -3,56 +3,163 @@
   <head>
     <base target="_blank" />
     <meta charset="utf-8" />
+    <style>
+      body {
+        font: 15px/1.6 Arial;
+        color: #221e32;
+      }
+      select {
+        float: right;
+        padding: 6px;
+        border-radius: 8px;
+        font: inherit;
+      }
+      input {
+        box-sizing: border-box;
+        max-width: 100%;
+      }
+      footer {
+        margin-top: 1em;
+        font-size: 0.9em;
+      }
+    </style>
   </head>
-  <body style="font: 15px/1.6 Arial; color: #221e32">
-    <a href="https://godmodeai2025.github.io/Echo/" rel="noopener">Echo öffnen</a>
-    <h2>Live-Steuerung</h2>
-    <p>Den geheimen Link aus „Fernbedienung“ nur hier einfügen. Die öffentliche Bühne separat öffnen.</p>
-    <label>Steuerlink <input type="password" id="control" autocomplete="off"></label>
-    <button id="pair">Verbinden</button><button id="unlink" hidden>Trennen</button>
+  <body>
+    <select id="language" aria-label="Sprache" data-attr="aria-label" data-en="Language">
+      <option lang="de" value="de">DE</option>
+      <option lang="en" value="en">EN</option>
+    </select>
+    <a href="https://godmodeai2025.github.io/Echo/" rel="noopener" data-en="Open Echo">Echo öffnen</a>
+    <h2 data-en="Live controls">Live-Steuerung</h2>
+    <p data-en="Paste the private link from “Remote control” here only. Open the public stage separately.">
+      Den geheimen Link aus „Fernbedienung“ nur hier einfügen. Die öffentliche Bühne separat öffnen.
+    </p>
+    <label
+      ><span data-en="Control link">Steuerlink</span> <input type="password" id="control" autocomplete="off"
+    /></label>
+    <button id="pair" data-en="Connect">Verbinden</button
+    ><button id="unlink" hidden data-en="Disconnect">Trennen</button>
     <p role="status" id="pairStatus"></p>
-    <iframe id="remote" hidden title="Steuerung" style="width:100%;height:520px;border:0" referrerpolicy="no-referrer"></iframe>
-    <h2>Bild einfügen</h2><p>Speichere in Echo den QR-Code oder ein Diagramm als PNG.</p>
-    <label>Bild<input id="file" type="file" accept="image/png" /></label>
+    <iframe
+      id="remote"
+      hidden
+      title="Steuerung"
+      data-attr="title"
+      data-en="Remote control"
+      style="width: 100%; height: 520px; border: 0"
+      referrerpolicy="no-referrer"
+    ></iframe>
+    <h2 data-en="Insert image">Bild einfügen</h2>
+    <p data-en="In Echo, save the QR code or a chart as a PNG.">
+      Speichere in Echo den QR-Code oder ein Diagramm als PNG.
+    </p>
+    <label><span data-en="Image">Bild</span><input id="file" type="file" accept="image/png" /></label>
     <p>
-      <label>Teilnahmelink (optional)<br /><input type="url" id="link" /></label>
+      <label
+        ><span data-en="Participant link (optional)">Teilnahmelink (optional)</span><br /><input
+          type="url"
+          id="link"
+      /></label>
     </p>
     <button
       id="submit"
+      data-en="Insert into slide"
       style="border: 0; border-radius: 10px; background: #613bd6; color: white; padding: 10px"
     >
       Auf Folie einfügen
     </button>
-    <p id="note"></p>
+    <p id="note" role="status"></p>
+    <footer>
+      <a href="https://godmodeai2025.github.io/Echo/#lizenzen" target="_blank" rel="noopener noreferrer" data-en="Licenses">Lizenzen</a> ·
+      <a href="https://godmodeai2025.github.io/Echo/#datenschutz" rel="noopener noreferrer" data-en="Privacy"
+        >Datenschutz</a
+      >
+      ·
+      <a
+        href="https://godmodeai2025.github.io/MarkZimmermann/"
+        rel="noopener noreferrer"
+        data-en="Legal notice"
+        >Impressum</a
+      >
+    </footer>
     <script>
-      const element=id=>document.getElementById(id);
-      element('pair').onclick=()=>{
-        const u=element('control').value.trim();
-        if(!/^https:\/\/godmodeai2025\.github\.io\/Echo\/#remote=[a-f0-9]{32}\.[a-f0-9]{32}$/.test(u)){
-          element('pairStatus').textContent='Bitte den Steuerlink dieser Echo-Installation einsetzen.';return
+      // This sidebar is installed as a standalone Apps Script HTML file.
+      const element = (id) => document.getElementById(id);
+      const language = element('language');
+      try {
+        if (sessionStorage.getItem('echo-ui-lang') === 'en') language.value = 'en';
+      } catch {}
+      function render(el) {
+        const attr = el.dataset.attr;
+        if (el.dataset.de === undefined) el.dataset.de = attr ? el.getAttribute(attr) : el.textContent.trim();
+        const text = el.dataset[language.value];
+        if (attr) el.setAttribute(attr, text);
+        else el.textContent = text;
+      }
+      function show(id, de, en = de) {
+        const el = element(id);
+        el.dataset.de = de;
+        el.dataset.en = en;
+        render(el);
+      }
+      function translate() {
+        document.documentElement.lang = language.value;
+        document.querySelectorAll('[data-en]').forEach(render);
+      }
+      translate();
+      language.onchange = () => {
+        try {
+          sessionStorage.setItem('echo-ui-lang', language.value);
+        } catch {}
+        translate();
+      };
+      element('pair').onclick = () => {
+        const u = element('control').value.trim();
+        if (!/^https:\/\/godmodeai2025\.github\.io\/Echo\/#remote=[a-f0-9]{32}\.[a-f0-9]{32}$/.test(u)) {
+          show(
+            'pairStatus',
+            'Bitte den Steuerlink dieser Echo-Installation einsetzen.',
+            'Use the control link for this Echo installation.'
+          );
+          return;
         }
-        element('remote').src=u;element('remote').hidden=element('unlink').hidden=false;
-        element('pairStatus').textContent='Der Verbindungsstatus steht in der Fernbedienung.';
-        element('control').value='';
+        element('remote').src = u;
+        element('remote').hidden = element('unlink').hidden = false;
+        show(
+          'pairStatus',
+          'Der Verbindungsstatus steht in der Fernbedienung.',
+          'See the remote control for the connection status.'
+        );
+        element('control').value = '';
       };
-      element('unlink').onclick=()=>{
-        element('remote').removeAttribute('src');element('remote').hidden=element('unlink').hidden=true;
-        element('pairStatus').textContent='Getrennt. Zum Widerrufen nutze die Leitung.';
+      element('unlink').onclick = () => {
+        element('remote').removeAttribute('src');
+        element('remote').hidden = element('unlink').hidden = true;
+        show(
+          'pairStatus',
+          'Getrennt. Zum Widerrufen nutze die Leitung.',
+          'Disconnected. Revoke access in the host view.'
+        );
       };
-
-      document.getElementById('submit').onclick = () => {
-        const input = document.getElementById('file').files[0],
-          note = document.getElementById('note');
+      element('submit').onclick = () => {
+        const input = element('file').files[0];
         if (!input || input.type !== 'image/png' || input.size > 8000000) {
-          note.textContent = 'Bitte PNG bis 8 MB wählen.';
+          show('note', 'Bitte PNG bis 8 MB wählen.', 'Choose a PNG file up to 8 MB.');
           return;
         }
         const reader = new FileReader();
         reader.onload = () =>
           google.script.run
-            .withSuccessHandler(() => (note.textContent = 'Bild eingefügt.'))
-            .withFailureHandler((e) => (note.textContent = e.message))
-            .insertEcho(reader.result, document.getElementById('link').value.trim());
+            .withSuccessHandler(() => show('note', 'Bild eingefügt.', 'Image inserted.'))
+            .withFailureHandler((e) => {
+              const message = e.message || String(e);
+              if (message.includes('Öffentlichen Echo-Link verwenden.'))
+                show('note', message, 'Use a public Echo link.');
+              else if (message.includes('PNG bis 8 MB wählen.'))
+                show('note', message, 'Choose a PNG file up to 8 MB.');
+              else show('note', message);
+            })
+            .insertEcho(reader.result, element('link').value.trim());
         reader.readAsDataURL(input);
       };
     </script>

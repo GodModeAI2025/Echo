@@ -371,4 +371,4 @@ Die unabhängige Team-API nutzt persönliche Schlüssel oder eine [abgesicherte 
 - [PeerJS](https://peerjs.com/docs/) und [WebRTC-Verbindungsaufbau bei MDN](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Connectivity)
 - [WebRTC-Datenkanäle](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Using_data_channels) und [AudioWorklet](https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet)
 - [BroadcastChannel](https://developer.mozilla.org/en-US/docs/Web/API/Broadcast_Channel_API), [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) und [sessionStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage)
-- [Three.js](https://threejs.org/docs/), [QR Code Generator](https://github.com/kazuhikoarase/qrcode-generator) und [Manrope](https://github.com/sharanda/manrope)
+- [Three.js](https://threejs.org/docs/), [QR Code Generator](https://github.com/kazuhikoarase/qrcode-generator) und [Manrope](https://github.com/googlefonts/manrope)
