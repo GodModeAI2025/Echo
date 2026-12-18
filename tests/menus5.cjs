@@ -51,6 +51,12 @@ localLive(async ({ c, base, errors }) => {
     await h.waitForSelector('#' + panel);
     await noOp(h);
     if (id === 'allFormats') await screen('gallery5');
+    if (id === 'preflight5' || id === 'help') {
+      await h.click('#' + panel + ' a[href="#datenfluesse"]');
+      await h.waitForSelector('#datenschutz[open] #flowDetails5[open]');
+      await h.keyboard.press('Escape');
+      assert(await h.isVisible('#' + panel + '[open]'));
+    }
     if (id === 'preflight5') {
       await h.getByRole('button', { name: 'Verbindung prüfen' }).click();
       await h.getByRole('button', { name: 'Testlink kopieren' }).click();

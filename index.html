@@ -592,6 +592,14 @@ footer {
 :is(#datenschutz,#lizenzen) .legalLead5{background:var(--pale);border-left:4px solid var(--purple);padding:14px 18px;border-radius:4px 12px 12px 4px}
 :is(#datenschutz,#lizenzen) details{border-top:1px solid var(--edge);margin:0;padding:0}
 :is(#datenschutz,#lizenzen) summary{font-size:16px;font-weight:750;cursor:pointer;padding:14px 0;color:var(--dark)}
+.flowNote5{font-size:14px;line-height:1.55;color:var(--sub);margin:12px 0}
+.settings .flowNote5 a,#share3 .flowNote5 a{display:block;width:fit-content;margin-top:4px}
+.flowNote5 a{font-weight:700;color:var(--dark);text-underline-offset:3px}
+#guest>.flowNote5{text-align:center;margin:0 0 16px}
+#flowDetails5 dl{margin:0}
+#flowDetails5 dt{font-weight:800;margin:0 0 4px}
+#flowDetails5 dd{margin:0 0 16px;color:var(--sub);font-size:15px;line-height:1.6}
+#flowDetails5 .location5{margin:0 0 16px;padding:12px 14px;border:1px solid var(--edge);border-radius:12px}
 #lizenzen ul{padding-left:1.2em}
 #lizenzen li{margin:8px 0}
 #lizenzen pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
@@ -3889,6 +3897,7 @@ dialog .row:has(.langSwitch5)>h2{min-width:0;flex:1 1 124px;overflow-wrap:anywhe
 <label class="leftCheck"><input type="checkbox" autocomplete="off" id="perTab"> Separaten Excel-Export je Tab erlauben (ohne Texte, Q&amp;A, Formulare und Umfragefolien). Schaltet Audio aus. Vorab Teilnehmer informieren.</label><label class="leftCheck"><input id="withForms" type="checkbox" autocomplete="off"> Einzelangaben aus Kurzformularen in Archiv und Export übernehmen</label><label class="leftCheck"><input id="withText" type="checkbox" autocomplete="off"> Freigegebene Texte, Begriffe und Q&amp;A ins Archiv und in Exporte aufnehmen</label><p>Ohne Übernahme bleiben bei Textbeiträgen und Formularen nur die Anzahlen. Weise die Gruppe vor dem Start auf die Auswahl hin.</p></details>
 <p id="formsHint" hidden>Kurzformular im Plan. Wenn du einzelne Angaben für den Export brauchst, aktiviere die Übernahme unter „Anzeige und Datenschutz“.</p>
 <p id="e3note"></p><p id="planError" role="alert"></p>
+<p class="flowNote5">Beim Start und beim Öffnen eines Live-Links können PeerJS Cloud und Google STUN deine IP-Adresse auch außerhalb der EU verarbeiten. <a href="#datenfluesse" data-privacy5>Datenflüsse und Serverstandorte</a></p>
 <button id="go" class="primary">Sitzung starten <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></aside>
 </div></div>
 <div id="stage" hidden>
@@ -3927,6 +3936,7 @@ dialog .row:has(.langSwitch5)>h2{min-width:0;flex:1 1 124px;overflow-wrap:anywhe
 <button class="plain" id="enlarge" aria-label="QR-Code vergrößern" title="QR-Code vergrößern" hidden><span id="qr"></span></button>
 <div id="emptyQr"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14v3h3v4m4-7v3m0 4h-.1M14 21h-.1"/></svg></div>
 <p id="note">Starte die Sitzung, um den gemeinsamen QR-Code anzuzeigen.</p>
+<div class="flowNote5"><a href="#datenfluesse" data-privacy5>Datenflüsse und Serverstandorte</a></div>
 <button id="copy" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2zM15 5a2 2 0 0 0-2-2H5q-2 0-2 2v8q0 2 2 2"/></svg> Link kopieren</button></aside>
 </div>
 <div hidden id="audioPanel" class="audioBar">
@@ -3967,6 +3977,7 @@ dialog .row:has(.langSwitch5)>h2{min-width:0;flex:1 1 124px;overflow-wrap:anywhe
 <button type="button" class="primary" id="resumeHere5">Hier weiter teilnehmen</button>
 </section>
 <div hidden id="guest"><div id="streamPlayer"></div>
+<div class="flowNote5"><a href="#datenfluesse" data-privacy5>Datenflüsse und Serverstandorte</a></div>
 <button type="button" class="primary" id="retryCode5" hidden>Zugangscode eingeben</button>
 <div id="guestNav" class="seg" hidden role="group" aria-label="Mitmachen"><button id="gVote" aria-pressed="true">Abstimmen</button><button id="gQA" aria-pressed="false">Fragen &amp; Ideen</button></div>
 <div id="guestPoll">
@@ -3995,12 +4006,29 @@ dialog .row:has(.langSwitch5)>h2{min-width:0;flex:1 1 124px;overflow-wrap:anywhe
 <p id="policy"></p>
 </div></main>
 <footer class="wrap legal5"><span>Echo ist ein nicht kommerzielles Projekt.</span>
-  <div class="legalLinks5"><a href="#datenschutz" data-privacy5 id="privacy">Datenschutz</a><a href="https://godmodeai2025.github.io/MarkZimmermann/" target="_blank" rel="noopener noreferrer">Impressum</a><a href="#lizenzen" id="licenses5" data-licenses5>Lizenzen</a></div>
+  <div class="legalLinks5"><a href="#datenschutz" data-privacy5 id="privacy">Datenschutz</a><a href="#datenfluesse" data-privacy5>Datenflüsse und Serverstandorte</a><a href="https://godmodeai2025.github.io/MarkZimmermann/" target="_blank" rel="noopener noreferrer">Impressum</a><a href="#lizenzen" id="licenses5" data-licenses5>Lizenzen</a></div>
 </footer>
 <dialog class="window3" id="datenschutz" aria-labelledby="privacyTitle5">
   <div class="row"><h2 id="privacyTitle5">Datenschutzerklärung</h2><button class="dismiss plain" type="button" aria-label="Schließen">×</button></div>
   <p class="legalMeta5">Echo 5 · Stand 18. Dezember 2026</p>
   <p class="legalLead5"><strong>Wo bleiben meine Antworten?</strong> Im Direktmodus sendet dein Browser deine Antworten verschlüsselt an den Browser der Sitzungsleitung. Dort wertet Echo sie aus. Es gibt dafür keine zentrale Echo-Datenbank. Freigaben, Exporte und die von der Leitung gewählten Einstellungen bestimmen, wer Inhalte sehen und aufbewahren kann.</p>
+  <details open id="flowDetails5"><summary>Datenflüsse und Serverstandorte</summary>
+    <p class="location5">Technische Daten können auch in den USA oder anderen Ländern außerhalb des Europäischen Wirtschaftsraums verarbeitet werden. Echo kann das Rechenzentrum für deine Verbindung nicht feststellen.</p>
+    <dl>
+      <dt>1. Website öffnen · <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener noreferrer">GitHub Pages</a></dt>
+      <dd>GitHub, Inc. liefert die Seite aus und protokolliert IP-Adressen zur Sicherheit, auch ohne GitHub-Konto. GitHub nennt unter anderem die Region der Nutzer, die USA und weitere Länder als Verarbeitungsorte. Der Teil der Adresse nach dem Zeichen # geht beim Seitenabruf nicht an GitHub.</dd>
+      <dt>2. Live-Verbindung vermitteln · <a href="https://peerjs.com/server/cloud" target="_blank" rel="noopener noreferrer">PeerJS Cloud</a></dt>
+      <dd><code>0.peerjs.com</code> · <span>Beim Sitzungsstart, beim Öffnen eines Live-Links und beim Verbindungstest verarbeitet der Dienst IP-Adressen, zufällige Verbindungskennungen, die Raum- oder Testkennung und technische Verbindungsangebote. Bei einem Live-Link beginnt dies automatisch, auch vor der Eingabe eines Zugangscodes. Für die öffentliche Cloud sind die genauen Standorte, Übermittlungsgarantien und Löschfristen für Protokolle nicht bestätigt.</span></dd>
+      <dt>3. Netzwerkadresse ermitteln · <span translate="no">Google STUN</span></dt>
+      <dd><code>stun.l.google.com:19302</code> · <span>Für eine direkte Verbindung kann dein Browser bei Google die von außen sichtbare IP-Adresse und den Port ermitteln. Google betreibt weltweit Server. Für diesen Dienst liegt uns keine Zusage zu einem bestimmten Land oder einer konkreten Speicherdauer vor.</span></dd>
+      <dt>4. Fragen und Stimmen austauschen · <span translate="no">WebRTC</span></dt>
+      <dd>Im Direktmodus gehen Beiträge verschlüsselt zwischen deinem Browser und dem Browser der Leitung hin und her. Die beteiligten Geräte können gegenseitig Netzwerkadressen erfahren. Echo verwendet dafür keinen Weiterleitungsserver (TURN). GitHub Pages, PeerJS Cloud und Google STUN erhalten die Beiträge auf diesem Weg nicht. Die Leitung entscheidet über Freigaben, Archiv und Exporte.</dd>
+    </dl>
+    <p id="fontPrivacy5">Die Schrift Manrope ist direkt in dieser Seite eingebettet. Dein Browser lädt sie ohne Verbindung zu Google Fonts. Beim Anzeigen der Schrift werden daher keine Daten an Google übermittelt.</p>
+    <p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub</a> und <a href="https://policies.google.com/privacy/frameworks" target="_blank" rel="noopener noreferrer">Google</a> beschreiben internationale Datenübermittlungen und Schutzmaßnahmen, darunter den EU-US-Datenschutzrahmen für erfasste Übermittlungen.</p>
+    <p><a href="https://github.com/peers/peerjs-server/blob/master/PRIVACY.md" target="_blank" rel="noopener noreferrer">Hinweise zur PeerServer-Software</a> · Die dort genannte Standardfrist von 60 Sekunden nach Ende der Kommunikation betrifft den Arbeitsspeicher der Serversoftware. Sie ist keine bestätigte Löschfrist für die öffentliche Cloud.</p>
+    <p>Halte Einladungs- und Steuerlinks geheim. Prüfe vor einem Einsatz mit besonderen Schutzanforderungen, ob die Dienste für deine Veranstaltung geeignet sind.</p>
+  </details>
   <h3>Wer ist verantwortlich?</h3>
   <p>Mark Zimmermann betreibt die öffentliche Echo-Website auf GitHub Pages als privates, nicht kommerzielles Forschungs- und Schulungsprojekt. Anschrift und E-Mail-Adresse findest du im <a href="https://godmodeai2025.github.io/MarkZimmermann/" target="_blank" rel="noopener noreferrer">Impressum</a>.</p>
   <p>Wer eine Veranstaltung organisiert, bestimmt den Zweck, die Fragen, die Freigabe und die Aufbewahrung der Antworten. Wende dich für deine Teilnahme und gespeicherte Ergebnisse an diese Stelle. Bei einer eigenen Installation gelten die Angaben des jeweiligen Betreibers.</p>
@@ -4015,13 +4043,6 @@ dialog .row:has(.langSwitch5)>h2{min-width:0;flex:1 1 124px;overflow-wrap:anywhe
     <p>Texte, einzelne Formularangaben und ein getrennter Export je Kennung sind eigene Optionen. Je nach Auswahl können auch Zuständigkeiten und Notizen in Dateien stehen. Prüfe vor dem Start die Einstellungen unter „Anzeige und Datenschutz“.</p>
     <p>Lösche gespeicherte Berichte unter „Auswertung“ im lokalen Archiv. Das Abschalten der Speicherung entfernt ältere Einträge nicht. Über die Website-Daten des Browsers lassen sich lokale Kopien und Kennungen entfernen. Das kann weitere Seiten derselben Domain betreffen. Heruntergeladene oder geteilte Dateien musst du getrennt löschen.</p>
     <p>Echo setzt in der öffentlichen Direktversion keine eigenen Werbe- oder Analyse-Cookies ein und erstellt keine Nutzungsprofile. Für die ausdrücklich gewählte Teilnahme und lokale Speicherfunktionen verwendet Echo den dafür erforderlichen Gerätespeicher nach <a href="https://www.gesetze-im-internet.de/ttdsg/__25.html" target="_blank" rel="noopener noreferrer">§ 25 Abs. 2 Nr. 2 TDDDG</a>.</p>
-  </details>
-  <details><summary>Hosting, Verbindungsaufbau und Ausland</summary>
-    <p id="fontPrivacy5">Die Schrift Manrope ist direkt in dieser Seite eingebettet. Dein Browser lädt sie ohne Verbindung zu Google Fonts. Beim Anzeigen der Schrift werden daher keine Daten an Google übermittelt.</p>
-    <p>Beim Seitenaufruf verarbeitet GitHub Pages (GitHub, Inc.) technische Anfragedaten. GitHub protokolliert IP-Adressen zur Sicherheit auch ohne GitHub-Konto. Die Adresse hinter dem Zeichen # wird beim Seitenabruf nicht an den Webserver übermittelt. Halte Einladungs- und Steuerlinks trotzdem geheim.</p>
-    <p>Beim Start, Beitritt oder Verbindungstest vermittelt die <a href="https://peerjs.com/" target="_blank" rel="noopener noreferrer">PeerJS Cloud</a> (0.peerjs.com) die Verbindung anhand von Zufallskennungen und technischen Verbindungsangeboten. Google STUN (stun.l.google.com) hilft, die erreichbare Netzwerkadresse zu ermitteln. Die Dienste verarbeiten dabei Netzwerkdaten wie die IP-Adresse. Auch die verbundenen Geräte können gegenseitig Netzwerkadressen erfahren.</p>
-    <p>Fragen und Antworten laufen im Direktmodus über verschlüsselte WebRTC-Datenkanäle zwischen den Geräten. Echo richtet keinen Weiterleitungsserver für diese Inhalte ein. Die Verbindungsdienste haben eigene Speicherregeln. Für die genutzten PeerJS- und STUN-Dienste liegen uns keine verlässlichen einzelnen Protokollfristen vor.</p>
-    <p>Eine Verarbeitung außerhalb des Europäischen Wirtschaftsraums, insbesondere in den USA, ist möglich. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub</a> und <a href="https://policies.google.com/privacy/frameworks?hl=de" target="_blank" rel="noopener noreferrer">Google</a> erläutern ihre Übermittlungsgrundlagen und Garantien, darunter den EU-US-Datenschutzrahmen für erfasste Übermittlungen. Für die öffentliche PeerJS-Vermittlung sind Verarbeitungsorte und Garantien nicht abschließend geklärt. Prüfe vor einem Einsatz mit besonderen Schutzanforderungen die beteiligten Dienste.</p>
   </details>
   <details><summary>Audio, Videos und externe Dienste</summary>
     <p>Wenn die Leitung den Tonempfang aktiviert und den Mikrofonzugriff erlaubt, wertet Echo das Signal lokal aus und speichert keine Aufnahme. Eine hörbare Abstimmung überträgt Fragenummer, Teilkennung und Stimme unverschlüsselt. Anwesende können die Töne empfangen. Die Mikrofonfreigabe kannst du im Browser entziehen.</p>
@@ -4206,7 +4227,7 @@ dialog .row:has(.langSwitch5)>h2{min-width:0;flex:1 1 124px;overflow-wrap:anywhe
     </label>
     <p id="gateError" role="alert"></p>
     <button class="primary">Beitreten</button>
-    <div class="legalLinks5"><a href="#datenschutz" data-privacy5>Datenschutz</a><a href="https://godmodeai2025.github.io/MarkZimmermann/" target="_blank" rel="noopener noreferrer">Impressum</a><a href="#lizenzen" data-licenses5>Lizenzen</a></div>
+    <div class="legalLinks5"><a href="#datenschutz" data-privacy5>Datenschutz</a><a href="#datenfluesse" data-privacy5>Datenflüsse und Serverstandorte</a><a href="https://godmodeai2025.github.io/MarkZimmermann/" target="_blank" rel="noopener noreferrer">Impressum</a><a href="#lizenzen" data-licenses5>Lizenzen</a></div>
   </form>
 </dialog>
 <dialog id="teamDialog" class="window3">
@@ -4322,6 +4343,7 @@ dialog .row:has(.langSwitch5)>h2{min-width:0;flex:1 1 124px;overflow-wrap:anywhe
     <h2>Teilnahme teilen</h2>
     <button class="dismiss" aria-label="Schließen">×</button>
   </div>
+  <p class="flowNote5">Beim Öffnen des Teilnahmelinks beginnt der Verbindungsaufbau automatisch. Informiere deine Gäste vorab. <a href="#datenfluesse" data-privacy5>Datenflüsse und Serverstandorte</a></p>
   <label>
     Teilnahmelink
     <input readonly id="link3" />
@@ -4431,7 +4453,7 @@ dialog .row:has(.langSwitch5)>h2{min-width:0;flex:1 1 124px;overflow-wrap:anywhe
 <dialog id="moderate" aria-labelledby="modTitle"><div class="row"><h2 id="modTitle">Beiträge prüfen</h2><button class="plain" id="modClose" aria-label="Schließen"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><p id="modQuestion"></p><p>Nur Freigegebenes ist auf der Bühne sichtbar. Teile deshalb ausschließlich das Bühnenfenster.</p><div id="toReview"></div></dialog>
 <dialog id="replyDialog" aria-labelledby="replyTitle"><div class="row"><h2 id="replyTitle">Thema und Antwort</h2><button class="plain" id="replyCancel" aria-label="Abbrechen"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><p id="replyTo"></p><form id="respond"><label>Öffentliches Thema (optional)<input id="topic" list="knownTopics" maxlength="24" placeholder="z. B. Zeitplan"></label><datalist id="knownTopics"></datalist><label>Öffentliche Antwort (optional)<textarea id="replyContent" rows="4" maxlength="280"></textarea></label><button class="primary">Veröffentlichen</button></form></dialog>
 <dialog id="info" aria-labelledby="infoTitle"><div class="row"><h2 id="infoTitle">Echo · Hilfe und Datenschutz</h2><button class="plain" aria-label="Hilfe schließen" id="closeHelp"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
-<div class="legalLinks5"><a href="#datenschutz" data-privacy5>Datenschutz</a><a href="https://godmodeai2025.github.io/MarkZimmermann/" target="_blank" rel="noopener noreferrer">Impressum</a><a href="#lizenzen" data-licenses5>Lizenzen</a></div>
+<div class="legalLinks5"><a href="#datenschutz" data-privacy5>Datenschutz</a><a href="#datenfluesse" data-privacy5>Datenflüsse und Serverstandorte</a><a href="https://godmodeai2025.github.io/MarkZimmermann/" target="_blank" rel="noopener noreferrer">Impressum</a><a href="#lizenzen" data-licenses5>Lizenzen</a></div>
 <h3>Eine Sitzung starten</h3>
 <p>Öffne Echo über eine für alle erreichbare HTTPS-Adresse. Bereite die Fragen vor und starte die Sitzung. Die Teilnehmenden scannen den gemeinsamen QR-Code einmal. Klicke den Code an, um ihn zu vergrößern. Lass den Präsentationstab geöffnet. Neuladen beendet die Sitzung.</p>
 <h3>Echo 5 · Fragen bündeln</h3><p>Unter „Q&amp;A“ bei der Hauptfrage „Zusammenführen“ wählen. Prüfe die zweite Frage und die Zahl der gemeinsamen Stimmen. Jede Tab-Kennung zählt einmal. Kommentare und Antworten bleiben erhalten. Nur die Moderation sieht die ursprünglichen Formulierungen. Die Bühne zeigt wahlweise alle Fragen, Top 5 oder Top 10. Der geheime Link „Mitmoderation“ gibt Zugriff auf den Posteingang.</p><h3>Teamserver</h3><p>Team-Umfragen speichern alle Antwortdaten bis zur Löschung. Die Live-Sitzung läuft unabhängig davon. Die optionale KI benötigt einen eingerichteten Teamserver. Google Sheets empfängt Daten erst nach Freigabe beim Export. Unter „Anzeige und Datenschutz“ ist ein gesonderter Export geschlossener Antworten je Tab möglich.</p><h3>Weitere Formate</h3><p>Unter „Alle 34 Formate“ findest du unter anderem Bilder, Quiz mit Texteingabe, Ideenboard und Kurzformulare. Die Übernahme einzelner Kurzformularangaben muss die Moderation vor dem Start einschalten. Ein externer Videoanbieter erhält erst beim Laden Verbindungsdaten.</p><h3>Abstimmen</h3>
@@ -9925,14 +9947,7 @@ function localTopics(items) {
   "Lösche gespeicherte Berichte unter „Auswertung“ im lokalen Archiv. Das Abschalten der Speicherung entfernt ältere Einträge nicht. Über die Website-Daten des Browsers lassen sich lokale Kopien und Kennungen entfernen. Das kann weitere Seiten derselben Domain betreffen. Heruntergeladene oder geteilte Dateien musst du getrennt löschen.": "Delete saved reports in the local archive under “Results”. Turning off saving leaves existing entries intact. Clearing your browser’s site data removes local copies and IDs and may affect other pages on the same domain. Delete downloaded or shared files separately.",
   "Echo setzt in der öffentlichen Direktversion keine eigenen Werbe- oder Analyse-Cookies ein und erstellt keine Nutzungsprofile. Für die ausdrücklich gewählte Teilnahme und lokale Speicherfunktionen verwendet Echo den dafür erforderlichen Gerätespeicher nach": "The public direct version of Echo does not set advertising or analytics cookies or create user profiles. Echo uses the device storage needed for the participation and local storage functions you request under",
   "§ 25 Abs. 2 Nr. 2 TDDDG": "section 25(2), point 2, of the German TDDDG",
-  "Hosting, Verbindungsaufbau und Ausland": "Hosting, connections and international transfers",
-  "Beim Seitenaufruf verarbeitet GitHub Pages (GitHub, Inc.) technische Anfragedaten. GitHub protokolliert IP-Adressen zur Sicherheit auch ohne GitHub-Konto. Die Adresse hinter dem Zeichen # wird beim Seitenabruf nicht an den Webserver übermittelt. Halte Einladungs- und Steuerlinks trotzdem geheim.": "When you visit this website, GitHub Pages (GitHub, Inc.) processes technical request data. GitHub logs IP addresses for security even if you have no GitHub account. The part of the address after # does not go to the server when your browser requests the page. Keep invitation and control links private.",
-  "Beim Start, Beitritt oder Verbindungstest vermittelt die": "When you start or join a session or test the connection, the",
-  "(0.peerjs.com) die Verbindung anhand von Zufallskennungen und technischen Verbindungsangeboten. Google STUN (stun.l.google.com) hilft, die erreichbare Netzwerkadresse zu ermitteln. Die Dienste verarbeiten dabei Netzwerkdaten wie die IP-Adresse. Auch die verbundenen Geräte können gegenseitig Netzwerkadressen erfahren.": "(0.peerjs.com) connects the browsers using random IDs and technical connection offers. Google STUN (stun.l.google.com) helps identify a reachable network address. These services process network data such as IP addresses. Connected devices may also learn each other’s network addresses.",
-  "Fragen und Antworten laufen im Direktmodus über verschlüsselte WebRTC-Datenkanäle zwischen den Geräten. Echo richtet keinen Weiterleitungsserver für diese Inhalte ein. Die Verbindungsdienste haben eigene Speicherregeln. Für die genutzten PeerJS- und STUN-Dienste liegen uns keine verlässlichen einzelnen Protokollfristen vor.": "In direct mode, questions and answers travel over encrypted WebRTC data channels between devices. Echo does not use a relay server for this content. Connection services have their own retention policies. We have no verified log retention periods for these individual PeerJS and STUN services.",
-  "Eine Verarbeitung außerhalb des Europäischen Wirtschaftsraums, insbesondere in den USA, ist möglich.": "Data may be processed outside the European Economic Area, particularly in the United States.",
   "und": "and",
-  "erläutern ihre Übermittlungsgrundlagen und Garantien, darunter den EU-US-Datenschutzrahmen für erfasste Übermittlungen. Für die öffentliche PeerJS-Vermittlung sind Verarbeitungsorte und Garantien nicht abschließend geklärt. Prüfe vor einem Einsatz mit besonderen Schutzanforderungen die beteiligten Dienste.": "explain the legal grounds and safeguards for their transfers, including the EU-US Data Privacy Framework where it applies. Processing locations and safeguards for public PeerJS signalling have not been fully established. Review these services before using Echo for sensitive activities.",
   "Audio, Videos und externe Dienste": "Audio, video and external services",
   "Wenn die Leitung den Tonempfang aktiviert und den Mikrofonzugriff erlaubt, wertet Echo das Signal lokal aus und speichert keine Aufnahme. Eine hörbare Abstimmung überträgt Fragenummer, Teilkennung und Stimme unverschlüsselt. Anwesende können die Töne empfangen. Die Mikrofonfreigabe kannst du im Browser entziehen.": "If the host enables audio reception and grants microphone access, Echo processes the signal locally. It does not store a recording. Audible votes transmit the question number, a partial ID and the vote without encryption. Anyone nearby can receive the tones. You can revoke microphone access in your browser.",
   "Bei „Video laden“ oder einem externen Stream erhält der angezeigte Anbieter Verbindungsdaten. Das kann": "When you select “Load video” or open an external stream, the displayed provider receives connection data. Providers may include",
@@ -10231,7 +10246,23 @@ function localTopics(items) {
   "Stimmung der Fragen (Schätzung)": "Question sentiment (estimate)",
   "zusammengeführt": "merged",
   "Die Schrift Manrope ist direkt in dieser Seite eingebettet. Dein Browser lädt sie ohne Verbindung zu Google Fonts. Beim Anzeigen der Schrift werden daher keine Daten an Google übermittelt.": "The Manrope font is embedded in this page. Your browser displays it without connecting to Google Fonts or sending any data to Google for the font.",
-  "Akzent auf Weiß": "Accent on white"
+  "Akzent auf Weiß": "Accent on white",
+  "Datenflüsse und Serverstandorte": "Data flows and server locations",
+  "Beim Start und beim Öffnen eines Live-Links können PeerJS Cloud und Google STUN deine IP-Adresse auch außerhalb der EU verarbeiten.": "When you start a session or open a live link, PeerJS Cloud and Google STUN may process your IP address outside the EU.",
+  "Beim Öffnen des Teilnahmelinks beginnt der Verbindungsaufbau automatisch. Informiere deine Gäste vorab.": "Opening the participation link starts the connection automatically. Let your guests know in advance.",
+  "Technische Daten können auch in den USA oder anderen Ländern außerhalb des Europäischen Wirtschaftsraums verarbeitet werden. Echo kann das Rechenzentrum für deine Verbindung nicht feststellen.": "Technical data may be processed in the United States or other countries outside the European Economic Area. Echo cannot identify the data centre handling your connection.",
+  "1. Website öffnen": "1. Opening the website",
+  "GitHub, Inc. liefert die Seite aus und protokolliert IP-Adressen zur Sicherheit, auch ohne GitHub-Konto. GitHub nennt unter anderem die Region der Nutzer, die USA und weitere Länder als Verarbeitungsorte. Der Teil der Adresse nach dem Zeichen # geht beim Seitenabruf nicht an GitHub.": "GitHub, Inc. serves the page and logs IP addresses for security, even without a GitHub account. GitHub lists users’ local regions, the United States and other countries as processing locations. The part of the address after # is not sent to GitHub when the page loads.",
+  "2. Live-Verbindung vermitteln": "2. Setting up the live connection",
+  "Beim Sitzungsstart, beim Öffnen eines Live-Links und beim Verbindungstest verarbeitet der Dienst IP-Adressen, zufällige Verbindungskennungen, die Raum- oder Testkennung und technische Verbindungsangebote. Bei einem Live-Link beginnt dies automatisch, auch vor der Eingabe eines Zugangscodes. Für die öffentliche Cloud sind die genauen Standorte, Übermittlungsgarantien und Löschfristen für Protokolle nicht bestätigt.": "When you start a session, open a live link or run a connection test, the service processes IP addresses, random connection IDs, the room or test ID and technical connection offers. Opening a live link starts this automatically, even before you enter an access code. Exact locations, transfer safeguards and log retention periods for the public cloud are unconfirmed.",
+  "3. Netzwerkadresse ermitteln": "3. Finding your network address",
+  "Für eine direkte Verbindung kann dein Browser bei Google die von außen sichtbare IP-Adresse und den Port ermitteln. Google betreibt weltweit Server. Für diesen Dienst liegt uns keine Zusage zu einem bestimmten Land oder einer konkreten Speicherdauer vor.": "To establish a direct connection, your browser may ask Google for your public IP address and port. Google operates servers worldwide. We have no confirmation of a specific country or retention period for this service.",
+  "4. Fragen und Stimmen austauschen": "4. Exchanging questions and votes",
+  "Im Direktmodus gehen Beiträge verschlüsselt zwischen deinem Browser und dem Browser der Leitung hin und her. Die beteiligten Geräte können gegenseitig Netzwerkadressen erfahren. Echo verwendet dafür keinen Weiterleitungsserver (TURN). GitHub Pages, PeerJS Cloud und Google STUN erhalten die Beiträge auf diesem Weg nicht. Die Leitung entscheidet über Freigaben, Archiv und Exporte.": "In direct mode, submissions travel over an encrypted connection between your browser and the host’s browser. The devices may learn each other’s network addresses. Echo uses no relay server (TURN) for this exchange. GitHub Pages, PeerJS Cloud and Google STUN do not receive submissions through this channel. The host controls publication, archiving and exports.",
+  "Hinweise zur PeerServer-Software": "PeerServer software privacy notice",
+  "beschreiben internationale Datenübermittlungen und Schutzmaßnahmen, darunter den EU-US-Datenschutzrahmen für erfasste Übermittlungen.": "describe international transfers and safeguards, including the EU-US Data Privacy Framework for covered transfers.",
+  "Die dort genannte Standardfrist von 60 Sekunden nach Ende der Kommunikation betrifft den Arbeitsspeicher der Serversoftware. Sie ist keine bestätigte Löschfrist für die öffentliche Cloud.": "The default 60-second period after communication stops refers to the server software’s working memory. It is not a confirmed deletion period for the public cloud.",
+  "Halte Einladungs- und Steuerlinks geheim. Prüfe vor einem Einsatz mit besonderen Schutzanforderungen, ob die Dienste für deine Veranstaltung geeignet sind.": "Keep invitation and control links private. If your event has specific privacy requirements, check whether these services are suitable before use."
 }
 </script>
 <script id="echo-app">
@@ -17768,23 +17799,34 @@ function setupGuest() {
 
 $('help').onclick = () => $('info').showModal();
 function openLegal5(id) {
-  const dialog = $(id);
+  const flows = id === 'datenfluesse';
+  const dialog = $(flows ? 'datenschutz' : id);
   if (id === 'lizenzen' && !$('notices5').textContent) {
     $('notices5').textContent = $('licenseSource5').content.firstChild.data.trim();
   }
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
+  if (flows) {
+    // Keep the room URL intact and put the summary just below the sticky header.
+    const section = $('flowDetails5');
+    section.open = true;
+    section.querySelector('summary').focus({ preventScroll: true });
+    dialog.scrollTop =
+      section.getBoundingClientRect().top - dialog.querySelector('.row').getBoundingClientRect().bottom;
+  }
+}
+function showLegalLink5(e) {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  openLegal5(e.currentTarget.hash.slice(1));
 }
 for (const link of document.querySelectorAll('[data-privacy5],[data-licenses5]')) {
-  link.onclick = (e) => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    openLegal5(link.hash.slice(1));
-  };
+  link.onclick = showLegalLink5;
 }
 for (const id of ['datenschutz', 'lizenzen']) {
   $(id).addEventListener('close', () => {
-    if (location.hash === '#' + id) history.replaceState(null, '', location.pathname + location.search);
+    if (location.hash === '#' + id || (id === 'datenschutz' && location.hash === '#datenfluesse'))
+      history.replaceState(null, '', location.pathname + location.search);
   });
 }
 $('closeHelp').onclick = () => $('info').close();
@@ -22245,6 +22287,9 @@ function networkCheck5(root, target) {
     'p',
     'Echo verwendet PeerJS und STUN wie bei der Teilnahme. Der Test überträgt nur eine zufällige Prüfnummer und endet spätestens nach zwei Minuten.'
   );
+  const notice = node(el(panel, 'div', 'flowNote5'), 'a', 'Datenflüsse und Serverstandorte');
+  notice.href = '#datenfluesse';
+  notice.onclick = showLegalLink5;
   const result = node(panel, 'p', '');
   result.id = 'checkStatus5';
   result.setAttribute('role', 'status');
@@ -22750,7 +22795,7 @@ else if (externalMode()) {
 else if (guest) setupGuest();
 else setupHost();
 language5.init();
-if (['#datenschutz', '#lizenzen'].includes(location.hash)) openLegal5(location.hash.slice(1));
+if (['#datenschutz', '#datenfluesse', '#lizenzen'].includes(location.hash)) openLegal5(location.hash.slice(1));
 
 setInterval(() => {
   clockLabels();

@@ -47,6 +47,12 @@ localLive(async ({ c, base, errors }) => {
     await g.waitForSelector('#gate[open]');
     if (wrong) {
       await g.fill('#code', 'wrong-code');
+      await g.click('#gate a[href="#datenfluesse"]');
+      await g.waitForSelector('#datenschutz[open] #flowDetails5[open]');
+      await g.keyboard.press('Escape');
+      assert(await g.isVisible('#gate[open]'));
+      assert.equal(await g.inputValue('#code'), 'wrong-code');
+      assert.equal(g.url(), join);
       await g.click('#unlock button');
       await g.waitForSelector('#gateError:not(:empty)');
       assert.equal(await g.evaluate(() => online), false);
@@ -181,6 +187,12 @@ localLive(async ({ c, base, errors }) => {
   await stage.waitForFunction(() => lastScreen.wall.some((p) => p.topic === 'Pilotprojekt'));
   await h.click('#present');
   await h.click('#inviteTools');
+  const invitation = await h.inputValue('#link3');
+  await h.click('#share3 a[href="#datenfluesse"]');
+  await h.waitForSelector('#datenschutz[open] #flowDetails5[open]');
+  await h.keyboard.press('Escape');
+  assert(await h.isVisible('#share3[open]'));
+  assert.equal(await h.inputValue('#link3'), invitation);
   async function collect(key, file) {
     const [dl] = await Promise.all([h.waitForEvent('download'), h.click('#' + key)]);
     assert(dl.suggestedFilename().endsWith(path.extname(file)));

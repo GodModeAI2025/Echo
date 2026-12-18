@@ -53,6 +53,41 @@ localLive(async ({ c, base, errors }) => {
         (await document.fonts.load('16px Manrope')).some((font) => font.status === 'loaded')
       )
     );
+    const flowSummary = '#datenschutz[open] #flowDetails5[open] summary';
+    const checkFlows = async (page, english) => {
+      await label(
+        page,
+        flowSummary,
+        english ? 'Data flows and server locations' : 'Datenflüsse und Serverstandorte'
+      );
+      await layout(page, '#datenschutz');
+      const body = await page.innerText('#flowDetails5');
+      for (const phrase of ['GitHub Pages', '0.peerjs.com', 'stun.l.google.com:19302', 'WebRTC', 'TURN']) {
+        assert(body.includes(phrase), phrase);
+      }
+      assert(body.includes(english ? 'United States' : 'USA'));
+      assert(
+        body.includes(english ? 'before you enter an access code' : 'vor der Eingabe eines Zugangscodes')
+      );
+      assert(body.includes(english ? 'unconfirmed' : 'nicht bestätigt'));
+    };
+    const info = await open(base + '#datenfluesse');
+    await checkFlows(info, false);
+    assert(await info.evaluate(() => !peer));
+    assert(
+      await info.locator(flowSummary).evaluate((summary) => {
+        const header = document.querySelector('#datenschutz > .row').getBoundingClientRect();
+        return summary.getBoundingClientRect().top >= header.bottom - 2;
+      })
+    );
+    await language(info, 'en', '#datenschutz');
+    await checkFlows(info, true);
+    await info.keyboard.press('Escape');
+    await info.waitForFunction(() => !location.hash);
+    await info.close();
+    await host.click('.settings a[href="#datenfluesse"]');
+    await checkFlows(host, true);
+    await host.keyboard.press('Escape');
     await host.click('#privacy');
     assert.match(await host.textContent('#fontPrivacy5'), /without connecting to Google Fonts/);
     await label(host, '#datenschutz[open] #privacyTitle5', 'Privacy notice');
@@ -170,6 +205,13 @@ localLive(async ({ c, base, errors }) => {
     await guest.click('#choices [data-value="8"]');
     await language(guest, 'en');
     await label(guest, '#send', 'Vote');
+    const invitation = guest.url();
+    await guest.click('#guest a[href="#datenfluesse"]');
+    await checkFlows(guest, true);
+    await guest.keyboard.press('Escape');
+    assert.equal(guest.url(), invitation);
+    await connected();
+    console.log('PASS', width, 'data flows, public deep link, live guest URL and connection');
     await label(guest, '#gquestion', question);
     assert.equal(await guest.getAttribute('#choices [data-value="8"]', 'aria-pressed'), 'true');
     await language(host, 'de');

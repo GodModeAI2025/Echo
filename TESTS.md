@@ -1,5 +1,15 @@
 # Echo 5 – Prüfprotokoll
 
+## Ergänzung vom 18. Dezember 2026 · Datenflüsse und Serverstandorte
+
+SHA-256 der ergänzten `index.html` ist `7feb0eb3c3d97741fa116034b6e010c2cc8401a7e92ca5d0b989b98845a653bc`. Die Konfiguration von PeerJS und STUN sowie der Verbindungsaufbau bleiben unverändert.
+
+Erneut bestanden sind alle 53 Node-Tests und die acht Chromium-Skripte `language5`, `menus5`, `echo3`, `roles5`, `live5`, `moderation5`, `reconnect5` und `support5`.
+
+Der [Sprachtest](tests/language5.cjs) prüft den [Direktlink](https://godmodeai2025.github.io/Echo/#datenfluesse) ohne Raumbeitritt, die Anzeige bei 320 und 1.280 Pixeln sowie den Aufruf aus der Vorbereitung und einer laufenden Sitzung. Der Teilnahmelink, die Verbindung und eine noch nicht gesendete Antwort müssen erhalten bleiben. [Menüs](tests/menus5.cjs) und [Live-Sitzung](tests/echo3.cjs) prüfen die Rückkehr zur Hilfe, zum Verbindungstest, zur Codeeingabe und zum Teilen des Raumes. Die Tests ermitteln keine physischen Serverstandorte.
+
+## Ausgangsstand vor der Ergänzung
+
 Stand 18. Dezember 2026 · SHA-256 der geprüften `index.html` ist `6f2400e72e3d2739f93e7255e4284b91ded094acb08ea95426030600533ba3ba`.
 
 ## Ergebnisse

@@ -4,6 +4,8 @@
 
 **Ein QR-Code für die ganze Veranstaltung.** Kombiniere 34 Frage- und Folienformate, sammle Ideen und moderiere ein Live-Quiz. Echo läuft als [einzelne HTML-Datei](index.html). Der Browser der Moderation zählt die Antworten. Alle anderen öffnen dieselbe Datei über einen gemeinsamen Link.
 
+**[Datenflüsse und Serverstandorte](https://godmodeai2025.github.io/Echo/#datenfluesse)** · Diesen Hinweis kannst du vor der Veranstaltung teilen. Er öffnet die Datenschutzerklärung ohne Raumbeitritt. Beim Öffnen des Teilnahmelinks baut Echo die Verbindung automatisch auf, auch vor der Eingabe eines Zugangscodes. Für die Verbindungsdienste ist keine ausschließliche Verarbeitung in der EU zugesichert.
+
 **Deutsch / English** · Mit **DE / EN** wechselst du auch während einer Sitzung die Sprache. Jeder Tab merkt sich die Auswahl für die laufende Browsersitzung. Leitung, Bühne und Publikum können unterschiedliche Sprachen verwenden. Die Inhalte einer Veranstaltung bleiben in der eingegebenen Sprache. Für zweisprachige [Befragungen](SURVEYS.md) kannst du eigene Übersetzungen hinterlegen.
 
 **Wo gebe ich Textbeiträge frei?** Wähle im Leitungsfenster oben **Freigaben (Anzahl)**. Dort kannst du auch im Fokusmodus Fragen, Kommentare und Folienantworten freigeben oder ablehnen. Auf der öffentlichen Bühne bleiben ungeprüfte Inhalte verborgen. [Anleitung mit Bildschirmfoto](ECHO-5.md)
