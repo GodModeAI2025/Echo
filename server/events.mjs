@@ -230,7 +230,8 @@ export function createEvents(db, html, { validUser }) {
             reply: q.reply,
             topic: q.topic,
             pinned: !!q.pinned,
-            links: q.links.filter((x) => approved.has(x.id)),
+            // The team must be able to unlink withheld questions without publishing them again.
+            links: rights ? q.links : q.links.filter((x) => approved.has(x.id)),
             mine: false,
             supported: q.voters.has(visitor)
           };
@@ -428,7 +429,8 @@ export function createEvents(db, html, { validUser }) {
       guard(limits.voteOpen, 409, 'Das Abstimmen ist pausiert.');
       const { root } = readRoom(e, room);
       const q = root(b.key);
-      access(q.visibility === 'public');
+      // A stale ballot is a room update, not a revoked invitation.
+      checkVersion(q.visibility === 'public');
       if (op === 'respond') {
         checkVersion(q.poll?.open && b.poll === q.poll.id);
         guard(Number.isInteger(b.choice) && q.poll.options[b.choice] != null);
@@ -615,7 +617,28 @@ export function createEvents(db, html, { validUser }) {
     }
     save(e, q);
   }
+  // A role can lapse while the session is idle. Retire it before reading the revision
+  // so a former presenter never regains control merely by receiving a new invitation.
+  function expireRoles(id, now) {
+    if (!get('SELECT 1 FROM event5_role WHERE event=? AND untilTime<=?', id, now)) return;
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      const removed = all('DELETE FROM event5_role WHERE event=? AND untilTime<=? RETURNING name', id, now);
+      if (removed.length) {
+        run(
+          "UPDATE event5 SET leader=CASE WHEN leader=owner OR EXISTS (SELECT 1 FROM event5_role WHERE event=? AND name=event5.leader AND role='presenter') THEN leader ELSE owner END, control=control+1, revision=revision+1 WHERE id=?",
+          id,
+          id
+        );
+      }
+      db.exec('COMMIT');
+    } catch (error) {
+      db.exec('ROLLBACK');
+      throw error;
+    }
+  }
   function request(user, b) {
+    if (user && isKey(b.id)) expireRoles(b.id, Date.now());
     // All operations are synchronous. Writes serialize across connections too.
     if (['view', 'manage', 'stage', 'preview', 'list', 'metrics'].includes(b.op)) return perform(user, b);
     db.exec('BEGIN IMMEDIATE');

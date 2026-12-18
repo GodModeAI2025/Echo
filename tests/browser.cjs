@@ -133,7 +133,7 @@ const assert = require('node:assert/strict'),
     const url = await h.evaluate(() => window.copied);
     await h.locator('#state').filter({ hasText: 'Bereit zum Beitritt' }).waitFor();
     const [stage] = await Promise.all([c.waitForEvent('page'), h.click('#project')]);
-    await stage.waitForFunction(() => !!lastScreen);
+    await stage.waitForFunction(() => typeof lastScreen !== 'undefined' && !!lastScreen);
     const g = await c.newPage();
     await g.setViewportSize({ width: 375, height: 812 });
     await g.goto(url);
@@ -205,7 +205,12 @@ const assert = require('node:assert/strict'),
           break;
         case 'points':
           assert(await g.isDisabled('#send'));
+          assert(await v.getByLabel('Einen Punkt abziehen').first().isDisabled());
           await v.getByText('Gleich verteilen').click();
+          assert(await v.getByLabel('Einen Punkt addieren').first().isDisabled());
+          await v.getByLabel('Einen Punkt abziehen').first().click();
+          assert(await g.isDisabled('#send'));
+          await v.getByLabel('Einen Punkt addieren').last().click();
           break;
         case 'grid':
           await v.locator('.xy').click({ position: { x: 50, y: 30 } });
@@ -315,6 +320,10 @@ const assert = require('node:assert/strict'),
         assert(audio);
         await h.waitForFunction(() => $('total').textContent === '2');
         assert.equal(await h.textContent('#avg'), '3,0');
+        await h.click('#percent');
+        await stage.waitForFunction(() => $('labels').textContent.includes('50 %'));
+        await h.click('#percent');
+        await stage.waitForFunction(() => !$('labels').textContent.includes('%'));
       }
       if (['cloud', 'open', 'qa', 'ideas', 'survey', 'written', 'sketch'].includes(k)) {
         assert(await stage.evaluate(() => !JSON.stringify(lastScreen).includes('Vorschlag')));
@@ -385,6 +394,18 @@ const assert = require('node:assert/strict'),
         } else await h.click('#answerKey');
         await g.waitForFunction(() => guestInfo.locked && guestInfo.feedback);
         assert.match(await g.textContent('#result'), /Richtig!/);
+        if (k === 'pin') {
+          await g.waitForSelector('#voting .target');
+          await h.click('#answerKey');
+          await g.waitForSelector('#voting .target', { state: 'hidden' });
+          assert(await g.isDisabled('#send'));
+          await h.click('#lock');
+          await g.waitForFunction(() => !guestInfo.locked);
+          await g.locator('#voting .pinBox').press('ArrowRight');
+          assert(await g.isEnabled('#send'));
+          await h.click('#answerKey');
+          await g.waitForSelector('#voting .target');
+        }
       }
       if (['quiz', 'written', 'sequence', 'categories', 'pairs', 'gaps'].includes(k)) {
         await h.click('#leaders');
@@ -451,9 +472,9 @@ const assert = require('node:assert/strict'),
       assert.equal(await h.locator('.editQ').count(), 4);
       assert(await h.isVisible('#formsHint'));
       await h.click('#go');
+      await h.locator('#state').filter({ hasText: 'Bereit zum Beitritt' }).waitFor();
       const [stage] = await Promise.all([c.waitForEvent('page'), h.click('#project')]);
-      await stage.waitForFunction(() => !!lastScreen);
-      await h.waitForFunction(() => peer?.open);
+      await stage.waitForFunction(() => typeof lastScreen !== 'undefined' && !!lastScreen);
       await h.click('#copy');
       const g = await c.newPage();
       await g.goto(await h.evaluate(() => window.copied));

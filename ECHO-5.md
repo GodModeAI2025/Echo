@@ -9,6 +9,10 @@
 3. Die einreichende Person sieht den Status von Fragen und Kommentaren unter **Fragen & Ideen → Meine Beiträge**. Bei einer Textfolie steht der Status an der Antwort. Wenn du eine Freigabe zurücknehmen willst, wähle je nach Quelle **Q&A → Entfernen** oder **Beiträge prüfen → Zurückziehen**.
 4. Eine neue Fassung einer freigegebenen Folienantwort muss erneut geprüft werden. Prüfe die offenen Beiträge vor dem Beenden der Sitzung.
 
+Wenn du die direkte Freigabe während der Sitzung einschaltest, gilt sie für neue Einsendungen. Bereits wartende Beiträge bleiben unter **Freigaben**. Der Wortfilter kann weitere Einsendungen zurückhalten. Übersprungene Textfelder erzeugen keinen Prüfauftrag.
+
+**Für Teilnehmende** · Hast du die Codeeingabe geschlossen, kannst du sie mit **Zugangscode eingeben** erneut öffnen. Bei „Empfang unbestätigt“ prüfe nach der Wiederverbindung zuerst **Meine Beiträge**, um eine doppelte Einsendung zu vermeiden. Die Rückmeldung zur aktuellen Folie bleibt im selben Tab markiert.
+
 ![Der violette Knopf Freigaben (1) und der private Freigabedialog mit einem Testbeitrag](Echo-Freigaben.png)
 
 **Welche Ansicht teile ich?** Teile ausschließlich das separate Bühnenfenster. Es zeigt keine offenen Einsendungen und hat keine Freigabefunktion. Ein verdecktes Ergebnis bleibt auch nach einer Freigabe verdeckt. Die Leitung entscheidet unter **Live**, wann sie Ergebnisse zeigt. Die Mitmoderation darf Publikumsfragen und Kommentare prüfen. Nur die Leitung sieht die Freigaben für Folienantworten.
@@ -18,9 +22,9 @@
 ## Die am stärksten unterstützten Fragen zuerst
 
 - Unter **Q&A → Fragen steuern** legst du die Reihenfolge auf der Bühne fest. Wähle **Offene nach Stimmen**, die neuesten Fragen oder offene Fragen ohne Stimmen. Mit **Fokus** zeigst du eine einzelne Frage. Danach kannst du sie beantworten und zur nächsten wechseln.
-- **Zusammenführen** vergleicht zwei Beiträge. Bei 12 und 9 Stimmen mit 5 Überschneidungen bleiben 16 unterschiedliche Unterstützungen. **Fragen trennen** löst das letzte Bündel wieder auf. Jede Stimmkennung zählt einmal. Im Direktmodus kann eine Person mit mehreren Tabs mehrere Kennungen besitzen.
+- **Zusammenführen** vergleicht zwei Beiträge. Bei 12 und 9 Stimmen mit 5 Überschneidungen bleiben 16 unterschiedliche Unterstützungen. Ändert sich die Stimmenzahl oder die Überschneidung seit der Vorschau, prüfe die aktualisierten Zahlen und bestätige erneut. **Fragen trennen** löst das letzte Bündel wieder auf. Jede Stimmkennung zählt einmal. Im Direktmodus kann eine Person mit mehreren Tabs mehrere Kennungen besitzen.
 - Bei ähnlichen Begriffen können die Positionen gegensätzlich sein. Nutze **Verwandtes Thema** oder **Gegenposition**, um zwei freigegebene Fragen miteinander zu verknüpfen. Beide behalten ihre Stimmen. Die sprachlichen Warnungen beruhen auf Regeln und können Unterschiede übersehen.
-- Aus den am stärksten unterstützten Fragen kannst du eine **100-Punkte-Abstimmung** erstellen. Die ursprünglichen Stimmen bleiben bestehen. Die neue Runde hat eine eigene Wertung. Ein Fragenplan darf 50 Einträge enthalten. Mit spontanen Nachfragen sind insgesamt bis zu 75 Runden möglich. Im Direktmodus gelten maximal 500 Fragen oder Ideen pro Sitzung, zehn pro Tab und 60 Kommentare je Frage.
+- Aus den am stärksten unterstützten Fragen kannst du eine **100-Punkte-Abstimmung** erstellen. Die ursprünglichen Stimmen bleiben bestehen. Die neue Runde hat eine eigene Wertung. Entfernt die Mitmoderation vor dem Start eine der ausgewählten Fragen, fordert Echo eine neue Auswahl an. Ein Fragenplan darf 50 Einträge enthalten. Mit spontanen Nachfragen sind insgesamt bis zu 75 Runden möglich. Im Direktmodus gelten maximal 500 Fragen oder Ideen pro Sitzung, zehn pro Tab und 60 Kommentare je Frage.
 - **Auswertung → Einblicke & Entscheidungen** zeigt offene Fragen, Zuständigkeiten und Fristen. Die Excel-Ausgabe der Entscheidungen setzt die Freigabe für die Textübernahme voraus.
 
 ## Vor und während der Präsentation
@@ -30,7 +34,7 @@
 | Verbindung testen | Öffne die HTTPS-Fassung, wähle **Plan prüfen → Verbindung prüfen** und scanne den Testcode mit dem zweiten Gerät. Starte dort den Test. Beide Geräte müssen den Empfang bestätigen. Verwende später den neuen Sitzungscode. |
 | Präsentation vorbereiten | **Plan prüfen** zeigt Kontrast, fehlende Bildbeschreibungen und Zeitlimits. Hinterlege dort private Sprechernotizen für diese Sitzung. |
 | Vom Smartphone aus steuern | Unter **Live → Fernbedienung** erhältst du einen geheimen Link. Er erlaubt zehn Minuten lang neue Kopplungen. Nutze **Zugriff widerrufen**, um gekoppelte Geräte zu trennen. Wer das Gerät steuert, kann auch die Sprechernotizen sehen. |
-| Antworten vergleichen | **Werkzeuge → Vorher & nachher** legt zwei Skalen an. Öffne beide Runden und zeige ihre Ergebnisse. Unter **Live-Auswertung** kannst du beide Verteilungen auf der Bühne vergleichen. |
+| Antworten vergleichen | **Werkzeuge → Vorher & nachher** legt zwei Skalen an. Öffne beide Runden und zeige ihre Ergebnisse. Unter **Live-Auswertung** kannst du beide Verteilungen auf der Bühne vergleichen. Die geöffnete Ansicht berücksichtigt neue Stimmen. **Tabelle herunterladen** exportiert den Stand beim Klick. |
 | Gruppen und Antwortwechsel sehen | **Gruppenvergleich** und die Darstellung als Sankey-Diagramm benötigen die vorher angekündigte Erfassung je Tab. Kleine Gruppen können die Anzeige sperren. Die Mindestgröße ist keine Garantie für Anonymität. |
 | Abschluss planen | **Werkzeuge → Abschlussfeedback** hängt eine freiwillig einsetzbare Feedbackfolie an den Plan an. Rufe sie vor dem Beenden auf. |
 

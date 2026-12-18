@@ -11,6 +11,16 @@ const { make, validate, accepts, quiz, publicQuestion, correctAnswer, tilePoints
       '\nreturn {make,validate,accepts,quiz,publicQuestion,correctAnswer,tilePoints5,teamStandings5,views}'
   )();
 const image = 'data:image/jpeg;base64,AAAA';
+test('Answer keys must be selectable and fit the actual participant fields', () => {
+  assert(validate({ ...make('multi'), limit: 1, correct: [0, 1] }));
+  assert.equal(validate({ ...make('multi'), limit: 2, correct: [0, 1] }), '');
+  assert(validate({ ...make('quiz'), correct: [2, 2] }));
+  assert(validate({ ...make('quiz'), correct: [3] }));
+  assert(validate({ ...make('written'), solutions: 'x'.repeat(241) }));
+  assert.equal(validate({ ...make('written'), solutions: 'x'.repeat(240) }), '');
+  assert(validate({ ...make('gaps'), solutions: ['Rom|', 'Paris'] }));
+  assert(validate({ ...make('gaps'), solutions: ['Rom', 'x'.repeat(101)] }));
+});
 test('Pin quiz includes edge hits and sends no target before resolution', () => {
   const q = make('play5:pin');
   assert(quiz(q));

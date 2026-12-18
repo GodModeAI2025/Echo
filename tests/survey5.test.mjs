@@ -53,6 +53,20 @@ test('Brief free text gets an optional localized clarification, stale answers ar
     assert(validate(q));
   }
 });
+test('Endings use language-specific text and permit a link without an extra label', () => {
+  const q = { ...make('form'), flow: true, end: 'Danke {{1}}' };
+  const first = q.parts[0];
+  first.en = { end: 'Thank you' };
+  first.endLink = 'https://example.test/feedback';
+  const values = ['Sam', 'sam@example.test'];
+  assert.equal(outcome(q, values).url, first.endLink);
+  assert.equal(outcome(q, values).text, 'Danke Sam');
+  assert.equal(outcome(q, values, true).text, 'Thank you');
+  q.en = { end: 'Thanks {{3}}' };
+  assert.match(validate(q), /vorhandene Felder/);
+  q.en.end = 'Thanks {{1}}';
+  assert.equal(validate(q), '');
+});
 test('NPS, searchable list and matrix validate complete rows and aggregate multiple choices', () => {
   const score = make('nps'),
     matrix = make('checkmatrix'),
@@ -135,13 +149,27 @@ test('Hosted quizzes keep answers server-side; invitations restrict attempts acr
   for (const s of data.slides) assert(!['solution', 'solutions', 'target', 'correct'].some((k) => k in s));
   const submit = (status = 200) =>
     call(null, 'submit', { id, ticket, visitor: token().slice(0, 32), answers }, status);
-  const a = await submit(),
-    b = await submit();
+  const a = await submit();
+  // The other tab still has the initial view. It must not consume the final attempt.
+  await call(null, 'submit', { id, ticket, visitor: token().slice(0, 32), answers, used: data.used }, 409);
+  const next = await call(null, 'read', { id, ticket });
+  assert.equal(next.used, 1);
+  const b = await call(null, 'submit', {
+    id,
+    ticket,
+    visitor: token().slice(0, 32),
+    answers,
+    used: next.used
+  });
   assert.equal(a.grade.score, a.grade.possible);
   assert(a.grade.items.every((x) => !Object.hasOwn(x, 'solution')));
   assert(b.grade.items.every((x) => x.solution));
   assert.equal(b.grade.attempt, 2);
   await submit(422);
+  const finished = await call(null, 'read', { id, ticket });
+  assert(finished.closed);
+  assert.equal(finished.slides, undefined);
+  assert.equal((await call(null, 'read', { id, ticket: codes[1] })).used, 0);
   const loaded = await call('owner', 'load', { id, space });
   assert.equal(loaded.answers.length, 1);
   assert.equal(loaded.answers[0].grade.score, b.grade.score);
@@ -174,6 +202,7 @@ test('Explicit partial submission is replaced; threshold webhook has no answer d
   await call(null, 'submit', { id, visitor, answers });
   const loaded = await call('owner', 'load', { space, id });
   assert.equal(loaded.partials.length, 0);
+  assert.equal((await call(null, 'read', { id, visitor })).partial, false);
   assert.deepEqual(delivered, [{ type: 'survey.threshold', survey: id, question: 1, matches: 1 }]);
   await call(null, 'partial', { id, visitor, answers: [5] }, 409);
   await call(null, 'submit', { id, visitor: 'a'.repeat(32), answers });

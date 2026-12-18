@@ -13,6 +13,10 @@ In jeder aufgelösten Runde teilt Echo die Punkte eines Teams durch die Anzahl d
 
 Im offenen Direktmodus kann ein zusätzlicher Tab als weiterer Gast erscheinen. Die Auslosung steht bei vorbereiteten Quizfragen zur Verfügung. Beim Laden eines Plans die Quizwertung vor dem Start prüfen.
 
+Nach der Auflösung sehen Gäste auf dem Handy ihre Punkte für die einzelne Quizfrage und den bisherigen Gesamtstand. Auch bei ausgeschalteter Ergebnisverteilung zeigt das Handy dann den Zielbereich im Bild an. Bei Punktgleichheit vergibt Echo dieselbe Platznummer in Rangliste und Bestenliste. Der nächste Platz hängt von der Zahl der davor platzierten Personen oder Teams ab. Folgen auf zwei erste Plätze weitere Teams, beginnt deren Wertung mit Platz drei.
+
+Ein Zeitbonus setzt ein Zeitlimit voraus. Mit Zeitbonus gibt es für eine richtige Antwort je nach verbleibender Zeit zwischen 500 und 1.000 Punkten. Bei aktivierten Teilpunkten multipliziert Echo die erreichbare Punktzahl mit dem Anteil der richtigen Einträge und rundet auf ganze Punkte.
+
 ## Varianten
 
 | Variante | Ablauf und Wertung |
@@ -25,7 +29,7 @@ Im offenen Direktmodus kann ein zusätzlicher Tab als weiterer Gast erscheinen. 
 | **Escape Room** | Zwei bis acht Schlösser mit Rätsel, zulässigen Lösungen und optionalem Hinweis anlegen. Die Leitung prüft jeden Versuch automatisch. Nach einer falschen Antwort gibt es einen neuen Versuch. Die nächste Aufgabe erscheint erst nach der richtigen Lösung. Ein Punkt je geöffnetem Schloss. |
 | **Schatzsuche** | Zwei bis acht Inseln mit jeweils drei unterschiedlich beschrifteten Truhen einrichten. Eine Truhe pro Insel enthält den Schatz. Gäste wählen die Reihenfolge der Inseln und öffnen je Insel genau eine Truhe. Ein Punkt je gefundenem Schatz. |
 
-Beide Rätselspiele melden den Fortschritt direkt an die Leitung. Die Bühne zeigt die Anzahl der geöffneten Schlösser oder Truhen je Station. Beim Schließen der Abstimmung oder bei Zeitablauf werden auch angefangene Durchläufe gewertet. Bereits erreichte Stationen bleiben beim Wiederverbinden mit derselben Tab-Kennung erhalten, solange die Leitung die Sitzung offen hält.
+Beide Rätselspiele melden den Fortschritt direkt an die Leitung. Die Bühne zeigt die Zahl der begonnenen und abgeschlossenen Durchläufe sowie der geöffneten Schlösser oder Truhen je Station. Beim Schließen der Abstimmung oder bei Zeitablauf werden auch angefangene Durchläufe gewertet. Sie zählen als Antworten und bleiben in der Fortschrittsanzeige als unvollständig erkennbar. Bereits erreichte Stationen bleiben beim Wiederverbinden mit derselben Tab-Kennung erhalten, solange die Leitung die Sitzung offen hält.
 
 ## Medien und Datenschutz
 

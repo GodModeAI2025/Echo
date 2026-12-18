@@ -24,12 +24,12 @@ Die dauerhafte Fragerunde nutzt den [Echo-Teamserver](README.md) mit SQLite. Sie
 
 **Vergleichen** zeigt die gewählte Hauptfrage, eine zweite Frage und die Zahl verschiedener Stimmkennungen. Hinweise zu Verneinungen, Zahlen, Richtungswechseln und abweichenden Begriffen basieren auf dem gleichen lokalen Wortvergleich wie im Browsermodus. Sie können irren. Prüfe deshalb immer beide Texte.
 
-- **Verwandtes Thema** und **Gegenposition** verbinden Fragen bei getrennten Stimmen. Für Gäste sind die Verbindungen nur zu anderen freigegebenen Fragen sichtbar.
+- **Verwandtes Thema** und **Gegenposition** verbinden Fragen bei getrennten Stimmen. Für Gäste sind die Verbindungen nur zu anderen freigegebenen Fragen sichtbar. Die Moderation kann eine Verknüpfung auch nach dem Zurückhalten einer Frage über **Verbindung lösen** entfernen.
 - **Gleiche Frage** bündelt erst nach Prüfung des gemeinsamen Zählers. Bei zwölf und neun Stimmen mit fünf Überschneidungen sind es 16. Der öffentliche Text, Status und die Antwort der Hauptfrage bleiben maßgeblich. Eine ungeprüfte Hauptfrage bleibt ungeprüft. Beende offene Nachfragen und löse Verknüpfungen vor dem Zusammenführen.
 - **Trennen** löst die jüngste Zusammenführung. Die alten Stimmen gehören weiterhin zu ihren ursprünglichen Fragen. Während der Gruppierung neu erteilte Stimmen gehören der Hauptfrage. Rücknahmen entfernen die Unterstützung aus sämtlichen beteiligten Originalen. Mehrfach gebündelte Gruppen lassen sich schrittweise trennen.
 - **Seite auswählen** oder einzelne Markierungen ermöglichen gemeinsame Freigabe, Rückstellung, Ablehnung, Thematisierung oder Erledigung. Die Auswahl gilt für die sichtbare Seite. Kontrolliere die Liste vor Bestätigung.
 - **Hervorheben** zeigt eine Frage in einem separaten Fokusbereich. Die Rangliste des Publikums bleibt nach Stimmen sortiert. Bei Gleichstand steht die ältere Frage vorne.
-- **Nachfrage starten** öffnet eine zusätzliche Abstimmung mit zwei bis zehn Optionen je freigegebener Hauptfrage. Sie ist unabhängig von der Länge eines Präsentationsplans. Eine neue Wahl ersetzt die bisherige. Beenden schließt die Nachfrage endgültig.
+- **Nachfrage starten** öffnet eine zusätzliche Abstimmung mit zwei bis zehn Optionen je freigegebener Hauptfrage. Sie ist unabhängig von der Länge eines Präsentationsplans. Eine neue Wahl ersetzt die bisherige. Wird die Hauptfrage zurückgehalten, verschwindet auch die Nachfrage beim Publikum. Solange die Hauptfrage nicht freigegeben oder die Abstimmung gesperrt ist, zeigt Echo die offene Nachfrage im Team als pausiert an. Die Leitung kann sie über **Nachfrage beenden** endgültig schließen, während die Hauptfrage zurückgehalten bleibt.
 
 ## Rollen und Übergabe
 
@@ -42,11 +42,11 @@ Alle Teamrollen sehen auch interne Notizen, unveröffentlichte Beiträge und pri
 | Vertretung | Zusätzlich die Leitung übernehmen |
 | Verwaltung | Zusätzlich Zugänge, Einladungen, Löschfrist und endgültiges Löschen verwalten |
 
-Nur das aktuell leitende Konto steuert die Phase, legt Räume an, setzt den Fokus und öffnet oder schließt Nachfragen. Die Verwaltung kann bei eigener Leitung an eine Vertretung übergeben. Bei Ausfall kann sich eine berechtigte Vertretung separat anmelden und die Leitung übernehmen. Eine veraltete Änderung wird vom Server zurückgewiesen. Für mehrere Personen sind getrennte Konten nötig. Mehrere Tabs desselben Kontos gelten als dieselbe Leitung.
+Nur das aktuell leitende Konto steuert die Phase, legt Räume an, setzt den Fokus und öffnet oder schließt Nachfragen. Die Verwaltung kann bei eigener Leitung an eine Vertretung übergeben. Bei Ausfall kann sich eine berechtigte Vertretung separat anmelden und die Leitung übernehmen. Mit **Leitung zurückgeben** übergibt die Vertretung wieder an die Verwaltung. Endet ihre Berechtigung, fällt die Leitung bei der nächsten serverseitigen Prüfung an die Verwaltung zurück. Eine veraltete Änderung wird vom Server zurückgewiesen. Für mehrere Personen sind getrennte Konten nötig. Mehrere Tabs desselben Kontos gelten als dieselbe Leitung.
 
 ## Daten und Betriebsgrenzen
 
-Der Server bestätigt Änderungen erst nach dem SQLite-Commit. Stimmen und Fragen bleiben beim Neuladen und beim Neustart mit derselben Datenbank erhalten. Wiederholungen einer unbestätigten Gastanfrage über **Erneut versuchen** benutzen dieselbe Vorgangskennung. Die Oberfläche holt Änderungen etwa alle drei Sekunden. Bei offener Bearbeitung bleibt deren Stand stabil. Das Bühnenfenster erhält über das Verwaltungsfenster ausschließlich die öffentliche Ansicht und muss nach dessen Schließen erneut geöffnet werden.
+Der Server bestätigt Änderungen erst nach dem SQLite-Commit. Stimmen und Fragen bleiben beim Neuladen und beim Neustart mit derselben Datenbank erhalten. Wiederholungen einer unbestätigten Gastanfrage über **Erneut versuchen** benutzen dieselbe Vorgangskennung. Die Oberfläche holt Änderungen etwa alle drei Sekunden. Ein geöffneter Editor behält den ursprünglichen Stand. Ändert sich die eigene Rolle oder die Leitung, schließt er beim nächsten erfolgreichen Abgleich und verwirft den Entwurf. Nach einem Widerruf entfernt die Oberfläche die gesperrte Ansicht beim nächsten abgewiesenen Abruf. Bereits erhaltene Daten lassen sich nicht zurückholen. Das Bühnenfenster erhält über das Verwaltungsfenster ausschließlich die öffentliche Ansicht und muss nach dessen Schließen erneut geöffnet werden.
 
 Pro Veranstaltung sind bis zu 30 Räume möglich, pro Raum bis zu 2.000 Fragen und pro Kennung bis zu 30 Fragen. Das sind Anwendungsgrenzen. Die lokale API begrenzt Veranstaltungszugriffe auf 6.000 Anfragen pro Minute und Gegenstelle. Hinter einem Proxy teilen sich Verbindungen gegebenenfalls dasselbe Limit. Es gibt keine zugesicherte Reichweite oder Verfügbarkeit. Bei stark ausgelasteten Netzwerken vor Ort mit den vorgesehenen Geräten prüfen.
 
@@ -56,6 +56,6 @@ Die Daten bleiben bis zum manuellen Löschen oder zur gewählten Frist in der Se
 
 - `node --test tests/events5.test.mjs` prüft die HTTP-API mit temporären Datenbanken, Neustart, Rollen, Stimmen, Sichtbarkeit und synthetischen Beiträgen.
 - `ECHO_TEST_NO_PORT=1 node --test tests/events5.test.mjs` prüft dieselben Fachabläufe direkt in SQLite ohne HTTP-Transport. Origin- und Header-Prüfungen sind dabei ausgenommen.
-- `node tests/events5.browser.cjs` prüft die Menüs mit isolierten Chromium-Fenstern, temporärem Server und Testkonten. Verwende dieselbe Playwright-Umgebung wie im [Prüfprotokoll](../TESTS.md).
+- `node tests/events5.browser.cjs` prüft die Menüs mit isolierten Chromium-Fenstern, temporärem Server und Testkonten. Der Test simuliert auch einen Bestätigungsverlust nach erfolgreicher Speicherung und prüft auf horizontalen Überlauf zwischen 320 und 1.100 Pixeln. Verwende dieselbe Playwright-Umgebung wie im [Prüfprotokoll](../TESTS.md).
 
 Die 250 eingereichten Fragen und 100 simulierten Stimmkennungen sind ein Funktionstest. Ein Test mit echten Mobilgeräten, WLAN-Wechsel oder einem externen SSO-Anbieter steht separat an.

@@ -75,6 +75,25 @@ const path = require('node:path');
         await page.waitForFunction(
           () => document.querySelector('#controller5').contentDocument.title === 'echo-next-slide5'
         );
+        const signal = async (state) =>
+          page
+            .frameLocator('#controller5')
+            .locator('body')
+            .evaluate((el, state) => {
+              el.ownerDocument.defaultView.parent.postMessage(
+                { type: 'echo-remote-state5', state },
+                location.origin
+              );
+            }, state);
+        await signal('offline');
+        await page.waitForSelector('#automation5', { state: 'hidden' });
+        assert(!(await page.isChecked('#watch5')));
+        await signal('revoked');
+        await page.waitForSelector('#controller5', { state: 'hidden' });
+        assert.match(await page.textContent('#state'), /beendet/);
+        await page.fill('#control5', base + '#remote=' + 'b'.repeat(32) + '.' + 'c'.repeat(32));
+        await page.click('#pair5');
+        await page.waitForSelector('#map5');
         await page.click('#disconnect5');
         assert(await page.isHidden('#controller5'));
         await page.setInputFiles('#image', path.join(__dirname, '..', 'integrations', 'logo.png'));
@@ -86,6 +105,10 @@ const path = require('node:path');
         await page.fill('#url', base + '#moderate=' + 'a'.repeat(32));
         await page.click('#enter');
         assert(await page.isHidden('#view'));
+        if (app === 'zoom' || app === 'webex') {
+          await page.click('#share');
+          assert(!(await page.evaluate(() => window.shared)));
+        }
         await page.fill('#url', link);
         if (app === 'webex' || app === 'zoom') {
           await page.click('#share');

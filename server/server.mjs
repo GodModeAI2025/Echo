@@ -429,16 +429,33 @@ export function echoServer({
         requireThat(form, 404);
         const payload = JSON.parse(form.payload);
         const practice = get('SELECT * FROM practice WHERE item=?', b.id);
-        if (op === 'read')
+        if (op === 'read') {
+          // A ticket represents one attendance across tabs. Never expose a previous answer.
+          const identity = tickets ? b.ticket : b.visitor;
+          if (identity != null) requireThat(typeof identity === 'string' && /^[a-f0-9]{32}$/.test(identity));
+          const visitor = identity ? digest(identity).toString('hex') : null;
+          const used = visitor
+            ? get('SELECT attempts FROM tries WHERE item=? AND visitor=?', b.id, visitor)?.attempts || 0
+            : 0;
+          if ((tickets || practice) && used >= (practice?.attempts || 1))
+            return send({
+              closed: true,
+              note: practice
+                ? 'Alle Quizversuche wurden bereits genutzt.'
+                : 'Diese Einladung wurde bereits genutzt.'
+            });
+          const submitted = visitor && get('SELECT 1 FROM answer WHERE item=? AND visitor=?', b.id, visitor);
           return send({
             title: form.title,
             ...payload,
             attempts: practice?.attempts,
+            used,
             ticket: !!tickets,
-            partial: !!policy?.partial,
+            partial: !!policy?.partial && !submitted,
             deadline: policy?.deadline || 0,
             alert: !!get('SELECT 1 FROM survey_alert WHERE item=?', b.id)
           });
+        }
         requireThat(typeof b.visitor === 'string' && /^[a-f0-9]{32}$/.test(b.visitor));
         if (tickets) b.visitor = b.ticket;
         if (op === 'visit') {
@@ -496,6 +513,8 @@ export function echoServer({
               (get('SELECT attempts FROM tries WHERE item=? AND visitor=?', b.id, key)?.attempts || 0) + 1;
             const total = practice?.attempts || 1;
             requireThat(attempt <= total, 422);
+            // A retry or stale tab must not silently consume the next attempt.
+            if (b.used !== undefined) requireThat(b.used === attempt - 1, 409);
             if (practice)
               grade = {
                 ...grade5(JSON.parse(practice.solutions), b.answers, attempt === total),

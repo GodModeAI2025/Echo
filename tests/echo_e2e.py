@@ -5,6 +5,7 @@ unverändert. Playwright liefert die lokale HTML-Datei aus und vermittelt
 PeerJS-Nachrichten. Die eigentlichen WebRTC-Kanäle laufen zwischen Browserseiten.
 """
 
+import argparse
 from contextlib import contextmanager
 import csv
 import os
@@ -121,7 +122,7 @@ def all_formats(host):
     with host.context.expect_page() as popup:
         host.click("#project")
     screen = popup.value
-    screen.wait_for_function("!!lastScreen")
+    screen.wait_for_function("typeof lastScreen !== 'undefined' && !!lastScreen")
     assert invitation(screen) == a.url == b.url
 
     def advance(n):
@@ -290,7 +291,44 @@ def quiz_timer(host):
     b.wait_for_function("guestInfo.points === 0")
 
 
+def host_controls(host):
+    """Leitungsoberfläche auch ohne WebRTC-Datenkanal prüfen."""
+    for trigger, panel in [
+        ("qaSetup", "qaConfig"), ("themeSetup", "themeDialog"),
+        ("roomsSetup", "workspace"), ("extras", "tools3"),
+        ("preflight5", "context5"), ("add", "builder"),
+        ("allFormats", "library"), ("templates", "templateDialog"), ("help", "info"),
+    ]:
+        host.click("#" + trigger)
+        host.wait_for_selector("#" + panel)
+        for width in [320, 375, 768, 1280]:
+            host.set_viewport_size({"width": width, "height": 800})
+            gap = host.locator("#" + panel).evaluate("d => d.scrollWidth - d.clientWidth")
+            assert gap <= 2, (trigger, width, gap)
+        host.keyboard.press("Escape")
+        host.wait_for_selector("#" + panel, state="hidden")
+    host.click("#go")
+    host.wait_for_function("peer?.open")
+    assert invitation(host) == URL + "#join=" + host.evaluate("room")
+    host.click("#qaTab")
+    host.click("#inviteTeam")
+    assert host.input_value("#teamLink")
+    host.keyboard.press("Escape")
+    host.click("#reports")
+    host.click("#insights5")
+    host.wait_for_selector("#context5")
+    host.keyboard.press("Escape")
+    host.click("#present")
+    host.click("#finish")
+    host.wait_for_function("sessionEnded")
+
+
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--ui-only", action="store_true", help=host_controls.__doc__)
+    scenarios = [host_controls] if parser.parse_args().ui_only else [
+        all_formats, questions_only, survey, quiz_timer
+    ]
     with sync_playwright() as playwright:
         engine = os.environ.get("ECHO_BROWSER", "firefox")
         browser = (playwright.chromium.launch(
@@ -301,7 +339,7 @@ if __name__ == "__main__":
             "media.peerconnection.ice.obfuscate_host_addresses": False,
         }))
         try:
-            for scenario in [all_formats, questions_only, survey, quiz_timer]:
+            for scenario in scenarios:
                 with room(browser) as page:
                     scenario(page)
                 print("OK", scenario.__name__, flush=True)

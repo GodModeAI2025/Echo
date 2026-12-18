@@ -123,6 +123,17 @@ const assert = require('node:assert/strict'),
           await h.click('#apply');
           assert.match(await h.textContent('#editError'), /Ziel/);
           await h.click('#editBody .pinBox');
+          const aim = h.locator('#editBody .pinBox');
+          await aim.press('ArrowRight');
+          await aim.press('ArrowRight');
+          assert.equal(await aim.locator('.target').evaluate((e) => e.style.left), '52%');
+          const timer = h.getByLabel('Zeit in Sekunden · 0 ohne Zeitlimit');
+          const bonus = h.getByLabel('Zeitbonus bei Zeitlimit', { exact: false });
+          await bonus.check();
+          await timer.fill('0');
+          assert((await bonus.isDisabled()) && !(await bonus.isChecked()));
+          await timer.fill('30');
+          assert(await bonus.isEnabled());
         }
         if (mode === 'riddle') {
           await h.locator('#editBody textarea').first().fill('Test');
@@ -172,7 +183,7 @@ const assert = require('node:assert/strict'),
     const url = await h.evaluate(() => window.copied);
     await h.locator('#state').filter({ hasText: 'Bereit zum Beitritt' }).waitFor();
     const [stage] = await Promise.all([c.waitForEvent('page'), h.click('#project')]);
-    await stage.waitForFunction(() => !!lastScreen);
+    await stage.waitForFunction(() => typeof lastScreen !== 'undefined' && !!lastScreen);
     const g = await c.newPage(),
       other = await c.newPage();
     await g.setViewportSize({ width: 320, height: 820 });
@@ -196,14 +207,27 @@ const assert = require('node:assert/strict'),
     assert(await g.evaluate(() => !('target' in guestQ.slide)));
     await g.click('#voting .pinBox');
     await send(g);
+    assert(await g.isDisabled('#send'));
+    await g.evaluate(() => send(channel, { type: 'vote', round, value: [0, 0] }));
+    await g.waitForFunction(() => guestInfo.refused);
+    assert.equal(await g.locator('#voting .target').count(), 0);
     await closeQuiz();
+    await g.waitForSelector('#voting .target');
+    assert.equal(await g.evaluate(() => guestInfo.roundPoints5), 1);
+    await other.waitForFunction(() => guestInfo.feedback);
+    assert.equal(await other.evaluate(() => guestInfo.roundPoints5), 0);
     await h.click('#leaders');
+    assert(await h.isHidden('#slideTools'));
     assert.match(await h.textContent('#resultArea'), /Team Nord/);
     assert.match(await stage.textContent('#resultArea'), /Team Süd/);
     await h.click('#start');
     await h.waitForFunction(() => active().tileStep5 === 1);
     await h.click('#lock');
     await g.waitForSelector('#voting .tileImage5 img');
+    await h.click('#reports');
+    await h.locator('#tables .reportItem').filter({ hasText: 'nicht aufgelöst' }).waitFor();
+    assert(!(await h.textContent('#tables')).includes('Geheimes Bild'));
+    await h.click('#present');
     const first = await g.evaluate(() => guestQ.slide);
     assert(first.clue5 === 'Tipp 1' && !JSON.stringify(first).includes('Geheimes Bild'));
     assert.notEqual(first.image, await h.evaluate(() => active().q.slide.image));
@@ -221,6 +245,15 @@ const assert = require('node:assert/strict'),
     await g.waitForSelector('#voting canvas');
     const cv = g.locator('#voting canvas');
     await g.waitForFunction(() => $('voting').querySelector('canvas').width === 320);
+    const undo = g.getByRole('button', { name: 'Letzter Strich zurück' });
+    const clearDrawing = g.getByRole('button', { name: 'Leeren', exact: true });
+    assert((await undo.isDisabled()) && (await clearDrawing.isDisabled()));
+    await cv.click();
+    await undo.click();
+    assert((await undo.isDisabled()) && (await g.isDisabled('#send')));
+    await cv.click();
+    await clearDrawing.click();
+    assert((await clearDrawing.isDisabled()) && (await g.isDisabled('#send')));
     await cv.click();
     await send(g);
     await h.click('#review');
@@ -278,6 +311,10 @@ const assert = require('node:assert/strict'),
     await solve(g, '18', 3);
     await solve(g, 'neun', 4);
     await closeQuiz();
+    await other.waitForFunction(() => guestInfo.roundPoints5 === 1 && guestInfo.game5.closed);
+    assert.match(await other.textContent('#voting'), /Runde beendet · 1 von 3 Punkten/);
+    assert.equal(await other.locator('#voting button').count(), 0);
+    assert.equal(await h.evaluate(() => questStats5(active()).finished), 1);
     assert.equal(await h.evaluate(() => [...active().scores.values()].reduce((a, b) => a + b)), 4);
     console.log('PASS escape sequence, skip protection, replay, partial score');
     await h.click('#start');
@@ -300,6 +337,19 @@ const assert = require('node:assert/strict'),
     await h.click('#start');
     await g.waitForSelector('#voting .podium');
     assert.match(await g.textContent('#voting'), /Team Nord/);
+    await h.selectOption('#layout', 'list');
+    await g.waitForSelector('#voting .barList');
+    await stage.waitForSelector('#resultArea .barList');
+    await h.selectOption('#layout', 'podium');
+    await g.waitForSelector('#voting .podium');
+    assert.deepEqual(
+      await h.evaluate(() => {
+        const el = document.createElement('div');
+        paint(el, make('podium'), { rows: [5, 5, 1, 1].map((value, i) => ({ label: 'T' + i, value })) }, 0);
+        return [...el.querySelectorAll('.podium b, .barRow .key span')].map((e) => e.textContent);
+      }),
+      ['1. T0', '1. T1', '3. T2', '3. T3']
+    );
     const out = await h.evaluate(() => ({ json: report(), csv: csvData(report()) }));
     assert.equal(out.json.teamwertung[0].durchschnitt, 17);
     assert.equal(out.json.teamwertung[1].durchschnitt, 1);

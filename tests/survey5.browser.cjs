@@ -57,10 +57,38 @@ const crypto = require('node:crypto');
     await h.getByText('Getesteter Pfad · 1 → 2 → 5').waitFor();
     await h.click('#tryout .dismiss');
     await h.click('#editor .dismiss');
+    await h.evaluate(() => {
+      const q = {
+        ...make('form'),
+        flow: true,
+        bilingual: true,
+        end: 'Hallo {{1}}',
+        en: { end: 'Hello {{1}}' }
+      };
+      editSlide(q, () => {});
+    });
+    await h.locator('.fields > details').nth(1).locator('summary').first().click();
+    await h.locator('.fields > details').nth(1).getByLabel('Nach oben', { exact: true }).click();
+    assert.equal(await h.getByLabel('Standardabschluss', { exact: true }).inputValue(), 'Hallo {{2}}');
+    await h.getByText('Pfad testen', { exact: true }).click();
+    await flow.getByLabel('Sprache / Language').selectOption('en');
+    await flow.locator('input').fill('sam@example.test');
+    await flow.locator('.next4').click();
+    await flow.locator('input').fill('Sam');
+    await flow.locator('.next4').click();
+    await h.getByText('Antwort testen', { exact: true }).click();
+    await h.getByText('Hello Sam', { exact: true }).waitFor();
+    await h.click('#tryout .dismiss');
+    await h.click('#editor .dismiss');
     const { url, practice } = await h.evaluate(
       async ({ key, base }) => {
         bearer = key;
         const { id: space } = await api3('create', { title: 'Proben' });
+        await api3('save', {
+          space,
+          title: 'Abenteuer',
+          plan: { questions: [makePlay5('escape'), make('nps'), makePlay5('treasure')].map(wrapSlide) }
+        });
         const { id } = await api3('publish', {
           space,
           title: 'Probe',
@@ -87,6 +115,12 @@ const crypto = require('node:crypto');
     await h.click('#teamStart');
     await h.fill('#adminCode', key);
     await h.click('#login3');
+    const adventure = h.locator('#sharedList article').filter({ hasText: 'Abenteuer' });
+    await adventure.getByText('Als Umfrage öffnen', { exact: true }).click();
+    await h
+      .locator('#spaceStatus')
+      .filter({ hasText: 'Folie 1 (Escape Room), Folie 3 (Schatzsuche)' })
+      .waitFor();
     const training = h.locator('#sharedList article').filter({ hasText: 'Wissen' });
     const [download] = await Promise.all([
       h.waitForEvent('download'),
@@ -103,7 +137,7 @@ const crypto = require('node:crypto');
     await feedback.getByLabel('Maximale Abschlüsse', { exact: false }).fill('1');
     await feedback.getByLabel('Hinweis bei Erreichen', { exact: false }).fill('Alle Plätze vergeben.');
     await feedback.getByText('Grenzen speichern').click();
-    await feedback.getByText('Maximal 1 Abschlüsse', { exact: false }).waitFor();
+    await feedback.getByText('Maximal 1 Abschluss', { exact: false }).waitFor();
     const p = await c.newPage();
     await p.setViewportSize({ width: 320, height: 780 });
     await p.goto(url);
@@ -129,21 +163,50 @@ const crypto = require('node:crypto');
     await portal.locator('input[type=email]').fill('probe@example.test');
     await portal.getByText('Zwischenstand ausdrücklich einreichen').click();
     await portal.getByText('Zwischenstand übermittelt.', { exact: false }).waitFor();
+    await feedback.getByText('Ergebnisse', { exact: true }).click();
+    await feedback.getByText('ausdrücklich eingereichter Zwischenstand', { exact: false }).waitFor();
     await portal.locator('.next4').click();
     await portal.locator('.rates button').last().click();
     await portal.getByText('Verbindlich absenden', { exact: true }).click();
     await portal.locator('.end4').waitFor();
+    await feedback.getByText('Ergebnisse', { exact: true }).click();
+    await feedback.getByText('1 Formular · Einzelheiten nur im Download', { exact: true }).waitFor();
+    const [jsonFile] = await Promise.all([
+      h.waitForEvent('download'),
+      feedback.getByText('Antworten als JSON', { exact: true }).click()
+    ]);
+    const data = JSON.parse(require('node:fs').readFileSync(await jsonFile.path(), 'utf8'));
+    assert.equal(data.partials.length, 0);
+    assert.equal(data.answers.length, 1);
+    assert.equal(data.answers[0].values[0][0], 'Zweiter');
+    assert.equal(data.answers[0].values[1][1], 'Entwurf A');
+    assert.equal(data.answers[0].values[2], 10);
     assert(await p.evaluate(() => !Object.keys(localStorage).some((x) => x.startsWith('echo5-draft-'))));
     await p.reload();
     await p.getByText('Alle Plätze vergeben.').waitFor();
     await p.goto('about:blank');
     await p.goto(practice);
+    const concurrent = await c.newPage();
+    await concurrent.goto(practice);
+    await concurrent.locator('#portalBody .answers button').nth(1).click();
     await portal.locator('.answers button').nth(1).click();
     await portal.getByText('Verbindlich absenden', { exact: true }).click();
     await portal.getByText('Nächster Versuch', { exact: true }).click();
+    await concurrent.getByText('Verbindlich absenden', { exact: true }).click();
+    await concurrent.getByText('Aktuellen Stand laden', { exact: true }).waitFor();
+    await concurrent.close();
     await portal.locator('.answers button').nth(1).click();
     await portal.getByText('Verbindlich absenden', { exact: true }).click();
     await portal.getByText('Lösung ·', { exact: false }).waitFor();
+    await p.reload();
+    await p.getByText('Alle Quizversuche wurden bereits genutzt.').waitFor();
+    assert.equal(await portal.locator('.answers').count(), 0);
+    await h.fill('#adminCode', 'wrong-test-key');
+    await h.click('#login3');
+    await h.locator('#spaceStatus').filter({ hasText: 'anmelden' }).waitFor();
+    assert.equal(await h.locator('#sharedList article').count(), 0);
+    assert(await h.locator('#spaceTools').isHidden());
+    assert(await h.locator('#logout3').isHidden());
     assert.deepEqual(errors, []);
     console.log(
       'PASS editor, English path, mobile drafts, partial submission and graded quiz with invitation'

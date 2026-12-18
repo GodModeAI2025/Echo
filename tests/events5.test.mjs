@@ -323,3 +323,70 @@ test('Expiry purges only due events and dependent votes on server restart', asyn
     db.close();
   }
 });
+test('Expired handoff returns leadership, invalidates the old roster and cannot revive on regrant', async (t) => {
+  const { call, id, admin, dbPath } = await fixture(t);
+  await admin('grant', { name: 'backup', role: 'presenter', days: 2 });
+  await admin('pass', { name: 'backup' });
+  const old = await call('owner', 'manage');
+  const db = new DatabaseSync(dbPath);
+  try {
+    db.prepare('UPDATE event5_role SET untilTime=? WHERE event=? AND name=?').run(
+      Date.now() - 10,
+      id,
+      'backup'
+    );
+  } finally {
+    db.close();
+  }
+  await call('backup', 'manage', {}, 403);
+  const current = await call('owner', 'manage', { revision: old.revision, windowState: old.windowState });
+  assert.equal(current.manage?.leader, 'owner');
+  assert.equal(current.manage.lead, true);
+  assert.deepEqual(current.manage.roles, []);
+  await call('owner', 'room', { title: 'Veraltet', control: old.manage.control }, 409);
+  await admin('grant', { name: 'backup', role: 'presenter', days: 2 });
+  assert.equal((await call('backup', 'manage')).manage.lead, false);
+});
+
+test('Private moderation can detach hidden links, stale guests cannot vote and archive polls stay closed', async (t) => {
+  const { call, admin, guest, items, approve } = await fixture(t);
+  const person = key();
+  for (const text of ['Anker', 'NICHT FREIGEGEBEN', 'Dritte Frage']) await guest(person, 'ask', { text });
+  await approve();
+  const [a, b, c] = (await items()).map((q) => q.id);
+  await admin('link', { key: a, other: b, kind: 'opposite' });
+  await admin('poll', { key: b, title: 'NICHT VERÖFFENTLICHEN', options: ['Ja', 'Nein'] });
+  const poll = (await items())[1].poll.id;
+  await admin('bulk', { keys: [b], action: 'hidden' });
+  const view = await guest(key(), 'view');
+  assert.deepEqual(view.items[0].links, []);
+  assert.doesNotMatch(JSON.stringify(view), /NICHT/);
+  assert.doesNotMatch(JSON.stringify(await call('owner', 'stage')), /NICHT/);
+  assert.equal((await items())[0].links[0]?.id, b);
+  await guest(person, 'support', { key: b, value: true }, 409);
+  await guest(person, 'respond', { key: b, poll, choice: 0 }, 409);
+  await admin('link', { key: a, other: b, kind: 'unlink' });
+  await admin('pollClose', { key: b });
+  await admin('join', { key: a, other: c, count: 0, overlap: 0 });
+  assert.equal((await items()).length, 2);
+  await admin('bulk', { keys: [b], action: 'public' });
+  assert.equal((await guest(person, 'view')).items.find((x) => x.id === b).poll.open, false);
+});
+
+test('Answer editor cannot publish, pass leadership, revoke access, destroy or schedule deletion', async (t) => {
+  const { admin, guest, items, call } = await fixture(t);
+  await guest(key(), 'ask', { text: 'In Prüfung' });
+  const q = (await items())[0].id;
+  await admin('grant', { name: 'editor', role: 'answerer', days: 1 });
+  for (const [op, data] of [
+    ['bulk', { keys: [q], action: 'public' }],
+    ['pass', { name: 'editor' }],
+    ['revoke', { name: 'owner' }],
+    ['expire', { days: 1 }],
+    ['erase', {}],
+    ['pin', { key: q }]
+  ])
+    await admin(op, data, 'editor', 403);
+  assert.equal((await guest(key(), 'view')).items.length, 0);
+  assert.equal((await call('owner', 'manage')).manage.expires, 0);
+});

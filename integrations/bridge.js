@@ -11,7 +11,12 @@ function library(src) {
 }
 const note = (text) => ($('state').textContent = text);
 function getLink() {
-  const u = new URL($('url').value);
+  let u;
+  try {
+    u = new URL($('url').value.trim());
+  } catch {
+    throw Error('Bitte gib einen gültigen öffentlichen Echo-Teilnahmelink ein.');
+  }
   const base = new URL('../', location.href);
   if (
     u.origin !== base.origin ||
@@ -25,7 +30,8 @@ function getLink() {
   return u.href;
 }
 function handle(id, fn) {
-  $(id).onclick = async () => {
+  $(id).onclick = async (e) => {
+    e.preventDefault();
     try {
       await fn();
     } catch (err) {
@@ -81,9 +87,13 @@ async function start() {
     $('share').hidden = false;
     $('share').textContent = 'App-Ansicht im Meeting teilen';
     handle('share', async () => {
+      const link = getLink();
+      if ($('view').src !== link) $('view').src = link;
+      $('view').hidden = false;
       await zoomSdk.shareApp();
+      note('Freigabe der App-Ansicht in Zoom angefordert.');
     });
-    $('launch').removeAttribute('href');
+    $('launch').href = '../';
     handle('launch', () => zoomSdk.openUrl({ url: new URL('../', location.href).href }));
   }
   handle('enter', () => {
@@ -118,16 +128,32 @@ function controlPowerPoint5() {
     status.textContent = '';
   }
   window.addEventListener('message', (e) => {
-    if (
-      e.source !== frame.contentWindow ||
-      e.origin !== location.origin ||
-      e.data?.type !== 'echo-ready5' ||
-      frame.hidden
-    )
+    if (e.source !== frame.contentWindow || e.origin !== location.origin || frame.hidden) return;
+    if (e.data?.type === 'echo-remote-state5') {
+      const revoked = e.data.state === 'revoked';
+      if (revoked) reset();
+      else {
+        run++;
+        active = null;
+        $('watch5').checked = false;
+        $('automation5').hidden = true;
+        status.textContent =
+          'Verbindung unterbrochen. Nach erneuter Kopplung die Automatik wieder aktivieren.';
+      }
+      note(
+        revoked
+          ? 'Steuerung beendet. Verwende einen neuen Steuerlink.'
+          : 'Verbindung unterbrochen. Automatik pausiert.'
+      );
       return;
+    }
+    if (e.data?.type !== 'echo-ready5') return;
     active = e.data;
     $('automation5').hidden = !capable;
     $('map5').disabled = !active.advance;
+    $('map5').textContent = active.advance
+      ? 'Ausgewählte Folie mit der nächsten Frage verknüpfen'
+      : 'Keine nächste Frage verfügbar';
     note('Fernbedienung verbunden · Runde ' + active.round);
   });
   handle('pair5', () => {

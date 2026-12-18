@@ -36,8 +36,14 @@ const key = () => require('node:crypto').randomBytes(20).toString('hex');
     await click(p, 'Anmelden');
     return p;
   };
-  const fit = async (p) =>
-    assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
+  const fit = async (p) => {
+    const overflow = await p.evaluate(() =>
+      [document.documentElement, ...document.querySelectorAll('dialog[open],dialog[open] form')]
+        .filter((el) => el.scrollWidth > el.clientWidth + 1)
+        .map((el) => [el.tagName, el.scrollWidth, el.clientWidth])
+    );
+    assert.deepEqual(overflow, []);
+  };
   const close = async (p) => click(p, 'Schließen');
   const save = async (p, name = 'Speichern') => {
     await click(p.locator('dialog'), name);
@@ -58,10 +64,27 @@ const key = () => require('node:crypto').randomBytes(20).toString('hex');
       await click(p, 'Frage senden');
       await p.waitForFunction(() => document.querySelector('#question').value === '');
     };
-    await ask(g, 'Neue Stellen?');
+    // Lose the response after SQLite has committed. Retrying must not create another submission.
+    let drop = true;
+    await g.route('**/api/events', async (r) => {
+      if (drop && r.request().postDataJSON().op === 'ask') {
+        drop = false;
+        const response = await r.fetch();
+        assert.equal(response.status(), 200);
+        return r.abort('failed');
+      }
+      return r.continue();
+    });
+    await g.locator('#question').fill('Neue Stellen?');
+    await click(g, 'Frage senden');
+    await click(g, 'Erneut versuchen');
+    await g.waitForFunction(() => document.querySelector('#question').value === '');
+    await g.unroute('**/api/events');
+    assert.equal(await g.locator('#inbox>div').count(), 1);
     await fit(g);
     const g2 = await open(link, 375);
     await ask(g2, 'Wie viele neue Stellen?');
+    await fit(g2);
     await h.waitForFunction(() => document.querySelectorAll('article').length === 2);
     await click(h, 'Seite auswählen');
     await click(h, '2 gemeinsam bearbeiten');
@@ -107,13 +130,41 @@ const key = () => require('node:crypto').randomBytes(20).toString('hex');
     await click(g, 'Ja');
     await g.getByText('1 · 100 %', { exact: true }).waitFor();
     await fit(g);
+    // Hidden questions and active polls must stay manageable without republishing them.
+    await click(h, 'Zurückhalten');
+    await g.locator('article').waitFor({ state: 'hidden' });
+    await stage
+      .locator('#spot')
+      .getByText(/Neue Stellen/)
+      .waitFor({ state: 'hidden' });
+    await h.getByText('Nachfrage · 1 Antwort · pausiert', { exact: true }).waitFor();
     await click(h, 'Nachfrage beenden');
+    await h.getByText('Nachfrage · 1 Antwort · beendet', { exact: true }).waitFor();
     await btn(h, 'Nachfrage beenden').waitFor({ state: 'hidden' });
+    await click(h, 'Freigeben');
+    await btn(h, 'Zurückhalten').waitFor();
     await click(h, 'Trennen');
     await h.waitForFunction(() => document.querySelectorAll('article').length === 2);
+    const first = h
+      .locator('article')
+      .filter({ has: h.getByRole('heading', { name: 'Neue Stellen?', exact: true }) });
+    const second = h
+      .locator('article')
+      .filter({ has: h.getByRole('heading', { name: 'Wie viele neue Stellen?', exact: true }) });
+    await click(first, 'Vergleichen');
+    await save(h, 'Gegenposition');
+    await click(second, 'Zurückhalten');
+    await click(first, 'Verbindung lösen');
+    await first.getByText(/Gegenposition/).waitFor({ state: 'hidden' });
+    await click(second, 'Freigeben');
+    await h.locator('article').last().getByRole('button', { name: 'Zurückhalten' }).waitFor();
     await click(h, 'Ablauf & Räume');
     await field(h, 'Phase').selectOption('live');
     await h.locator('dialog summary').click();
+    for (const width of [320, 375, 768, 1100]) {
+      await h.setViewportSize({ width, height: 820 });
+      await fit(h);
+    }
     await field(h, 'Fragen ab').fill('2020-03-01T10:00');
     await field(h, 'Abstimmung bis').fill('2099-12-01T18:30');
     await save(h);
@@ -154,6 +205,16 @@ const key = () => require('node:crypto').randomBytes(20).toString('hex');
       /Leitung A|nicht veröffentlichen|Bitte am Empfang/
     );
     await close(h);
+    // Role changes also apply while a private edit dialog is open.
+    await click(backup, 'Leitung zurückgeben');
+    await btn(h, 'Ablauf & Räume').waitFor();
+    await click(backup.locator('article').first(), 'Antwort & Status');
+    await field(backup, 'Interne Notiz').fill('NUR IM DIALOG');
+    await click(h, 'Team & Aufbewahrung');
+    await save(h, 'Zugang entziehen');
+    await backup.locator('dialog').waitFor({ state: 'hidden' });
+    await backup.locator('#event').waitFor({ state: 'hidden' });
+    assert.doesNotMatch(await backup.locator('body').textContent(), /Leitung A|nicht veröffentlichen/);
     await click(h, 'Übersicht');
     await h.locator('#name').fill('Geschlossene Runde');
     await h.locator('#access').selectOption('restricted');
@@ -165,11 +226,22 @@ const key = () => require('node:crypto').randomBytes(20).toString('hex');
     const priv = await open(privateLink);
     await ask(priv, 'Eingeladene Frage');
     await close(h);
+    await click(h, 'Einladungen');
+    await save(h, 'Widerrufen');
+    await priv.locator('#event').waitFor({ state: 'hidden' });
+    assert.doesNotMatch(await priv.locator('body').textContent(), /Eingeladene Frage/);
     await h.setViewportSize({ width: 320, height: 775 });
     await fit(h);
     await click(h, 'Team & Aufbewahrung');
     await fit(h);
-    await close(h);
+    await field(h, 'Tage ab jetzt · 0 hebt die Frist auf').fill('7');
+    await save(h, 'Frist setzen');
+    await h.getByText(/Automatische Löschung am/).waitFor();
+    await click(h, 'Team & Aufbewahrung');
+    await save(h, 'Veranstaltung löschen');
+    await h.locator('#dashboard').waitFor();
+    await h.locator('#events').getByText('Jahrestreffen').waitFor();
+    assert.doesNotMatch(await h.locator('#events').textContent(), /Geschlossene Runde/);
     await click(h, 'Abmelden');
     await h.locator('#key').waitFor();
     assert.deepEqual(errors, []);

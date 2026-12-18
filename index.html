@@ -3925,6 +3925,7 @@ body.projector #reviewBar5,body.projector #hostBar5{display:none!important}
 </div>
 </div>
 <div hidden id="guest"><div id="streamPlayer"></div>
+<button type="button" class="primary" id="retryCode5" hidden>Zugangscode eingeben</button>
 <div id="guestNav" class="seg" hidden role="group" aria-label="Mitmachen"><button id="gVote" aria-pressed="true">Abstimmen</button><button id="gQA" aria-pressed="false">Fragen &amp; Ideen</button></div>
 <div id="guestPoll">
 <div class="row"><div class="tag" id="groom"></div><b class="tick" id="guestTime" hidden></b></div><h1 id="gquestion" aria-live="polite"></h1>
@@ -4171,7 +4172,8 @@ body.projector #reviewBar5,body.projector #hostBar5{display:none!important}
     <h2>Werkzeuge</h2>
     <button class="dismiss" aria-label="Schließen">×</button>
   </div>
-<h3>Fragebogen mit Antwortpfaden</h3>
+<p hidden id="planToolsHint5">Im Modus „Nur Q&amp;A“ ist der Fragenplan ausgeblendet. Wähle „Moderiert“ oder „Eigenes Tempo“, um den Plan zu bearbeiten oder weiterzugeben.</p>
+<div id="planTools5"><h3>Fragebogen mit Antwortpfaden</h3>
 <p>Eine Bewertung führt zu drei unterschiedlichen Nachfragen. Alle Felder und Abschlussseiten lassen sich anpassen.</p>
 <div class="controls5"><button id="pulsePlan5">Vorher &amp; nachher</button><button id="segmentPlan5">Gruppenvergleich</button><button id="exitPlan5">Abschlussfeedback</button></div><button id="newPath" class="subtle">Feedback mit Verzweigungen</button>
 <h3>PDF oder PowerPoint importieren</h3>
@@ -4201,6 +4203,7 @@ body.projector #reviewBar5,body.projector #hostBar5{display:none!important}
     Plan laden
     <input type="file" id="planImport" accept="application/json" />
   </label>
+  </div>
   <a id="integrations" href="integrations/" target="_blank" rel="noopener">
     Einbindung in Präsentationen und Konferenzen
   </a>
@@ -7057,7 +7060,17 @@ function validRule5(ref, r) {
   if (option5(ref) && !ref.opts.some((x) => folded(x) === folded(r.value))) return false;
   return true;
 }
+const completionKeys5 = ['end', 'success', 'below'];
+function completionRefs5(q) {
+  return [q, q.en].flatMap((fields) =>
+    completionKeys5.flatMap((key) =>
+      [...(fields?.[key] || '').matchAll(/\{\{(\d+)\}\}/g)].map((m) => Number(m[1]) - 1)
+    )
+  );
+}
 function checkFlow5(q) {
+  if (q.flow && completionRefs5(q).some((i) => i < 0 || i >= q.parts.length))
+    return 'Bitte im Abschluss nur auf vorhandene Felder verweisen.';
   for (const [i, p] of q.parts.entries()) {
     const error = 'Feld ' + (i + 1) + ' · ';
     if (p.when) {
@@ -7202,10 +7215,12 @@ function validate4(q) {
         !Array.isArray(q.solutions) ||
         !q.solutions.length ||
         q.solutions.length > 12 ||
-        q.solutions.some((s) => !s.trim()) ||
+        q.solutions.some(
+          (s) => typeof s !== 'string' || s.split('|').some((x) => !x.trim() || x.trim().length > 100)
+        ) ||
         q.phrase.split('___').length !== q.solutions.length + 1
       )
-        return 'Je Lücke (___) eine Lösungszeile eintragen, maximal zwölf.';
+        return 'Je Lücke (___) eine Lösungszeile eintragen, maximal zwölf. Jede Alternative braucht 1 bis 100 Zeichen.';
     } else {
       if (!q.opts || q.opts.length > 16) return 'Bitte zwei bis 16 Begriffe verwenden.';
       if (
@@ -7377,10 +7392,13 @@ function outcome(q, values, en = false) {
     : q;
   if (score !== null) {
     const msg = local(q, score >= q.pass ? 'success' : 'below');
-    return { text: recall(localized, msg, values).replaceAll('{{sum}}', String(score)) };
+    return { text: recall(localized, msg.replaceAll('{{sum}}', String(score)), values) };
   }
   const p = q.parts.findLast(
-    (p, i) => p.end && follows(q, p, values) && (!p.required || values[i] != null || content(p))
+    (p, i) =>
+      (local(p, 'end') || p.endLink) &&
+      follows(q, p, values) &&
+      (!p.required || values[i] != null || content(p))
   );
   return {
     text: recall(
@@ -7718,8 +7736,21 @@ function validate(q) {
     return 'Bitte kleinere Zahlen wählen.';
   if (q.kind === 'guess' && q.solution !== '' && !inside(q.solution, q.min, q.max))
     return 'Die Lösung muss innerhalb des Bereichs liegen.';
+  if (
+    (q.kind === 'quiz' || (is(q, 'choice multi') && q.correct != null)) &&
+    (!Array.isArray(q.correct) || !unique(q.correct) || !q.correct.every((i) => indexOfOption(q, i)))
+  )
+    return 'Bitte die markierten Lösungen prüfen.';
   if (q.kind === 'quiz' && !q.correct.length) return 'Bitte eine richtige Antwort markieren.';
-  if (q.kind === 'written' && !q.solutions.trim()) return 'Bitte mindestens eine richtige Antwort angeben.';
+  if (q.kind === 'multi' && q.limit && q.correct?.length > q.limit)
+    return 'Die maximale Auswahl muss alle richtigen Optionen zulassen.';
+  if (
+    q.kind === 'written' &&
+    (typeof q.solutions !== 'string' ||
+      !q.solutions.trim() ||
+      q.solutions.split('\n').some((x) => x.trim().length > 240))
+  )
+    return 'Bitte mindestens eine richtige Antwort mit höchstens 240 Zeichen pro Zeile angeben.';
   if (quiz(q) && (!Number.isInteger(q.seconds) || !inside(q.seconds, 0, 600)))
     return 'Bitte 0 bis 600 Sekunden einstellen.';
   if (is(q, 'open ideas qa cloud') && (!Number.isInteger(q.limit) || !inside(q.limit, 1, 20)))
@@ -8438,9 +8469,7 @@ function launch() {
   });
 }
 function invite() {
-  const url = new URL(location.href);
-  url.search = '';
-  url.hash = 'join=' + room;
+  const url = new URL(urlWith('join=' + room));
   const qr = qrcode(0, 'M');
   qr.addData(url.href);
   try {
@@ -9059,6 +9088,10 @@ function mode(enable, only = false) {
   selectButton('only', qaOnly);
   $('planCard').hidden = qaOnly;
   $('onlyInfo').hidden = !qaOnly;
+  $('planTools5').hidden = qaOnly;
+  $('planToolsHint5').hidden = !qaOnly;
+  $('publish3').hidden = qaOnly;
+  $('newRoom').textContent = qaOnly ? 'Weiteren Q&A-Raum öffnen' : 'Raum mit diesem Plan öffnen';
   $('qaOn').disabled = qaOnly;
   $('phoneChoice').hidden = qaOnly;
   $('perTab').closest('label').hidden = qaOnly;
@@ -9075,6 +9108,7 @@ function mode(enable, only = false) {
       ? 'Quiz und Bestenliste benötigen einen gemeinsamen Start. Wähle „Moderiert“ oder entferne die Quizfolien.'
       : '';
   $('go').disabled = !!$('planError').textContent || plan.length === 0;
+  $('qaConfig').onclose?.();
 }
 function showPlan(target, dir) {
   $('queue').replaceChildren();
@@ -9283,7 +9317,10 @@ function applyQuestion(e) {
     return;
   }
   if (editing === null) plan.push(q);
-  else plan[editing] = q;
+  else {
+    if (notes5.has(plan[editing])) notes5.set(q, notes5.get(plan[editing]));
+    plan[editing] = q;
+  }
   $('builder').close();
   showPlan();
 }
@@ -9447,6 +9484,10 @@ function released() {
     .map(publicPost)
     .sort(sortedQA);
 }
+function stillPublic5({ id, text }) {
+  const post = thread(id);
+  return post?.status === 'approved' && post.text === text;
+}
 function topWall() {
   const all = orderQuestions5(released(), wallOrder5);
   if (focus5) {
@@ -9484,6 +9525,7 @@ function qaRefresh(...items) {
     if (items.some((p) => p.authors?.has(id) || p.comments?.some((x) => x.author === id))) receipts5(id, c);
   }
   refreshBoard();
+  if ($('context5').open) refreshQA5?.();
   changed();
   teamSync();
 }
@@ -9645,7 +9687,7 @@ function commandQA(cmd, from) {
       for (const c of people.values()) send(c, { type: 'qaPause', paused });
     } else {
       settings.automatic = cmd.value;
-      for (const [id, c] of people) syncQA(id, c);
+      for (const c of people.values()) send(c, { type: 'qaPolicy', automatic: settings.automatic });
     }
     qaRefresh();
     return;
@@ -9688,6 +9730,8 @@ function commandQA(cmd, from) {
       b.sources.length !== cmd.n2
     )
       return respond('Die Fragen wurden inzwischen geändert. Bitte erneut prüfen.');
+    if (preview.count !== cmd.count || preview.overlap !== cmd.overlap)
+      return respond('Die Stimmen haben sich geändert. Bitte die Zusammenführung erneut prüfen.');
     joinThreads(p, b);
     qaRefresh(b, p);
     respond(
@@ -9730,6 +9774,7 @@ function commandQA(cmd, from) {
           : 'Dein Kommentar wurde nicht veröffentlicht.'
     });
   } else return;
+  if (p.task5 && ['reply', 'done'].includes(op)) p.task5.status = decisionStatus5(p);
   qaRefresh(p);
 }
 function moderateQA(op, p, extra = {}) {
@@ -9756,8 +9801,14 @@ function mergeDialog(target, initial) {
   if (initial) select.value = initial;
   select.onchange = () => {
     const b = thread(select.value);
-    if (!isThread(b)) return;
+    $('mergeConfirm').disabled = true;
+    if (!isThread(b)) {
+      $('mergeCount').textContent = 'Diese Frage ist nicht mehr verfügbar. Wähle eine andere Frage.';
+      $('associate5').replaceChildren();
+      return;
+    }
     mergeState = {
+      targetId: target.id,
       other: b.id,
       before: target.status,
       after: b.status,
@@ -9786,12 +9837,21 @@ function mergeDialog(target, initial) {
       !confirm('Die Aussagen unterscheiden sich. Stimmen trotzdem zusammenführen?')
     )
       return;
+    if (!helper) {
+      const latest = mergePreview(target, thread(mergeState.other));
+      if (latest && (latest.count !== mergeState.count || latest.overlap !== mergeState.overlap)) {
+        showMergeCount(latest);
+        $('mergeCount').textContent = 'Stimmen geändert. Bitte erneut prüfen. ' + $('mergeCount').textContent;
+        return;
+      }
+    }
     moderateQA('merge', target, mergeState);
     $('mergeDialog').close();
   };
   $('mergeDialog').showModal();
 }
 function showMergeCount({ count, overlap }) {
+  Object.assign(mergeState, { count, overlap });
   $('mergeCount').textContent =
     count + ' gemeinsame ' + (count === 1 ? 'Stimme' : 'Stimmen') + ' · ' + overlap + ' doppelt';
   $('mergeConfirm').disabled = false;
@@ -9861,6 +9921,11 @@ function refreshBoard() {
   $('inbox').textContent = n ? '' : 'Keine offenen Beiträge.';
   if (!helper && posts.size >= 450)
     node($('inbox'), 'p', 'Noch ' + (500 - posts.size) + ' von 500 Beitragsplätzen im Raum.');
+  const expanded = new Set(
+    [...$('published').querySelectorAll('details[open]')].map(
+      (d) => d.closest('article').dataset.key + ':' + d.className
+    )
+  );
   $('published').textContent = list.length ? '' : 'Noch keine veröffentlichten Beiträge.';
   for (const p of pending) {
     const actions = postCard($('inbox'), { ...p, comments: [] });
@@ -9876,6 +9941,7 @@ function refreshBoard() {
   for (const item of list) {
     const p = thread(item.id),
       actions = postCard($('published'), item);
+    actions.parentElement.dataset.key = item.id;
     button(
       actions,
       p.pinned ? 'Lösen' : 'Hervorheben',
@@ -9907,6 +9973,9 @@ function refreshBoard() {
       moderateQA('done', p, { value: !p.answered })
     );
     mergeAction(actions, p, items);
+    for (const detail of actions.parentElement.querySelectorAll('details')) {
+      detail.open = expanded.has(item.id + ':' + detail.className);
+    }
     button(
       actions,
       'Entfernen',
@@ -9918,13 +9987,56 @@ function refreshBoard() {
     );
   }
 }
-let guestQAOptions = {};
+let guestQAOptions = {},
+  pendingQuestion5 = null,
+  pendingComment5 = null;
+function resetSending5() {
+  clearTimeout(pendingQuestion5?.timer);
+  clearTimeout(pendingComment5?.timer);
+  if (pendingComment5)
+    $('commentStatus').textContent =
+      'Empfang unbestätigt. Bitte prüfe „Meine Beiträge“, bevor du erneut sendest.';
+  if (pendingQuestion5)
+    $('postStatus').textContent =
+      'Empfang unbestätigt. Bitte prüfe „Meine Beiträge“, bevor du erneut sendest.';
+  pendingQuestion5 = pendingComment5 = null;
+  $('commentForm').querySelector('.primary').disabled = false;
+  $('commentBody').readOnly = false;
+}
+function submitComment5(p) {
+  if (pendingComment5) return;
+  const text = clean($('commentBody').value, 280);
+  const label = $('commentStatus');
+  if (!text) {
+    label.textContent = 'Bitte gib einen Kommentar ein.';
+    return;
+  }
+  if (!guestFeed.has(p.id)) {
+    label.textContent = 'Die Frage ist nicht mehr verfügbar. Du kannst deinen Text noch kopieren.';
+    return;
+  }
+  if (!online || paused || sessionEnded) {
+    label.textContent = paused
+      ? 'Eingang pausiert. Bitte warte auf die Freigabe.'
+      : 'Keine Verbindung zur Leitung.';
+    return;
+  }
+  pendingComment5 = { key: p.id, timer: setTimeout(recover, 8000) };
+  $('commentBody').readOnly = true;
+  $('commentForm').querySelector('.primary').disabled = true;
+  label.textContent = 'Wird eingereicht …';
+  if (!send(channel, { type: 'comment', key: p.id, name: $('qaName').value, text })) recover();
+}
 function showFeed() {
   const list = byTopic(orderQuestions5([...guestFeed.values()], $('order5').value), 'guestFilter');
   const opened = new Set(
     [...$('questionsFeed').querySelectorAll('details[open]')].map((e) => e.closest('article').dataset.key)
   );
-  $('questionsFeed').textContent = list.length ? '' : 'Noch keine veröffentlichten Beiträge.';
+  $('questionsFeed').textContent = list.length
+    ? ''
+    : guestFeed.size
+      ? 'Keine Fragen in dieser Auswahl. Ändere die Reihenfolge oder das Thema.'
+      : 'Noch keine veröffentlichten Beiträge.';
   for (const p of list) {
     const actions = postCard($('questionsFeed'), p);
     actions.parentElement.dataset.key = p.id;
@@ -9951,23 +10063,13 @@ function showFeed() {
           $('commentBody').value = '';
           $('commentForm').onsubmit = (e) => {
             e.preventDefault();
-            if (!guestFeed.has(p.id) || !online || paused) {
-              $('commentStatus').textContent = 'Frage oder Verbindung nicht mehr verfügbar.';
-              return;
-            }
-            send(channel, {
-              type: 'comment',
-              key: p.id,
-              name: $('qaName').value,
-              text: $('commentBody').value
-            });
-            $('commentDialog').close();
+            submitComment5(p);
           };
           $('commentStatus').textContent = '';
           $('commentDialog').showModal();
         },
         'link'
-      ).disabled = !online || paused || sessionEnded;
+      ).disabled = !online || paused || sessionEnded || !!pendingComment5;
   }
   suggestExisting();
 }
@@ -10064,16 +10166,18 @@ function byTopic(list, field) {
 
 function qaMessage(m) {
   if (m.type === 'qaReceipts5') return showReceipts5(m);
-  if (m.type === 'qaReset') {
-    guestFeed.clear();
-    guestQAOptions = m;
-    $('nameLabel').hidden = !m.names;
+  if (m.type === 'qaReset' || m.type === 'qaPolicy') {
+    if (m.type === 'qaReset') {
+      guestFeed.clear();
+      guestQAOptions = m;
+      $('nameLabel').hidden = !m.names;
+    } else guestQAOptions.automatic = m.automatic;
     $('qaPolicy').textContent =
       (m.automatic
         ? 'Beiträge erscheinen direkt. Der Wortfilter kann sie zurückhalten.'
         : 'Die Moderation prüft deinen Beitrag vor der Veröffentlichung.') +
       ' Bitte keine sensiblen Daten eingeben.';
-    paused = m.paused;
+    if (m.type === 'qaReset') paused = m.paused;
     updateAsk();
     showFeed();
   } else if (m.type === 'qaPause') {
@@ -10081,7 +10185,21 @@ function qaMessage(m) {
     updateAsk();
     showFeed();
   } else if (m.type === 'qaStatus') {
-    if (m.accepted && !m.comment) {
+    if (m.comment && pendingComment5) {
+      clearTimeout(pendingComment5.timer);
+      pendingComment5 = null;
+      $('commentForm').querySelector('.primary').disabled = false;
+      $('commentBody').readOnly = false;
+      $('commentStatus').textContent = m.message;
+      if (m.accepted) $('commentDialog').close();
+      showFeed();
+    }
+    const submitted = pendingQuestion5;
+    if (!m.comment && typeof m.accepted === 'boolean') {
+      clearTimeout(submitted?.timer);
+      pendingQuestion5 = null;
+    }
+    if (m.accepted && !m.comment && submitted?.text === $('postText').value) {
       $('postText').value = '';
       suggestExisting();
       clearSpot5();
@@ -10097,14 +10215,16 @@ function qaMessage(m) {
   }
 }
 function updateAsk() {
-  $('post').disabled = paused || !online || sessionEnded;
+  $('post').disabled = paused || !online || sessionEnded || !!pendingQuestion5;
   $('post').textContent = sessionEnded
     ? 'Sitzung beendet'
-    : paused
-      ? 'Eingang pausiert'
-      : online
-        ? 'Einreichen'
-        : 'Warte auf Verbindung';
+    : pendingQuestion5
+      ? 'Wird eingereicht …'
+      : paused
+        ? 'Eingang pausiert'
+        : online
+          ? 'Einreichen'
+          : 'Warte auf Verbindung';
 }
 function guestTab(qa) {
   $('guestPoll').hidden = qa;
@@ -10117,8 +10237,19 @@ function guestTab(qa) {
   }
 }
 let reviewState, reviewedCard;
+// A skipped optional text field is not a contribution awaiting approval.
+function hasReviewContent5(q, v) {
+  if (q.slide?.kind !== 'survey') return true;
+  return q.slide.parts.some(
+    (part, i) =>
+      is(part, 'open short cloud') && [v?.[i]].flat().some((x) => typeof x === 'string' && x.trim())
+  );
+}
 function unreviewed(c) {
-  return c.votes.size - c.approved.size - c.rejected.size;
+  let n = 0;
+  for (const [id, value] of c.votes)
+    if (!c.rejected.has(id) && !c.approved.has(id) && hasReviewContent5(c.q, value)) n++;
+  return n;
 }
 function openReview(card) {
   const c = card || reviewedCard || active();
@@ -10132,7 +10263,7 @@ function openReview(card) {
   root.replaceChildren();
   let pendingCount = 0;
   for (const [id, value] of c.votes) {
-    if (c.rejected.has(id)) continue;
+    if (c.rejected.has(id) || !hasReviewContent5(c.q, value)) continue;
     const approved = c.approved.has(id);
     if (!approved) pendingCount++;
     const line = section(root, 'reviewLine', 'article');
@@ -10198,7 +10329,7 @@ function reviewItems5() {
     for (const card of cards) {
       if (!card.opened || !reviewable(card.q)) continue;
       for (const [id, value] of card.votes) {
-        if (!card.approved.has(id) && !card.rejected.has(id))
+        if (!card.approved.has(id) && !card.rejected.has(id) && hasReviewContent5(card.q, value))
           review.push({ type: 'Frage ' + card.n + ' · ' + card.q.question, card, id, value });
       }
     }
@@ -10360,8 +10491,9 @@ function setupQA() {
       $('postStatus').textContent = 'Bitte gib einen Beitrag ein.';
       return;
     }
-    if (!online || paused || sessionEnded) return;
-    $('post').disabled = true;
+    if (!online || paused || sessionEnded || pendingQuestion5) return;
+    pendingQuestion5 = { text: $('postText').value, timer: setTimeout(recover, 8000) };
+    updateAsk();
     $('postStatus').textContent = 'Wird eingereicht …';
     if (!send(channel, { type: 'ask', text, name: $('qaName').value, spot: draftSpot5 })) recover();
   };
@@ -10728,7 +10860,7 @@ function reportBody(el, data, live = false) {
       );
     }
     for (const p of r.beitraege || []) node(item, 'p', p.text + (p.anzahl > 1 ? ' × ' + p.anzahl : ''));
-    if (r.freigegeben != null && !r.beitraege) node(item, 'small', 'Auswertung ohne Textinhalte.');
+    if (r.freigegeben != null && !data.texteEnthalten) node(item, 'small', 'Auswertung ohne Textinhalte.');
     if (live && r.freigegeben != null) {
       const c = cards[r.nummer - 1];
       button(item, 'Beiträge prüfen (' + unreviewed(c) + ')', () => openReview(c), 'link');
@@ -10762,7 +10894,6 @@ function summaryView() {
   if (!started) return;
   const data = report();
   $('exportMore').hidden = false;
-  $('tabExcel').hidden = !perTab;
   $('metrics').replaceChildren();
   renderAnalytics(data);
   const metric = (n, title) => {
@@ -11153,7 +11284,7 @@ function drawView(v) {
     $('high').textContent = v.slide?.high ?? v.high;
     for (const row of v.info.rows) {
       const el = node($('labels'), 'div', row.name);
-      node(el, 'small', row.num + ' · ' + row.pct + ' %');
+      node(el, 'small', v.slide ? (v.percent ? row.pct + ' %' : row.num) : row.num + ' · ' + row.pct + ' %');
     }
   } else if (v.leaders) showLeaderboard(v.leaders, root);
   else if (v.slide) drawSlide(root, v);
@@ -11173,7 +11304,8 @@ function drawView(v) {
     if (v.kind === 'scale') node(root, 'p', '1 · ' + v.low + '   –   ' + v.scale + ' · ' + v.high);
   }
   if (projector) {
-    $('enlarge').hidden = v.ended;
+    $('enlarge').hidden = v.ended || !$('qr').firstElementChild;
+    if (v.ended && $('big').open) $('big').close();
     $('note').textContent = v.ended
       ? 'Die Teilnahme ist beendet.'
       : v.mic
@@ -11196,7 +11328,9 @@ function drawView(v) {
           : 'Jetzt mitmachen';
     $('phase').textContent = v.ended
       ? 'Sitzung beendet'
-      : 'Auf dem Handy Fragen einreichen und unterstützen.';
+      : v.paused
+        ? 'Du kannst weiterhin für veröffentlichte Fragen stimmen.'
+        : 'Auf dem Handy Fragen einreichen und unterstützen.';
     $('canvasArea').hidden = true;
     $('average').hidden = true;
     $('timer').hidden = true;
@@ -11227,6 +11361,8 @@ function render() {
   reviewHub5();
   $('insights5').hidden = !started;
   $('analytics5').hidden = qaOnly;
+  if (projection5 && !analyze5(projection5)) projection5 = null;
+  if ($('compare5').open) refreshComparison5?.();
   $('return5').hidden = !projection5;
   $('signals5').textContent = signalSummary5(active());
   drawView(v.waiting ? { ...v, question: active().q.question } : v);
@@ -11401,6 +11537,7 @@ function current(id, c) {
     kind: q.type,
     question: q.question,
     value: state.votes.get(keyFor(state, id)) ?? null,
+    signal5: state.pulses5?.get(id) ?? -1,
     locked: state.locked,
     waiting: state.waiting,
     audio: audioOK(q),
@@ -11420,7 +11557,7 @@ function current(id, c) {
   info.results =
     phoneResults && state.visible && info.value !== null && !(q.slide && is(q.slide, 'form podium'));
   if (q.type === 'scale') Object.assign(info, { scale: q.scale, left: q.left, right: q.right });
-  if (reviewable(q))
+  if (reviewable(q) && hasReviewContent5(q, info.value))
     info.moderation = state.approved.has(id) ? 'approved' : state.rejected.has(id) ? 'hidden' : 'pending';
   if (q.type === 'quiz') {
     info.alias = aliases.get(id);
@@ -11562,7 +11699,13 @@ function accept(c) {
       if (m.type === 'modPreview') {
         const result = mergePreview(thread(m.key), thread(m.other));
         if (result)
-          send(c, { type: 'modPreview', other: m.other, count: result.count, overlap: result.overlap });
+          send(c, {
+            type: 'modPreview',
+            key: m.key,
+            other: m.other,
+            count: result.count,
+            overlap: result.overlap
+          });
       }
       return;
     }
@@ -11643,7 +11786,11 @@ function accept(c) {
       if (!card?.opened) return;
       card.pulses5 ??= new Map();
       if (m.value === -1) card.pulses5.delete(id);
-      else card.pulses5.set(id, m.value);
+      else {
+        card.pulses5.set(id, m.value);
+        engaged.add(id);
+      }
+      send(c, { type: 'signalAck5', round: m.round, value: m.value });
       changed();
       return;
     }
@@ -11702,7 +11849,13 @@ function changed() {
   if (!reportJob)
     reportJob = setTimeout(() => {
       reportJob = null;
-      if (currentTab === 'reports') summaryView();
+      if (currentTab === 'reports') {
+        summaryView();
+        if ($('exportDialog').open) {
+          $('tabExcel').hidden = !perTab || privateBreakdown().length === 1;
+          paintReport(false);
+        }
+      }
       save();
     }, 150);
 }
@@ -11751,6 +11904,7 @@ function questStats5(c) {
   const logs = [...(c.questLog5?.values() || [])];
   return {
     count: logs.length,
+    finished: logs.filter((x) => !x.values.includes(null)).length,
     steps: c.q.slide.solutions.map((_, i) => logs.filter((x) => x.values[i] !== null).length)
   };
 }
@@ -11826,7 +11980,7 @@ function begin() {
   sessionStart = new Date().toISOString();
   allowQA = qaOnly || $('qaOn').checked;
   keepText = $('withText').checked;
-  saveForms = $('withForms').checked;
+  saveForms = !qaOnly && $('withForms').checked;
   perTab = !qaOnly && $('perTab').checked;
   phoneResults = !qaOnly && $('phoneResults').checked;
   $('toggleWall').hidden = qaOnly;
@@ -12104,6 +12258,10 @@ function editOptions(root, q, refresh) {
       () => {
         move(q.opts, i, -1);
         move(q.pics, i, -1);
+        if (q.en?.opts) {
+          q.en.opts = q.opts.map((_, j) => q.en.opts[j] || '');
+          move(q.en.opts, i, -1);
+        }
         if (q.correct) q.correct = q.correct.map((j) => (j === i ? i - 1 : j === i - 1 ? i : j));
         refresh();
       },
@@ -12116,6 +12274,7 @@ function editOptions(root, q, refresh) {
       () => {
         q.opts.splice(i, 1);
         q.pics.splice(i, 1);
+        q.en?.opts?.splice(i, 1);
         if (q.correct) q.correct = q.correct.filter((j) => j !== i).map((j) => (j > i ? j - 1 : j));
         refresh();
       },
@@ -12140,6 +12299,7 @@ function configure(root, q, nested = false) {
     if (mediaPlay5(q)) clearPlayer5(root);
     root.replaceChildren();
     configure(root, q, nested);
+    if (nested) root.echoOptionsChanged?.();
   };
   const bind = (box, key, label, type = 'text', limit) =>
     input(box, label, q[key], (v) => (q[key] = v), type, limit);
@@ -12237,7 +12397,7 @@ function configure(root, q, nested = false) {
     if (mediaPlay5(q)) editMedia5(root, q, refresh);
     else toggle('wait', 'Auf Startsignal warten');
     if (q.kind === 'written') bind(root, 'solutions', 'Richtige Antworten · eine je Zeile', 'area', 1500);
-    bind(root, 'seconds', 'Zeit in Sekunden · 0 ohne Zeitlimit', 'number');
+    const timer = bind(root, 'seconds', 'Zeit in Sekunden · 0 ohne Zeitlimit', 'number');
     if (questPlay5(q))
       el(root, 'p', '', 'Die erste Antwort pro Truhe bzw. jeder gelöste Code wird sofort gespeichert.');
     else if (q.play5 === 'riddle') {
@@ -12248,7 +12408,15 @@ function configure(root, q, nested = false) {
         '',
         'Die erste Kachel erscheint beim Start. Mit jeder weiteren Kachel sinkt die Punktzahl für eine richtige Antwort von 9 bis 1. Hinweise werden schrittweise eingeblendet. Die Bildbeschreibung folgt erst bei der Auflösung.'
       );
-    } else toggle('bonus', 'Zeitbonus aktivieren · bis zu 1.000 Punkte je Aufgabe');
+    } else {
+      const bonus = toggle('bonus', 'Zeitbonus bei Zeitlimit · bis zu 1.000 Punkte je Aufgabe');
+      const timed = () => {
+        bonus.disabled = !(q.seconds > 0);
+        if (bonus.disabled) bonus.checked = q.bonus = false;
+      };
+      timer.addEventListener('input', timed);
+      timed();
+    }
   }
   if (is(q, 'text intro')) bind(root, 'body', 'Inhalt · ein Punkt je Zeile', 'area', 3000);
   if (q.kind === 'video')
@@ -12281,8 +12449,12 @@ function configure(root, q, nested = false) {
           q,
           [],
           (p) => {
+            const first = !q.target;
             q.target = [...p, ...(q.target?.slice(2) || [20, 20])];
-            refresh();
+            if (first) {
+              refresh();
+              root.querySelector('.pinBox')?.focus({ preventScroll: true });
+            } else target(box, q.target);
           },
           true
         );
@@ -12407,7 +12579,7 @@ function configure(root, q, nested = false) {
               : 'immer',
             p.prior != null ? 'Optionen aus #' + (p.prior + 1) : '',
             p.score ? 'Σ' : '',
-            p.end ? '→ Abschluss' : '',
+            p.end || p.endLink || (q.bilingual && p.en?.end) ? '→ Abschluss' : '',
             q.bilingual && !p.en?.title ? 'EN fehlt' : ''
           ]
             .filter(Boolean)
@@ -12444,17 +12616,30 @@ function configure(root, q, nested = false) {
           '↑',
           () => {
             if (!reorderParts(q, i, false)) return;
-            rebuild(i - 1);
+            refresh();
+            const entry = root.querySelector('.fields').children[i - 1];
+            entry.open = true;
+            entry.querySelector('summary').focus();
           },
           '',
           'Nach oben'
         ).disabled = !i;
         btn(line, 'Entfernen', () => {
           if (!reorderParts(q, i, true)) return;
-          rebuild();
+          refresh();
         }).disabled = q.parts.length === 1;
         const sub = el(d, 'div');
         configure(sub, p, true);
+        sub.echoOptionsChanged = () => {
+          const previous = d.querySelector('.translation5');
+          if (previous) {
+            const open = previous.open;
+            previous.remove();
+            translation5(d, p);
+            d.querySelector('.translation5').open = open;
+          }
+          updateMap();
+        };
         if (q.flow) {
           editPath(d, q, p, i, () => rebuild(i));
           if (q.kind === 'survey' && is(p, 'short open')) {
@@ -12494,6 +12679,7 @@ function configure(root, q, nested = false) {
       root,
       '+ Feld hinzufügen',
       () => {
+        if (q.parts.length >= 50) return alert('Die Umfrage enthält bereits 50 Felder.');
         q.parts.push(make(form ? 'short' : 'choice'));
         rebuild(q.parts.length - 1);
       },
@@ -12580,7 +12766,9 @@ function previewSlide(q) {
           trace.replaceChildren();
           const route = q.parts.flatMap((p, i) => (follows(q, p, value) ? [i + 1] : []));
           el(trace, 'b', '', 'Getesteter Pfad · ' + route.join(' → '));
-          el(trace, 'p', '', outcome(q, value, input.english()).text);
+          const end = outcome(q, value, input.english());
+          el(trace, 'p', '', end.text);
+          if (end.url) el(trace, 'small', '', 'Abschlusslink · ' + end.url);
           el(trace, 'p', '', 'Vorschau · Es werden keine Eingaben übertragen.');
         }
         render([value]);
@@ -12652,7 +12840,7 @@ function pinBox(root, q, points, fn, reveal = false) {
         dot(box, p);
         fn(p);
       },
-      points[0]
+      points[0] || (reveal && q.target ? q.target.slice(0, 2) : null)
     );
   if (reveal && q.target) target(box, q.target);
   return box;
@@ -12877,8 +13065,18 @@ function ballot(root, q, initial, onChange = () => {}) {
     const total = el(root, 'strong', 'balance'),
       fields = [];
     const refresh = () => {
-      total.textContent = 100 - sum(value.map((v) => Number(v) || 0)) + ' Punkte übrig';
-      total.classList.toggle('error', sum(value) > 100);
+      const used = sum(value),
+        valid = value.every((v) => Number.isInteger(v) && inside(v, 0, 100));
+      total.textContent = !valid
+        ? 'Bitte ganze Zahlen von 0 bis 100 eintragen.'
+        : used > 100
+          ? used - 100 + ' Punkte zu viel'
+          : 100 - used + ' Punkte übrig';
+      total.classList.toggle('error', !valid || used > 100);
+      fields.forEach((f, i) => {
+        f.previousElementSibling.disabled = value[i] <= 0;
+        f.nextElementSibling.disabled = value[i] >= 100 || (valid && used >= 100);
+      });
     };
     q.opts.forEach((s, i) => {
       const row = el(root, 'div', 'allocation');
@@ -13340,21 +13538,20 @@ function paint(root, q, r, n, { reveal = false, percent = false, mode = '', part
       el(root, 'p', '', 'Noch keine Quizpunkte.');
       return;
     }
+    let place = 0;
+    const ranked = r.rows.map((row, i) => {
+      if (!i || row.value !== r.rows[i - 1].value) place = i + 1;
+      return { ...row, label: place + '. ' + row.label, place };
+    });
     const box = el(root, 'div', view === 'podium' ? 'podium' : '');
     if (view === 'podium')
-      r.rows.slice(0, 3).forEach((a, i) => {
+      ranked.slice(0, 3).forEach((a) => {
         const s = el(box, 'div');
-        el(s, 'b', '', i + 1 + '. ' + a.label);
-        el(s, 'div', '', a.value + ' Pkt.');
+        s.style.minHeight = [0, 160, 115, 90][a.place] + 'px';
+        el(s, 'b', '', a.label);
+        el(s, 'div', '', pretty(a.value) + ' Pkt.');
       });
-    if (view !== 'podium' || r.rows.length > 3)
-      graph(
-        root,
-        r.rows
-          .slice(view === 'podium' ? 3 : 0)
-          .map((a, i) => ({ ...a, label: i + (view === 'podium' ? 4 : 1) + '. ' + a.label })),
-        'list'
-      );
+    if (view !== 'podium' || ranked.length > 3) graph(root, ranked.slice(view === 'podium' ? 3 : 0), 'list');
     return;
   }
   if (is(q, 'classic rating scales guess')) {
@@ -13469,7 +13666,7 @@ function paint(root, q, r, n, { reveal = false, percent = false, mode = '', part
   if (reveal) {
     const sol =
       q.kind === 'written'
-        ? q.solutions.split('\n').join(' / ')
+        ? q.solutions?.split('\n').join(' / ')
         : q.kind === 'guess'
           ? q.solution
           : q.correct?.map((i) => q.opts[i]).join(' · ');
@@ -13538,7 +13735,10 @@ function saveSlide(s, i) {
   if (i === null) {
     if (plan.length >= 50) return;
     plan.push(q);
-  } else plan[i] = q;
+  } else {
+    if (notes5.has(plan[i])) notes5.set(q, notes5.get(plan[i]));
+    plan[i] = q;
+  }
   showPlan();
 }
 function editFormat(i = null, s = null) {
@@ -13570,6 +13770,7 @@ function setupFormats() {
   };
   $('layout').onchange = (e) => {
     active().q.slide.view = e.target.value;
+    if (active().q.slide.kind === 'podium') syncAll();
     render();
     changed();
   };
@@ -13888,7 +14089,7 @@ function slideControls(c) {
       setTile5(c, (c.tileStep5 || 0) + 1);
     };
   }
-  $('slideTools').hidden = !s || !started || sessionEnded || qaOnly;
+  $('slideTools').hidden = !s || !started || sessionEnded || qaOnly || leaderView;
   if ($('slideTools').hidden) return;
   const dropdown = (id, items, val) => {
     const select = $(id);
@@ -14209,6 +14410,7 @@ function setTile5(c, step) {
     c.pendingTile5 = false;
     if (sessionEnded || c !== active() || c.visible || (c.locked && !c.waiting)) return;
     c.masked5 = tileBitmap5(image, step);
+    c.missingImage5 = false;
     c.tileStep5 = step;
     if (!c.waiting) syncAll();
     render();
@@ -14237,7 +14439,7 @@ function drawSlide(root, v) {
       const stats = s.questStats5;
       if (s.image) photo(root, s.image, s.alt);
       if (s.desc) el(root, 'p', '', s.desc);
-      el(root, 'p', 'playNote5', stats.count + ' gestartet · ' + v.info.total + ' fertig');
+      el(root, 'p', 'playNote5', stats.count + ' gestartet · ' + stats.finished + ' fertig');
       el(root, 'small', '', s.play5 === 'escape' ? 'Geöffnete Schlösser' : 'Geöffnete Truhen');
       graph(
         root,
@@ -14370,15 +14572,27 @@ function playQuest5(root, s, view, dispatch) {
     const mark = el(
       bar,
       'span',
-      t.hit ? 'won5' : t.done ? 'missed5' : t.clue ? 'available5' : '',
+      t.hit ? 'won5' : t.done ? 'missed5' : t.clue && !view.closed ? 'available5' : '',
       t.hit ? '✓' : t.done ? '×' : String(i + 1)
     );
     mark.setAttribute(
       'aria-label',
       (escape ? 'Schloss ' : 'Insel ') +
         (i + 1) +
-        (t.hit ? ' gelöst' : t.done ? ' leer' : t.clue ? ' offen' : ' gesperrt')
+        (t.hit
+          ? ' gelöst'
+          : t.done
+            ? ' leer'
+            : view.closed
+              ? ' nicht abgeschlossen'
+              : t.clue
+                ? ' offen'
+                : ' gesperrt')
     );
+  }
+  if (view.closed && done < n) {
+    el(root, 'p', 'playNote5', 'Runde beendet · ' + solved + ' von ' + n + ' Punkten.');
+    return;
   }
   const note = el(root, 'p', 'playNote5', view.feedback);
   note.setAttribute('role', 'status');
@@ -14466,7 +14680,7 @@ function guestInput(s) {
     paint(root, s, { rows: guestInfo.ranking || [] }, 0);
     return;
   }
-  if (quiz(s) && !guestInfo.played && !guestInfo.team5)
+  if (quiz(s) && !guestInfo.locked && !guestInfo.played && !guestInfo.team5)
     input(root, 'Quizname (öffentlich, optional)', guestName, (v) => (guestName = v), 'text', 28);
   if (questPlay5(s) && guestInfo.game5) {
     playQuest5(root, s, guestInfo.game5, (index, answer) => {
@@ -14502,7 +14716,11 @@ function slideQuestion(info, c, id) {
   const s = c.q.slide;
   if (c.waiting) return;
   info.slide = publicQuestion(s);
-  if (questPlay5(s)) info.game5 = questView5(s, c.questLog5?.get(id) || newQuest5(s));
+  if (questPlay5(s))
+    info.game5 = {
+      ...questView5(s, c.questLog5?.get(id) || newQuest5(s)),
+      closed: c.locked
+    };
   if (s.play5 === 'riddle') Object.assign(info.slide, riddleView5(c, c.visible));
   if (s.kind === 'form') info.saveForms = saveForms;
   if (s.kind === 'podium') info.ranking = highScores().map((r) => ({ label: r.name, value: r.points }));
@@ -14512,9 +14730,11 @@ function slideQuestion(info, c, id) {
   }
   if (quiz(s)) {
     info.alias = aliases.get(id);
-    info.played = cards.some((x) => x.q.type === 'quiz' && x.votes.has(id));
+    info.played = !!c.questLog5?.has(id) || cards.some((x) => x.q.type === 'quiz' && x.votes.has(id));
   }
   if (c.visible && (quiz(s) || c.resolved)) {
+    if (s.kind === 'pin' && s.target) info.slide.target = s.target;
+    if (quiz(s)) info.roundPoints5 = c.scores.get(id) || 0;
     if (s.play5 === 'riddle') info.tileScore5 = c.scores.get(id) || 0;
     const sol = keyed(s)
       ? solution4(s)
@@ -14722,7 +14942,8 @@ function showVoteStatus(m) {
       : 'Die Moderation startet gleich das Quiz.';
   else if (m.feedback)
     label =
-      m.feedback + (m.tileScore5 ? ' · ' + m.tileScore5 + (m.tileScore5 === 1 ? ' Punkt' : ' Punkte') : '');
+      m.feedback.trim() +
+      (m.roundPoints5 != null ? ' · ' + m.roundPoints5 + (m.roundPoints5 === 1 ? ' Punkt' : ' Punkte') : '');
   else if (m.solution) {
     label =
       (confirmed === m.solution
@@ -14857,6 +15078,8 @@ function message(m) {
     status('Beendet');
     $('groom').textContent = 'Vielen Dank';
     $('gquestion').textContent = 'Die Sitzung ist beendet.';
+    resetSending5();
+    $('commentDialog').close();
     $('answerCard').hidden = true;
     $('guestNav').hidden = true;
     $('signal5').hidden = true;
@@ -14887,6 +15110,10 @@ function message(m) {
   }
   if (m.type === 'reactions' && m.round === round && guestQ?.slide) {
     guestWall(m.items);
+    return;
+  }
+  if (m.type === 'signalAck5') {
+    if (m.round === round) markSignal5(m.value);
     return;
   }
   if (m.type === 'stats') {
@@ -14926,6 +15153,9 @@ function message(m) {
   const changedQuestion = m.round !== round || !guestInfo || guestInfo.type === 'board' || offlineShown;
   const reset =
     m.questAck5 ||
+    (q.slide?.kind === 'podium' && q.slide.view !== guestQ?.slide?.view) ||
+    (q.slide?.kind === 'pin' && m.locked && !same(choice, m.value)) ||
+    m.game5?.closed !== guestInfo?.game5?.closed ||
     m.game5?.revision !== guestInfo?.game5?.revision ||
     changedQuestion ||
     m.waiting !== guestInfo?.waiting ||
@@ -14976,6 +15206,11 @@ function message(m) {
       const panel = $('voting').querySelector('.tileImage5');
       if (panel) riddlePanel5(panel, q.slide);
     }
+    if (q.slide.kind === 'pin') {
+      const box = $('voting').querySelector('.pinBox');
+      if (box && q.slide.target) target(box, q.slide.target);
+      else box?.querySelector('.target')?.remove();
+    }
     if (m.items) guestWall(m.items);
     if (q.slide.kind === 'form') $('guestTip').textContent = $('policy').textContent;
   }
@@ -14984,7 +15219,7 @@ function message(m) {
   updateAsk();
 }
 function offlineView() {
-  if (sessionEnded || online || offlineShown || !valid(room)) return;
+  if (sessionEnded || online || offlineShown || !valid(room) || !$('retryCode5').hidden) return;
   if (qaOnly || (guestInfo && !guestInfo.audio)) {
     updateButtons();
     return;
@@ -15029,11 +15264,20 @@ function recover() {
     pending = null;
     channel = null;
     if (helper || remote5) {
-      if (remote5) $('remote5').textContent = 'Getrennt. Neuer Verbindungsversuch …';
+      if (remote5) {
+        $('remote5').textContent = 'Getrennt. Neuer Verbindungsversuch …';
+        notifyController5('offline');
+      }
+      if (helper) {
+        for (const id of ['replyDialog', 'mergeDialog', 'check5']) $(id).close();
+        $('qaHost').hidden = $('reviewBar5').hidden = true;
+        $('qaNotice').textContent = '';
+      }
       status('Verbindung getrennt');
       retry = setTimeout(launch, 2500);
       return;
     }
+    resetSending5();
     offlineView();
     updateButtons();
     updateAsk();
@@ -15070,6 +15314,10 @@ function setupGuest() {
     if (valid(stored)) identity = stored;
     sessionStorage.setItem(key, identity);
   } catch {}
+  $('retryCode5').onclick = () => {
+    if (!online && !sessionEnded && channel?.open) $('gate').showModal();
+    else if (!online && !sessionEnded) launch();
+  };
   $('tone').onclick = sendTone;
   $('prevStep').onclick = () => send(channel, { type: 'step', round: round - 1 });
   $('nextStep').onclick = () => send(channel, { type: 'step', round: round + 1 });
@@ -15157,7 +15405,15 @@ function setBrand(value) {
   for (const b of $('swatches').children) b.setAttribute('aria-pressed', String(b.dataset.color === accent));
 }
 function setupBrand() {
-  $('qaSetup').onclick = () => $('qaConfig').showModal();
+  $('qaSetup').onclick = () => {
+    const enabled = qaOnly || $('qaOn').checked;
+    for (const id of ['automatic', 'names', 'discussion', 'top']) $(id).closest('label').hidden = !enabled;
+    $('filter').onchange = () => {
+      $('blocked').disabled = !$('filter').checked;
+    };
+    $('filter').onchange();
+    $('qaConfig').showModal();
+  };
   $('themeSetup').onclick = () => $('themeDialog').showModal();
   for (const [name, color] of [
     ['Violett', '#613bd6'],
@@ -15187,11 +15443,12 @@ function setupBrand() {
     e.target.value = '';
   };
   setBrand(brand);
+  $('qaOn').onchange = () => $('qaConfig').onclose();
   $('qaConfig').onclose = () => {
     $('e3note').textContent = [
       $('access').value ? 'Zugangscode aktiv' : '',
-      $('automatic').checked ? 'Direkte Freigabe' : '',
-      Number($('top').value) ? 'Top ' + $('top').value : ''
+      (qaOnly || $('qaOn').checked) && $('automatic').checked ? 'Direkte Freigabe' : '',
+      (qaOnly || $('qaOn').checked) && Number($('top').value) ? 'Top ' + $('top').value : ''
     ]
       .filter(Boolean)
       .join(' · ');
@@ -15200,7 +15457,7 @@ function setupBrand() {
 function loadSettings() {
   accessKey = $('access').value;
   if (accessKey && accessKey.trim().length < 6) {
-    $('qaConfig').showModal();
+    $('qaSetup').click();
     $('access').focus();
     $('access').setCustomValidity('Bitte mindestens 6 Zeichen eingeben oder den Code entfernen.');
     $('access').reportValidity();
@@ -15280,7 +15537,15 @@ function setupTeam() {
     $('teamDialog').close();
     qaNotice('Bisherige Einladungen und Verbindungen wurden widerrufen.');
   };
-  $('qaAuto').onchange = (e) => moderateQA('auto', null, { value: e.target.checked });
+  $('qaAuto').onchange = (e) => {
+    moderateQA('auto', null, { value: e.target.checked });
+    if (!helper || online)
+      qaNotice(
+        e.target.checked
+          ? 'Neue Beiträge erscheinen direkt, sofern der Wortfilter sie nicht zurückhält. Bereits wartende Beiträge bitte unter „Freigaben“ prüfen.'
+          : 'Neue Beiträge warten auf Freigabe.'
+      );
+  };
   $('wallSize').onchange = (e) => moderateQA('top', null, { value: Number(e.target.value) });
   $('postText').oninput = suggestExisting;
   for (const x of document.querySelectorAll('.window3 .dismiss'))
@@ -15304,7 +15569,7 @@ function setupHelper() {
     $('inviteTeam').hidden =
     $('assistQA').hidden =
       true;
-  $('qaHost').hidden = false;
+  $('qaHost').hidden = true;
   currentTab = 'qaTab';
   identity = token();
   $('qaConsole').hidden = true;
@@ -15317,6 +15582,12 @@ function helperMessage(m) {
     sessionEnded = true;
     online = false;
     posts.clear();
+    for (const id of ['replyDialog', 'mergeDialog', 'check5']) {
+      const dialog = $(id);
+      dialog.close();
+      dialog.replaceChildren();
+    }
+    $('qaNotice').textContent = '';
     refreshBoard();
     $('qaHost').hidden = true;
     status('Zugang beendet');
@@ -15327,7 +15598,12 @@ function helperMessage(m) {
     qaNotice(m.message);
     return;
   }
-  if (m.type === 'modPreview' && m.other === mergeState?.other) {
+  if (
+    m.type === 'modPreview' &&
+    m.key === mergeState?.targetId &&
+    m.other === mergeState?.other &&
+    $('mergeDialog').open
+  ) {
     showMergeCount(m);
     return;
   }
@@ -15336,6 +15612,7 @@ function helperMessage(m) {
   tries = 0;
   online = true;
   status('Mitmoderation', true);
+  $('qaHost').hidden = false;
   $('qaConsole').hidden = false;
   $('reviewBar5').hidden = false;
   paused = m.paused;
@@ -15367,6 +15644,9 @@ async function authenticate(m) {
       const hash = await proof(passcode, m.nonce);
       if (channel === c) send(c, { type: 'prove', hash });
     }
+    $('retryCode5').hidden = false;
+    $('answerCard').hidden = true;
+    $('gquestion').textContent = 'Gib den Zugangscode der Leitung ein, um teilzunehmen.';
     $('gateError').textContent = m.retry ? 'Code ungültig. Bitte nochmals eingeben.' : '';
     $('unlock').onsubmit = (e) => {
       e.preventDefault();
@@ -15398,6 +15678,8 @@ async function authenticate(m) {
   }
   if (m.type === 'brand') {
     if ($('gate').open) $('gate').close();
+    $('retryCode5').hidden = true;
+    $('answerCard').hidden = false;
     setBrand(m.brand);
     return;
   }
@@ -15656,15 +15938,21 @@ function chartData(d) {
 function paintReport(refresh = false) {
   const charts = chartData(reportSelection()),
     s = $('imageRound');
-  if (refresh) {
+  if (refresh || charts.length !== s.options.length) {
+    const previous = s.value;
     s.replaceChildren();
     charts.forEach(([name], i) => s.add(new Option(name, i)));
+    if (!refresh && charts[previous]) s.value = previous;
   }
   const selected = charts[Number(s.value)],
     canvas = $('previewChart'),
     g = canvas.getContext('2d');
   for (const id of ['xlsx', 'sheets', 'jsonSelection', 'pngFile', 'pngClipboard']) $(id).disabled = !selected;
   canvas.hidden = !selected;
+  s.disabled = !selected;
+  $('dispatch').disabled = !selected;
+  if (refresh)
+    $('exportNote').textContent = selected ? '' : 'Wähle mindestens einen Bereich für den Bericht.';
   if (!selected) return;
   const [name, rows] = selected,
     labels = rows.slice(0, 12),
@@ -15717,10 +16005,27 @@ function openSheets(rows) {
 }
 function setupExport() {
   $('tabExcel').onclick = () => {
-    if (perTab) download3('Echo-Tabs.xlsx', excel(privateBreakdown()));
+    if (!perTab) return;
+    const rows = privateBreakdown();
+    if (rows.length === 1) {
+      $('exportNote').textContent = 'Es liegen noch keine Antworten für den separaten Tab-Export vor.';
+      return;
+    }
+    download3('Echo-Tabs.xlsx', excel(rows));
   };
   $('exportMore').onclick = () => {
     $('exportNote').textContent = '';
+    $('tabExcel').hidden = !perTab || privateBreakdown().length === 1;
+    for (const [id, available] of [
+      ['includeQA', allowQA],
+      ['includePoll', cards.some((c) => c.opened)]
+    ]) {
+      const option = $(id);
+      option.closest('label').hidden = !available;
+      if (!available) option.checked = false;
+      else if (option.disabled) option.checked = true;
+      option.disabled = !available;
+    }
     paintReport(true);
     $('exportDialog').showModal();
   };
@@ -15760,6 +16065,8 @@ async function exportQR() {
 function setupShare() {
   $('inviteTools').onclick = () => {
     const link = urlWith('join=' + room);
+    $('qrExport').hidden = !$('qr').firstElementChild;
+    $('streamNote').textContent = '';
     $('link3').value = link;
     $('embed3').value = '<iframe title="Echo" src="' + link + '" width="100%" height="720"></iframe>';
     $('systemShare').hidden = !navigator.share;
@@ -15768,7 +16075,10 @@ function setupShare() {
   $('qrExport').onclick = () =>
     exportQR().catch(() => ($('streamNote').textContent = 'QR-Code konnte nicht erstellt werden.'));
   $('systemShare').onclick = () =>
-    navigator.share({ title: brand.title || 'Echo 5', url: $('link3').value }).catch(() => {});
+    navigator.share({ title: brand.title || 'Echo 5', url: $('link3').value }).catch((e) => {
+      if (e.name !== 'AbortError')
+        $('streamNote').textContent = 'Teilen ist nicht verfügbar. Kopiere den Teilnahmelink.';
+    });
   $('shareCopy').onclick = () => clip($('link3').value, $('shareCopy'));
   $('copyStream').onclick = () => {
     const u = safeVideo($('streamUrl').value);
@@ -15839,7 +16149,20 @@ function setupExtras() {
 let user3 = '',
   bearer = '',
   collection = [],
+  workspaces = [],
+  loginRevision5 = 0,
+  spaceRevision5 = 0;
+function clearTeam5() {
+  loginRevision5++;
+  spaceRevision5++;
+  bearer = user3 = '';
   workspaces = [];
+  delivery5 = false;
+  $('adminCode').value = '';
+  $('spaceTools').hidden = true;
+  for (const id of ['teamSpace', 'sharedList', 'memberList', 'dispatchLog']) $(id).replaceChildren();
+  services5();
+}
 async function api3(op, fields = {}) {
   const response = await fetch('./api/echo', {
     method: 'POST',
@@ -15852,21 +16175,34 @@ async function api3(op, fields = {}) {
     },
     body: JSON.stringify({ op, ...fields })
   });
-  if (!response.ok)
-    throw Error(
+  if (!response.ok) {
+    const participation = ['read', 'visit', 'partial', 'submit'].includes(op);
+    const error = Error(
       {
         401: 'Bitte zuerst unter „Räume & Team“ am Echo-Server anmelden.',
-        403: 'Keine Berechtigung oder Webhook nicht eingerichtet.',
+        403:
+          op === 'partial'
+            ? 'Die Zwischenabgabe ist nicht mehr verfügbar.'
+            : participation
+              ? 'Zugang eingeschränkt. Bitte den vollständigen persönlichen Link öffnen.'
+              : 'Keine Berechtigung oder Webhook nicht eingerichtet.',
         404: 'Echo-Server oder Umfrage nicht verfügbar.',
         422: 'Die Zahl der zulässigen Abgaben oder Quizversuche ist erreicht.',
-        409: 'Diese Teilnahme wurde bereits abschließend eingereicht.',
+        409:
+          op === 'partial'
+            ? 'Diese Teilnahme wurde bereits abschließend eingereicht.'
+            : op === 'submit'
+              ? 'In der Zwischenzeit ging eine weitere Abgabe ein. Bitte neu laden, um die verbleibenden Versuche zu prüfen.'
+              : 'Die Folie oder der Datensatz wurde inzwischen geändert. Bitte den letzten Stand prüfen.',
         410: 'Frist oder maximale Anzahl erreicht. Die Leitung kann die Grenze anpassen.',
-        409: 'Die Folie oder der Datensatz wurde inzwischen geändert. Bitte den letzten Stand prüfen.',
         413: 'Die Datei oder der Plan ist zu groß.',
         405: 'Diese Funktion benötigt den optionalen Echo-Server.',
         503: 'Auf diesem Server ist kein lokales KI-Modell eingerichtet.'
       }[response.status] || 'Anfrage fehlgeschlagen. Prüfe Server und Eingaben.'
     );
+    error.status = response.status;
+    throw error;
+  }
   return response.json();
 }
 function guard3(id, fn) {
@@ -15959,6 +16295,17 @@ function reviewIdeas(card) {
         .filter((a) => !a.into && card.approved.has(a.owner))
         .map((a) => ({ id: a.key, text: a.text, topic: a.label }))
     : released();
+  function checkSources() {
+    const valid = card
+      ? list.every((p) =>
+          card.entries.some(
+            (a) => a.key === p.id && a.text === p.text && !a.into && card.approved.has(a.owner)
+          )
+        )
+      : list.every(stillPublic5);
+    if (!valid)
+      throw Error('Die freigegebenen Beiträge haben sich geändert. Bitte die Analyse erneut öffnen.');
+  }
   const box = $('analysisList');
   let edits = [];
   const present = (values) => {
@@ -15988,14 +16335,17 @@ function reviewIdeas(card) {
   $('analysisNote').textContent = '';
   present(localTopics(list));
   $('ai3').hidden = !cap5.ai || !user3 || !list.length;
-  $('ai3').onclick = guard3('analysisNote', async () => {
+  const requestTopics = guard3('analysisNote', async () => {
     if (
       !list.length ||
       !confirm('Freigegebene Texte zur Einordnung an den konfigurierten Echo-Teamserver senden?')
     )
       return;
+    checkSources();
     $('analysisNote').textContent = 'Kategorisiere …';
     const { items } = await api3('ai', { mode: 'topics', texts: list.map((p) => p.text) });
+    if (!$('analysis3').open || $('ai3').onclick !== requestTopics) return;
+    checkSources();
     if (
       items.length !== list.length ||
       items.some((x) => !clean(x?.topic, 24) || !['positiv', 'negativ', 'neutral'].includes(x.tone))
@@ -16004,6 +16354,7 @@ function reviewIdeas(card) {
     present(items);
     $('analysisNote').textContent = 'KI-Vorschläge · Bitte einzeln prüfen.';
   });
+  $('ai3').onclick = requestTopics;
   $('applyAnalysis').onclick = () => {
     if (sessionEnded) return;
     const changedPosts = [];
@@ -16064,7 +16415,7 @@ function setupWorkspace() {
     const handoff = new BroadcastChannel('echo3-copy-' + key);
     handoff.onmessage = (e) => {
       if (e.data === 'ready') {
-        handoff.postMessage(planCopy());
+        handoff.postMessage(qaOnly ? { qaOnly: true, brand } : planCopy());
         handoff.close();
       }
     };
@@ -16110,7 +16461,10 @@ function setupWorkspace() {
       copy.close();
       if (started) return;
       history.replaceState(null, '', location.pathname);
-      restorePlan(e.data);
+      if (e.data?.qaOnly) {
+        setBrand(e.data.brand || brandDefault);
+        mode(false, true);
+      } else restorePlan(e.data);
       $('themeSetup').click();
     };
     copy.postMessage('ready');
@@ -16128,25 +16482,29 @@ function setupWorkspace() {
     $('workInfo').textContent = 'Echo-Teamserver verbunden. Melde dich zum Teilen an.';
   });
   $('login3').onclick = guard3('spaceStatus', async () => {
-    bearer = $('adminCode').value;
-    $('adminCode').value = '';
-    await reloadSpaces();
+    const key = $('adminCode').value;
+    clearTeam5();
+    const revision = loginRevision5;
+    bearer = key;
+    try {
+      await reloadSpaces();
+    } catch (error) {
+      if (revision !== loginRevision5) return;
+      clearTeam5();
+      throw error;
+    }
   });
   $('logout3').onclick = () => {
-    bearer = user3 = '';
-    delivery5 = false;
-    services5();
-    $('spaceTools').hidden = true;
-    $('sharedList').replaceChildren();
-    $('memberList').replaceChildren();
+    clearTeam5();
     $('spaceStatus').textContent = 'Lokale Anmeldung entfernt. Bei SSO zusätzlich beim Anbieter abmelden.';
   };
   $('teamSpace').onchange = guard3('spaceStatus', loadSpace);
   $('newSpace').onclick = guard3('spaceStatus', async () => {
     const title = prompt('Name des neuen Bereichs');
     if (title) {
+      const revision = loginRevision5;
       const x = await api3('create', { title });
-      await reloadSpaces(x.id);
+      if (revision === loginRevision5) await reloadSpaces(x.id);
     }
   });
   $('members3').onclick = guard3('spaceStatus', async () => {
@@ -16166,7 +16524,9 @@ function setupWorkspace() {
   });
 }
 async function reloadSpaces(selected) {
+  const revision = loginRevision5;
   const r = await api3('list');
+  if (revision !== loginRevision5) return;
   user3 = r.user;
   services5();
   workspaces = r.spaces;
@@ -16177,6 +16537,9 @@ async function reloadSpaces(selected) {
   await loadSpace();
 }
 async function loadSpace() {
+  const revision = ++spaceRevision5;
+  delivery5 = false;
+  services5();
   const space = $('teamSpace').value,
     box = $('sharedList'),
     members = $('memberList');
@@ -16188,9 +16551,9 @@ async function loadSpace() {
     return;
   }
   const { owner, items, members: names, delivery } = await api3('browse', { space });
+  if (revision !== spaceRevision5 || space !== $('teamSpace').value || !user3) return;
   delivery5 = delivery;
   services5();
-  if (space !== $('teamSpace').value) return;
   $('spaceStatus').textContent = 'Angemeldet als ' + user3;
   $('members3').disabled = owner !== user3;
   node(members, 'p', 'Verwaltung · ' + owner);
@@ -16258,9 +16621,16 @@ async function loadSpace() {
       action(tools, 'Als Umfrage öffnen', async () => {
         const copy = (await read()).data,
           slides = copy.questions.map(fromQuick);
-        if (slides.some((s) => s.kind === 'podium' || (s.play5 && !['pin', 'overlay'].includes(s.play5))))
+        const liveOnly = slides.flatMap((s, i) =>
+          s.kind === 'podium' || (s.play5 && !['pin', 'overlay'].includes(s.play5))
+            ? ['Folie ' + (i + 1) + ' (' + playTitle5(s) + ')']
+            : []
+        );
+        if (liveOnly.length)
           throw Error(
-            'Bestenliste, Medienquiz und Bilderrätsel benötigen die Live-Leitung. Entferne diese Folien aus der Umfrage.'
+            'Nur mit Live-Leitung möglich · ' +
+              liveOnly.join(', ') +
+              '. Entferne diese Formate vor der Veröffentlichung als Umfrage.'
           );
         const graded = slides.some(quiz);
         if (
@@ -16360,8 +16730,10 @@ async function loadSpace() {
           node(
             panel,
             'p',
-            r.partials.length +
-              ' ausdrücklich eingereichte Zwischenstände im JSON-Download. Die Diagramme zählen nur Abschlüsse.'
+            (r.partials.length === 1
+              ? '1 ausdrücklich eingereichter Zwischenstand'
+              : r.partials.length + ' ausdrücklich eingereichte Zwischenstände') +
+              ' im JSON-Download. Die Diagramme zählen nur Abschlüsse.'
           );
         ds.forEach((s, i) => {
           node(panel, 'h3', s.title);
@@ -16369,7 +16741,13 @@ async function loadSpace() {
           const summary = results(s, values);
           if (r.funnels?.[i]) displayFunnel(panel, r.funnels[i]);
           if (s.kind === 'form')
-            node(panel, 'p', values.length + ' Formulare · Einzelheiten nur im Download');
+            node(
+              panel,
+              'p',
+              values.length +
+                (values.length === 1 ? ' Formular' : ' Formulare') +
+                ' · Einzelheiten nur im Download'
+            );
           else if (s.kind === 'survey')
             s.parts.forEach((p, j) => {
               node(panel, 'b', p.title);
@@ -16433,8 +16811,8 @@ function surveySettings5(article, item, space, owner, delivery) {
     id = item.id;
   const summary = [
     policy.deadline ? 'Bis ' + new Date(policy.deadline).toLocaleString('de-DE') : '',
-    policy.quota ? 'Maximal ' + policy.quota + ' Abschlüsse' : '',
-    item.partials ? item.partials + ' Zwischenstände' : '',
+    policy.quota ? 'Maximal ' + policy.quota + (policy.quota === 1 ? ' Abschluss' : ' Abschlüsse') : '',
+    item.partials ? item.partials + (item.partials === 1 ? ' Zwischenstand' : ' Zwischenstände') : '',
     policy.partial ? 'Zwischenabgabe möglich' : '',
     item.alert ? 'Webhook bei Frage ' + (item.alert.slide + 1) + ' bis Wert ' + item.alert.threshold : ''
   ].filter(Boolean);
@@ -16482,6 +16860,13 @@ function surveySettings5(article, item, space, owner, delivery) {
             )
           : null;
       if (!part) el(f, 'small', '', 'Für eine Zwischenabgabe sind mindestens zwei Folien erforderlich.');
+      if (item.attempts > 1)
+        el(
+          f,
+          'small',
+          '',
+          'Der erste Quizversuch zählt bereits als Abschluss. Sobald die Grenze erreicht ist, entfallen weitere Versuche für alle.'
+        );
       el(
         f,
         'small',
@@ -16692,14 +17077,27 @@ async function surveyPortal(id) {
   const box = $('portalBody');
   const ticket = new URLSearchParams(location.hash.slice(1)).get('ticket');
   const draftId = ticket ? id + '-' + ticket : id;
-  const form = await api3('read', { id, ticket });
-  if (form.closed) {
-    $('portalHeading').textContent = 'Umfrage abgeschlossen';
-    $('portalNote').textContent = form.note || 'Frist oder maximale Zahl der Abschlüsse erreicht.';
+  let visitor = token();
+  const visitorKey = 'echo-form-' + id;
+  try {
+    visitor = sessionStorage.getItem(visitorKey) || visitor;
+    sessionStorage.setItem(visitorKey, visitor);
+  } catch {}
+  const closed = (note) => {
+    box.replaceChildren();
+    $('portalHeading').textContent = 'Teilnahme beendet';
+    $('portalNote').textContent = note || 'Frist oder maximale Zahl der Abschlüsse erreicht.';
     const drafts = draftControls5(box, draftId);
     if (!drafts.saved) box.replaceChildren();
-    return;
+  };
+  let form;
+  try {
+    form = await api3('read', { id, ticket, visitor });
+  } catch (error) {
+    if (error.status === 404) return closed(error.message);
+    throw error;
   }
+  if (form.closed) return closed(form.note);
   setBrand(form.brand || brandDefault);
   $('portalHeading').textContent = form.title;
   $('portalNote').textContent = [
@@ -16708,9 +17106,11 @@ async function surveyPortal(id) {
     form.deadline ? 'Annahmeschluss ' + new Date(form.deadline).toLocaleString('de-DE') + '.' : '',
     form.ticket ? 'Persönliche Einladung. Bitte nicht weitergeben.' : '',
     form.attempts
-      ? 'Selbstlernquiz · ' +
+      ? 'Selbstlernquiz · Versuch ' +
+        (form.used + 1) +
+        ' von ' +
         form.attempts +
-        ' Versuch(e) pro ' +
+        ' pro ' +
         (form.ticket ? 'Einladung' : 'Tab') +
         '. Gewertet wird der letzte Versuch ohne Zeitbonus. Lösungen nach dem letzten Versuch.'
       : '',
@@ -16718,12 +17118,6 @@ async function surveyPortal(id) {
   ]
     .filter(Boolean)
     .join(' ');
-  let visitor = token();
-  const visitorKey = 'echo-form-' + id;
-  try {
-    visitor = sessionStorage.getItem(visitorKey) || visitor;
-    sessionStorage.setItem(visitorKey, visitor);
-  } catch {}
   const draft = draftControls5(box, draftId);
   const fields = el(box, 'div');
   const msg = node(box, 'p', '');
@@ -16731,14 +17125,31 @@ async function surveyPortal(id) {
   let readers = [];
   const raw = () => readers.map((get) => (get.snapshot ? get.snapshot() : get()));
   btn(draft.controls, 'Entwurf lokal speichern', () => draft.save(raw(), visitor));
-  const restore = () => {
+  const restore = async () => {
     if (!draft.saved?.answers || draft.saved.answers.length !== form.slides.length) return;
     if (!confirm('Aktuelle Eingaben durch den gespeicherten Entwurf ersetzen?')) return;
-    visitor = draft.saved.visitor;
+    const saved = draft.saved;
+    if (!ticket && visitor !== saved.visitor) {
+      try {
+        const status = await api3('read', { id, ticket, visitor: saved.visitor });
+        if (draft.saved !== saved || !fields.isConnected) return;
+        if (status.closed) return closed(status.note);
+        if (form.used !== status.used) {
+          sessionStorage.setItem(visitorKey, saved.visitor);
+          location.reload();
+          return;
+        }
+        if (partial) partial.hidden = !status.partial;
+      } catch (error) {
+        msg.textContent = error.message;
+        return;
+      }
+    }
+    visitor = saved.visitor;
     try {
       sessionStorage.setItem(visitorKey, visitor);
     } catch {}
-    render(draft.saved.answers);
+    render(saved.answers);
     msg.textContent = 'Entwurf geladen. Bitte alle Antworten prüfen.';
   };
   draft.resume.onclick = restore;
@@ -16788,6 +17199,8 @@ async function surveyPortal(id) {
           msg.textContent =
             'Zwischenstand übermittelt. Für eine spätere Fortsetzung zusätzlich einen lokalen Entwurf speichern.';
         } catch (e) {
+          if ([404, 410].includes(e.status)) return closed(e.message);
+          if ([403, 409].includes(e.status)) partial.hidden = true;
           msg.textContent = e.message;
         } finally {
           partial.disabled = false;
@@ -16813,7 +17226,7 @@ async function surveyPortal(id) {
       fields.inert = true;
       draft.controls.inert = true;
       try {
-        const { grade } = await api3('submit', { id, ticket, visitor, answers });
+        const { grade } = await api3('submit', { id, ticket, visitor, answers, used: form.used });
         const cleared = draft.forget();
         box.replaceChildren();
         $('portalNote').textContent = english()
@@ -16842,6 +17255,8 @@ async function surveyPortal(id) {
           }
           if (grade.attempt < grade.total && !grade.closed)
             btn(box, 'Nächster Versuch', () => location.reload(), 'primary');
+          if (grade.attempt < grade.total && grade.closed)
+            node(box, 'p', 'Die Umfrage ist geschlossen. Weitere Versuche sind derzeit nicht möglich.');
         }
         if (!cleared)
           node(box, 'p', 'Lokaler Speicher nicht erreichbar. Gegebenenfalls Entwurf im Browser löschen.');
@@ -16849,7 +17264,12 @@ async function surveyPortal(id) {
           if (s.flow) endPage(box, s, answers[i], readers[i].english());
         });
       } catch (e) {
+        if ([404, 410, 422].includes(e.status)) return closed(e.message);
         msg.textContent = e.message;
+        if (e.status === 409) {
+          btn(box, 'Aktuellen Stand laden', () => location.reload(), 'primary');
+          return;
+        }
         submit.disabled = false;
         if (partial) partial.disabled = false;
         fields.inert = false;
@@ -16915,6 +17335,7 @@ function privateBreakdown() {
         !c.opened ||
         !c.votes.has(key) ||
         reviewable(q) ||
+        s?.followup ||
         (s && is(s, 'form survey podium gaps')) ||
         (q.type === 'quiz' && !c.visible)
       )
@@ -16922,7 +17343,7 @@ function privateBreakdown() {
       const v = c.votes.get(key);
       const lookup = s ? s.opts : q.options;
       let value = JSON.stringify(v);
-      if ((s && is(s, 'choice multi rank quiz')) || (!s && optionType(q.type))) {
+      if ((s && is(s, 'choice multi rank quiz dropdown')) || (!s && optionType(q.type))) {
         value = [v]
           .flat()
           .map((i) => lookup[i - (s ? 0 : 1)])
@@ -17247,6 +17668,11 @@ function ballot4(root, q, initial, onChange) {
       tools = section(root, 'actions'),
       { canvas, redraw } = drawSketch(root, value, true, q);
     const note = el(root, 'small', '', 'Deine Skizze wird vor der Anzeige geprüft.');
+    const updateSketch = () => {
+      undo.disabled = clear.disabled = value.length === 0;
+      if (!value.length) note.textContent = 'Deine Skizze wird vor der Anzeige geprüft.';
+      onChange();
+    };
     let pen = 0,
       line,
       activePen;
@@ -17277,7 +17703,11 @@ function ballot4(root, q, initial, onChange) {
     };
     canvas.style.touchAction = 'none';
     canvas.onpointerdown = (e) => {
-      if (activePen !== undefined || value.length >= 60 || sum(value.map((a) => a.length)) > 5997) return;
+      if (activePen !== undefined) return;
+      if (value.length >= 60 || sum(value.map((a) => a.length)) > 5997) {
+        note.textContent = 'Linienlimit erreicht. Einen Strich zurücknehmen oder die Zeichnung absenden.';
+        return;
+      }
       activePen = e.pointerId;
       canvas.setPointerCapture(activePen);
       value.push((line = [pen]));
@@ -17288,28 +17718,29 @@ function ballot4(root, q, initial, onChange) {
     };
     canvas.onlostpointercapture = () => {
       activePen = undefined;
-      onChange();
+      updateSketch();
     };
-    btn(
+    const undo = btn(
       root,
       'Letzter Strich zurück',
       () => {
         value.pop();
         redraw();
-        onChange();
+        updateSketch();
       },
       'link'
     );
-    btn(
+    const clear = btn(
       root,
       'Leeren',
       () => {
         value.length = 0;
         redraw();
-        onChange();
+        updateSketch();
       },
       'link'
     );
+    undo.disabled = clear.disabled = value.length === 0;
     return () => structuredClone(value);
   }
   if (q.kind === 'wheel') {
@@ -17544,6 +17975,10 @@ function reorderParts(q, index, remove) {
   if (remove) parts.splice(index, 1);
   else move(parts, index, -1);
   const remap = (old) => parts.indexOf(prev[old]);
+  if (completionRefs5(q).some((old) => remap(old) < 0)) {
+    alert('Ein Abschluss verweist auf dieses Feld. Bitte zuerst den Platzhalter ändern.');
+    return false;
+  }
   for (const [j, p] of parts.entries()) {
     const refs = [p.title, p.end].flatMap((x) =>
       [...(x || '').matchAll(/\{\{(\d+)\}\}/g)].map((m) => +m[1] - 1)
@@ -17573,11 +18008,17 @@ function reorderParts(q, index, remove) {
       for (const key of ['title', 'end'])
         if (p[key]) p[key] = p[key].replace(/\{\{(\d+)\}\}/g, (_, n) => '{{' + (remap(+n - 1) + 1) + '}}');
     }
+  for (const fields of [q, q.en]) {
+    for (const key of completionKeys5) {
+      if (fields?.[key])
+        fields[key] = fields[key].replace(/\{\{(\d+)\}\}/g, (_, n) => '{{' + (remap(+n - 1) + 1) + '}}');
+    }
+  }
   q.parts = parts;
   return true;
 }
 function translation5(root, p) {
-  const area = el(root, 'details', 'sub');
+  const area = el(root, 'details', 'sub translation5');
   el(area, 'summary', '', 'Englische Texte');
   el(area, 'small', '', 'Ohne Übersetzung wird der Originaltext verwendet.');
   p.en ??= {};
@@ -17974,26 +18415,13 @@ function flowReader(root, q, initial, onChange) {
   return read;
 }
 function askFurther(p) {
+  if (p.status !== 'approved') return alert('Diese Frage ist nicht mehr öffentlich.');
   if (cards.length >= 75) return qaNotice('Alle 25 zusätzlichen Nachfrageplätze sind belegt.');
   if (active()?.q.type === 'quiz' && !active().visible) return qaNotice('Zuerst das Quiz auflösen.');
   const q = feedbackPlan('Nachfrage · ' + p.text.slice(0, 218));
   q.followup = true;
   q.parts[0].title = 'Wie zufrieden bist du mit der aktuellen Situation?';
-  editSlide(q, (s) => {
-    if (!started || sessionEnded || p.status !== 'approved' || cards.length >= 75) return;
-    if (qaOnly) {
-      qaOnly = false;
-      plan = [];
-      $('toggleWall').hidden = false;
-    } else lockCard(active());
-    const idx = cards.length ? round : 0,
-      wrapped = wrapSlide(s);
-    plan.splice(idx, 0, wrapped);
-    cards.splice(idx, 0, makeCard(wrapped, idx + 1));
-    cards.forEach((c, i) => (c.n = i + 1));
-    setRound(idx + 1);
-    tab('present');
-  });
+  insertLive5(q, [publicPost(p)], true);
   $('changeFormat').onclick = () => {
     $('editor').close();
     askFurther(p);
@@ -18569,11 +18997,14 @@ let wallOrder5 = 'lead',
   focus5 = '',
   draftSpot5 = null,
   projection5 = null,
+  refreshComparison5 = null,
+  refreshQA5 = null,
   cap5 = {};
 const notes5 = new WeakMap(),
   remotePeers5 = new Set();
 let remoteKey5 = '';
 function panel5(title) {
+  refreshQA5 = null;
   const body = $('contextBody5');
   body.replaceChildren();
   $('contextTitle5').textContent = title;
@@ -18722,6 +19153,13 @@ function qaTools5() {
   btn(row, 'Liste zeigen', () => focusQuestion5(''), 'subtle');
   const open = orderQuestions5(released(), wallOrder5).filter((p) => !p.answered);
   const focus = thread(focus5);
+  refreshQA5 = () => {
+    if (
+      !open.every((x) => stillPublic5(x) && !thread(x.id).answered) ||
+      (focus && focus.status !== 'approved')
+    )
+      qaTools5();
+  };
   if (focus?.status === 'approved') {
     const f = el(box, 'div', 'sheet5');
     node(f, 'h3', focus.text);
@@ -18737,15 +19175,26 @@ function qaTools5() {
     btn(f, 'Zurückstellen', () => focusQuestion5(open.find((x) => x.id !== focus.id)?.id || ''), 'link');
   }
   if (open.length) {
-    const qs = open.slice(0, 8);
+    const qs = orderQuestions5(released(), 'votes').slice(0, 8);
     if (qs.length >= 2 && !survey && cards.length < 75 && !(active()?.q.type === 'quiz' && !active().visible))
       btn(box, '100 Punkte auf die Top ' + qs.length + ' verteilen', () => {
+        const top = orderQuestions5(released(), 'votes').slice(0, 8);
+        if (
+          !qs.every(stillPublic5) ||
+          !same(
+            qs.map((x) => x.id),
+            top.map((x) => x.id)
+          )
+        ) {
+          alert('Die Reihenfolge hat sich geändert. Bitte die aktuelle Auswahl prüfen.');
+          return qaTools5();
+        }
         const s = make('points', 'Welche offenen Fragen sollen wir zuerst klären?');
         s.fromQA5 = s.followup = true;
         s.opts = qs.map((x, i) => i + 1 + '. ' + x.text.slice(0, 75));
         if (s.pics) s.pics = s.opts.map(() => '');
         $('context5').close();
-        insertLive5(s);
+        insertLive5(s, qs);
       });
     node(box, 'h3', 'Offene Fragen · ' + open.length);
     for (const p of open) {
@@ -18757,7 +19206,13 @@ function qaTools5() {
     }
   } else node(box, 'p', 'Keine offenen Fragen in dieser Auswahl.');
 }
+function decisionStatus5(p) {
+  const status = p.task5?.status;
+  if (p.answered) return status === 'Umgesetzt' ? 'Umgesetzt' : 'Beantwortet';
+  return status === 'In Klärung' ? status : 'Offen';
+}
 function decision5(p) {
+  if (!p || p.status !== 'approved') return alert('Diese Frage ist nicht mehr öffentlich.');
   const box = panel5('Entscheidung festhalten');
   node(box, 'h3', p.text);
   node(
@@ -18766,7 +19221,8 @@ function decision5(p) {
     'Interne Notiz für diese Sitzung. Für dauerhafte öffentliche Antworten nutze eine Veranstaltung auf dem Teamserver.'
   );
   const item = p.task5 || { status: p.answered ? 'Beantwortet' : 'Offen' };
-  const state = { ...item };
+  const before = decisionStatus5(p);
+  const state = { ...item, status: before };
   owner5(box, state, () => {});
   input(box, 'Vereinbarung', state.note || '', (v) => (state.note = v), 'area', 550);
   btn(
@@ -18774,6 +19230,8 @@ function decision5(p) {
     'Übernehmen',
     () => {
       if (p.status !== 'approved') return alert('Diese Frage ist nicht mehr öffentlich.');
+      if (decisionStatus5(p) !== before)
+        return alert('Der Status hat sich inzwischen geändert. Bitte erneut öffnen.');
       p.task5 = state;
       moderateQA('done', p, { value: ['Beantwortet', 'Umgesetzt'].includes(state.status) });
       $('context5').close();
@@ -18782,11 +19240,17 @@ function decision5(p) {
     'primary'
   );
 }
-function insertLive5(s) {
+function insertLive5(s, sources, allowAnswered = false) {
   if (survey || sessionEnded || cards.length >= 75 || (active()?.q.type === 'quiz' && !active().visible))
     return alert('Bitte erst das Quiz auflösen oder einen moderierten Ablauf mit freien Plätzen verwenden.');
+  const sourceCard = active();
   editSlide(s, (q) => {
-    if (sessionEnded || cards.length >= 75) return;
+    if (sessionEnded || cards.length >= 75 || active() !== sourceCard)
+      return alert('Die laufende Runde hat sich geändert. Bitte die Abstimmung erneut vorbereiten.');
+    if (!sources.every((x) => stillPublic5(x) && (allowAnswered || !thread(x.id).answered))) {
+      alert('Eine Frage ist nicht mehr offen oder wurde geändert. Bitte die Auswahl erneut prüfen.');
+      return qaTools5();
+    }
     if (qaOnly) {
       qaOnly = false;
       plan = [];
@@ -18803,7 +19267,11 @@ function insertLive5(s) {
 }
 function showInsights5() {
   const b = panel5('Einblicke & Entscheidungen'),
-    items = released().sort((a, b) => b.likes - a.likes);
+    currentItems = () => released().sort((a, b) => b.likes - a.likes),
+    items = currentItems();
+  refreshQA5 = () => {
+    if (!items.every(stillPublic5)) showInsights5();
+  };
   const pending = items.filter((p) => !p.answered);
   node(b, 'h3', pending.length + ' offene Fragen · ' + (items.length - pending.length) + ' beantwortet');
   node(
@@ -18816,32 +19284,40 @@ function showInsights5() {
       ' offen.'
   );
   const lines = ['Frage', 'Unterstützungen', 'Status', 'Verantwortlich', 'Termin', 'Vereinbarung', 'Antwort'];
-  const rows = [lines],
-    topics = new Map();
+  const topics = new Map();
   for (const x of items) {
-    const p = thread(x.id),
-      a = p.task5 || {},
-      key = x.topic || 'Ohne Thema';
+    const key = x.topic || 'Ohne Thema';
     if (!topics.has(key)) topics.set(key, []);
     topics.get(key).push(x);
-    rows.push([
-      x.text,
-      x.likes,
-      p.answered
-        ? a.status === 'Umgesetzt'
-          ? 'Umgesetzt'
-          : 'Beantwortet'
-        : a.status === 'In Klärung'
-          ? a.status
-          : 'Offen',
-      a.owner || '',
-      a.due || '',
-      a.note || '',
-      p.reply || ''
-    ]);
   }
+  if (items.length && !keepText)
+    node(
+      b,
+      'p',
+      'Für den Excel-Export von Entscheidungen vor dem Start die Textübernahme unter „Anzeige und Datenschutz“ aktivieren.'
+    );
   if (items.length && keepText)
-    btn(b, 'Entscheidungen als Excel', () => download3('Echo-Entscheidungen.xlsx', excel(rows)), 'subtle');
+    btn(
+      b,
+      'Entscheidungen als Excel',
+      () => {
+        const rows = currentItems().map((x) => {
+          const p = thread(x.id),
+            a = p.task5 || {};
+          return [
+            x.text,
+            x.likes,
+            decisionStatus5(p),
+            a.owner || '',
+            a.due || '',
+            a.note || '',
+            p.reply || ''
+          ];
+        });
+        download3('Echo-Entscheidungen.xlsx', excel([lines, ...rows]));
+      },
+      'subtle'
+    );
   for (const [topic, list] of topics) {
     const box = el(b, 'details', 'sheet5');
     node(box, 'summary', topic + ' · ' + list.length + ' Fragen');
@@ -18852,7 +19328,7 @@ function showInsights5() {
       node(
         row,
         'p',
-        [p.answered ? 'Beantwortet' : 'Offen', a.owner, a.due, a.note, p.reply].filter(Boolean).join(' · ')
+        [decisionStatus5(thread(p.id)), a.owner, a.due, a.note, p.reply].filter(Boolean).join(' · ')
       );
       if (!sessionEnded) btn(row, 'Zuständigkeit', () => decision5(thread(p.id)), 'link');
     }
@@ -18875,15 +19351,18 @@ function showInsights5() {
           )
         )
           return;
+        const note = $('reviewNote5');
+        const selected = items.slice(0, 40);
+        if (!selected.every(stillPublic5)) return showInsights5();
         const reply = await api3('ai', {
           mode: 'summary',
-          text: items
-            .slice(0, 40)
-            .map((x) => x.likes + ' · ' + x.text)
+          text: selected
+            .map((x) => qaCount(thread(x.id)) + ' · ' + x.text)
             .join('\n')
             .slice(0, 4000)
         });
-        $('reviewNote5').textContent =
+        if (!note.isConnected || !selected.every(stillPublic5)) return;
+        note.textContent =
           reply.items
             .map((x) => (typeof x === 'string' ? x : x.text))
             .filter(Boolean)
@@ -19068,7 +19547,7 @@ function drawAnalysis5(root, r) {
   for (const [i, x] of r.rows.entries()) {
     const b = el(grid, 'div', 'sheet5');
     node(b, 'b', x.name);
-    node(b, 'p', x.n + ' Antworten');
+    node(b, 'p', x.n === 1 ? '1 Antwort' : x.n + ' Antworten');
     if (!x.n) continue;
     const colors = ['#ce4c47', '#a29fae', '#05796c'];
     if (r.mode === 'balance') {
@@ -19134,12 +19613,15 @@ function compare5() {
   const opts = possible.map((c) => [c.n, c.n + ' · ' + c.q.question]);
   const f = selectBox(box, opts, cfg.first.n, change, 'Erste Frage oder Gruppe'),
     g = selectBox(box, opts, cfg.second?.n, change, 'Zweite Frage oder Ergebnis');
+  let lastResult;
   function change() {
     Object.assign(cfg, { mode: mode.value, first: cards[f.value - 1], second: cards[g.value - 1] });
     g.hidden = cfg.mode === 'balance';
-    actions.replaceChildren();
     const r = analyze5(cfg);
+    if (r && lastResult && same(r, lastResult)) return;
+    lastResult = r;
     if (!r) {
+      actions.replaceChildren();
       root.textContent =
         {
           compare:
@@ -19152,12 +19634,16 @@ function compare5() {
       return;
     }
     drawAnalysis5(root, r);
+    if (actions.childElementCount) return;
     btn(
       actions,
       'Auf Bühne zeigen',
       () => {
+        if (!analyze5(cfg)) return change();
         projection5 = { ...cfg };
         wall = false;
+        focus5 = '';
+        $('toggleWall').textContent = 'Auf Bühne zeigen';
         $('compare5').close();
         render();
         if (!stageWindow || stageWindow.closed) openStage();
@@ -19168,15 +19654,22 @@ function compare5() {
     btn(
       actions,
       'Tabelle herunterladen',
-      () =>
+      () => {
+        const r = analyze5(cfg);
+        if (!r) return change();
         download3(
           'Echo-Vergleich.xlsx',
           excel([['Frage', ...r.labels, 'Anzahl'], ...r.rows.map((x) => [x.name, ...x.nums, x.n])])
-        ),
+        );
+      },
       'subtle'
     );
   }
   change();
+  refreshComparison5 = change;
+  $('compare5').onclose = () => {
+    refreshComparison5 = null;
+  };
   $('compare5').showModal();
 }
 function trends5(root, rows) {
@@ -19225,10 +19718,13 @@ function signalSummary5(c) {
     ? signals5.map((name, i) => name + ' ' + vals.filter((x) => x === i).length).join(' · ')
     : '';
 }
+function markSignal5(value) {
+  [...$('signal5').children].forEach((b, j) => b.setAttribute('aria-pressed', String(j === value)));
+}
 function guestSignals5(m) {
   const box = $('signal5');
   box.hidden = false;
-  if (box.dataset.round === String(m.round)) return;
+  if (box.dataset.round === String(m.round)) return markSignal5(m.signal5);
   box.dataset.round = m.round;
   box.replaceChildren();
   for (const [i, x] of signals5.entries()) {
@@ -19238,11 +19734,11 @@ function guestSignals5(m) {
       () => {
         const value = control.getAttribute('aria-pressed') === 'true' ? -1 : i;
         if (!online || !send(channel, { type: 'signal5', round: m.round, value })) return recover();
-        [...box.children].forEach((b, j) => b.setAttribute('aria-pressed', String(j === value)));
+        markSignal5(value);
       },
       'subtle'
     );
-    control.setAttribute('aria-pressed', 'false');
+    control.setAttribute('aria-pressed', String(m.signal5 === i));
   }
 }
 function template5(which) {
@@ -19548,11 +20044,17 @@ function commandRemote5(c, m) {
         .filter((x) => !x.answered)
         .sort((a, b) => b.likes - a.likes)[0]?.id || '';
     wall = true;
+    projection5 = null;
   }
+  $('toggleWall').textContent = wall ? 'Abstimmung zeigen' : 'Auf Bühne zeigen';
   render();
   syncRemote5(true);
 }
 let remoteView5;
+function notifyController5(state) {
+  if (window.parent !== window)
+    window.parent.postMessage({ type: 'echo-remote-state5', state }, location.origin);
+}
 function setupRemote5() {
   $('host').hidden = $('tabs').hidden = $('guest').hidden = true;
   $('remote5').hidden = false;
@@ -19573,6 +20075,7 @@ function sendRemote5(op) {
 }
 function paintRemote5(m) {
   if (m.type === 'revoked') {
+    notifyController5('revoked');
     online = false;
     sessionEnded = true;
     clearTimeout(watchdog);
@@ -19615,9 +20118,10 @@ function paintRemote5(m) {
 }
 function services5() {
   const ai = cap5.ai && user3;
+  $('logout3').hidden = !user3;
   $('model5').hidden = !ai;
   $('noAI5').hidden = !!ai;
-  $('ai3').hidden = !ai;
+  $('ai3').hidden = !ai || $('applyAnalysis').disabled;
   $('events5').hidden = !cap5.events;
   $('dispatch').closest('details').hidden = !cap5.webhook || !user3 || !delivery5;
   $('integrations').href =

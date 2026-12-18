@@ -70,6 +70,7 @@ function hint(root, text) {
 }
 function dialog(title) {
   if (!$('dialog').open) seq++; // Reject a parallel refresh of the version being edited.
+  $('dialog').dataset.report = '';
   $('dialogTitle').textContent = title;
   $('content').replaceChildren();
   $('error').textContent = '';
@@ -177,14 +178,39 @@ async function request(body) {
   }
   return value;
 }
+function clearEvent() {
+  stopStage();
+  snapshot = null;
+  selected.clear();
+  $('dialog').close();
+  only(null);
+  for (const key of [
+    'content',
+    'posts',
+    'editor',
+    'spot',
+    'inbox',
+    'suggest',
+    'bulk',
+    'pages',
+    'tools',
+    'title',
+    'phase',
+    'times',
+    'room',
+    'stats',
+    'events'
+  ])
+    $(key).replaceChildren();
+  $('question').value = $('search').value = '';
+}
 function adminNav() {
   $('nav').replaceChildren();
   if (id)
     button($('nav'), 'Übersicht', () => {
-      stopStage();
+      clearEvent();
       id = null;
       room = 'main';
-      snapshot = null;
       seq++;
       history.replaceState(null, '', '/events');
       return dashboard();
@@ -327,16 +353,30 @@ async function refresh(force = false, notice = '') {
   } catch (e) {
     if (current !== seq) return;
     if ([401, 403, 404].includes(e.status)) {
-      snapshot = null;
-      $('dialog').close();
-      only(null);
+      clearEvent();
       if (mode === 'manage' && e.status === 401) only('login');
-      if (stage && !stage.closed) stage.postMessage({ type: 'echo5-stop' }, location.origin);
     }
     failure(e, () => refresh(true));
     return;
   }
   if (current !== seq) return;
+  let redrawReport = false;
+  if (!next.same && $('dialog').open && snapshot?.manage) {
+    // Keep an editor's original control version for conflict detection. Never leave revoked
+    // controls on screen, even if a private answer is currently being edited.
+    const before = snapshot.manage,
+      after = next.manage;
+    if (before.role !== after.role || before.lead !== after.lead) {
+      $('dialog').close();
+      $('content').replaceChildren();
+      notice = 'Deine Rolle oder die Leitung hat sich geändert. Bitte die neue Ansicht prüfen.';
+    } else if ($('dialog').dataset.report) {
+      redrawReport = true;
+    } else {
+      if (stage && !stage.closed) await publishStage();
+      return;
+    }
+  }
   if (!next.same) {
     const first = !snapshot,
       archived = snapshot?.phase !== 'archive' && next.phase === 'archive';
@@ -344,6 +384,11 @@ async function refresh(force = false, notice = '') {
     if (first || archived) filterOptions();
     only('event');
     draw();
+    if (redrawReport) {
+      const top = $('dialog').scrollTop;
+      report();
+      $('dialog').scrollTop = top;
+    }
   }
   if (notice || force || $('network').classList.contains('bad')) {
     status(notice || 'Verbunden · Der Stand wird automatisch aktualisiert.');
@@ -369,10 +414,9 @@ async function change(data, success, after) {
       $('dialog').close();
       selected.clear();
       if (data.op === 'erase') {
-        stopStage();
+        clearEvent();
         id = null;
         room = 'main';
-        snapshot = null;
         history.replaceState(null, '', '/events');
         await dashboard();
         return;
@@ -381,9 +425,9 @@ async function change(data, success, after) {
         room = out.room;
         await enter();
       } else await refresh(true, success || 'Änderung bestätigt · ' + new Date().toLocaleTimeString('de-DE'));
-      if (after) after(out);
+      if (after && snapshot) after(out);
     } catch (e) {
-      if (e.status === 409) {
+      if ([401, 403, 404, 409].includes(e.status)) {
         $('dialog').close();
         await refresh(true);
       }
@@ -539,8 +583,8 @@ function render() {
     ' offen' +
     (m ? ' · ' + s.items.filter((q) => q.visibility === 'pending').length + ' in Prüfung' : '');
   if (mode === 'stage' && !items.length && publicItems.length) {
-    $('filter').value = 'all';
-    items.push(...ordered());
+    // Fallback for an all-answered room must not change the filter for the next new question.
+    items.push(...publicItems.slice().sort(sorters.popular));
   }
   const limit = mode === 'stage' ? 5 : 20;
   const pages = Math.max(1, Math.ceil(items.length / limit));
@@ -611,7 +655,7 @@ function post(q, m) {
   if (q.reply) el(x, 'p', q.reply, 'answer');
   for (const link of q.links) {
     const other = snapshot.items.find((x) => x.id === link.id);
-    if (other)
+    if (other) {
       hint(
         x,
         (link.kind === 'related' ? 'Verwandt' : 'Gegenposition') +
@@ -619,8 +663,14 @@ function post(q, m) {
           other.text +
           ' · ' +
           other.votes +
-          ' Stimmen'
+          (other.votes === 1 ? ' Stimme' : ' Stimmen') +
+          (m ? ' · ' + visibility[other.visibility] : '')
       );
+      if (m?.moderate && (other.visibility !== 'public' || q.visibility !== 'public'))
+        button(x, 'Verbindung lösen', () =>
+          change({ op: 'link', key: q.id, other: other.id, kind: 'unlink' })
+        );
+    }
   }
   if (q.poll) poll(x, q);
   if (m) {
@@ -634,14 +684,9 @@ function poll(x, q) {
   const p = q.poll,
     total = p.counts.reduce((a, b) => a + b, 0);
   const box = el(x, 'div', null, 'border');
-  el(
-    box,
-    'small',
-    'Nachfrage · ' +
-      total +
-      ' Antworten · ' +
-      (p.open && snapshot.phase !== 'archive' ? (snapshot.voteOpen ? 'offen' : 'pausiert') : 'beendet')
-  );
+  const paused = !snapshot.voteOpen || (q.visibility && q.visibility !== 'public');
+  const state = !p.open ? 'beendet' : paused ? 'pausiert' : 'offen';
+  el(box, 'small', 'Nachfrage · ' + total + (total === 1 ? ' Antwort · ' : ' Antworten · ') + state);
   el(box, 'p', p.title);
   p.options.forEach((v, i) => {
     const line = row(box);
@@ -679,6 +724,11 @@ function manageTools(m) {
   hint(box, stat);
   if (m.expires) hint(box, 'Automatische Löschung am ' + format(m.expires));
   if (m.lead) button(controls, 'Ablauf & Räume', settingsDialog, 'primary');
+  if (m.lead && !m.owner)
+    button(controls, 'Leitung zurückgeben', () => {
+      if (confirm('Leitung an ' + m.ownerName + ' zurückgeben?'))
+        return change({ op: 'pass', name: m.ownerName });
+    });
   if (m.owner) button(controls, 'Team & Aufbewahrung', accessDialog);
   if (!snapshot.restricted) button($('tools'), 'Link & QR-Code', () => share(url('event')));
   else if (m.owner) button($('tools'), 'Einladungen', inviteDialog);
@@ -749,8 +799,8 @@ function actions(x, q, m) {
     if (m.lead && show) {
       button(l, q.pinned ? 'Fokus lösen' : 'Hervorheben', () => change({ op: 'pin', key: q.id }));
       if (!q.poll && snapshot.phase !== 'archive') button(l, 'Nachfrage starten', () => startPoll(q));
-      if (q.poll?.open) button(l, 'Nachfrage beenden', () => change({ op: 'pollClose', key: q.id }));
     }
+    if (m.lead && q.poll?.open) button(l, 'Nachfrage beenden', () => change({ op: 'pollClose', key: q.id }));
   }
   if (m.answer) {
     button(l, 'Antwort & Status', () => answer(q));
@@ -986,7 +1036,9 @@ async function compare(q) {
     Object.fromEntries(choices.map((x) => [x.id, x.text]))
   );
   const result = el(box, 'div');
+  let preview = 0;
   other.onchange = async () => {
+    const requestId = ++preview;
     const b = choices.find((x) => x.id === other.value);
     result.replaceChildren();
     el(result, 'p', b.text);
@@ -1014,7 +1066,7 @@ async function compare(q) {
     }
     try {
       const data = await request({ op: 'preview', id, room, key: q.id, other: b.id });
-      if (other.value !== b.id) return;
+      if (preview !== requestId || !result.isConnected) return;
       const details = el(result, 'div', null, 'border');
       el(details, 'strong', 'Gemeinsam ' + data.count + ' Stimmen · ' + data.overlap + ' Überschneidungen');
       if (data.caution) el(details, 'strong', data.caution, 'private');
@@ -1039,7 +1091,7 @@ async function compare(q) {
         'primary'
       );
     } catch (e) {
-      failure(e);
+      if (preview === requestId && result.isConnected) failure(e);
     }
   };
   return other.onchange();
@@ -1054,6 +1106,7 @@ function download(name, content, type = 'application/json') {
 }
 function report() {
   const box = dialog('Öffentlicher Bericht');
+  $('dialog').dataset.report = 'yes';
   const qs = snapshot.items.filter((q) => q.visibility === 'public').sort(sorters.popular);
   const rows = qs.map(({ text, votes, state, topic, reply, poll }) => ({
     Frage: text,
@@ -1173,8 +1226,7 @@ window.addEventListener('message', (e) => {
     publishStage().catch((e) => failure(e));
   if (mode !== 'stage' || e.source !== window.opener) return;
   if (e.data?.type === 'echo5-stop') {
-    only(null);
-    snapshot = null;
+    clearEvent();
     status('Bühne beendet.');
     return;
   }
@@ -1191,6 +1243,10 @@ window.addEventListener('message', (e) => {
 function launch() {
   if (location.pathname !== '/events') {
     status('Für dauerhafte Veranstaltungen bitte den Echo-Teamserver starten und /events öffnen.', true);
+    return;
+  }
+  if (mode !== 'manage' && !/^[a-f0-9]{32}$/.test(id || '')) {
+    status('Unvollständiger Link. Bitte die Einladung erneut öffnen.', true);
     return;
   }
   if (mode === 'stage') {
@@ -1218,15 +1274,13 @@ function launch() {
   }
   window.addEventListener('pagehide', stopStage);
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && snapshot && !busy && !pendingGuest && !$('dialog').open)
-      refresh().catch((e) => failure(e));
+    if (!document.hidden && snapshot && !busy && !pendingGuest) refresh().catch((e) => failure(e));
   });
   setInterval(async () => {
     if (!snapshot || busy || pendingGuest || background) return;
     background = true;
     try {
-      if (!$('dialog').open) await refresh();
-      else if (stage && !stage.closed) await publishStage();
+      await refresh();
     } catch (e) {
       failure(e);
     } finally {
